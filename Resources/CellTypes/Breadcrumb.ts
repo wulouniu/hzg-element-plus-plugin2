@@ -1,0 +1,72 @@
+﻿/// <reference path = "Base.ts" />
+namespace ElementCellTypes {
+    interface IBreadcrumbCellTypeParam {
+        DefaultValue: any;
+        separator: string;
+        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
+    }
+    export class BreadcrumbCellType extends ElementCellTypeBase {
+        public onPageLoaded() {
+            const cellType = <IBreadcrumbCellTypeParam>this.CellElement.CellType;
+            const self = this;
+            const option = {
+                el: "#" + this.uId,
+                template: `<el-breadcrumb :separator="separator">
+<template v-for="(path,index) in paths">
+  <el-breadcrumb-item><a :href="path.href" @click="ItemClick(path)">{{path.pageName}}</a></el-breadcrumb-item>
+</template>
+</el-breadcrumb>`,
+                data() {
+                    return {
+                        paths: [],
+                        pageName: undefined,
+                        separator: cellType.separator
+                    };
+                },
+                methods: {
+                    ItemClick(node) {
+                        if (cellType.ClickCommand?.Commands?.length) {
+                            const initValue = {};
+                            initValue[cellType.ClickCommand.ParamProperties["pageName"]] = node.pageName;
+                            self.executeCustomCommandObject(cellType.ClickCommand, initValue);
+                        }
+                        event.preventDefault();
+                    },
+                    getValue() {
+                        return this.pageName;
+                    },
+                    setValue(value) {
+                        if (value instanceof Array) {
+                            value = value.join(cellType.separator);
+                        }
+                        this.pageName = value?.toString();
+                        this.initPath();
+                    },
+                    initPath() {
+                        if (this.pageName) {
+                            const pathStrs = this.pageName.split(cellType.separator).filter(i => i);
+                            const baseUrl = Forguncy.Helper.SpecialPath.getBaseUrl();
+                            this.paths = pathStrs.map(i => <any>{
+                                pageName: i,
+                                href: baseUrl + i
+                            });
+                            this.$nextTick(_ => {
+                                const container = $(this.$el);
+                                self.fontDom = $("a,span", container);
+                                self.setFontToDom();
+                            });
+                        }
+                        else {
+                            this.paths = [];
+                        }
+                    }
+                }
+            };
+            this.vue = Vue.createApp(option);
+
+            super.onPageLoaded();
+        }
+    }
+}
+
+Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.BreadcrumbCellType, ElementUI", ElementCellTypes.BreadcrumbCellType);

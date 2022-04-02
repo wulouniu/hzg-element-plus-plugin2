@@ -1,0 +1,87 @@
+﻿/// <reference path = "Base.ts" />
+namespace ElementCellTypes {
+    interface TabItem {
+        Value: any;
+        ValueStr: string;
+        Name: string;
+    }
+    interface ITabHeaderCellTypeParam {
+        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
+        type: "default" | "card" | "border-card";
+        position: "top" | "bottom" | "left" | "right";
+        stretch: boolean;
+        DefaultIndex: number;
+        Tabs: TabItem[];
+        useBinding: boolean;
+        bindingOptions: any;
+    }
+    export class TabHeaderCellType extends ElementCellTypeBase {
+        cellType: ITabHeaderCellTypeParam;
+
+        public onPageLoaded() {
+            const cellType = <ITabHeaderCellTypeParam>this.CellElement.CellType;
+            this.cellType = cellType;
+            const self = this;
+            let tabs = [];
+            if (!cellType.useBinding && cellType.Tabs) {
+                cellType.Tabs.every(i => i.ValueStr = i.Value?.toString());
+                tabs = cellType.Tabs;
+            }
+
+            this.addCustomClass("el-tabs-custom");
+            const activeName = (cellType.DefaultIndex - 1).toString();
+            const classStr = "fgc-" + cellType.type;
+            const option = {
+                el: "#" + this.uId,
+                template: `<el-tabs v-model="activeName" class="${classStr}" :type="type" :stretch="stretch" :tab-position="position" @tab-click="ItemClick">
+<template v-for="(tab,index) in tabs">
+  <el-tab-pane :name="tab.ValueStr" :label="tab.Name"></el-tab-pane>
+</template>
+</el-tabs>`,
+                data() {
+                    return {
+                        tabs,
+                        activeName,
+                        type: cellType.type === "default" ? undefined : cellType.type,
+                        position: cellType.position,
+                        stretch: cellType.stretch
+                    };
+                },
+                methods: {
+                    getValue() {
+                        return this.value;
+                    },
+                    setValue(value) {
+                        this.value = value;
+                        this.activeName = value?.toString();
+                    },
+                    ItemClick(tab) {
+                        const index = Number(tab.index);
+                        if (cellType.ClickCommand?.Commands?.length) {
+                            const initValue = {};
+                            initValue[cellType.ClickCommand.ParamProperties["itemIndex"]] = index + 1;
+                            initValue[cellType.ClickCommand.ParamProperties["itemValue"]] = this.tabs[index].Value;
+                            initValue[cellType.ClickCommand.ParamProperties["itemText"]] = tab.props.label;
+                            self.executeCustomCommandObject(cellType.ClickCommand, initValue);
+                        }
+                        this.value = this.tabs[index].Value;
+                        self.commitValue();
+                    },
+                }
+            };
+            this.vue = Vue.createApp(option);
+
+            if (cellType.useBinding) {
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
+                    if (dataSource) {
+                        dataSource.every(i => i.ValueStr = i.Value?.toString());
+                    }
+                    this.vue.tabs = dataSource ?? [];
+                });
+            }
+            super.onPageLoaded();
+        }
+    }
+}
+
+Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.TabHeader, ElementUI", ElementCellTypes.TabHeaderCellType);

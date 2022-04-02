@@ -1,0 +1,106 @@
+﻿/// <reference path = "Base.ts" />
+namespace ElementCellTypes {
+    interface IInputCellTypeParam {
+        type: "text" | "password" | "textarea";
+        maxlength?: object;
+        showWordLimit: boolean;
+        placeholder: string;
+        clearable: boolean;
+        IsDisabled: boolean;
+        prefixIcon: Icon;
+        suffixIcon: Icon;
+        ReadOnly: boolean;
+        resize: string;
+    }
+
+    export class InputCellType extends InputCellTypeBase {
+        public onPageLoaded() {
+            const self = this;
+
+            this.addCustomClass("el-input-custom");
+            const cellType = <IInputCellTypeParam>this.CellElement.CellType;
+            const option = {
+                el: "#" + this.uId,
+                template: `
+<el-input v-model="input"
+:type="type" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
+:placeholder="placeholder" :clearable="clearable" :showPassword="showPassword" :resize="resize"
+ref="elInput"
+:disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon" 
+@change="handleChange">
+</el-input>
+`,
+
+                data() {
+                    return {
+                        input: null,
+                        type: cellType.type === "password" ? "text" : cellType.type,
+                        maxlength: self.getMaxLength(),
+                        showWordLimit: cellType.showWordLimit,
+                        placeholder: cellType.placeholder,
+                        clearable: cellType.clearable,
+                        showPassword: cellType.type === "password",
+                        disabled: cellType.IsDisabled,
+                        prefixIcon: "",
+                        suffixIcon: "",
+                        readonly: undefined,
+                        resize: cellType.resize,
+                    };
+                },
+                methods: {
+                    handleChange() {
+                        self.commitValue();
+                    },
+                    getValue() {
+                        return this.input;
+                    },
+                    setValue(value) {
+                        this.input = value;
+                    },
+                    disable() {
+                        this.disabled = true;
+                    },
+                    enable() {
+                        this.disabled = false;
+                    },
+                    setReadOnly(value) {
+                        this.readonly = value;
+                    },
+                },
+                mounted() {
+                    const refs = this.$refs?.elInput?.$refs;
+                    const input = refs?.input ?? refs?.textarea;
+                    if (input) {
+                        self.fontDom = $(input);
+                        self.setFontToDom();
+                    }
+                }
+            };
+
+            this.vue = Vue.createApp(option);
+
+            this.onDependenceCellValueChanged(() => {
+                if (this.isFormula(cellType.maxlength)) {
+                    this.vue.maxlength = this.getMaxLength();
+                }
+            });
+            super.onPageLoaded();
+
+            super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
+            super.getIconComponent(cellType.suffixIcon, icon => this.vue.suffixIcon = icon);
+        }
+
+        public getMaxLength() {
+            const maxLength = (<IInputCellTypeParam>this.CellElement.CellType).maxlength;
+            return this.calcNumber(maxLength);
+        }
+        public Focus() {
+            this.vue.$refs.elInput.focus();
+        }
+        public Select() {
+            this.vue.$refs.elInput.select();
+        }
+    }
+}
+
+Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.InputCellType, ElementUI", ElementCellTypes.InputCellType);

@@ -1,0 +1,423 @@
+﻿/// <reference path = "Base.ts" />
+namespace ElementCellTypes {
+    interface INavMenuCellTypeParam {
+        mode: string;
+        useBinding: boolean;
+        options: IMenuNode[];
+        bindingOptions: any;
+        backgroundColor: string;
+        textColor: string;
+        activeTextColor: string;
+        SelectCommand: Forguncy.Plugin.ICustomCommandObject;
+        collapse: boolean;
+        uniqueOpened: boolean;
+        collapseTransition: boolean;
+        menuTrigger: "hover" | "click";
+    }
+
+    interface IMenuNode extends ITreeNodeBase {
+        icon: Icon;
+        svgIcon: string;
+        iconSrc: string;
+        label: string;
+        notification: string;
+        notice: any;
+        expend: string;
+        children: IMenuNode[];
+    }
+
+    const { Page } = Forguncy;
+
+    const scrollTopData: { [name: string]: number } = {};
+
+    export class NavMenuCellType extends ElementCellTypeBase {
+
+        private _pageName = this.IsInMasterPage ? Page.getMasterPageName() : Page.getPageName();
+
+        private _scrollBarDataKey = `${this._pageName}_${this.ID}`;
+
+        public setDataSource(dataSource) {
+            return this.vue.setOptions(dataSource);
+        }
+
+        public onPageLoaded() {
+
+            this.addCustomClass("el-menu-custom");
+            const self = this;
+
+            const cellType = <INavMenuCellTypeParam>this.CellElement.CellType;
+            const { CssClassName } = this.CellElement;
+
+            let options = [];
+
+            let defaultOpeneds = [];
+
+            if (!cellType.useBinding && cellType.options) {
+
+                options = cellType.options;
+
+                NavMenuCellType.recalcNotice(options, this);
+
+                if (cellType.mode === "vertical") {
+                    defaultOpeneds = this.getDefaultOpeneds(cellType.options);
+                }
+            }
+
+            this.addCustomClass(cellType.mode + "-menu");
+
+            let intervalTimer = null;
+
+            let timeoutTimer = null;
+
+            const clearTimers = () => {
+                clearInterval(intervalTimer);
+                clearInterval(timeoutTimer);
+            };
+
+            const subMenuPopperClass = CssClassName ? `${CssClassName}-popper` : "";
+
+            const menuItemOption = {
+                name: "menu-item",
+                template: `
+                    <el-menu-item :index="index" :key="item.value">
+                        <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
+                        <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
+                        <template #title>
+                           <el-badge :value="item.notice">
+                               <span>{{item.label}}</span>    
+                           </el-badge>
+                        </template>
+                    </el-menu-item>
+                `,
+                props: {
+                    index: String,
+                    item: Object,
+                },
+            };
+
+            const subMenuOption = {
+                name: "sub-menu",
+                template: `
+                    <el-sub-menu :index="index" :key="item.value" popper-class="${subMenuPopperClass}">
+                        <template #title>
+                           <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
+                           <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
+                           <span>{{item.label}}</span>
+                           <el-badge :value="item.notice" class="menu-badge-item" />
+                        </template>
+                    
+                        <template v-for="(subItem,subIndex) in item.children">
+                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :index="generateMenuItemIndex(index,subIndex)" :item="subItem" />
+                            <menu-item v-else :index="generateMenuItemIndex(index,subIndex)" :item="subItem" />
+                        </template>
+                    
+                    </el-sub-menu>
+                `,
+                props: {
+                    index: String,
+                    item: Object
+                },
+                components: {
+                    "menu-item": menuItemOption,
+                },
+                methods: {
+                    generateMenuItemIndex(index, subIndex) {
+                        return `${index}-${subIndex}`;
+                    }
+                },
+            };
+
+            const option = {
+                el: "#" + this.uId,
+                template: `
+<el-scrollbar>
+    <el-menu
+        :mode="mode"
+        :background-color="backgroundColor"
+        :text-color="textColor"
+        :active-text-color="activeTextColor"
+        :default-openeds="defaultOpeneds"
+        :default-active="defaultActive"
+        :unique-opened="uniqueOpened"
+        :collapse="collapse"
+        :collapse-transition="collapseTransition"
+        :menu-trigger="menuTrigger"
+        @select="handleSelect"
+        @open="handleOpen"
+    >
+        <template v-for="(item,index) in options">
+            <sub-menu v-if="item?.children?.length" :index="index.toString()" :item="item" />
+            <menu-item v-else :index="index.toString()" :item="item" />
+        </template>
+    </el-menu>
+</el-scrollbar>
+`,
+                components: {
+                    "sub-menu": subMenuOption,
+                    "menu-item": menuItemOption,
+                },
+                data() {
+                    return {
+                        defaultActive: null,
+                        selectedValue: null,
+                        selectedKey: null,
+                        options: options,
+                        mode: cellType.mode,
+                        collapse: cellType.collapse,
+                        uniqueOpened: cellType.uniqueOpened,
+                        menuTrigger: cellType.menuTrigger,
+                        collapseTransition: !!cellType.collapseTransition,
+                        backgroundColor: Forguncy.ConvertToCssColor(cellType.backgroundColor),
+                        textColor: Forguncy.ConvertToCssColor(cellType.textColor),
+                        activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
+                        defaultOpeneds: defaultOpeneds
+                    };
+                },
+                mounted() {
+                    const scrollTop = () => {
+                        const scrollBarElement = this.getScrollBarElement();
+                        if (scrollBarElement) {
+                            scrollBarElement.scrollTop(scrollTopData[self._scrollBarDataKey]);
+                            clearTimers();
+                        }
+                    };
+                    timeoutTimer = setTimeout(clearTimers, 2000);
+
+                    intervalTimer = setInterval(scrollTop, 50);
+                },
+                methods: {
+                    getScrollBarElement() {
+                        return $(".el-scrollbar__wrap", $(this.$el));
+                    },
+                    setScrollTopValue() {
+                        scrollTopData[self._scrollBarDataKey] = this.getScrollBarElement()?.scrollTop();
+                    },
+                    handleSelect(key: string) {
+                        this.setScrollTopValue();
+                        this.handleSelectInternal(key);
+                    },
+                    handleSelectInternal(key: string, preventCommandExecution = false) {
+                        this.selectedKey = key;
+                        const options = <Array<any>>this.options;
+                        const nodes = NavMenuCellType.getNodePath(key, options);
+                        const node = nodes[nodes.length - 1];
+                        this.selectedValue = node?.value;
+                        self.commitValue();
+
+                        if (preventCommandExecution) {
+                            return;
+                        }
+                        const commands = cellType.SelectCommand;
+                        const initValue = {};
+                        initValue[commands.ParamProperties["value"]] = node?.value;
+                        initValue[commands.ParamProperties["label"]] = node?.label;
+                        self.executeCustomCommandObject(commands, initValue, "select");
+                    },
+                    handleOpen(index) {
+                        defaultOpeneds = defaultOpeneds?.filter((key) => {
+                            if (key.substr(0, key.lastIndexOf("-")) === index) {
+                                this.$refs.menu.open(key);
+                                return false;
+                            }
+                            return true;
+                        });
+
+                    },
+                    getNodeKey(value: string, data: any[] = this.options, index = "") {
+                        for (let i = 0; i < data?.length; i++) {
+
+                            const item = data[i];
+
+                            if (item?.children) {
+
+                                const result = this.getNodeKey(value, item?.children, `${index}${i}-`);
+
+                                if (result) {
+                                    return result;
+                                }
+
+                                continue;
+                            }
+
+                            if (item.value === value) {
+                                return index + i;
+                            }
+                        }
+                    },
+                    getValue() {
+                        return this.selectedValue;
+                    },
+                    setValue(value) {
+                        const key = this.getNodeKey(value);
+                        if (key) {
+                            this.handleSelectInternal(key, true);
+                        }
+                        this.defaultActive = key;
+                    },
+                    setOptions(options) {
+                        this.options = options ? TreeHelper.build(options) : [];
+                        NavMenuCellType.recalcIcon(this.options, self);
+                    },
+                    refreshNotice() {
+                        NavMenuCellType.recalcNotice(this.options, self);
+                    }
+                },
+                beforeDestroy() {
+                    clearTimers();
+                }
+            };
+
+            this.vue = Vue.createApp(option);
+
+            if (cellType.useBinding) {
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+            }
+
+            this.onDependenceCellValueChanged(() => {
+                this.vue.refreshNotice();
+            });
+
+            super.onPageLoaded();
+
+            NavMenuCellType.recalcIcon(this.vue.options, this);
+
+        }
+
+        public ReloadBindingItems() {
+            const cellType = <INavMenuCellTypeParam>this.CellElement.CellType;
+            if (cellType.useBinding) {
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+            }
+        }
+        static recalcNotice(option: IMenuNode[], cellType: NavMenuCellType) {
+            const nodes = TreeHelper.flat(option);
+            for (const node of nodes) {
+                const menuNode = <IMenuNode>node;
+                if (menuNode && menuNode.notification) {
+                    const result = cellType.evaluateFormula(menuNode.notification);
+                    if (result) {
+                        menuNode.notice = result + "";
+                    }
+                    else {
+                        menuNode.notice = "";
+                    }
+                }
+            }
+        }
+        static recalcIcon(option: IMenuNode[], cellType: NavMenuCellType) {
+            const nodes = TreeHelper.flat(option);
+            for (const node of nodes) {
+                const menuNode = <IMenuNode>node;
+                if (typeof (menuNode.icon) === "string") {
+                    let src = <string>menuNode.icon;
+                    if (this.isAttachment(menuNode.icon)) {
+                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(menuNode.icon);
+                    }
+                    menuNode.iconSrc = src;
+                }
+                else {
+                    if (menuNode && (<Icon>menuNode.icon)?.Name) {
+
+                        cellType.getIcon(menuNode.icon, icon => {
+                            if (icon.isSvg) {
+                                menuNode.svgIcon = icon.icon;
+                            }
+                            else {
+                                menuNode.iconSrc = icon.icon;
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        getDefaultOpeneds(option: IMenuNode[], baseIndex = "", result = []) {
+
+            for (let i = 0; i < option?.length; i++) {
+
+                const item = option[i];
+
+                if (item?.children) {
+
+                    if (item.expend) {
+                        result.push(baseIndex + i);
+                    }
+
+                    this.getDefaultOpeneds(item.children, `${baseIndex}${i}-`, result);
+                }
+            }
+
+            return result;
+        }
+
+        static getNodePath(key: string, options: IMenuNode[]) {
+            if (!key) {
+                return null;
+            }
+            const keys = key.split("-");
+
+            let node = options[Number(keys[0])];
+            const nodes = [node];
+
+            for (let i = 1; i < keys.length; i++) {
+                node = node.children[Number(keys[i])];
+                nodes.push(node);
+            }
+            return nodes;
+        }
+
+        //RunTime Method
+        public GetSelectPath(type: string) {
+            const nullValue = {
+                PathArray: null
+            };
+            let key = this.vue.selectedKey;
+            if (!key) {
+                const value = this.getValueFromDataModel();
+                if (this.vue) {
+                    key = this.vue.getNodeKey(value);
+                }
+                if (!key) {
+                    return nullValue;
+                }
+            }
+            const nodes = NavMenuCellType.getNodePath(key, this.vue.options);
+            if (nodes) {
+                if (type === "valuePath") {
+                    return {
+                        PathArray: nodes.map(i => i.value)
+                    };
+                }
+                else {
+                    return {
+                        PathArray: nodes.map(i => i.label)
+                    };
+                }
+            }
+            return nullValue;
+        }
+        public reload() {
+            this.ReloadBindingItems();
+        }
+
+        public SetCollapse(collapse) {
+            this.vue.collapse = collapse;
+        }
+    }
+    export class CellHelper {
+        static setValueToCell(context: Forguncy.FormulaCalcContext, cellLocationFormula: any, value: any): void {
+            if (!cellLocationFormula) {
+                return;
+            }
+            const cellLocation = Forguncy.Helper.getCellLocation(cellLocationFormula, context);
+            const cell = Forguncy.Page.getCellByLocation(cellLocation);
+            if (cell) {
+                cell.setValue(value);
+            }
+            else {
+                Forguncy.CommandHelper.setVariableValue(cellLocationFormula, value);
+            }
+        }
+    }
+}
+
+Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.NavMenuCellType, ElementUI", ElementCellTypes.NavMenuCellType);
