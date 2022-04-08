@@ -21,3 +21,4 @@ bin-release/
 
 
 *.js
+.vs
