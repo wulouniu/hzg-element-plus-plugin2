@@ -1,10 +1,12 @@
-﻿/// <reference path = "Base.ts" />
+/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
     enum AvatarShape {
         circle,
         square
     }
+    
+    // test webhook
 
     enum AvatarFit {
         fill,
