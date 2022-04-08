@@ -12,8 +12,9 @@
     "compileOnSave": true,
   "include": [
     "Resources/**/*",
-    "../../../Forguncy.Declaration/internal/Forguncy.Internal.d.ts",
-    "../../../Forguncy.Declaration/src/Forguncy.d.ts",
-    "../../../Forguncy.Declaration/src/Forguncy.Plugin.d.ts"
+    "Resources/Declaration/jquery.d.ts",
+    "Resources/Declaration/forguncy.Internal.d.ts",
+    "Resources/Declaration/forguncy.d.ts",
+    "Resources/Declaration/forguncy.Plugin.d.ts"
   ]
 }
