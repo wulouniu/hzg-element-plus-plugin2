@@ -39,6 +39,10 @@ namespace ElementCellTypes {
         }
 
         public onPageLoaded() {
+
+            const optionStr = this.getCustomSlotByPath(SlotPath.selectOption);
+            const prefixStr = this.getCustomSlotByPath(SlotPath.selectPrefix);
+
             const self = this;
 
             const styleInfo = this._cellStyle ?? {};
@@ -85,16 +89,14 @@ namespace ElementCellTypes {
     @change="handleChange" style="height:100%;width:100%">
         <el-option
               style="font-size:${fontSize}px;"
-              v-for="item in options"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
+              v-for="option in options"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
         >
-            <div v-html="getOptionSlotTemplate(item)"></div>
+            ${ optionStr }
         </el-option>
-        <template #prefix v-if="getPrefixSlotTemplate() !== ''">
-            <div v-html="getPrefixSlotTemplate()"></div>
-        </template>
+        ${ prefixStr ? "<template #prefix>" + prefixStr + "</template>" : "" }
     </el-select>
 `,
                 data() {
@@ -242,12 +244,6 @@ namespace ElementCellTypes {
                         } else {
                             this.options = [];
                         }
-                    },
-                    getOptionSlotTemplate(item) {
-                        return self.getOptionSlotTemplate(item);
-                    },
-                    getPrefixSlotTemplate() {
-                        return self.getPrefixSlotTemplate();
                     }
                 },
                 mounted() {
@@ -281,14 +277,6 @@ namespace ElementCellTypes {
         }
         public reload() {
             this.ReloadBindingItems();
-        }
-
-        public getOptionSlotTemplate(option: any): string {
-            return `<span>${option.label}</span>`;
-        }
-
-        public getPrefixSlotTemplate(): string {
-            return "";
         }
 
         public SetDataSourceByStringArray(dataSource: string[]) {

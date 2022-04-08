@@ -76,17 +76,13 @@ namespace ElementCellTypes {
 
             const subMenuPopperClass = CssClassName ? `${CssClassName}-popper` : "";
 
+            const contentStr = this.getCustomSlotByPath(SlotPath.menuItemContent);
+
             const menuItemOption = {
                 name: "menu-item",
                 template: `
                     <el-menu-item :index="index" :key="item.value">
-                        <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
-                        <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
-                        <template #title>
-                           <el-badge :value="item.notice">
-                               <span>{{item.label}}</span>    
-                           </el-badge>
-                        </template>
+                        ${ contentStr || self.getDefaultMenuItemSlot() }
                     </el-menu-item>
                 `,
                 props: {
@@ -142,6 +138,7 @@ namespace ElementCellTypes {
         :collapse="collapse"
         :collapse-transition="collapseTransition"
         :menu-trigger="menuTrigger"
+        :ellipsis="false"
         @select="handleSelect"
         @open="handleOpen"
     >
@@ -283,6 +280,17 @@ namespace ElementCellTypes {
 
         }
 
+        private getDefaultMenuItemSlot() {
+            return `
+            <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
+            <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
+            <template #title>
+                <el-badge :value="item.notice">
+                    <span>{{item.label}}</span>    
+                </el-badge>
+            </template>`;
+        }
+
         public ReloadBindingItems() {
             const cellType = <INavMenuCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
@@ -398,9 +406,57 @@ namespace ElementCellTypes {
         public reload() {
             this.ReloadBindingItems();
         }
-
+        // RunTimeMethod
         public SetCollapse(collapse) {
             this.vue.collapse = collapse;
+        }
+        // RunTimeMethod
+        public HideItems(items) {
+            if (!items) {
+                return;
+            }
+
+            const itemArray = items.split(',');
+            
+            const options = <IMenuNode[]>this.vue.options;
+
+            this.HideItemsInternal(options, itemArray);
+        }
+        // RunTimeMethod
+        public HideItemsInternal(options: IMenuNode[], hideArray: string[])
+        {
+            if (!options) {
+                return;
+            }
+            for (let i = options.length - 1; i >= 0; i--) {
+                const option = options[i];
+                if (hideArray.indexOf(option.value) !== -1) {
+                    options.splice(i, 1);
+                }
+                else {
+                    this.HideItemsInternal(option.children, hideArray);
+                }
+            }
+        }
+        // RunTimeMethod
+        public SetBadge(itemValue, badgeValue) {
+            this.SetBadgeInternal(this.vue.options, itemValue, badgeValue);
+        }
+
+        SetBadgeInternal(options: IMenuNode[], itemValue, badgeValue) {
+            if (!options) {
+                return;
+            }
+            for (let i = options.length - 1; i >= 0; i--) {
+                const option = options[i];
+
+                // eslint-disable-next-line
+                if (option.value == itemValue) {
+                    option.notice = badgeValue?.toString();
+                }
+
+                this.SetBadgeInternal(option.children, itemValue, badgeValue);
+            }
         }
     }
     export class CellHelper {

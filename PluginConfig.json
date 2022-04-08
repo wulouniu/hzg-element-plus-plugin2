@@ -3,7 +3,7 @@
     "ElementUI.dll"
   ],
   "javascript": [
-    "Resources/element-plus@2.1.7.js",
+    "Resources/element-plus@2.1.8.js",
     "Resources/locales/zhCN.js",
     "Resources/locales/en.js",
     "Resources/locales/ja.js",
@@ -11,7 +11,7 @@
     "Resources/dist.js"
   ],
   "css": [
-    "Resources/element-plus@2.1.7.css",
+    "Resources/element-plus@2.1.8.css",
     "Resources/customUI.css"
   ],
   "image": "Resources/Images/ElementUI.png",

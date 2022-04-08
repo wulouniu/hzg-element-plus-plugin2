@@ -264,7 +264,7 @@ var ElementCellTypes;
             if (Forguncy.ImageDataHelper.IsSvg(src)) {
                 $.get(src, function (data) {
                     var svg = $(data.documentElement);
-                    Forguncy.ImageHelper.preHandleSvg(svg, icon.Color);
+                    Forguncy.ImageHelper.preHandleSvg(svg, icon.UseCellTypeForeColor ? "currentColor" : icon.Color);
                     callback({
                         "icon": svg[0].outerHTML,
                         isSvg: true
@@ -303,9 +303,51 @@ var ElementCellTypes;
             var _a;
             (((_a = this.vue) === null || _a === void 0 ? void 0 : _a.$forceUpdate) || this.loop)();
         };
+        ElementCellTypeBase.prototype.getCustomSlotByPath = function (slotPath) {
+            var _a, _b;
+            var slot = this.getPropertyByPath(window.FgcElement, slotPath.split("."));
+            var slotStr = "";
+            if (slot) {
+                var classNames = (_b = (_a = this.CellElement.CssClassName) === null || _a === void 0 ? void 0 : _a.split(" ")) !== null && _b !== void 0 ? _b : [];
+                for (var _i = 0, classNames_1 = classNames; _i < classNames_1.length; _i++) {
+                    var name_1 = classNames_1[_i];
+                    var selectSlotFunc = slot[name_1];
+                    slotStr = selectSlotFunc ? selectSlotFunc() : "";
+                    slotStr = typeof slotStr === "string" ? slotStr : "";
+                    break;
+                }
+            }
+            return slotStr;
+        };
+        ElementCellTypeBase.prototype.getPropertyByPath = function (target, pathes) {
+            var result = target !== null && target !== void 0 ? target : {};
+            for (var _i = 0, pathes_1 = pathes; _i < pathes_1.length; _i++) {
+                var item = pathes_1[_i];
+                var property = result[item];
+                if (property !== undefined) {
+                    result = property;
+                }
+                else {
+                    return null;
+                }
+            }
+            return result;
+        };
         return ElementCellTypeBase;
     }(Forguncy.Plugin.CellTypeBase));
     ElementCellTypes.ElementCellTypeBase = ElementCellTypeBase;
+    var SlotPath;
+    (function (SlotPath) {
+        SlotPath["selectPrefix"] = "SelectSlots.Prefix";
+        SlotPath["selectOption"] = "SelectSlots.Option";
+        SlotPath["datePickerRangeSeparater"] = "DatePickerSlots.RangeSeparater";
+        SlotPath["datePickerCell"] = "DatePickerSlots.Cell";
+        SlotPath["cascaderNode"] = "CascaderSlots.Node";
+        SlotPath["calendarCell"] = "CalendarSlots.Cell";
+        SlotPath["calendarHeader"] = "CalendarSlots.Header";
+        SlotPath["menuItemContent"] = "MenuItemSlots.Content";
+        SlotPath["backTopContent"] = "BackTopSlots.Content";
+    })(SlotPath = ElementCellTypes.SlotPath || (ElementCellTypes.SlotPath = {}));
     var InputCellTypeBaseParam = /** @class */ (function () {
         function InputCellTypeBaseParam() {
         }
@@ -395,6 +437,7 @@ var ElementCellTypes;
                         avatarElement.css("cursor", "pointer");
                         avatarElement.click(function () { return (self.executeCommand(cellType.CommandList)); });
                     }
+                    self.fontDom = $(".el-avatar", self.getContainer());
                 },
                 methods: {
                     getValue: function () {
@@ -467,29 +510,33 @@ var ElementCellTypes;
             return _super !== null && _super.apply(this, arguments) || this;
         }
         BackupTopCellType.prototype.onPageLoaded = function () {
-            var _a;
+            var _a, _b, _c;
             var cellType = this.CellElement.CellType;
             this.containerId = this.uId + "-el-backuptop";
-            var initData = {
-                style: ""
-            };
+            var initData = {};
             if (cellType.LocationType === LocationTypeEnum.FOR_WINDOW) {
                 // do nothing
+                Object.assign(initData, {
+                    style: '',
+                    right: cellType.Right,
+                    bottom: cellType.Bottom
+                });
             }
             else if (cellType.LocationType === LocationTypeEnum.CURRENT_CELL_LOCATION) {
-                initData.style = "position: absolute;";
+                Object.assign(initData, {
+                    style: 'position: absolute;',
+                    right: (_a = cellType.Right) !== null && _a !== void 0 ? _a : 'auto',
+                    bottom: (_b = cellType.Bottom) !== null && _b !== void 0 ? _b : 'auto'
+                });
             }
+            var contentSlot = this.getCustomSlotByPath(ElementCellTypes.SlotPath.backTopContent);
             var option = {
                 el: "#" + this.uId,
-                template: "\n<el-backtop id=\"" + this.containerId + "\" :style=\"style\" :visibilityHeight=\"visibilityHeight\" :right=\"right\" :bottom=\"bottom\">\n    " + (((_a = this.CellElement) === null || _a === void 0 ? void 0 : _a.Value) ? this.CellElement.Value : "") + "\n</el-backtop>",
+                template: "\n<el-backtop id=\"" + this.containerId + "\" :style=\"style\" :visibilityHeight=\"visibilityHeight\" :right=\"right\" :bottom=\"bottom\">\n    " + (contentSlot || ((_c = this.CellElement) === null || _c === void 0 ? void 0 : _c.Value) || "") + "\n</el-backtop>",
                 data: function () {
-                    var _a, _b;
-                    return {
-                        style: initData.style,
+                    return Object.assign({
                         visibilityHeight: cellType.VisibilityHeight,
-                        right: (_a = cellType.Right) !== null && _a !== void 0 ? _a : "auto",
-                        bottom: (_b = cellType.Bottom) !== null && _b !== void 0 ? _b : "auto"
-                    };
+                    }, initData);
                 },
             };
             this.vue = Vue.createApp(option);
@@ -587,10 +634,12 @@ var ElementCellTypes;
         };
         CalendarCellType.prototype.onPageLoaded = function () {
             var _this = this;
+            var dateCellStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.calendarCell);
+            var calendarHeaderStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.calendarHeader);
             var self = this;
             var cellType = this.CellElement.CellType;
             this.addCustomClass("el-calendar-custom");
-            var template = "\n            <el-calendar v-model=\"value\">\n               <template #dateCell=\"{ data }\">\n                    <div class=\"calendar-container\" :style=\"calendarContainerStyle\" v-if=\"calendarContainerStyle\" @dblclick=\"handleDoubleClick(data)\">\n                        <div class=\"calendar-date-container\">\n                            <div>{{ formatDay(data.day)}}</div>\n                        </div>\n                        <div class=\"calendar-schedule-container\">\n                            <el-scrollbar>\n                                <div class=\"calendar-schedule-item\" v-for=\"option in getOptionsByDay(data)\" \n                                     @click=\"scheduleOnClick(option)\" @dblclick=\"scheduleOnDoubleClick($event,option)\">\n                                        <div :title=\"option.text\" class=\"calendar-schedule-item-text\">{{option.text}}</div>\n                                </div>\n                            </el-scrollbar>\n                        </div>\n                    </div>\n                </template>\n            </el-calendar>\n";
+            var template = "\n            <el-calendar v-model=\"value\">\n                <template #dateCell=\"{ data }\">\n                     " + (dateCellStr || self.getDefaultDateCellSlot()) + "\n                </template>\n                " + (calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : "") + "\n            </el-calendar>\n";
             var option = {
                 el: "#" + this.uId,
                 template: template,
@@ -681,7 +730,7 @@ var ElementCellTypes;
                             event.stopPropagation();
                         }
                         this.scheduleOnClickOrDBClick("dbclick", option);
-                    },
+                    }
                 },
                 watch: {
                     value: function (newValue, oldValue) {
@@ -709,6 +758,9 @@ var ElementCellTypes;
                 _this.vue.options = dataSource;
             });
         };
+        CalendarCellType.prototype.getDefaultDateCellSlot = function () {
+            return "\n            <div class=\"calendar-container\" :style=\"calendarContainerStyle\" v-if=\"calendarContainerStyle\" @dblclick=\"handleDoubleClick(data)\">\n                <div class=\"calendar-date-container\">\n                    <div>{{ formatDay(data.day)}}</div>\n                </div>\n                <div class=\"calendar-schedule-container\">\n                    <el-scrollbar>\n                        <div class=\"calendar-schedule-item\" v-for=\"option in getOptionsByDay(data)\" \n                            @click=\"scheduleOnClick(option)\" @dblclick=\"scheduleOnDoubleClick($event,option)\">\n                            <div :title=\"option.text\" class=\"calendar-schedule-item-text\">{{option.text}}</div>\n                        </div>\n                    </el-scrollbar>\n                </div>\n            </div>";
+        };
         return CalendarCellType;
     }(ElementCellTypes.ElementCellTypeBase));
     ElementCellTypes.CalendarCellType = CalendarCellType;
@@ -732,6 +784,7 @@ var ElementCellTypes;
         };
         CascaderCellType.prototype.onPageLoaded = function () {
             var _this = this;
+            var nodeStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.cascaderNode);
             var self = this;
             var cellType = this.CellElement.CellType;
             var options = [];
@@ -741,7 +794,7 @@ var ElementCellTypes;
             this.addCustomClass("el-cascader-custom");
             var option = {
                 el: "#" + this.uId,
-                template: "\n          <el-cascader v-model=\"cascaderValue\"\n:options=\"options\"\n:props=\"props\"\n:placeholder=\"placeholder\"\n:disabled = \"disabled\"\n:clearable= \"clearable\"\n:show-all-levels = \"showAllLevels\"\n:collapse-tags = \"collapseTags\"\n:separator = \"separator\"\n:filterable = \"filterable\"\n:tag-type=\"tagType\"\nref=\"elInput\"\n@change=\"handleChange\" style=\"height:100%;width:100%\"></el-cascader>\n",
+                template: "\n<el-cascader\nv-model=\"cascaderValue\"\n:options=\"options\"\n:props=\"props\"\n:placeholder=\"placeholder\"\n:disabled = \"disabled\"\n:clearable= \"clearable\"\n:show-all-levels = \"showAllLevels\"\n:collapse-tags = \"collapseTags\"\n:separator = \"separator\"\n:filterable = \"filterable\"\n:tag-type=\"tagType\"\nref=\"elInput\"\n@change=\"handleChange\"\nstyle=\"height:100%;width:100%\"\n>\n    " + (nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : "") + "\n</el-cascader>\n",
                 data: function () {
                     return {
                         disabled: cellType.IsDisabled,
@@ -768,6 +821,9 @@ var ElementCellTypes;
                     },
                     getValue: function () {
                         var value = this.cascaderValue;
+                        if (cellType.multiple && cellType.emitPath) {
+                            return JSON.stringify(value);
+                        }
                         if (value instanceof Array) {
                             return value.join(",");
                         }
@@ -775,8 +831,13 @@ var ElementCellTypes;
                     },
                     setValue: function (value) {
                         if (cellType.multiple) {
-                            if (typeof (value) === "string") {
-                                value = value.split(",");
+                            try {
+                                value = JSON.parse(value);
+                            }
+                            catch (e) {
+                                if (typeof (value) === "string") {
+                                    value = value.split(",");
+                                }
                             }
                         }
                         this.cascaderValue = value;
@@ -855,11 +916,7 @@ var ElementCellTypes;
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
-            var treeObj = ElementCellTypes.TreeHelper.build(dataSource.map(function (i) { return ({
-                value: i[valueProperty],
-                label: i[labelProperty],
-                parentValue: i[parentValue],
-            }); }));
+            var treeObj = ElementCellTypes.TreeHelper.build(dataSource.map(function (i) { return (__assign(__assign({}, i), { value: i[valueProperty], label: i[labelProperty], parentValue: i[parentValue] })); }));
             this.setDataSource(treeObj);
         };
         CascaderCellType.prototype.GetCheckedNodes = function (leafOnly) {
@@ -906,12 +963,14 @@ var ElementCellTypes;
         }
         DatePickerCellType.prototype.onPageLoaded = function () {
             var _this = this;
+            var separaterStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.datePickerRangeSeparater);
+            var cellStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.datePickerCell);
             var self = this;
             this.addCustomClass("el-date-picker-custom");
             var cellType = this.CellElement.CellType;
             var rangeTemplate = "\n:is-range=\"true\"\n:start-placeholder=\"startPlaceholder\"\n:end-placeholder=\"endPlaceholder\"\n";
             var isRange = cellType.type.indexOf("range") !== -1;
-            var template = "\n<el-date-picker v-model=\"input\"\n:type=\"type\"\n:clearable=\"clearable\"\n:disabled=\"disabled\"\n:editable=\"editable\"\n:placeholder=\"placeholder\"\n:readonly=\"readOnly\"\n:format=\"format\"\n:prefix-icon=\"prefixIcon\"\n:picker-options=\"pickerOptions\"\n" + (cellType.type.indexOf("range") !== -1 ? rangeTemplate : "") + "\n@change=\"handleChange\">\n    <template #range-separator v-if=\"type.indexOf('range') !== -1\">\n        <div v-html=\"getRangeSeparatorTemplate()\"></div>\n    </template>\n    <template #default=\"cell\">\n        <div v-html=\"getDateCellTemplate(cell)\"></div>\n    </template>\n</el-date-picker>\n";
+            var template = "\n<el-date-picker v-model=\"input\"\n:type=\"type\"\n:clearable=\"clearable\"\n:disabled=\"disabled\"\n:editable=\"editable\"\n:placeholder=\"placeholder\"\n:readonly=\"readOnly\"\n:format=\"format\"\n:prefix-icon=\"prefixIcon\"\n:picker-options=\"pickerOptions\"\n" + (cellType.type.indexOf("range") !== -1 ? rangeTemplate : "") + "\n@change=\"handleChange\">\n    <template #range-separator v-if=\"type.indexOf('range') !== -1\">\n        " + (separaterStr || cellType.rangeSeparator) + "\n    </template>\n    <template #default=\"cell\">\n        " + cellStr + "\n    </template>\n</el-date-picker>\n";
             var option = {
                 el: "#" + this.uId,
                 template: template,
@@ -1000,25 +1059,14 @@ var ElementCellTypes;
                             return true;
                         }
                         return isNaN(value.getTime());
-                    },
-                    getRangeSeparatorTemplate: function () {
-                        return self.getRangeSeparatorTemplate();
-                    },
-                    getDateCellTemplate: function (cell) {
-                        return self.getDateCellTemplate(cell);
                     }
                 },
                 created: function () {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
                 },
                 mounted: function () {
-                    var input = $('input', self.vueContainer)
-                        .add(".el-range-separator", self.vueContainer)
-                        .add(".el-input__icon", self.vueContainer);
-                    if (input) {
-                        self.fontDom = $(input);
-                        self.setFontToDom();
-                    }
+                    self.fontDom = $('input', self.vueContainer)
+                        .add(".el-date-editor", self.vueContainer);
                 },
                 watch: {
                     input: function (value) {
@@ -1086,13 +1134,6 @@ var ElementCellTypes;
                 StartValue: startDate,
                 EndValue: endDate,
             };
-        };
-        DatePickerCellType.prototype.getRangeSeparatorTemplate = function () {
-            var rangeSeparator = this.CellElement.CellType.rangeSeparator;
-            return rangeSeparator || "";
-        };
-        DatePickerCellType.prototype.getDateCellTemplate = function (cell) {
-            return cell.text;
         };
         return DatePickerCellType;
     }(ElementCellTypes.InputCellTypeBase));
@@ -1173,7 +1214,11 @@ var ElementCellTypes;
         };
         InputCellType.prototype.getMaxLength = function () {
             var maxLength = this.CellElement.CellType.maxlength;
-            return this.calcNumber(maxLength);
+            var value = this.calcNumber(maxLength);
+            if (isNaN(value) || value < 1) {
+                return null;
+            }
+            return value;
         };
         InputCellType.prototype.Focus = function () {
             this.vue.$refs.elInput.focus();
@@ -1331,9 +1376,10 @@ var ElementCellTypes;
                 clearInterval(timeoutTimer);
             };
             var subMenuPopperClass = CssClassName ? CssClassName + "-popper" : "";
+            var contentStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.menuItemContent);
             var menuItemOption = {
                 name: "menu-item",
-                template: "\n                    <el-menu-item :index=\"index\" :key=\"item.value\">\n                        <el-icon  v-if=\"item.svgIcon\" v-html=\"item.svgIcon\" />\n                        <el-image v-if=\"item.iconSrc\" class=\"el-icon\" fit=\"contain\" :src=\"item.iconSrc\" />\n                        <template #title>\n                           <el-badge :value=\"item.notice\">\n                               <span>{{item.label}}</span>    \n                           </el-badge>\n                        </template>\n                    </el-menu-item>\n                ",
+                template: "\n                    <el-menu-item :index=\"index\" :key=\"item.value\">\n                        " + (contentStr || self.getDefaultMenuItemSlot()) + "\n                    </el-menu-item>\n                ",
                 props: {
                     index: String,
                     item: Object,
@@ -1357,7 +1403,7 @@ var ElementCellTypes;
             };
             var option = {
                 el: "#" + this.uId,
-                template: "\n<el-scrollbar>\n    <el-menu\n        :mode=\"mode\"\n        :background-color=\"backgroundColor\"\n        :text-color=\"textColor\"\n        :active-text-color=\"activeTextColor\"\n        :default-openeds=\"defaultOpeneds\"\n        :default-active=\"defaultActive\"\n        :unique-opened=\"uniqueOpened\"\n        :collapse=\"collapse\"\n        :collapse-transition=\"collapseTransition\"\n        :menu-trigger=\"menuTrigger\"\n        @select=\"handleSelect\"\n        @open=\"handleOpen\"\n    >\n        <template v-for=\"(item,index) in options\">\n            <sub-menu v-if=\"item?.children?.length\" :index=\"index.toString()\" :item=\"item\" />\n            <menu-item v-else :index=\"index.toString()\" :item=\"item\" />\n        </template>\n    </el-menu>\n</el-scrollbar>\n",
+                template: "\n<el-scrollbar>\n    <el-menu\n        :mode=\"mode\"\n        :background-color=\"backgroundColor\"\n        :text-color=\"textColor\"\n        :active-text-color=\"activeTextColor\"\n        :default-openeds=\"defaultOpeneds\"\n        :default-active=\"defaultActive\"\n        :unique-opened=\"uniqueOpened\"\n        :collapse=\"collapse\"\n        :collapse-transition=\"collapseTransition\"\n        :menu-trigger=\"menuTrigger\"\n        :ellipsis=\"false\"\n        @select=\"handleSelect\"\n        @open=\"handleOpen\"\n    >\n        <template v-for=\"(item,index) in options\">\n            <sub-menu v-if=\"item?.children?.length\" :index=\"index.toString()\" :item=\"item\" />\n            <menu-item v-else :index=\"index.toString()\" :item=\"item\" />\n        </template>\n    </el-menu>\n</el-scrollbar>\n",
                 components: {
                     "sub-menu": subMenuOption,
                     "menu-item": menuItemOption,
@@ -1479,6 +1525,9 @@ var ElementCellTypes;
             _super.prototype.onPageLoaded.call(this);
             NavMenuCellType.recalcIcon(this.vue.options, this);
         };
+        NavMenuCellType.prototype.getDefaultMenuItemSlot = function () {
+            return "\n            <el-icon  v-if=\"item.svgIcon\" v-html=\"item.svgIcon\" />\n            <el-image v-if=\"item.iconSrc\" class=\"el-icon\" fit=\"contain\" :src=\"item.iconSrc\" />\n            <template #title>\n                <el-badge :value=\"item.notice\">\n                    <span>{{item.label}}</span>    \n                </el-badge>\n            </template>";
+        };
         NavMenuCellType.prototype.ReloadBindingItems = function () {
             var _this = this;
             var cellType = this.CellElement.CellType;
@@ -1593,8 +1642,50 @@ var ElementCellTypes;
         NavMenuCellType.prototype.reload = function () {
             this.ReloadBindingItems();
         };
+        // RunTimeMethod
         NavMenuCellType.prototype.SetCollapse = function (collapse) {
             this.vue.collapse = collapse;
+        };
+        // RunTimeMethod
+        NavMenuCellType.prototype.HideItems = function (items) {
+            if (!items) {
+                return;
+            }
+            var itemArray = items.split(',');
+            var options = this.vue.options;
+            this.HideItemsInternal(options, itemArray);
+        };
+        // RunTimeMethod
+        NavMenuCellType.prototype.HideItemsInternal = function (options, hideArray) {
+            if (!options) {
+                return;
+            }
+            for (var i = options.length - 1; i >= 0; i--) {
+                var option = options[i];
+                if (hideArray.indexOf(option.value) !== -1) {
+                    options.splice(i, 1);
+                }
+                else {
+                    this.HideItemsInternal(option.children, hideArray);
+                }
+            }
+        };
+        // RunTimeMethod
+        NavMenuCellType.prototype.SetBadge = function (itemValue, badgeValue) {
+            this.SetBadgeInternal(this.vue.options, itemValue, badgeValue);
+        };
+        NavMenuCellType.prototype.SetBadgeInternal = function (options, itemValue, badgeValue) {
+            if (!options) {
+                return;
+            }
+            for (var i = options.length - 1; i >= 0; i--) {
+                var option = options[i];
+                // eslint-disable-next-line
+                if (option.value == itemValue) {
+                    option.notice = badgeValue === null || badgeValue === void 0 ? void 0 : badgeValue.toString();
+                }
+                this.SetBadgeInternal(option.children, itemValue, badgeValue);
+            }
         };
         return NavMenuCellType;
     }(ElementCellTypes.ElementCellTypeBase));
@@ -1905,6 +1996,9 @@ var ElementCellTypes;
                         showScore: DisplayContentType === RateDisplayContentType.Scope,
                     };
                 },
+                mounted: function () {
+                    self.fontDom = $(".el-rate__text", self.getContainer());
+                },
                 methods: {
                     getValue: function () {
                         return this.value;
@@ -1955,6 +2049,8 @@ var ElementCellTypes;
         SelectCellType.prototype.onPageLoaded = function () {
             var _this = this;
             var _a;
+            var optionStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.selectOption);
+            var prefixStr = this.getCustomSlotByPath(ElementCellTypes.SlotPath.selectPrefix);
             var self = this;
             var styleInfo = (_a = this._cellStyle) !== null && _a !== void 0 ? _a : {};
             var fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
@@ -1975,7 +2071,7 @@ var ElementCellTypes;
             }
             var option = {
                 el: "#" + this.uId,
-                template: "\n<el-select\n    v-model=\"value\"\n    :placeholder=\"placeholder\"\n    :disabled = \"disabled\"\n    :clearable= \"clearable\"\n    :collapse-tags = \"collapseTags\"\n    :filterable = \"filterable\"\n    :multiple = \"multiple\"\n    :allow-create = \"allowCreate\"\n    :reserve-keyword = \"reserveKeyword\"\n    :multiple-limit = \"multipleLimit\"\n    :no-match-text = \"noMatchText\"\n    :no-data-text = \"noDataText\"\n    :remote=\"filterInServer\"\n    " + remoteFilterBinding + "\n    :loading-text=\"loadingText\"\n    :loading=\"loading\"\n    default-first-option\n    ref=\"elInput\"\n    @change=\"handleChange\" style=\"height:100%;width:100%\">\n        <el-option\n              style=\"font-size:" + fontSize + "px;\"\n              v-for=\"item in options\"\n              :key=\"item.value\"\n              :label=\"item.label\"\n              :value=\"item.value\"\n        >\n            <div v-html=\"getOptionSlotTemplate(item)\"></div>\n        </el-option>\n        <template #prefix v-if=\"getPrefixSlotTemplate() !== ''\">\n            <div v-html=\"getPrefixSlotTemplate()\"></div>\n        </template>\n    </el-select>\n",
+                template: "\n<el-select\n    v-model=\"value\"\n    :placeholder=\"placeholder\"\n    :disabled = \"disabled\"\n    :clearable= \"clearable\"\n    :collapse-tags = \"collapseTags\"\n    :filterable = \"filterable\"\n    :multiple = \"multiple\"\n    :allow-create = \"allowCreate\"\n    :reserve-keyword = \"reserveKeyword\"\n    :multiple-limit = \"multipleLimit\"\n    :no-match-text = \"noMatchText\"\n    :no-data-text = \"noDataText\"\n    :remote=\"filterInServer\"\n    " + remoteFilterBinding + "\n    :loading-text=\"loadingText\"\n    :loading=\"loading\"\n    default-first-option\n    ref=\"elInput\"\n    @change=\"handleChange\" style=\"height:100%;width:100%\">\n        <el-option\n              style=\"font-size:" + fontSize + "px;\"\n              v-for=\"option in options\"\n              :key=\"option.value\"\n              :label=\"option.label\"\n              :value=\"option.value\"\n        >\n            " + optionStr + "\n        </el-option>\n        " + (prefixStr ? "<template #prefix>" + prefixStr + "</template>" : "") + "\n    </el-select>\n",
                 data: function () {
                     return {
                         disabled: cellType.IsDisabled,
@@ -2126,12 +2222,6 @@ var ElementCellTypes;
                         else {
                             this.options = [];
                         }
-                    },
-                    getOptionSlotTemplate: function (item) {
-                        return self.getOptionSlotTemplate(item);
-                    },
-                    getPrefixSlotTemplate: function () {
-                        return self.getPrefixSlotTemplate();
                     }
                 },
                 mounted: function () {
@@ -2164,12 +2254,6 @@ var ElementCellTypes;
         };
         SelectCellType.prototype.reload = function () {
             this.ReloadBindingItems();
-        };
-        SelectCellType.prototype.getOptionSlotTemplate = function (option) {
-            return "<span>" + option.label + "</span>";
-        };
-        SelectCellType.prototype.getPrefixSlotTemplate = function () {
-            return "";
         };
         SelectCellType.prototype.SetDataSourceByStringArray = function (dataSource) {
             if (!dataSource) {
@@ -2728,7 +2812,7 @@ var ElementCellTypes;
             var cellType = this.CellElement.CellType;
             var rangeTemplate = "\n:is-range=\"true\"\n:range-separator=\"rangeSeparator\"\n:start-placeholder=\"startPlaceholder\"\n:end-placeholder=\"endPlaceholder\"\n";
             var pickerTemplate = "\n<el-time-picker v-model=\"input\"\n:picker-options=\"pickerOptions\"\n:clearable=\"clearable\"\n:disabled=\"disabled\"\n:editable=\"editable\"\n:placeholder=\"placeholder\"\n:prefix-icon=\"prefixIcon\"\n:readonly=\"readOnly\"\n" + (cellType.isRange ? rangeTemplate : "") + "\n@change=\"handleChange\">\n</el-time-picker>";
-            var selectTemplate = "\n<el-time-select v-model=\"input\"\n:picker-options=\"pickerOptions\"\n:clearable=\"clearable\"\n:disabled=\"disabled\"\n:editable=\"editable\"\n:placeholder=\"placeholder\"\n:prefix-icon=\"prefixIcon\"\n:readonly=\"readOnly\"\n@change=\"handleChange\">\n</el-time-select>";
+            var selectTemplate = "\n<el-time-select v-model=\"input\"\n:picker-options=\"pickerOptions\"\n:clearable=\"clearable\"\n:disabled=\"disabled\"\n:editable=\"editable\"\n:step=\"step\"\n:placeholder=\"placeholder\"\n:prefix-icon=\"prefixIcon\"\n:readonly=\"readOnly\"\n@change=\"handleChange\">\n</el-time-select>";
             var isSelect = cellType.mode === "select";
             var useTemplate = isSelect ? selectTemplate : pickerTemplate;
             this.addCustomClass(isSelect ? "el-time-select-custom" : "el-time-picker-custom");
@@ -2747,6 +2831,7 @@ var ElementCellTypes;
                         rangeSeparator: cellType.rangeSeparator,
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
+                        step: this.getSelectTime(cellType.step),
                         pickerOptions: this.getPickerOptions(),
                     };
                 },
@@ -2820,7 +2905,6 @@ var ElementCellTypes;
                     getPickerOptions: function () {
                         return cellType.mode === "select" ? {
                             start: this.getSelectTime(cellType.StartTime),
-                            step: this.getSelectTime(cellType.step),
                             end: this.getSelectTime(cellType.EndTime)
                         } :
                             {

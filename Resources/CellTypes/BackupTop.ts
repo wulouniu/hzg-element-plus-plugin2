@@ -19,29 +19,35 @@ namespace ElementCellTypes {
             const cellType = <IBackupTopCellTypeParam>this.CellElement.CellType;
             this.containerId = `${this.uId}-el-backuptop`;
 
-            const initData = {
-                style: ""
-            };
+            const initData = {};
 
             if (cellType.LocationType === LocationTypeEnum.FOR_WINDOW) {
                 // do nothing
+                Object.assign(initData, {
+                    style: '',
+                    right: cellType.Right,
+                    bottom: cellType.Bottom
+                });
             } else if (cellType.LocationType === LocationTypeEnum.CURRENT_CELL_LOCATION) {
-                initData.style = `position: absolute;`;
+                Object.assign(initData, {
+                    style: 'position: absolute;',
+                    right: cellType.Right ?? 'auto',
+                    bottom: cellType.Bottom ?? 'auto'
+                });
             }
+
+            const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
 
             const option = {
                 el: `#${this.uId}`,
                 template: `
 <el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom">
-    ${(this.CellElement as any)?.Value ? (this.CellElement as any).Value : ""}
+    ${contentSlot || this.CellElement?.Value || "" }
 </el-backtop>`,
                 data() {
-                    return {
-                        style: initData.style,
+                    return Object.assign({
                         visibilityHeight: cellType.VisibilityHeight,
-                        right: cellType.Right ?? "auto",
-                        bottom: cellType.Bottom ?? "auto"
-                    };
+                    }, initData);
                 },
             };
             this.vue = Vue.createApp(option);

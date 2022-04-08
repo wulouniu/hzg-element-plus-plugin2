@@ -1276,7 +1276,7 @@
     <value>结束日期</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>YYYY 年|YYYY年MM月DD日|YYYY/MM/DD HH:mm:ss</value>
+    <value>yyyy 年|yyyy年MM月DD日|yyyy/MM/DD HH:mm:ss</value>
   </data>
   <data name="InputCellType_type_DisplayList" xml:space="preserve">
     <value>文本框|多行文本框|密码框</value>
@@ -1488,7 +1488,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>根据时间戳自动排序，反之则是默认的数据顺序</value>
   </data>
   <data name="Timeline_format_ValueList" xml:space="preserve">
-    <value>YYYY年|YYYY/MM|YYYY/MM/dd|YYYY/MM/dd HH:mm:ss</value>
+    <value>yyyy年|yyyy/MM|yyyy/MM/dd|yyyy/MM/dd HH:mm:ss</value>
   </data>
   <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
     <value>小|大</value>
@@ -1527,7 +1527,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>点击上传</value>
   </data>
   <data name="UploadCellType_tipText_DefaultValue" xml:space="preserve">
-    <value>只能上传jpg/png文件，且不超过1MB</value>
+    <value>只能上传jpg/png文件</value>
   </data>
   <data name="ShowMessage_Message_DefaultValue" xml:space="preserve">
     <value>消息内容</value>
@@ -1874,14 +1874,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
         },
     "children": [
       {
-        "value": "axure",
-        "label": "Axure Components"
-      },
-      {
-        "value": "sketch",
-        "label": "Sketch Templates"
-      },
-      {
         "value": "jiaohu",
         "label": "组件交互文档"
       }
@@ -1890,10 +1882,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 ]</value>
   </data>
   <data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
-    <value>YYYY"年"MM"月"</value>
+    <value>yyyy"年"MM"月"</value>
   </data>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
-    <value>YYYY 第 WW 周</value>
+    <value>yyyy 第 WW 周</value>
   </data>
   <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
     <value>当前限制选择 ${limit} 个文件，本次选择了 ${length} 个文件，共选择了 ${total} 个文件</value>
@@ -2088,5 +2080,23 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>  
   <data name="Cascader_TagType_DisplayList" xml:space="preserve">
     <value>成功|信息|警告|危险</value>
+  </data>
+	<data name="HideItems_Display" xml:space="preserve">
+    <value>隐藏菜单项</value>
+  </data>
+	<data name="HideItemsParam_Items" xml:space="preserve">
+    <value>菜单项</value>
+  </data>
+	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>多个菜单项可以用英文逗号分隔，如：菜单1,菜单2。</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge" xml:space="preserve">
+    <value>设置徽标</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_itemValue" xml:space="preserve">
+    <value>目标项目值</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
+    <value>徽标值</value>
   </data>
 </root>

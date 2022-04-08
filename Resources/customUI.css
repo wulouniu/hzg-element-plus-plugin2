@@ -268,4 +268,10 @@
 }
 /* -------------------------Tab End-------------------------*/
 
+/* -------------------------Menu Start-------------------------*/
+/*FORGUNCY-9476 [FromCN]elementUI menu icon not have selected style after collapse menu*/
+.el-menu-custom .el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title {
+    color: var(--el-menu-active-color) !important;
+}
+/* -------------------------Menu End-------------------------*/
 

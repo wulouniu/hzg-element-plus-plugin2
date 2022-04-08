@@ -12,13 +12,20 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI
 {
-    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>
+    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
             var control = new SliderDrawingControl(drawingHelper, this.CellType);
 
             return control;
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.min = 0;
+            this.CellType.max = 100;
+            this.CellType.step = 1;
         }
     }
 
@@ -37,15 +44,15 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SliderCellType_min))]
         [FormulaProperty]
-        public object min { get; set; } = 0;
+        public object min { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_max))]
         [FormulaProperty]
-        public object max { get; set; } = 100;
+        public object max { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_step))]
         [FormulaProperty]
-        public object step { get; set; } = 1;
+        public object step { get; set; }
 
         [SRDisplayName(nameof(Resources.layout))]
         [SRRadioGroupProperty(ValueList = "horizontal|vertical", DisplayList = nameof(Resources.layout_DisplayList))]

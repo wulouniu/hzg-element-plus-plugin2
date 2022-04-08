@@ -405,7 +405,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY MM.
+        ///   Looks up a localized string similar to yyyy MM.
         /// </summary>
         public static string CalendarCellType_DefaultFormatString {
             get {
@@ -1061,7 +1061,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY|YYYY/MM|MM/DD/YYYY HH:mm:ss.
+        ///   Looks up a localized string similar to yyyy|yyyy/MM|MM/DD/yyyy HH:mm:ss.
         /// </summary>
         public static string DatePickerCellType_format_ValueList {
             get {
@@ -1218,6 +1218,33 @@ namespace ElementUI.Properties {
         public static string ElementUI_DisplayName {
             get {
                 return ResourceManager.GetString("ElementUI_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HiddenMenuItems.
+        /// </summary>
+        public static string HideItems_Display {
+            get {
+                return ResourceManager.GetString("HideItems_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items.
+        /// </summary>
+        public static string HideItemsParam_Items {
+            get {
+                return ResourceManager.GetString("HideItemsParam_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2..
+        /// </summary>
+        public static string HideItemsParam_ItemsDescription {
+            get {
+                return ResourceManager.GetString("HideItemsParam_ItemsDescription", resourceCulture);
             }
         }
         
@@ -2605,6 +2632,33 @@ namespace ElementUI.Properties {
         public static string RateCellType_voidColor {
             get {
                 return ResourceManager.GetString("RateCellType_voidColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SetBadge.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Badge value.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge_badgeValue {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge_badgeValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target item value.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge_itemValue {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge_itemValue", resourceCulture);
             }
         }
         
@@ -4210,7 +4264,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY|YYYY/MM|YYYY/MM/DD|YYYY/MM/DD HH:mm:ss.
+        ///   Looks up a localized string similar to yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss.
         /// </summary>
         public static string Timeline_format_ValueList {
             get {
@@ -4946,7 +5000,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to jpg/png files with a size less than 1MB.
+        ///   Looks up a localized string similar to Only jpg/png files can be uploaded.
         /// </summary>
         public static string UploadCellType_tipText_DefaultValue {
             get {

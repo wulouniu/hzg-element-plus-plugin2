@@ -22,6 +22,10 @@ namespace ElementCellTypes {
 
     export class DatePickerCellType extends InputCellTypeBase {
         public onPageLoaded() {
+
+            const separaterStr = this.getCustomSlotByPath(SlotPath.datePickerRangeSeparater);
+            const cellStr = this.getCustomSlotByPath(SlotPath.datePickerCell);
+
             const self = this;
             this.addCustomClass("el-date-picker-custom");
             const cellType = <IDatePickerCellTypeParam>this.CellElement.CellType;
@@ -48,10 +52,10 @@ namespace ElementCellTypes {
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 @change="handleChange">
     <template #range-separator v-if="type.indexOf('range') !== -1">
-        <div v-html="getRangeSeparatorTemplate()"></div>
+        ${separaterStr || cellType.rangeSeparator}
     </template>
     <template #default="cell">
-        <div v-html="getDateCellTemplate(cell)"></div>
+        ${cellStr}
     </template>
 </el-date-picker>
 `;
@@ -148,25 +152,14 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             return true;
                         }
                         return isNaN(value.getTime());
-                    },
-                    getRangeSeparatorTemplate() {
-                        return self.getRangeSeparatorTemplate();
-                    },
-                    getDateCellTemplate(cell: any) {
-                        return self.getDateCellTemplate(cell);
                     }
                 },
                 created() {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
                 },
                 mounted() {
-                    const input = $('input', self.vueContainer)
-                        .add(".el-range-separator", self.vueContainer)
-                        .add(".el-input__icon", self.vueContainer);
-                    if (input) {
-                        self.fontDom = $(input);
-                        self.setFontToDom();
-                    }
+                    self.fontDom = $('input', self.vueContainer)
+                        .add(".el-date-editor", self.vueContainer);
                 },
                 watch: {
                     input(value: Date | Date[]) {
@@ -257,15 +250,6 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 StartValue: startDate,
                 EndValue: endDate,
             };
-        }
-
-        public getRangeSeparatorTemplate() {
-            const { rangeSeparator } = <IDatePickerCellTypeParam>this.CellElement.CellType;
-            return rangeSeparator || "";
-        }
-
-        public getDateCellTemplate(cell: any) {
-            return cell.text;
         }
     }
 }

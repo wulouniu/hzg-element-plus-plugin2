@@ -31,6 +31,8 @@ namespace ElementUI
                     color = "Accent " + (i + 1),
                 });
             }
+            this.CellType.addButtonSettings.text = Resources.TagCellType_addButtonText_DefaultValue;
+            this.CellType.separator = ",";
         }
     }
 
@@ -64,7 +66,7 @@ namespace ElementUI
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         [SRDisplayName(nameof(Resources.Tag_separator))]
         [ComboProperty(ValueList = ",|/|>", IsSelectOnly = false)]
-        public string separator { get; set; } = ",";
+        public string separator { get; set; }
 
         private string _size = "large";
 
@@ -147,9 +149,11 @@ namespace ElementUI
         public int width { get; set; } = 100;
 
         [SRDisplayName(nameof(Resources.Tag_text))]
-        public string text { get; set; } = Resources.TagCellType_addButtonText_DefaultValue;
+        public string text { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_space))]
+        [DefaultValue(20d)]
+        [DoubleProperty(Min = 0)]
         public double space { get; set; } = 20;
     }
 }

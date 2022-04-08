@@ -50,6 +50,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TabHeader_tabs))]

@@ -9,6 +9,7 @@
     export interface Icon {
         Name: string;
         BuiltIn?: boolean;
+        UseCellTypeForeColor?: boolean;
         Color?: string;
     }
     export const iconComponent = Vue.defineComponent({
@@ -219,7 +220,7 @@
             if (Forguncy.ImageDataHelper.IsSvg(src)) {
                 $.get(src, (data) => {
                     const svg = $(data.documentElement);
-                    Forguncy.ImageHelper.preHandleSvg(svg, icon.Color);
+                    Forguncy.ImageHelper.preHandleSvg(svg, icon.UseCellTypeForeColor ? "currentColor" : icon.Color);
                     callback({
                         "icon": svg[0].outerHTML,
                         isSvg: true
@@ -260,6 +261,47 @@
         public refreshUI() {
             (this.vue?.$forceUpdate || this.loop)();
         }
+
+        public getCustomSlotByPath(slotPath: SlotPath): string {
+            const slot = this.getPropertyByPath((<any>window).FgcElement, slotPath.split("."));
+            let slotStr = "";
+            if (slot) {
+                const classNames = this.CellElement.CssClassName?.split(" ") ?? [];
+                for (const name of classNames) {
+                    const selectSlotFunc = slot[name];
+                    slotStr = selectSlotFunc ? selectSlotFunc() : "";
+                    slotStr = typeof slotStr === "string" ? slotStr : "";
+                    break;
+                }
+            }
+
+            return slotStr;
+        }
+
+        public getPropertyByPath(target: any, pathes: Array<string>): any {
+            let result = target ?? {};
+            for (const item of pathes) {
+                const property = result[item];
+                if (property !== undefined) {
+                    result = property;
+                } else {
+                    return null;
+                }
+            }
+            return result;
+        }
+    }
+
+    export enum SlotPath {
+        selectPrefix = "SelectSlots.Prefix",
+        selectOption = "SelectSlots.Option",
+        datePickerRangeSeparater = "DatePickerSlots.RangeSeparater",
+        datePickerCell = "DatePickerSlots.Cell",
+        cascaderNode = "CascaderSlots.Node",
+        calendarCell = "CalendarSlots.Cell",
+        calendarHeader = "CalendarSlots.Header",
+        menuItemContent = "MenuItemSlots.Content",
+        backTopContent = "BackTopSlots.Content"
     }
 
     export interface IconResult {

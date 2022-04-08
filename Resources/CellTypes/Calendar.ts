@@ -39,26 +39,17 @@ namespace ElementCellTypes {
         }
 
         public onPageLoaded() {
+            const dateCellStr = this.getCustomSlotByPath(SlotPath.calendarCell);
+            const calendarHeaderStr = this.getCustomSlotByPath(SlotPath.calendarHeader);
             const self = this;
             const cellType = <ICalendarCellTypeParam>this.CellElement.CellType;
             this.addCustomClass("el-calendar-custom");
             const template = `
             <el-calendar v-model="value">
-               <template #dateCell="{ data }">
-                    <div class="calendar-container" :style="calendarContainerStyle" v-if="calendarContainerStyle" @dblclick="handleDoubleClick(data)">
-                        <div class="calendar-date-container">
-                            <div>{{ formatDay(data.day)}}</div>
-                        </div>
-                        <div class="calendar-schedule-container">
-                            <el-scrollbar>
-                                <div class="calendar-schedule-item" v-for="option in getOptionsByDay(data)" 
-                                     @click="scheduleOnClick(option)" @dblclick="scheduleOnDoubleClick($event,option)">
-                                        <div :title="option.text" class="calendar-schedule-item-text">{{option.text}}</div>
-                                </div>
-                            </el-scrollbar>
-                        </div>
-                    </div>
+                <template #dateCell="{ data }">
+                     ${ dateCellStr || self.getDefaultDateCellSlot() }
                 </template>
+                ${ calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : "" }
             </el-calendar>
 `;
             const option = {
@@ -155,7 +146,7 @@ namespace ElementCellTypes {
                             event.stopPropagation();
                         }
                         this.scheduleOnClickOrDBClick("dbclick", option);
-                    },
+                    }
                 },
                 watch: {
                     value(newValue, oldValue) {
@@ -183,6 +174,22 @@ namespace ElementCellTypes {
             SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                 this.vue.options = dataSource;
             });
+        }
+        private getDefaultDateCellSlot() {
+            return `
+            <div class="calendar-container" :style="calendarContainerStyle" v-if="calendarContainerStyle" @dblclick="handleDoubleClick(data)">
+                <div class="calendar-date-container">
+                    <div>{{ formatDay(data.day)}}</div>
+                </div>
+                <div class="calendar-schedule-container">
+                    <el-scrollbar>
+                        <div class="calendar-schedule-item" v-for="option in getOptionsByDay(data)" 
+                            @click="scheduleOnClick(option)" @dblclick="scheduleOnDoubleClick($event,option)">
+                            <div :title="option.text" class="calendar-schedule-item-text">{{option.text}}</div>
+                        </div>
+                    </el-scrollbar>
+                </div>
+            </div>`;
         }
     }
 }

@@ -34,6 +34,10 @@ namespace ElementUI
                     label = item
                 });
             }
+            this.CellType.placeholder = Resources.SelectCellType_placeholder_DefaultValue;
+            this.CellType.noDataText = Resources.SelectCellType_noDataText_DefaultValue;
+            this.CellType.noMatchText = Resources.SelectCellType_noMatchText_DefaultValue;
+            this.CellType.filterInServerOptions.loadingText = Resources.SelectCellType_loadingText_DefaultValue;
         }
     }
 
@@ -52,6 +56,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [ListProperty(IndentLevel = 1)]
@@ -64,10 +69,10 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
         [SearchableProperty]
-        public string placeholder { get; set; } = Resources.SelectCellType_placeholder_DefaultValue;
+        public string placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_noDataText))]
-        public string noDataText { get; set; } = Resources.SelectCellType_noDataText_DefaultValue;
+        public string noDataText { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_multiple))]
         [BoolProperty]
@@ -103,7 +108,7 @@ namespace ElementUI
         public bool allowCreate { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.SelectCellType_noMatchText))]
-        public string noMatchText { get; set; } = Resources.SelectCellType_noMatchText_DefaultValue;
+        public string noMatchText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
@@ -219,7 +224,7 @@ namespace ElementUI
         public string matchMethod { get; set; } = "contains";
 
         [SRDisplayName(nameof(Resources.SelectCellType_loadingText))]
-        public string loadingText { get; set; } = Resources.SelectCellType_loadingText_DefaultValue;
+        public string loadingText { get; set; }
     }
 
     public class NormalItem

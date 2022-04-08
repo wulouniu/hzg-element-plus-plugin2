@@ -50,6 +50,7 @@ ${cellType.isRange ? rangeTemplate : ""}
 :clearable="clearable"
 :disabled="disabled"
 :editable="editable"
+:step="step"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 :readonly="readOnly"
@@ -77,6 +78,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                         rangeSeparator: cellType.rangeSeparator,
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
+                        step: this.getSelectTime(cellType.step),
                         pickerOptions: this.getPickerOptions(),
                     };
                 },
@@ -156,7 +158,6 @@ ${cellType.isRange ? rangeTemplate : ""}
                     getPickerOptions() {
                         return cellType.mode === "select" ? {
                             start: this.getSelectTime(cellType.StartTime),
-                            step: this.getSelectTime(cellType.step),
                             end: this.getSelectTime(cellType.EndTime)
                         } :
                             {

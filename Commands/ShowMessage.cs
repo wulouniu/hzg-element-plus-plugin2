@@ -20,7 +20,7 @@ namespace ElementUI.Commands
         [SRDisplayName(nameof(Resources.ShowMessage_Message))]
         [DefaultValue(null)]
         [Required]
-        public object Message { get; set; } = Resources.ShowMessage_Message_DefaultValue;
+        public object Message { get; set; }
 
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Type))]
@@ -31,14 +31,14 @@ namespace ElementUI.Commands
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Duration))]
         [SRDescription(nameof(Resources.ShowMessage_Duration_Description))]
-        public object Duration { get; set; } = 3000;
+        public object Duration { get; set; }
 
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Offset))]
         [SRDescription(nameof(Resources.ShowMessage_Offset_Description))]
         [DefaultValue(20)]
-        public object Offset { get; set; } = 20;
+        public object Offset { get; set; }
 
         [SRDisplayName(nameof(Resources.ShowMessage_ShowClose))]
         [DefaultValue(false)]
@@ -51,6 +51,14 @@ namespace ElementUI.Commands
         public override string ToString()
         {
             return Resources.ShowMessage;
+        }
+
+        public override void InitDefaultPropertyValues()
+        {
+            base.InitDefaultPropertyValues();
+            this.Message = Resources.ShowMessage_Message_DefaultValue;
+            this.Duration = 3000;
+            this.Offset = 20;
         }
     }
 }

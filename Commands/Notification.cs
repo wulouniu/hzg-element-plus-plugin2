@@ -21,14 +21,14 @@ namespace ElementUI.Commands
         [SRDisplayName(nameof(Resources.Notification_Title))]
         [DefaultValue(null)]
         [Required]
-        public object Title { get; set; } = Resources.ShowNotification_Title_DefaultValue;
+        public object Title { get; set; }
 
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Message))]
         [DefaultValue(null)]
         [Required]
-        public object Message { get; set; } = Resources.ShowNotification_Message_DefaultValue;
+        public object Message { get; set; }
 
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Type))]
@@ -39,7 +39,7 @@ namespace ElementUI.Commands
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Duration))]
         [SRDescription(nameof(Resources.ShowNotification_Duration_Description))]
-        public object Duration { get; set; } = 4500;
+        public object Duration { get; set; }
 
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Position))]
@@ -54,6 +54,7 @@ namespace ElementUI.Commands
         public object Offset { get; set; } = 0;
 
         [SRDisplayName(nameof(Resources.Notification_ShowClose))]
+        [DefaultValue(true)]
         public bool ShowClose { get; set; } = true;
 
         [FormulaProperty]
@@ -70,6 +71,14 @@ namespace ElementUI.Commands
         public override string ToString()
         {
             return Resources.Notification;
+        }
+
+        public override void InitDefaultPropertyValues()
+        {
+            base.InitDefaultPropertyValues();
+            this.Title = Resources.ShowNotification_Title_DefaultValue;
+            this.Message = Resources.ShowNotification_Message_DefaultValue;
+            this.Duration = 4500;
         }
     }
 }

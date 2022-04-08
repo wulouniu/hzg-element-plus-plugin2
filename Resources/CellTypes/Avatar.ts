@@ -74,6 +74,8 @@ namespace ElementCellTypes {
                         avatarElement.css("cursor", "pointer");
                         avatarElement.click(() => (self.executeCommand(cellType.CommandList)));
                     }
+
+                    self.fontDom = $(".el-avatar", self.getContainer());
                 },
                 methods: {
                     getValue() {

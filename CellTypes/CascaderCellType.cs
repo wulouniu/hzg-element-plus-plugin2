@@ -27,6 +27,8 @@ namespace ElementUI
         {
             var list = JsonConvert.DeserializeObject<List<TreeNode>>(Properties.Resources.DefaultTreeSource);
             this.CellType.options = list.OfType<ITreeNode>().ToList();
+            this.CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
+            this.CellType.separator = "/";
         }
     }
 
@@ -46,6 +48,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.CascaderCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.CascaderCellType_options_DefaultNodeName))]
@@ -60,11 +63,11 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.CascaderCellType_placeholder))]
         [SearchableProperty]
-        public string placeholder { get; set; } = Resources.CascaderCellType_placeholder_DefaultValue;
+        public string placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_separator))]
         [SearchableProperty]
-        public string separator { get; set; } = "/";
+        public string separator { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_multiple))]
         [BoolProperty]

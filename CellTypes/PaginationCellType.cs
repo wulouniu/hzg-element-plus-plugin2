@@ -60,7 +60,7 @@ namespace ElementUI.CellTypes
         public int pageSize { get; set; } = 10;
 
         private int _pagerCount = 7;
-        [IntProperty]
+        [IntProperty(Min = 1)]
         [SRDisplayName(nameof(Resources.PaginationCellType_pagerCount))]
         [SRDescription(nameof(Resources.PaginationCellType_pagerCount_Description))]
         public int pagerCount

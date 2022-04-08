@@ -92,7 +92,11 @@ ref="elInput"
 
         public getMaxLength() {
             const maxLength = (<IInputCellTypeParam>this.CellElement.CellType).maxlength;
-            return this.calcNumber(maxLength);
+            const value = this.calcNumber(maxLength);
+            if (isNaN(value) || value < 1) {
+                return null;
+            }
+            return value;
         }
         public Focus() {
             this.vue.$refs.elInput.focus();

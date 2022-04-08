@@ -42,6 +42,7 @@ declare namespace Forguncy.Plugin {
     interface CellContentElement {
         ServerPropertiesId?: { [propertyName: string]: string };
         CssClassName?: string;
+        Value: any
     }
 
     interface CellTypeBase {

@@ -1273,7 +1273,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>End Date</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>YYYY|YYYY/MM|MM/DD/YYYY HH:mm:ss</value>
+    <value>yyyy|yyyy/MM|MM/DD/yyyy HH:mm:ss</value>
   </data>
   <data name="InputCellType_type_DisplayList" xml:space="preserve">
     <value>Text|TextArea|Password</value>
@@ -1483,7 +1483,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>Automatic sorting based on timestamp, otherwise, use default data order</value>
   </data>
   <data name="Timeline_format_ValueList" xml:space="preserve">
-    <value>YYYY|YYYY/MM|YYYY/MM/DD|YYYY/MM/DD HH:mm:ss</value>
+    <value>yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss</value>
   </data>
   <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
     <value>Normal|Large</value>
@@ -1522,7 +1522,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>Click to upload</value>
   </data>
   <data name="UploadCellType_tipText_DefaultValue" xml:space="preserve">
-    <value>jpg/png files with a size less than 1MB</value>
+    <value>Only jpg/png files can be uploaded</value>
   </data>
   <data name="ShowMessage_Message_DefaultValue" xml:space="preserve">
     <value>Message</value>
@@ -1785,19 +1785,13 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
           value: 'resource',
           label: 'Resource',
           children: [{
-            value: 'axure',
-            label: 'Axure Components'
-          }, {
-            value: 'sketch',
-            label: 'Sketch Templates'
-          }, {
             value: 'docs',
             label: 'Design Documentation'
           }]
         }]</value>
   </data>
   <data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
-    <value>YYYY MM</value>
+    <value>yyyy MM</value>
   </data>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
     <value>Week WW</value>
@@ -1991,5 +1985,23 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
   <data name="Cascader_TagType_DisplayList" xml:space="preserve">
     <value>success|info|warning|danger</value>
+  </data>
+	<data name="HideItems_Display" xml:space="preserve">
+    <value>HiddenMenuItems</value>
+  </data>
+	<data name="HideItemsParam_Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge" xml:space="preserve">
+    <value>SetBadge</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_itemValue" xml:space="preserve">
+    <value>Target item value</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
+    <value>Badge value</value>
   </data>
 </root>

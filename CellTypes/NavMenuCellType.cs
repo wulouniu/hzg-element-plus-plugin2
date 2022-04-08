@@ -43,6 +43,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(MenuNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
@@ -196,6 +197,26 @@ namespace ElementUI
 
         }
 
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.HideItems_Display))]
+        public void HideItems(
+            [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            object items)
+        {
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.RunTimeMethod_SetBadge))]
+        public void SetBadge(
+            [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_itemValue))]
+            string itemValue,
+            [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_badgeValue))]
+            string badgeValue)
+        {
+
+        }
+
         public override bool GetRunTimeMethodVisible(string name)
         {
             if (name == nameof(ReloadBindingItems))
@@ -220,7 +241,7 @@ namespace ElementUI
         private object _icon;
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_icon))]
-        [IconProperty]
+        [IconProperty(SupportUseCellColor = true)]
         public object icon
         {
             get

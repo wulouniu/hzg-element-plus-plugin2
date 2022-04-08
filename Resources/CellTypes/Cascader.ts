@@ -29,6 +29,7 @@ namespace ElementCellTypes {
         }
 
         public onPageLoaded() {
+            const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
             const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
             let options = [];
@@ -39,7 +40,8 @@ namespace ElementCellTypes {
             const option = {
                 el: "#" + this.uId,
                 template: `
-          <el-cascader v-model="cascaderValue"
+<el-cascader
+v-model="cascaderValue"
 :options="options"
 :props="props"
 :placeholder="placeholder"
@@ -51,7 +53,11 @@ namespace ElementCellTypes {
 :filterable = "filterable"
 :tag-type="tagType"
 ref="elInput"
-@change="handleChange" style="height:100%;width:100%"></el-cascader>
+@change="handleChange"
+style="height:100%;width:100%"
+>
+    ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
+</el-cascader>
 `,
                 data() {
                     return {
@@ -79,6 +85,9 @@ ref="elInput"
                     },
                     getValue() {
                         const value = this.cascaderValue;
+                        if (cellType.multiple && cellType.emitPath) {
+                            return JSON.stringify(value);
+                        }
                         if (value instanceof Array) {
                             return value.join(",");
                         }
@@ -86,8 +95,12 @@ ref="elInput"
                     },
                     setValue(value) {
                         if (cellType.multiple) {
-                            if (typeof (value) === "string") {
-                                value = value.split(",");
+                            try {
+                                value = JSON.parse(value);
+                            } catch (e) {
+                                if (typeof (value) === "string") {
+                                    value = value.split(",");
+                                }
                             }
                         }
                         this.cascaderValue = value;
@@ -170,6 +183,7 @@ ref="elInput"
                 dataSource = JSON.parse(dataSource);
             }
             const treeObj = TreeHelper.build(dataSource.map(i => <IItem>{
+                ...i,
                 value: i[valueProperty],
                 label: i[labelProperty],
                 parentValue: i[parentValue],

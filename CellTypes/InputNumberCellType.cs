@@ -15,12 +15,19 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI
 {
-    public class InputNumberCellTypeDesigner : CellTypeDesigner<InputNumberCellType>
+    public class InputNumberCellTypeDesigner : CellTypeDesigner<InputNumberCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
             var control = new InputNumberDrawingControl(cellInfo, drawingHelper, this.CellType, StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper));
             return control;
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.min = 0;
+            this.CellType.max = 100;
+            this.CellType.step = 1;
         }
     }
 
@@ -39,15 +46,15 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_min))]
         [FormulaProperty]
-        public object min { get; set; } = 0;
+        public object min { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_max))]
         [FormulaProperty]
-        public object max { get; set; } = 100;
+        public object max { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_step))]
         [FormulaProperty]
-        public object step { get; set; } = 1;
+        public object step { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_stepStrictly))]
         public bool stepStrictly { get; set; }
@@ -60,6 +67,7 @@ namespace ElementUI
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.InputNumberCellType_controls))]
+        [DefaultValue(true)]
         public bool controls { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_controlsPosition))]

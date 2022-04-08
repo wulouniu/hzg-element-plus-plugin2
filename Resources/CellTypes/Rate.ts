@@ -66,6 +66,9 @@ namespace ElementCellTypes {
                         showScore: DisplayContentType === RateDisplayContentType.Scope,
                     };
                 },
+                mounted() {
+                    self.fontDom = $(".el-rate__text", self.getContainer());
+                },
                 methods: {
                     getValue() {
                         return this.value;
