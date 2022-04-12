@@ -34,6 +34,7 @@
         private _vue;
         private _vueApp;
         private _fontDom;
+        private _fontSelector: string | string[];
         public vueContainer: JQuery;
 
         public get vue() {
@@ -58,6 +59,15 @@
             this.setFontToDom();
         }
 
+        public get fontSelector() {
+            return this._fontSelector;
+        }
+
+        public set fontSelector(value) {
+            this._fontSelector = value;
+            this.setFontStyleElement();
+        }
+
         protected _cellStyle: Forguncy.Plugin.StyleMetaData = {};
         public setFontStyle(styleInfo: Forguncy.Plugin.StyleMetaData) {
             const currentStyleInfo = this._cellStyle;
@@ -69,25 +79,84 @@
             currentStyleInfo.Strikethrough = styleInfo.Strikethrough;
             currentStyleInfo.Underline = styleInfo.Underline;
             this.setFontToDom();
+            this.setFontStyleElement();
+        }
+
+        protected getStyles() {
+            const styleInfo = this._cellStyle ?? {};
+
+            const styles = {
+                "font-family": styleInfo.FontFamily ?? "",
+                "font-size": styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "",
+                "font-style": styleInfo.FontStyle ? styleInfo.FontStyle.toLowerCase() : "",
+                "font-weight": styleInfo.FontWeight ? styleInfo.FontWeight.toLowerCase() : "",
+            };
+            const textDecoration = [];
+            if (styleInfo.Underline) {
+                textDecoration.push("underline");
+            }
+            if (styleInfo.Strikethrough) {
+                textDecoration.push("line-through");
+            }
+
+            styles["text-decoration"] = textDecoration.join(" ");
+            styles["color"] = styleInfo.Foreground ? Forguncy.ConvertToCssColor(styleInfo.Foreground) : "";
+
+            return styles;
+        }
+
+        private removeFontStyleElement() {
+            document.getElementById(`${this.uId}-style`)?.remove();
+        }
+
+        private getFontStyleElement() {
+            const id = `${this.uId}-style`;
+
+            const el = document.getElementById(id);
+            if (el) {
+                return el;
+            }
+
+            const style = document.createElement("style");
+            style.type = "text/css";
+            style.id = id;
+            document.getElementsByTagName("head")[0].appendChild(style);
+
+            return style;
+        }
+
+        protected setFontStyleElement() {
+            if (!this._fontSelector) {
+                return;
+            }
+
+            const styles = this.getStyles();
+
+            let str = "";
+
+            Object.keys(styles).forEach((key) => {
+                let value = styles[key];
+                if (!value) {
+                    return;
+                }
+                if (key === "font-size") {
+                    value += "px";
+                }
+                str += `${key}:${value} !important;`;
+            });
+
+            const selectorArray = typeof this._fontSelector === 'string' ? [this.fontSelector] : this.fontSelector;
+
+            const selector = (<string[]>selectorArray).map(item => `#${this.uId} ${item}`).join(",");
+
+            this.getFontStyleElement().innerHTML = `${selector}{${str}}`;
         }
 
         protected setFontToDom() {
             const fontDom = this.fontDom;
             if (fontDom) {
-                const styleInfo = this._cellStyle ?? {};
-                fontDom.css("font-family", styleInfo.FontFamily ? styleInfo.FontFamily : "");
-                fontDom.css("font-size", styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "");
-                fontDom.css("font-style", styleInfo.FontStyle ? styleInfo.FontStyle.toLowerCase() : "");
-                fontDom.css("font-weight", styleInfo.FontWeight ? styleInfo.FontWeight.toLowerCase() : "");
-                const textDecoration = [];
-                if (styleInfo.Underline) {
-                    textDecoration.push("underline");
-                }
-                if (styleInfo.Strikethrough) {
-                    textDecoration.push("line-through");
-                }
-                fontDom.css("text-decoration", textDecoration.join(" "));
-                fontDom.css("color", styleInfo.Foreground ? Forguncy.ConvertToCssColor(styleInfo.Foreground) : "");
+                const styles = this.getStyles();
+                Object.keys(styles).forEach((key) => fontDom.css(key, styles[key]));
             }
         }
 
@@ -178,8 +247,10 @@
         }
 
         public destroy() {
-            this._vueApp.unmount();
+            this._vueApp?.unmount();
             this._fontDom = null;
+            this.fontSelector = null;
+            this.removeFontStyleElement();
             super.destroy();
         }
 
