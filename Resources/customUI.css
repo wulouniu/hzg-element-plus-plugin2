@@ -97,6 +97,11 @@
     width: 100%;
 }
 
+.el-avatar-custom div:first-child {
+    display: flex;
+    justify-content: center;
+}
+
 /* -------------------------Avatar End-------------------------*/
 
 /* -------------------------Tag Start-------------------------*/
@@ -130,7 +135,6 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    
     /**
         user-select: none;
 
@@ -198,29 +202,39 @@
 .el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 0px;
 }
+
 .el-tabs-custom .fgc-default .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 2px;
 }
+
 .el-tabs-custom .el-tabs__header.is-bottom { /*行高设置为自动时，会高出15个像素*/
     margin-top: 0px;
-}.el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
+}
+
+.el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 0px;
 }
+
 .el-tabs-custom .fgc-default .el-tabs__header.is-bottom { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 2px;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--top {
     border-bottom: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--bottom {
     border-top: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--left {
     border-right: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--right {
     border-left: none;
 }
+
 .el-tabs-custom .el-tabs--left {
     height: 100%;
 }
