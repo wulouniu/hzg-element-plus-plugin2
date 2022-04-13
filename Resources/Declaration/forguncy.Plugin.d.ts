@@ -1,4 +1,4 @@
-﻿/// <reference path="./Forguncy.d.ts" />
+﻿/// <reference path="./forguncy.d.ts" />
 
 /**
  */

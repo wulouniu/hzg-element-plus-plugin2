@@ -52,13 +52,15 @@ namespace ElementCellTypes {
 
             let defaultOpeneds = [];
 
+            const isVertical = cellType.mode === "vertical";
+
             if (!cellType.useBinding && cellType.options) {
 
                 options = cellType.options;
 
                 NavMenuCellType.recalcNotice(options, this);
 
-                if (cellType.mode === "vertical") {
+                if (isVertical) {
                     defaultOpeneds = this.getDefaultOpeneds(cellType.options);
                 }
             }
@@ -82,7 +84,7 @@ namespace ElementCellTypes {
                 name: "menu-item",
                 template: `
                     <el-menu-item :index="index" :key="item.value">
-                        ${ contentStr || self.getDefaultMenuItemSlot() }
+                        ${contentStr || self.getDefaultMenuItemSlot()}
                     </el-menu-item>
                 `,
                 props: {
@@ -123,10 +125,12 @@ namespace ElementCellTypes {
                 },
             };
 
+            const wrapComponent = isVertical ? "el-scrollbar" : "div";
+
             const option = {
                 el: "#" + this.uId,
                 template: `
-<el-scrollbar>
+<${wrapComponent}>
     <el-menu
         :mode="mode"
         :background-color="backgroundColor"
@@ -138,7 +142,7 @@ namespace ElementCellTypes {
         :collapse="collapse"
         :collapse-transition="collapseTransition"
         :menu-trigger="menuTrigger"
-        :ellipsis="false"
+        :ellipsis="ellipsis"
         @select="handleSelect"
         @open="handleOpen"
     >
@@ -147,7 +151,7 @@ namespace ElementCellTypes {
             <menu-item v-else :index="index.toString()" :item="item" />
         </template>
     </el-menu>
-</el-scrollbar>
+</${wrapComponent}>
 `,
                 components: {
                     "sub-menu": subMenuOption,
@@ -158,7 +162,7 @@ namespace ElementCellTypes {
                         defaultActive: null,
                         selectedValue: null,
                         selectedKey: null,
-                        options: options,
+                        options,
                         mode: cellType.mode,
                         collapse: cellType.collapse,
                         uniqueOpened: cellType.uniqueOpened,
@@ -167,7 +171,8 @@ namespace ElementCellTypes {
                         backgroundColor: Forguncy.ConvertToCssColor(cellType.backgroundColor),
                         textColor: Forguncy.ConvertToCssColor(cellType.textColor),
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
-                        defaultOpeneds: defaultOpeneds
+                        defaultOpeneds: defaultOpeneds,
+                        ellipsis: true
                     };
                 },
                 mounted() {
@@ -252,7 +257,20 @@ namespace ElementCellTypes {
                         this.defaultActive = key;
                     },
                     setOptions(options) {
+                        if (!isVertical) {
+                            this.ellipsis = false;
+                        }
+
                         this.options = options ? TreeHelper.build(options) : [];
+
+                        /**
+                         * 这是Element的bug
+                         * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
+                         */
+                        if (!isVertical) {
+                            setTimeout(() => { this.ellipsis = true; }, 0);
+                        }
+
                         NavMenuCellType.recalcIcon(this.options, self);
                     },
                     refreshNotice() {
@@ -417,14 +435,13 @@ namespace ElementCellTypes {
             }
 
             const itemArray = items.split(',');
-            
+
             const options = <IMenuNode[]>this.vue.options;
 
             this.HideItemsInternal(options, itemArray);
         }
         // RunTimeMethod
-        public HideItemsInternal(options: IMenuNode[], hideArray: string[])
-        {
+        public HideItemsInternal(options: IMenuNode[], hideArray: string[]) {
             if (!options) {
                 return;
             }

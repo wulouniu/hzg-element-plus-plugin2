@@ -33,12 +33,12 @@ namespace ElementCellTypes {
 
             const pickerTemplate = `
 <el-time-picker v-model="input"
-:picker-options="pickerOptions"
 :clearable="clearable"
 :disabled="disabled"
 :editable="editable"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
+:format="format"
 :readonly="readOnly"
 ${cellType.isRange ? rangeTemplate : ""}
 @change="handleChange">
@@ -46,11 +46,12 @@ ${cellType.isRange ? rangeTemplate : ""}
 
             const selectTemplate = `
 <el-time-select v-model="input"
-:picker-options="pickerOptions"
 :clearable="clearable"
 :disabled="disabled"
 :editable="editable"
 :step="step"
+:start="start"
+:end="end"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 :readonly="readOnly"
@@ -79,7 +80,9 @@ ${cellType.isRange ? rangeTemplate : ""}
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
                         step: this.getSelectTime(cellType.step),
-                        pickerOptions: this.getPickerOptions(),
+                        format: "HH:mm:ss",
+                        start: this.getSelectTime(cellType.StartTime),
+                        end: this.getSelectTime(cellType.EndTime)
                     };
                 },
                 methods: {
@@ -155,16 +158,6 @@ ${cellType.isRange ? rangeTemplate : ""}
                     boolConvertor(value) {
                         return value ? true : false;
                     },
-                    getPickerOptions() {
-                        return cellType.mode === "select" ? {
-                            start: this.getSelectTime(cellType.StartTime),
-                            end: this.getSelectTime(cellType.EndTime)
-                        } :
-                            {
-                                selectableRange: this.getSelectableRange(),
-                                format: 'HH:mm:ss'
-                            };
-                    }
                 },
                 mounted() {
                     self.fontDom = $("input", `#${self.uId}`);

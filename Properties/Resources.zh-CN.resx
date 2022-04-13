@@ -1980,19 +1980,19 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>配置标签项</value>
   </data>
   <data name="TabHeader_bindingOptions_Columns" xml:space="preserve">
-    <value>Value:值|Name:名称</value>
+    <value>Value:值|Name:标题</value>
   </data>
   <data name="TabHeader_tab_value" xml:space="preserve">
     <value>值</value>
   </data>
   <data name="TabHeader_tab_name" xml:space="preserve">
-    <value>名称</value>
+    <value>标题</value>
   </data>
   <data name="TabHeader_ClickCommand" xml:space="preserve">
     <value>编辑标签点击命令</value>
   </data>
   <data name="TabHeaderCellType_ClickCommand_InitParamValues" xml:space="preserve">
-    <value>页签编号|页签值|页签文本</value>
+    <value>页签编号|页签值|页签标题</value>
   </data>
   <data name="TabHeader_type" xml:space="preserve">
     <value>风格类型</value>

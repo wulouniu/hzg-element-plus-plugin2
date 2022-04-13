@@ -41,6 +41,8 @@ namespace ElementCellTypes {
                 marginBottom = ",marginBottom:itemSpace+'px'";
             }
 
+            this.fontSelector = [".el-tag__content", ".el-button-new-tag"];
+
             const template = `
 <el-scrollbar class="fgc-tag-scrollbar ${WordWrap ? 'fgc-tag-word-wrap' : ''}">
     <div class="fgc-tag-container">

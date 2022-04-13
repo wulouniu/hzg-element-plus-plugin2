@@ -1,10 +1,12 @@
-﻿/// <reference path = "Base.ts" />
+/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
     enum AvatarShape {
         circle,
         square
     }
+
+    // test webhook
 
     enum AvatarFit {
         fill,
@@ -40,8 +42,7 @@ namespace ElementCellTypes {
             const option = {
                 el: "#" + this.uId,
                 template: `
-<div style="width: 100%;height: 100%;">
-    <el-badge :value="badge" :hidden="!badge">
+<el-badge :value="badge" :hidden="!badge">
         <el-avatar
             :src="src"
             :icon="icon"            
@@ -50,8 +51,7 @@ namespace ElementCellTypes {
             :shape="shape"
             :size="size">{{text}}
         </el-avatar>
-    </el-badge>
-</div>`,
+    </el-badge>`,
                 data() {
                     return {
                         icon: "",
