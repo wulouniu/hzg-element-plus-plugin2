@@ -1204,6 +1204,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Display Text.
+        /// </summary>
+        public static string DisplayText {
+            get {
+                return ResourceManager.GetString("DisplayText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit.
         /// </summary>
         public static string Edit {
@@ -1218,6 +1227,15 @@ namespace ElementUI.Properties {
         public static string ElementUI_DisplayName {
             get {
                 return ResourceManager.GetString("ElementUI_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GetDisplayText.
+        /// </summary>
+        public static string GetDisplayText {
+            get {
+                return ResourceManager.GetString("GetDisplayText", resourceCulture);
             }
         }
         

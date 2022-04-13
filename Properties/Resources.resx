@@ -2004,4 +2004,10 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
     <value>Badge value</value>
   </data>
+	<data name="GetDisplayText" xml:space="preserve">
+    <value>GetDisplayText</value>
+  </data>
+	<data name="DisplayText" xml:space="preserve">
+    <value>Display Text</value>
+  </data>
 </root>

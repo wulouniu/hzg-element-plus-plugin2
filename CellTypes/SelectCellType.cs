@@ -199,6 +199,19 @@ namespace ElementUI
         public void ReloadBindingItems()
         {
         }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.GetDisplayText))]
+        public GetSelectedTextResult GetSelectedText()
+        {
+            return null;
+        }
+        public class GetSelectedTextResult
+        {
+            [SRDisplayName(nameof(Resources.DisplayText))]
+            public string SelectedText { get; set; }
+        }
+
         public override bool GetRunTimeMethodVisible(string name)
         {
             if (name == nameof(ReloadBindingItems))

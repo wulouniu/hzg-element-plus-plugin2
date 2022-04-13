@@ -269,6 +269,11 @@ namespace ElementCellTypes {
             }
             super.onPageLoaded();
         }
+
+        private getSelectedItem() {
+            return this.vue.options.filter(option => this.vue.value.includes(option.value));
+        }
+
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
@@ -313,6 +318,12 @@ namespace ElementCellTypes {
 
         public Focus() {
             this.vue.$refs.elInput.focus();
+        }
+
+        public GetSelectedText() {
+            return {
+                SelectedText: this.getSelectedItem().map(item => item.label).join(",")
+            };
         }
     }
 }

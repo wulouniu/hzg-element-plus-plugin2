@@ -1172,4 +1172,10 @@
 	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
     <value>「메뉴1, 메뉴2, 메뉴3...」 등과 같이 여러 항목 사용 시 쉼표로 구분하여 사용하실 수 있습니다.</value>
   </data>
+	<data name="GetDisplayText" xml:space="preserve">
+    <value>표시 텍스트 가져오기</value>
+  </data>
+	<data name="DisplayText" xml:space="preserve">
+    <value>텍스트 표시</value>
+  </data>
 </root>

@@ -2099,4 +2099,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
     <value>徽标值</value>
   </data>
+	<data name="GetDisplayText" xml:space="preserve">
+    <value>获取显示文本</value>
+  </data>
+	<data name="DisplayText" xml:space="preserve">
+    <value>显示文本</value>
+  </data>
 </root>
