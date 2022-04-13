@@ -147,7 +147,7 @@
 
             const selectorArray = typeof this._fontSelector === 'string' ? [this.fontSelector] : this.fontSelector;
 
-            const selector = (<string[]>selectorArray).map(item => `#${this.uId} ${item}`).join(",");
+            const selector = (<string[]>selectorArray).map(item => `.${this.uId} ${item}`).join(",");
 
             this.getFontStyleElement().innerHTML = `${selector}{${str}}`;
         }
@@ -164,7 +164,7 @@
             ElementTheme.updateCssAndAppend();
 
             this.uId = ElementCellTypeBase.generateID();
-            const container = $("<div id ='" + this.uId + "'></div>")
+            const container = $(`<div id ="${this.uId}" class="${this.uId}"></div>`)
                 .css("width", "100%")
                 .css("height", "100%");
 
