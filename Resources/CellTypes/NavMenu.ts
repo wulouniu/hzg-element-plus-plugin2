@@ -268,7 +268,7 @@ namespace ElementCellTypes {
                          * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
                          */
                         if (!isVertical) {
-                            setTimeout(() => { this.ellipsis = true; }, 0);
+                            this.$nextTick(() => this.ellipsis = true);
                         }
 
                         NavMenuCellType.recalcIcon(this.options, self);
