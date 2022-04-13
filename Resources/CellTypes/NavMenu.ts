@@ -125,12 +125,10 @@ namespace ElementCellTypes {
                 },
             };
 
-            const wrapComponent = isVertical ? "el-scrollbar" : "div";
-
             const option = {
                 el: "#" + this.uId,
                 template: `
-<${wrapComponent}>
+<el-scrollbar>
     <el-menu
         :mode="mode"
         :background-color="backgroundColor"
@@ -151,7 +149,7 @@ namespace ElementCellTypes {
             <menu-item v-else :index="index.toString()" :item="item" />
         </template>
     </el-menu>
-</${wrapComponent}>
+</el-scrollbar>
 `,
                 components: {
                     "sub-menu": subMenuOption,
