@@ -148,7 +148,7 @@ namespace ElementUI
         private object _icon;
 
         [SRDisplayName(nameof(Resources.StepsCellType_icon))]
-        [IconProperty]
+        [IconProperty(DefaultUseCellColor = true, SupportUseCellColor = true)]
         public object icon
         {
             get
