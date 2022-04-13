@@ -119,6 +119,10 @@ namespace ElementUI
             if (propertyName == nameof(tagType))
             {
                 return multiple;
+            }          
+            if (propertyName == nameof(emitPath))
+            {
+                return !multiple;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

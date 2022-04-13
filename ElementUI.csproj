@@ -200,6 +200,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <None Include=".eslintrc" />
     <None Include="PluginConfig.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
