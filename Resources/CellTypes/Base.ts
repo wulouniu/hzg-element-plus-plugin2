@@ -153,11 +153,7 @@
         }
 
         protected setFontToDom() {
-            const fontDom = this.fontDom;
-            if (fontDom) {
-                const styles = this.getStyles();
-                Object.keys(styles).forEach((key) => fontDom.css(key, styles[key]));
-            }
+            this.fontDom?.css(this.getStyles());
         }
 
         private static generateID(prefix = "fgc-el") {
