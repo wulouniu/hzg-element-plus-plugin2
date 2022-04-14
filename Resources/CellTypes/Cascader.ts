@@ -103,7 +103,7 @@ style="height:100%;width:100%"
                                 }
                             }
                         }
-                        this.cascaderValue = value;
+                        this.cascaderValue = typeof value === "number" ? value.toString() : value;
                     },
                     disable() {
                         this.disabled = true;
@@ -124,19 +124,18 @@ style="height:100%;width:100%"
                     self.setFontToDom();
                 }
             };
-
             this.vue = Vue.createApp(option);
 
-            if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, data => this.setDataSource(TreeHelper.build(data)));
-            }
+            self.ReloadBindingItems();
+
             super.onPageLoaded();
         }
 
         public ReloadBindingItems() {
             const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, data => this.setDataSource(TreeHelper.build(data)));
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
+                    data => this.setDataSource(TreeHelper.build(data.map(item => ({ ...item, value: item.value.toString() })))));
             }
         }
         public reload() {
