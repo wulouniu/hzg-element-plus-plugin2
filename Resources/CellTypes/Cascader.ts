@@ -103,7 +103,7 @@ style="height:100%;width:100%"
                                 }
                             }
                         }
-                        this.cascaderValue = typeof value === "number" ? value.toString() : value;
+                        this.cascaderValue = value.toString();
                     },
                     disable() {
                         this.disabled = true;
@@ -135,7 +135,7 @@ style="height:100%;width:100%"
             const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
-                    data => this.setDataSource(TreeHelper.build(data.map(item => ({ ...item, value: item.value.toString() })))));
+                    data => this.setDataSource(TreeHelper.build(data.map(item => ({ ...item, value: item.value?.toString() })))));
             }
         }
         public reload() {
