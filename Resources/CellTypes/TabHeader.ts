@@ -81,6 +81,11 @@ namespace ElementCellTypes {
             }
             super.onPageLoaded();
         }
+
+        public HideItems(value) {
+            const itemArray = value?.split(',');
+            this.vue.tabs = this.vue.tabs.filter(tab => !itemArray.includes(tab.Value));
+        }
     }
 }
 

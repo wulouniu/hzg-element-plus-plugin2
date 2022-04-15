@@ -1995,6 +1995,15 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
     <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
   </data>
+	<data name="TabHeader_HideItems_Display" xml:space="preserve">
+    <value>HiddenItems</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>Multiple menu items can be separated by English commas. Such as Tab1,Tab2.</value>
+  </data>
 	<data name="RunTimeMethod_SetBadge" xml:space="preserve">
     <value>SetBadge</value>
   </data>

@@ -75,6 +75,15 @@ namespace ElementUI
 
         public bool NeedFormatDefaultValue => false;
 
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TabHeader_HideItems_Display))]
+        public void HideItems(
+            [SRItemDisplayName(nameof(Resources.TabHeader_HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.TabHeader_HideItemsParam_ItemsDescription))]
+            object items)
+        {
+        }
+
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(stretch))

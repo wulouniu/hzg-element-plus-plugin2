@@ -3891,6 +3891,33 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to HiddenItems.
+        /// </summary>
+        public static string TabHeader_HideItems_Display {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItems_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items.
+        /// </summary>
+        public static string TabHeader_HideItemsParam_Items {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItemsParam_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Tab1,Tab2..
+        /// </summary>
+        public static string TabHeader_HideItemsParam_ItemsDescription {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItemsParam_ItemsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Position.
         /// </summary>
         public static string TabHeader_position {
