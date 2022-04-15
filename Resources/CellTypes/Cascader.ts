@@ -37,6 +37,11 @@ namespace ElementCellTypes {
                 options = cellType.options;
             }
             this.addCustomClass("el-cascader-custom");
+
+            const emitPath = cellType.emitPath && !cellType.multiple;
+
+            const valueIsArrayStructure = emitPath || cellType.multiple;
+
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -62,11 +67,11 @@ style="height:100%;width:100%"
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        cascaderValue: [],
+                        cascaderValue: null,
                         props: {
                             expandTrigger: cellType.expandTrigger === ExpendTrigger.Click ? "click" : "hover",
                             multiple: cellType.multiple,
-                            emitPath: cellType.emitPath ? true : false,
+                            emitPath: !!emitPath,
                             checkStrictly: cellType.checkStrictly
                         },
                         options: options,
@@ -85,25 +90,21 @@ style="height:100%;width:100%"
                     },
                     getValue() {
                         const value = this.cascaderValue;
-                        if (cellType.multiple && cellType.emitPath) {
-                            return JSON.stringify(value);
-                        }
+
                         if (value instanceof Array) {
                             return value.join(",");
                         }
                         return value;
                     },
                     setValue(value) {
-                        if (cellType.multiple) {
-                            try {
-                                value = JSON.parse(value);
-                            } catch (e) {
-                                if (typeof (value) === "string") {
-                                    value = value.split(",");
-                                }
-                            }
+                        const valueIsString = typeof (value) === "string";
+                        const stringValue = valueIsString ? value : value.toString();
+
+                        if (valueIsArrayStructure) {
+                            this.cascaderValue = valueIsString ? value.split(",") : [stringValue];
+                        } else {
+                            this.cascaderValue = stringValue;
                         }
-                        this.cascaderValue = value.toString();
                     },
                     disable() {
                         this.disabled = true;
