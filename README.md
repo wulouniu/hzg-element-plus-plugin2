@@ -1,8 +1,5 @@
 # Element Plus Plugin
 
-### 介绍
-活字格UI组件-ElementPlus插件
-
 ### 快速开始
 
 #### 编译
