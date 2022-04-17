@@ -59,6 +59,7 @@ v-model="cascaderValue"
 :tag-type="tagType"
 ref="elInput"
 @change="handleChange"
+@visible-change="handleVisibleChange"
 style="height:100%;width:100%"
 >
     ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
@@ -87,6 +88,12 @@ style="height:100%;width:100%"
                 methods: {
                     handleChange() {
                         self.commitValue();
+                    },
+                    handleVisibleChange(val) {
+                        self.dropDownShowing = val;
+                        if (!val) {
+                            $("input", self.vueContainer)[0].focus();
+                        }
                     },
                     getValue() {
                         const value = this.cascaderValue;
@@ -204,6 +211,11 @@ style="height:100%;width:100%"
                     "label": i.label,
                 })
             };
+        }
+
+        dropDownShowing: boolean;
+        public shouldValidateWhenFocusout() {
+            return !this.dropDownShowing;
         }
     }
 }

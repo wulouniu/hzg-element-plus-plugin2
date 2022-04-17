@@ -88,6 +88,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
                     },
                     convertDateToOADate(value: Date) {
                         const date = Forguncy.ConvertOADateToDate(0);
@@ -170,6 +171,7 @@ ${cellType.isRange ? rangeTemplate : ""}
             super.onPageLoaded();
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
+
         }
 
         public GetSelectedRange() {
@@ -182,6 +184,9 @@ ${cellType.isRange ? rangeTemplate : ""}
                 StartValue: Forguncy.ConvertDateToOADate(startDaTe) - Math.floor(Forguncy.ConvertDateToOADate(startDaTe)),
                 EndValue: Forguncy.ConvertDateToOADate(endDate) - Math.floor(Forguncy.ConvertDateToOADate(endDate)),
             };
+        }
+        public shouldValidateWhenFocusout() {
+            return false;
         }
     }
 }

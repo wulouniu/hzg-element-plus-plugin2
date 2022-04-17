@@ -1811,9 +1811,6 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
   <data name="Other" xml:space="preserve">
     <value>Other</value>
   </data>
-  <data name="Common_DataValidationLinkDescription" xml:space="preserve">
-    <value>Executed only for update commands and server-side commands.</value>
-  </data>
   <data name="Common_ValueChangeCommand" xml:space="preserve">
     <value>Edit ValueChanged Command</value>
   </data>

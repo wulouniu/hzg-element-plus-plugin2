@@ -82,6 +82,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
                     },
                     getValue() {
                         if (!this.input) {
@@ -250,6 +251,9 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 StartValue: startDate,
                 EndValue: endDate,
             };
+        }
+        public shouldValidateWhenFocusout() {
+            return false;
         }
     }
 }

@@ -37,7 +37,7 @@ namespace ElementCellTypes {
                 template: `
 <el-input-number v-model="input"
 :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :precision="precision" :disabled="disabled"
-:controls-position="controlsPosition" :placeholder="placeholder" :controls="controls"
+:controls-position="controlsPosition" :placeholder="placeholder" :controls="controls" @change="changedHandler"
 ref="elInput"
 >
 </el-input-number>
@@ -73,6 +73,9 @@ ref="elInput"
                     },
                     enable() {
                         this.disabled = false;
+                    },
+                    changedHandler() {
+                        self.validate();
                     }
                 },
                 mounted() {

@@ -86,6 +86,7 @@ namespace ElementCellTypes {
     :loading="loading"
     default-first-option
     ref="elInput"
+    @visible-change="handleVisibleChange"
     @change="handleChange" style="height:100%;width:100%">
         <el-option
               style="font-size:${fontSize}px;"
@@ -122,6 +123,9 @@ namespace ElementCellTypes {
                 methods: {
                     handleChange() {
                         self.commitValue();
+                    },
+                    handleVisibleChange(val) {
+                        self.dropDownShowing = val;
                     },
                     getValue() {
                         if (cellType.multiple && this.value instanceof Array) {
@@ -324,6 +328,11 @@ namespace ElementCellTypes {
             return {
                 SelectedText: this.getSelectedItem().map(item => item.label).join(",")
             };
+        }
+
+        dropDownShowing: boolean;
+        public shouldValidateWhenFocusout() {
+            return !this.dropDownShowing;
         }
     }
 }

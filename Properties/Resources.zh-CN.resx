@@ -1902,10 +1902,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="Other" xml:space="preserve">
     <value>其他</value>
   </data>
-  <data name="Common_DataValidationLinkDescription" xml:space="preserve">
-    <value>只有通过更新命令或服务端命令等提交数据时会触发数据验证。
-离开焦点时不会立即触发数据验证。</value>
-  </data>
   <data name="Common_ValueChangeCommand" xml:space="preserve">
     <value>编辑值变更命令</value>
   </data>
