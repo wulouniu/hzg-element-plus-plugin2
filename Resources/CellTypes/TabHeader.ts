@@ -83,8 +83,9 @@ namespace ElementCellTypes {
         }
 
         public HideItems(value) {
-            const itemArray = value?.split(',');
-            this.vue.tabs = this.vue.tabs.filter(tab => !itemArray.includes(tab.Value));
+            const itemArray = value?.split(',')?.map((item) => item.toString());
+
+            this.vue.tabs = this.vue.tabs.filter(tab => !itemArray.includes(tab.Value?.toString()));
         }
     }
 }

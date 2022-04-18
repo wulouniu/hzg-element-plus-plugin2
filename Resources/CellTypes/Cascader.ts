@@ -104,6 +104,9 @@ style="height:100%;width:100%"
                         return value;
                     },
                     setValue(value) {
+                        if (self.isEmpty(value)) {
+                            return;
+                        }
                         const valueIsString = typeof (value) === "string";
                         const stringValue = valueIsString ? value : value.toString();
 
