@@ -31,7 +31,8 @@ namespace ElementUI
             {
                 this.CellType.options.Add(new NormalItem()
                 {
-                    label = item
+                    value = item,
+                    label = item,
                 });
             }
             this.CellType.placeholder = Resources.SelectCellType_placeholder_DefaultValue;
@@ -233,7 +234,7 @@ namespace ElementUI
         public int maxFilterResultCount { get; set; } = 500;
 
         [SRDisplayName(nameof(Resources.SelectCellType_matchMethod))]
-        [SRComboProperty(ValueList = "contains|startWith", DisplayList =nameof(Resources.SelectCellType_matchMethod_DisplayList))]
+        [SRComboProperty(ValueList = "contains|startWith", DisplayList = nameof(Resources.SelectCellType_matchMethod_DisplayList))]
         public string matchMethod { get; set; } = "contains";
 
         [SRDisplayName(nameof(Resources.SelectCellType_loadingText))]
@@ -242,6 +243,22 @@ namespace ElementUI
 
     public class NormalItem
     {
+
+        private string _value;
+
+        [SRDisplayName(nameof(Resources.Common_Value))]
+        public string value
+        {
+            get
+            {
+                return _value is null ? label : _value;
+            }
+            set
+            {
+                _value = value;
+            }
+        }
+
         [SRDisplayName(nameof(Resources.SelectCellType_label))]
         public string label { get; set; }
     }

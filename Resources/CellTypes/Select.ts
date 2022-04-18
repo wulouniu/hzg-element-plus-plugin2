@@ -53,7 +53,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(i => <INormalItem>{ value: i.label, label: i.label });
+                options = cellType.options;
             }
             const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
                 top: cellType.filterInServerOptions.defaultMaxOptionsCount,
