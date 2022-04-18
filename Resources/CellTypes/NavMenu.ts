@@ -181,6 +181,11 @@ namespace ElementCellTypes {
                             clearTimers();
                         }
                     };
+
+                    if (!isVertical) {
+                        $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
+                    }
+
                     timeoutTimer = setTimeout(clearTimers, 2000);
 
                     intervalTimer = setInterval(scrollTop, 50);
@@ -213,7 +218,7 @@ namespace ElementCellTypes {
                             initValue[commands.ParamProperties["value"]] = node?.value;
                             initValue[commands.ParamProperties["label"]] = node?.label;
                         }
-                        
+
                         self.executeCustomCommandObject(commands, initValue, "select");
                     },
                     handleOpen(index) {

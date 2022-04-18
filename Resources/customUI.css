@@ -288,7 +288,7 @@
     color: var(--el-menu-active-color) !important;
 }
 
-el-menu-custom .el-menu-item {
+.vertical-menu .el-menu-item {
     line-height: normal;
 }
 /* -------------------------Menu End-------------------------*/
