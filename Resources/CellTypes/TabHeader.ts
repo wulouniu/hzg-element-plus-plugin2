@@ -52,20 +52,26 @@ namespace ElementCellTypes {
                         return this.value;
                     },
                     setValue(value) {
+                        document.documentElement.style.setProperty('--el-transition-duration', "0s");
                         this.value = value;
                         this.activeName = value?.toString();
                     },
                     ItemClick(tab) {
-                        const index = Number(tab.index);
-                        if (cellType.ClickCommand?.Commands?.length) {
-                            const initValue = {};
-                            initValue[cellType.ClickCommand.ParamProperties["itemIndex"]] = index + 1;
-                            initValue[cellType.ClickCommand.ParamProperties["itemValue"]] = this.tabs[index].Value;
-                            initValue[cellType.ClickCommand.ParamProperties["itemText"]] = tab.props.label;
-                            self.executeCustomCommandObject(cellType.ClickCommand, initValue);
-                        }
-                        this.value = this.tabs[index].Value;
-                        self.commitValue();
+                        const transitionDuration = 0.3;
+
+                        document.documentElement.style.setProperty('--el-transition-duration', transitionDuration + "s");
+
+                        setTimeout(() => {
+                            const index = Number(tab.index);
+                            if (cellType.ClickCommand?.Commands?.length) {
+                                const initValue = {};
+                                initValue[cellType.ClickCommand.ParamProperties["itemIndex"]] = index + 1;
+                                initValue[cellType.ClickCommand.ParamProperties["itemValue"]] = this.tabs[index].Value;
+                                initValue[cellType.ClickCommand.ParamProperties["itemText"]] = tab.props.label;
+                                self.executeCustomCommandObject(cellType.ClickCommand, initValue);
+                            }
+                            self.commitValue();
+                        }, transitionDuration * 1000);
                     },
                 }
             };
