@@ -209,8 +209,11 @@ namespace ElementCellTypes {
                         }
                         const commands = cellType.SelectCommand;
                         const initValue = {};
-                        initValue[commands.ParamProperties["value"]] = node?.value;
-                        initValue[commands.ParamProperties["label"]] = node?.label;
+                        if (commands?.ParamProperties) {
+                            initValue[commands.ParamProperties["value"]] = node?.value;
+                            initValue[commands.ParamProperties["label"]] = node?.label;
+                        }
+                        
                         self.executeCustomCommandObject(commands, initValue, "select");
                     },
                     handleOpen(index) {
