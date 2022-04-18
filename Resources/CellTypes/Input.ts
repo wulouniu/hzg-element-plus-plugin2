@@ -26,7 +26,8 @@ namespace ElementCellTypes {
 :type="type" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
 :placeholder="placeholder" :clearable="clearable" :showPassword="showPassword" :resize="resize"
 ref="elInput"
-:disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon" 
+:disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon"
+@blur="handleBlur"
 @change="handleChange">
 </el-input>
 `,
@@ -48,6 +49,9 @@ ref="elInput"
                     };
                 },
                 methods: {
+                    handleBlur() {
+                        self.validate();
+                    },
                     handleChange() {
                         self.commitValue();
                     },

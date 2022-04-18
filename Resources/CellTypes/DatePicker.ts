@@ -252,9 +252,6 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 EndValue: endDate,
             };
         }
-        public shouldValidateWhenFocusout() {
-            return false;
-        }
     }
 }
 

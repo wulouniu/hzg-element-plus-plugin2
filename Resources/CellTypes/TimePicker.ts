@@ -185,9 +185,6 @@ ${cellType.isRange ? rangeTemplate : ""}
                 EndValue: Forguncy.ConvertDateToOADate(endDate) - Math.floor(Forguncy.ConvertDateToOADate(endDate)),
             };
         }
-        public shouldValidateWhenFocusout() {
-            return false;
-        }
     }
 }
 

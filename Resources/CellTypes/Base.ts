@@ -164,24 +164,14 @@
             ElementTheme.updateCssAndAppend();
 
             this.uId = ElementCellTypeBase.generateID();
-            const self = this;
             // 外边加一层Div，设置ID，否则在输入值是ValidateTooltip不消失
             const container = $(`<div id=${this.ID}><div id ="${this.uId}" class="${this.uId}" style='width:100%;height:100%'></div></div>`)
                 .css("width", "100%")
                 .css("height", "100%");
 
-            container.focusout({}, () => {
-                if (self.shouldValidateWhenFocusout()) {
-                    self.validate();
-                }
-            });
             this._cellStyle = this.CellElement.StyleInfo;
             this.vueContainer = container;
             return container;
-        }
-
-        public shouldValidateWhenFocusout(): boolean {
-            return true;
         }
 
         public addCustomClass(className) {
