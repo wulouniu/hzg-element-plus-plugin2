@@ -243,21 +243,8 @@ namespace ElementUI
 
     public class NormalItem
     {
-
-        private string _value;
-
         [SRDisplayName(nameof(Resources.Common_Value))]
-        public string value
-        {
-            get
-            {
-                return _value is null ? label : _value;
-            }
-            set
-            {
-                _value = value;
-            }
-        }
+        public string value { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_label))]
         public string label { get; set; }
