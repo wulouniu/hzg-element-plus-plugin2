@@ -68,6 +68,13 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
         public object bindingOptions { get; set; }
 
+        [SRDisplayName(nameof(Resources.Select_AllowAddEmptyItem))]
+        [BoolProperty]
+        public bool AllowAddEmptyItem { get; set; }
+
+        [SRDisplayName(nameof(Resources.Select_EmptyItemText))]
+        public string EmptyItemLabel { get; set; }
+
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
         [SearchableProperty]
         public string placeholder { get; set; }
@@ -148,6 +155,14 @@ namespace ElementUI
             if (propertyName == nameof(filterInServerOptions))
             {
                 return useBinding && filterable && filterInServer;
+            }
+            if (propertyName == nameof(AllowAddEmptyItem))
+            {
+                return useBinding;
+            }
+            if (propertyName == nameof(EmptyItemLabel))
+            {
+                return useBinding && AllowAddEmptyItem;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }
