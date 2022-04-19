@@ -15,8 +15,28 @@ namespace ElementCellTypes {
         useBinding: boolean;
         bindingOptions: any;
     }
+
+    const transitionDuration = 0.3;
+
+    const setElTransitionDurationPropertyTimeOut = 0.3 * 1000;
+
     export class TabHeaderCellType extends ElementCellTypeBase {
         cellType: ITabHeaderCellTypeParam;
+
+        _setElTransitionDurationPropertyTimer;
+
+        public setElTransitionDurationProperty(delay: boolean = false) {
+            const handler = () => document.documentElement.style.setProperty('--el-transition-duration', transitionDuration + "s");
+
+            if (delay) {
+                if (this._setElTransitionDurationPropertyTimer) {
+                    clearTimeout(this._setElTransitionDurationPropertyTimer);
+                }
+                this._setElTransitionDurationPropertyTimer = setTimeout(handler, setElTransitionDurationPropertyTimeOut);
+            } else {
+                handler();
+            }
+        }
 
         public onPageLoaded() {
             const cellType = <ITabHeaderCellTypeParam>this.CellElement.CellType;
@@ -55,11 +75,11 @@ namespace ElementCellTypes {
                         document.documentElement.style.setProperty('--el-transition-duration', "0s");
                         this.value = value;
                         this.activeName = value?.toString();
+
+                        self.setElTransitionDurationProperty(true);
                     },
                     ItemClick(tab) {
-                        const transitionDuration = 0.3;
-
-                        document.documentElement.style.setProperty('--el-transition-duration', transitionDuration + "s");
+                        self.setElTransitionDurationProperty(false);
 
                         setTimeout(() => {
                             const index = Number(tab.index);
@@ -89,7 +109,11 @@ namespace ElementCellTypes {
         }
 
         public HideItems(value) {
-            const itemArray = value?.split(',')?.map((item) => item.toString());
+            const itemArray: string[] = value?.split(',')?.map((item) => item.toString());
+
+            if (!itemArray?.length) {
+                return;
+            }
 
             this.vue.tabs = this.vue.tabs.filter(tab => !itemArray.includes(tab.Value?.toString()));
         }
