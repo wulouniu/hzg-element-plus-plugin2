@@ -295,6 +295,13 @@
 .vertical-menu .el-menu-item {
     line-height: normal;
 }
+
+.fgc-menu-badge-item{
+    display:flex;
+    right:2%;
+    top:-2%;
+}
+
 /* -------------------------Menu End-------------------------*/
 
 /* -------------------------Pagination Start-------------------------*/

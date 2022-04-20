@@ -101,7 +101,7 @@ namespace ElementCellTypes {
                            <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
                            <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
                            <span>{{item.label}}</span>
-                           <el-badge :value="item.notice" class="menu-badge-item" />
+                           <el-badge :value="item.notice" class="fgc-menu-badge-item" />
                         </template>
                     
                         <template v-for="(subItem,subIndex) in item.children">
@@ -309,9 +309,8 @@ namespace ElementCellTypes {
             <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
             <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
             <template #title>
-                <el-badge :value="item.notice">
-                    <span>{{item.label}}</span>    
-                </el-badge>
+                <span>{{item.label}}</span>
+                <el-badge :value="item.notice" class="fgc-menu-badge-item" />
             </template>`;
         }
 
