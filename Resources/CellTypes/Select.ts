@@ -277,7 +277,17 @@ namespace ElementCellTypes {
         }
 
         private getSelectedItem() {
-            return this.vue.options.filter(option => this.vue.value.includes(option.value));
+            const { value, options } = this.vue;
+
+            let filterHandler;
+
+            if (value instanceof Array) {
+                filterHandler = (option) => value.includes(option.value);
+            } else {
+                filterHandler = (option) => value === option.value;
+            }
+
+            return options.filter(filterHandler);
         }
 
         public ReloadBindingItems() {
