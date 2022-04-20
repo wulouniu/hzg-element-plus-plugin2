@@ -15,7 +15,7 @@ namespace ElementUI
 {
     [DependenceRuntimModule("vue3")]
     [SRCategory(nameof(Resources.ElementUI_DisplayName))]
-    [SupportUsingScope(PageScope.AllPage, ListViewScope.None)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
     public abstract class ElementCellTypeBase : CellType, IDisablePropertySettings
     {
         public virtual ForguncyDisabledSettings GetDisabledPropertySettings(ForguncyPageKind pageType)
