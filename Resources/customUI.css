@@ -308,3 +308,13 @@
     background-color: transparent;
 }
 /* -------------------------Pagination End-------------------------*/
+/* -------------------------Progress Start-------------------------*/
+.fgc-el-progress {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* -------------------------Progress End-------------------------*/
+

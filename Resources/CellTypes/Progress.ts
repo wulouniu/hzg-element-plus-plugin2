@@ -32,12 +32,10 @@ namespace ElementCellTypes {
             const self = this;
             const containerId = `${this.uId}`;
 
-            const containerHeight = cellType.strokeWidth;
             const alignItems = cellType.type === ProgressType.line ? "" : "align-items:center";
             const option = {
                 el: "#" + this.uId,
-                template: `<div style="width: 100%; height:100%; display:flex; flex-direction:column; justify-content:center;${alignItems};">
-                            <div class="fgc-el-progress" style="height: ${containerHeight};">
+                template: `<div class="fgc-el-progress" style="${alignItems};">
                               <el-progress
                                   :percentage="percentage"
                                   :stroke-width="strokeWidth"
@@ -49,7 +47,6 @@ namespace ElementCellTypes {
                                   :show-text="showText"
                                   :format="format"
                               />
-                           </div>
                         </div>
                           `,
                 data() {
