@@ -166,7 +166,7 @@ namespace ElementCellTypes {
                         uniqueOpened: cellType.uniqueOpened,
                         menuTrigger: cellType.menuTrigger,
                         collapseTransition: !!cellType.collapseTransition,
-                        backgroundColor: Forguncy.ConvertToCssColor(cellType.backgroundColor),
+                        backgroundColor: Forguncy.ConvertToCssColor(cellType.backgroundColor) ?? "transparent",
                         textColor: Forguncy.ConvertToCssColor(cellType.textColor),
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
                         defaultOpeneds: defaultOpeneds,

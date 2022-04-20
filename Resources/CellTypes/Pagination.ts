@@ -38,6 +38,7 @@ namespace ElementCellTypes {
 
         public onPageLoaded() {
             const self = this;
+            this.addCustomClass("el-pagination-custom");
             const cellType = <IPaginationCellTypeParam>this.CellElement.CellType;
             if (cellType.ListviewName) {
                 this._listview = Forguncy.Page.getListViews(true)

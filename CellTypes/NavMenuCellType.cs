@@ -125,7 +125,7 @@ namespace ElementUI
         public string lastCustomActiveTextColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_backgroundColor))]
-        [ColorProperty]
+        [ColorProperty(SupportNoFill=true)]
         public string backgroundColor { get; set; } = "#ffffff";
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_textColor))]

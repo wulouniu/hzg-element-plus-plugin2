@@ -195,6 +195,10 @@ namespace ElementUI.WpfControls.DrawingObject
         {
             if (index == 0)
             {
+                if (cellType.type == "border-card")
+                {
+                    return Brushes.White;
+                }
                 return null;
             }
             if(cellType.type == "border-card")
