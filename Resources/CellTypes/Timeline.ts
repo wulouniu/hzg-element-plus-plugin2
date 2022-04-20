@@ -109,6 +109,10 @@ namespace ElementCellTypes {
                     formatOption(option: TimelineItem) {
                         const { timestamp, color } = option;
 
+                        if (!timestamp) {
+                            return {};
+                        }
+
                         const isNumber = typeof (timestamp) === "number" || !isNaN(Number(timestamp));
 
                         const getDate = (isOADate = true) => {
