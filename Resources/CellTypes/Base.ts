@@ -380,7 +380,8 @@
     export class InputCellTypeBaseParam {
     }
 
-    export class InputCellTypeBase extends ElementCellTypeBase {
+    export class InputCellTypeBase<T = object> extends ElementCellTypeBase {
+        public cellType: T = <any>this.CellElement.CellType;
     }
 
     export class SupportDataSourceCellType {

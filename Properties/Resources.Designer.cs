@@ -793,7 +793,7 @@ namespace ElementUI.Properties {
         ///    {&quot;value&quot;: 5, &quot;label&quot;: &quot;Department2&quot;, &quot;parentValue&quot;: null},
         ///    {&quot;value&quot;: 6, &quot;label&quot;: &quot;Department3&quot;, &quot;parentValue&quot;: null}
         ///]
-        ///The above data assumes that the &apos;va [rest of string was truncated]&quot;;.
+        ///The above data assumes tha [rest of string was truncated]&quot;;.
         /// </summary>
         public static string CascaderCellType_SetDataSourceByIdPidTable_Description {
             get {
@@ -836,8 +836,7 @@ namespace ElementUI.Properties {
         ///                &quot;children&quot;: [
         ///                    {
         ///                       &quot;value&quot;: 4,
-        ///                       &quot;label&quot;: &quot;Sub-department2-1&quot;
-        ///      [rest of string was truncated]&quot;;.
+        ///                       &quot;label&quot;: &quot;Sub-depa [rest of string was truncated]&quot;;.
         /// </summary>
         public static string CascaderCellType_SetDataSourceByObjTree_Description {
             get {
@@ -1178,8 +1177,7 @@ namespace ElementUI.Properties {
         ///              label: &apos;Efficiency&apos;
         ///            }, {
         ///              value: &apos;controllability&apos;,
-        ///              label: &apos;Controllability&apos;
-        ///       [rest of string was truncated]&quot;;.
+        ///              label: &apos;Contro [rest of string was truncated]&quot;;.
         /// </summary>
         public static string DefaultTreeSource {
             get {
@@ -2670,6 +2668,24 @@ namespace ElementUI.Properties {
         public static string RunTimeMethod_SetBadge_itemValue {
             get {
                 return ResourceManager.GetString("RunTimeMethod_SetBadge_itemValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Empty Item.
+        /// </summary>
+        public static string Select_AllowAddEmptyItem {
+            get {
+                return ResourceManager.GetString("Select_AllowAddEmptyItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty Item Text.
+        /// </summary>
+        public static string Select_EmptyItemText {
+            get {
+                return ResourceManager.GetString("Select_EmptyItemText", resourceCulture);
             }
         }
         
@@ -4345,7 +4361,7 @@ namespace ElementUI.Properties {
         ///    {&quot;content&quot;: &quot;Create Success&quot;, &quot;timestamp&quot;: &quot;2018-04-11&quot;}
         ///]
         ///The above data assumes that the &apos;content attribute&apos; is content and the &apos;timestamp attribute name&apos; is timestamp
-        ///Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side comman [rest of string was truncated]&quot;;.
+        ///Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Timeline_SetDataSource_Description {
             get {

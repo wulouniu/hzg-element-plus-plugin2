@@ -30,11 +30,16 @@ namespace ElementCellTypes {
         noDataText: string;
         filterInServer: boolean;
         filterInServerOptions: IfilterInServerOptions;
+        AllowAddEmptyItem: boolean;
+        EmptyItemLabel: string;
     }
 
-    export class SelectCellType extends InputCellTypeBase {
+    export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
-        public setDataSource(dataSource) {
+        public setDataSource(dataSource: any[]) {
+            if (this.cellType.AllowAddEmptyItem && this.cellType.EmptyItemLabel) {
+                dataSource.unshift({ value: null, label: this.cellType.EmptyItemLabel });
+            }
             return this.vue.setOptions(dataSource);
         }
 
@@ -49,11 +54,11 @@ namespace ElementCellTypes {
 
             const fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
 
-            const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(i => <INormalItem>{ value: i.label, label: i.label });
+                options = cellType.options;
             }
             const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
                 top: cellType.filterInServerOptions.defaultMaxOptionsCount,
@@ -94,9 +99,9 @@ namespace ElementCellTypes {
               :label="option.label"
               :value="option.value"
         >
-            ${ optionStr }
+            ${optionStr}
         </el-option>
-        ${ prefixStr ? "<template #prefix>" + prefixStr + "</template>" : "" }
+        ${prefixStr ? "<template #prefix>" + prefixStr + "</template>" : ""}
     </el-select>
 `,
                 data() {

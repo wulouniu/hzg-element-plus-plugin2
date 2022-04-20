@@ -31,7 +31,8 @@ namespace ElementUI
             {
                 this.CellType.options.Add(new NormalItem()
                 {
-                    label = item
+                    value = item,
+                    label = item,
                 });
             }
             this.CellType.placeholder = Resources.SelectCellType_placeholder_DefaultValue;
@@ -66,6 +67,13 @@ namespace ElementUI
         [SRBindingDataSourceProperty(Columns = nameof(Resources.SelectCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
         public object bindingOptions { get; set; }
+
+        [SRDisplayName(nameof(Resources.Select_AllowAddEmptyItem))]
+        [BoolProperty]
+        public bool AllowAddEmptyItem { get; set; }
+
+        [SRDisplayName(nameof(Resources.Select_EmptyItemText))]
+        public string EmptyItemLabel { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
         [SearchableProperty]
@@ -147,6 +155,14 @@ namespace ElementUI
             if (propertyName == nameof(filterInServerOptions))
             {
                 return useBinding && filterable && filterInServer;
+            }
+            if (propertyName == nameof(AllowAddEmptyItem))
+            {
+                return useBinding;
+            }
+            if (propertyName == nameof(EmptyItemLabel))
+            {
+                return useBinding && AllowAddEmptyItem;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }
@@ -233,7 +249,7 @@ namespace ElementUI
         public int maxFilterResultCount { get; set; } = 500;
 
         [SRDisplayName(nameof(Resources.SelectCellType_matchMethod))]
-        [SRComboProperty(ValueList = "contains|startWith", DisplayList =nameof(Resources.SelectCellType_matchMethod_DisplayList))]
+        [SRComboProperty(ValueList = "contains|startWith", DisplayList = nameof(Resources.SelectCellType_matchMethod_DisplayList))]
         public string matchMethod { get; set; } = "contains";
 
         [SRDisplayName(nameof(Resources.SelectCellType_loadingText))]
@@ -242,6 +258,9 @@ namespace ElementUI
 
     public class NormalItem
     {
+        [SRDisplayName(nameof(Resources.Common_Value))]
+        public string value { get; set; }
+
         [SRDisplayName(nameof(Resources.SelectCellType_label))]
         public string label { get; set; }
     }

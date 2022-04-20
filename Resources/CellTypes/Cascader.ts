@@ -99,6 +99,7 @@ style="height:100%;width:100%"
                     },
                     setValue(value) {
                         if (self.isEmpty(value)) {
+                            this.cascaderValue = null;
                             return;
                         }
                         const valueIsString = typeof (value) === "string";

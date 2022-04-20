@@ -287,5 +287,9 @@
 .el-menu-custom .el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title {
     color: var(--el-menu-active-color) !important;
 }
+
+.vertical-menu .el-menu-item {
+    line-height: normal;
+}
 /* -------------------------Menu End-------------------------*/
 
