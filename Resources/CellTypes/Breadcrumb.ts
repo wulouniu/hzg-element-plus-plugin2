@@ -13,7 +13,7 @@ namespace ElementCellTypes {
                 el: "#" + this.uId,
                 template: `<el-breadcrumb :separator="separator">
 <template v-for="(path,index) in paths">
-  <el-breadcrumb-item><a :href="path.href" @click="ItemClick(path)">{{path.pageName}}</a></el-breadcrumb-item>
+  <el-breadcrumb-item><a :href="path.href" @click="ItemClick(path,index)">{{path.pageName}}</a></el-breadcrumb-item>
 </template>
 </el-breadcrumb>`,
                 data() {
@@ -24,8 +24,8 @@ namespace ElementCellTypes {
                     };
                 },
                 methods: {
-                    ItemClick(node) {
-                        if (cellType.ClickCommand?.Commands?.length) {
+                    ItemClick(node, index) {
+                        if (index !== this.paths.length - 1 && cellType.ClickCommand?.Commands?.length) {
                             const initValue = {};
                             initValue[cellType.ClickCommand.ParamProperties["pageName"]] = node.pageName;
                             self.executeCustomCommandObject(cellType.ClickCommand, initValue);
