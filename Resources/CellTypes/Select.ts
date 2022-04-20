@@ -38,7 +38,10 @@ namespace ElementCellTypes {
 
         public setDataSource(dataSource: any[]) {
             if (this.cellType.AllowAddEmptyItem && this.cellType.EmptyItemLabel) {
-                dataSource.unshift({ value: null, label: this.cellType.EmptyItemLabel });
+                /**
+                 * Element Plus 不接受一个null,会报 warning
+                 */
+                dataSource.unshift({ value: "", label: this.cellType.EmptyItemLabel });
             }
             return this.vue.setOptions(dataSource);
         }
