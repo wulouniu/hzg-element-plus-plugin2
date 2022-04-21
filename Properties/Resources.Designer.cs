@@ -1690,6 +1690,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Default Expansion.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to expand|collapse.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion_DisplayName {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expend.
         /// </summary>
         public static string NavMenuCellType_expend {

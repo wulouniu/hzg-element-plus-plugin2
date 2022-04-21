@@ -70,6 +70,10 @@ namespace ElementUI
         [BoolProperty]
         public bool uniqueOpened { get; set; }
 
+        [SRDisplayName(nameof(Resources.NavMenuCellType_DefaultExpansion))]
+        [SRComboProperty(ValueList = "expand|collapse", DisplayList = nameof(Resources.NavMenuCellType_DefaultExpansion_DisplayName))]
+        public string DefaultExpansion { get; set; }
+
         [SRDisplayName(nameof(Resources.NavMenuCellType_menuTrigger))]
         [SRComboProperty(ValueList = "hover|click", DisplayList = nameof(Resources.NavMenuCellType_menuTrigger_DisplayList))]
         public string menuTrigger { get; set; } = "hover";
@@ -164,6 +168,9 @@ namespace ElementUI
                 propertyName == nameof(uniqueOpened))
             {
                 return mode == "vertical";
+            }
+            if (propertyName == nameof(DefaultExpansion)) {
+                return mode == "vertical" && !uniqueOpened && useBinding;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

@@ -422,6 +422,12 @@
   </data>
   <data name="NavMenuCellType_uniqueOpened" xml:space="preserve">
     <value>Unique Opened</value>
+  </data>  
+	<data name="NavMenuCellType_DefaultExpansion" xml:space="preserve">
+    <value>Default Expansion</value>
+  </data>	
+	<data name="NavMenuCellType_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>expand|collapse</value>
   </data>
   <data name="NavMenuCellType_menuTrigger" xml:space="preserve">
     <value>Menu Trigger</value>

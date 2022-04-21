@@ -423,6 +423,12 @@
   <data name="NavMenuCellType_uniqueOpened" xml:space="preserve">
     <value>只保持一个子菜单的展开</value>
   </data>
+	<data name="NavMenuCellType_DefaultExpansion" xml:space="preserve">
+    <value>默认展开方式</value>
+  </data>
+	<data name="NavMenuCellType_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>全部展开|全部收起</value>
+  </data>
   <data name="NavMenuCellType_menuTrigger" xml:space="preserve">
     <value>子菜单打开的触发方式</value>
   </data>
