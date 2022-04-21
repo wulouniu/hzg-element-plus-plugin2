@@ -203,49 +203,10 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
         }
 
-        public convertDate(startDaTe, endDate) {
-
-            if (!startDaTe || !endDate) {
-                return;
-            }
-
-            const cellType = <IDatePickerCellTypeParam>this.CellElement.CellType;
-
-            const setDay = () => {
-                const maxDay = new Date(endDate.getFullYear(), endDate.getMonth(), 0).getDate();
-
-                startDaTe.setDate(1);
-                endDate.setDate(maxDay);
-            };
-
-            const setHours = () => {
-                startDaTe.setHours(0, 0, 0, 0);
-                endDate.setHours(23, 59, 59, 999);
-            };
-
-            const setMilliSeconds = () => {
-                startDaTe.setMilliseconds(0);
-                endDate.setMilliseconds(999);
-            };
-
-            if (cellType.type === "datetimerange") {
-                setMilliSeconds();
-            }
-            else if (cellType.type === "daterange") {
-                setHours();
-            }
-            else if (cellType.type === "monthrange") {
-                setDay();
-                setHours();
-            }
-        }
-
         public GetSelectedRange() {
             const { input: value } = this.vue;
 
             const [startDate, endDate]: Date[] = value || [];
-
-            this.convertDate(startDate, endDate);
 
             return {
                 StartValue: startDate,
