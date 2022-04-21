@@ -330,6 +330,10 @@
             (this.vue?.$forceUpdate || this.loop)();
         }
 
+        public isValidDate(date: any) {
+            return date instanceof Date && !isNaN(date.getTime());
+        }
+
         public getCustomSlotByPath(slotPath: SlotPath): string {
             const slot = this.getPropertyByPath((<any>window).FgcElement, slotPath.split("."));
             let slotStr = "";

@@ -109,10 +109,6 @@ namespace ElementCellTypes {
                     formatOption(option: TimelineItem) {
                         const { timestamp, color } = option;
 
-                        if (!timestamp) {
-                            return {};
-                        }
-
                         const isNumber = typeof (timestamp) === "number" || !isNaN(Number(timestamp));
 
                         const getDate = (isOADate = true) => {
@@ -126,14 +122,16 @@ namespace ElementCellTypes {
                                 return isInvalidDate ? getDate(false) : date;
                             }
 
-                            const dateString = isNumber ? Number(timestamp) : (<string>timestamp).replace(/-/g, "/");
+                            const dateString = isNumber ? Number(timestamp) : (<string>timestamp)?.replace(/-/g, "/");
 
                             return new Date(dateString);
                         };
 
                         const date = getDate();
 
-                        const newTimestamp = formatDate(date, cellType.format || "yyyy-MM-dd");
+                        const newTimestamp = self.isValidDate(date)
+                            ? formatDate(date, cellType.format || "yyyy/MM/dd")
+                            : timestamp;
 
                         return {
                             ...option,

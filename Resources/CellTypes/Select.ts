@@ -37,11 +37,18 @@ namespace ElementCellTypes {
     export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
         public setDataSource(dataSource: any[]) {
-            if (this.cellType.AllowAddEmptyItem && this.cellType.EmptyItemLabel) {
+            if (this.cellType.AllowAddEmptyItem) {
+                
+                const label = this.cellType.EmptyItemLabel ?? "";
+
+                if (!label) {
+                    this.vue.placeholder = null;
+                }
+
                 /**
                  * Element Plus 不接受一个null,会报 warning
                  */
-                dataSource.unshift({ value: "", label: this.cellType.EmptyItemLabel });
+                dataSource.unshift({ value: "", label });
             }
             return this.vue.setOptions(dataSource);
         }
@@ -169,7 +176,7 @@ namespace ElementCellTypes {
                             }
                         }
                         else {
-                            this.value = undefined;
+                            this.value = "";
                         }
                     },
                     queryNotMatchItemsFromServer(notMatchItems: Array<any>) {
