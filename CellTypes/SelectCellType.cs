@@ -164,6 +164,9 @@ namespace ElementUI
             {
                 return useBinding && AllowAddEmptyItem;
             }
+            if (propertyName == nameof(noDataText)) {
+                return !AllowAddEmptyItem || !useBinding;
+            }
             return base.GetDesignerPropertyVisible(propertyName);
         }
 
