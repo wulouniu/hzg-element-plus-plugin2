@@ -924,9 +924,6 @@
   <data name="TransferCellTyle_unshift" xml:space="preserve">
     <value>新加入的元素排在最前</value>
   </data>
-  <data name="TransferCellTyle_key" xml:space="preserve">
-    <value>主键</value>
-  </data>
   <data name="TransferCellTyle_label" xml:space="preserve">
     <value>显示文字</value>
   </data>

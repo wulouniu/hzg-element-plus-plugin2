@@ -4766,15 +4766,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Key.
-        /// </summary>
-        public static string TransferCellTyle_key {
-            get {
-                return ResourceManager.GetString("TransferCellTyle_key", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Label.
         /// </summary>
         public static string TransferCellTyle_label {
