@@ -37,6 +37,7 @@ namespace ElementCellTypes {
     export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
         public setDataSource(dataSource: any[]) {
+            const cloneDataSource = [...dataSource];
             if (this.cellType.AllowAddEmptyItem) {
 
                 const label = this.cellType.EmptyItemLabel ?? "";
@@ -48,9 +49,9 @@ namespace ElementCellTypes {
                 /**
                  * Element Plus 不接受一个null,会报 warning
                  */
-                dataSource.unshift({ value: "", label });
+                cloneDataSource.unshift({ value: "", label });
             }
-            return this.vue.setOptions(dataSource);
+            return this.vue.setOptions(cloneDataSource);
         }
 
         public onPageLoaded() {
