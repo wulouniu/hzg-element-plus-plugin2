@@ -1163,6 +1163,12 @@ namespace ElementUI.Properties {
         ///   Looks up a localized string similar to [{
         ///          value: &apos;guide&apos;,
         ///          label: &apos;Guide&apos;,
+        ///		        &quot;icon&quot;: {
+        ///                &quot;Name&quot;: &quot;Application/130_list_2.svg&quot;,
+        ///                &quot;BuiltIn&quot;: true,
+        ///		        &quot;UseCellTypeForeColor&quot;:true,
+        ///                &quot;Color&quot;: &quot;Background 1 -25&quot;
+        ///          },
         ///          children: [{
         ///            value: &apos;disciplines&apos;,
         ///            label: &apos;Disciplines&apos;,
@@ -1171,13 +1177,7 @@ namespace ElementUI.Properties {
         ///              label: &apos;Consistency&apos;
         ///            }, {
         ///              value: &apos;feedback&apos;,
-        ///              label: &apos;Feedback&apos;
-        ///            }, {
-        ///              value: &apos;efficiency&apos;,
-        ///              label: &apos;Efficiency&apos;
-        ///            }, {
-        ///              value: &apos;controllability&apos;,
-        ///              label: &apos;Contro [rest of string was truncated]&quot;;.
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         public static string DefaultTreeSource {
             get {

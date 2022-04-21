@@ -1612,6 +1612,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Application/130_list_2.svg",
           "BuiltIn": true,
+		  "UseCellTypeForeColor":true,
           "Color": "Background 1 -25"
         },
     "children": [
@@ -1659,7 +1660,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Navigation/196_settings_8.svg",
           "BuiltIn": true,
-          "Color": "Background 1 -25"
+          "Color": "Background 1 -25",
+		  "UseCellTypeForeColor":true
         },
     "children": [
       {
@@ -1870,7 +1872,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Mobile/419_share_1.svg",
           "BuiltIn": true,
-          "Color": "Background 1 -25"
+          "Color": "Background 1 -25",
+		  "UseCellTypeForeColor":true
         },
     "children": [
       {

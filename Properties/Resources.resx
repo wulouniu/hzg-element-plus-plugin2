@@ -1603,6 +1603,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>[{
           value: 'guide',
           label: 'Guide',
+		        "icon": {
+                "Name": "Application/130_list_2.svg",
+                "BuiltIn": true,
+		        "UseCellTypeForeColor":true,
+                "Color": "Background 1 -25"
+          },
           children: [{
             value: 'disciplines',
             label: 'Disciplines',
@@ -1633,6 +1639,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'component',
           label: 'Component',
+		  "icon": {
+                "Name": "Navigation/196_settings_8.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
             value: 'basic',
             label: 'Basic',
@@ -1784,6 +1796,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'resource',
           label: 'Resource',
+		        "icon": {
+                "Name": "Mobile/419_share_1.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
             value: 'docs',
             label: 'Design Documentation'
