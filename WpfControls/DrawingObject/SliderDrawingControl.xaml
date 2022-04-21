@@ -76,8 +76,8 @@
                     Visibility="{Binding IsRange, Converter={StaticResource BoolToVisibilityConverter}}"></Border>
 
             <Border BorderBrush="#DCDFE6" BorderThickness="1" Height="32" Visibility="{Binding ShowInput, Converter={StaticResource BoolToVisibilityConverter}}"
-                CornerRadius="1" Margin="10 0 0 0" Grid.Column="1" Width="132">
-                <DockPanel LastChildFill="False" Visibility="{Binding InputControlsVisibility, Converter={StaticResource BoolToVisibilityConverter}}">
+                CornerRadius="1" Margin="10 0 0 0" Grid.Column="2" Width="132">
+                <DockPanel LastChildFill="False" HorizontalAlignment="Stretch" Visibility="{Binding InputControlsVisibility, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Border BorderBrush="#DCDFE6" BorderThickness="0 0 1 0" Width="32" DockPanel.Dock="Left">
                         <TextBlock Text="-" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                     </Border>
