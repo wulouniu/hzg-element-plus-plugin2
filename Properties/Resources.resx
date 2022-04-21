@@ -2002,7 +2002,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>success|info|warning|danger</value>
   </data>
 	<data name="HideItems_Display" xml:space="preserve">
-    <value>HiddenMenuItems</value>
+    <value>HideMenuItems</value>
   </data>
 	<data name="HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
@@ -2011,7 +2011,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
-    <value>HiddenItems</value>
+    <value>HideItems</value>
   </data>
 	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>

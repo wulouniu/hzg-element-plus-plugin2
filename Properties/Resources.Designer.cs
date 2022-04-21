@@ -1231,7 +1231,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HiddenMenuItems.
+        ///   Looks up a localized string similar to HideMenuItems.
         /// </summary>
         public static string HideItems_Display {
             get {
@@ -3909,7 +3909,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HiddenItems.
+        ///   Looks up a localized string similar to HideItems.
         /// </summary>
         public static string TabHeader_HideItems_Display {
             get {
