@@ -37,6 +37,7 @@ namespace ElementCellTypes {
             const cellType = <IStepsCellTypeParam>this.CellElement.CellType;
             const self = this;
             const containerId = `${this.uId}-el-steps`;
+            this.addCustomClass("el-steps-custom");
 
             const option = {
                 el: "#" + this.uId,
