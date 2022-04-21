@@ -748,7 +748,10 @@
     <value>成功</value>
   </data>
   <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
-    <value>更新当前步骤条状态</value>
+    <value>设置当前步骤的状态</value>
+  </data>  
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>状态</value>
   </data>
   <data name="Tag_ClickCommand" xml:space="preserve">
     <value>编辑标签点击命令</value>

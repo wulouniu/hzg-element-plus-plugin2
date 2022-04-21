@@ -89,7 +89,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.StepsCellType_UpdateProcessState))]
         public void UpdateProcessState(
-            [SRItemDisplayName(nameof(Resources.StepsCellType_finishStatus))]
+            [SRItemDisplayName(nameof(Resources.StepsCellType_State))]
             Status state)
         {
 

@@ -3756,6 +3756,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to State.
+        /// </summary>
+        public static string StepsCellType_State {
+            get {
+                return ResourceManager.GetString("StepsCellType_State", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Step1.
         /// </summary>
         public static string StepsCellType_step1 {
@@ -3828,7 +3837,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UpdateProcessState.
+        ///   Looks up a localized string similar to Update Process State.
         /// </summary>
         public static string StepsCellType_UpdateProcessState {
             get {

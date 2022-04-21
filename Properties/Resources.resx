@@ -745,7 +745,10 @@
     <value>Error</value>
   </data>
   <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
-    <value>UpdateProcessState</value>
+    <value>Update Process State</value>
+  </data>
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>State</value>
   </data>
   <data name="StepsCellType_success" xml:space="preserve">
     <value>Success</value>
