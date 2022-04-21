@@ -38,7 +38,7 @@ namespace ElementCellTypes {
 
         public setDataSource(dataSource: any[]) {
             if (this.cellType.AllowAddEmptyItem) {
-                
+
                 const label = this.cellType.EmptyItemLabel ?? "";
 
                 if (!label) {
@@ -68,7 +68,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options;
+                options = cellType.options.map(o => ({ ...o, value: o.value ?? ""}));
             }
             const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
                 top: cellType.filterInServerOptions.defaultMaxOptionsCount,
@@ -117,7 +117,7 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        value: [],
+                        value: "",
                         options: options,
                         placeholder: cellType.placeholder,
                         clearable: cellType.clearable,
@@ -256,7 +256,7 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         if (options) {
-                            this.options = options;
+                            this.options = options.map(o => ({ ...o, value: o.value ?? "" }));
                         } else {
                             this.options = [];
                         }
