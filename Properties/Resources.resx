@@ -1306,7 +1306,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>Node</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:Value|label:Label|icon:Icon|parentValue:ParentValue</value>
+    <value>value:Value|label:Label|parentValue:ParentValue|icon:Icon</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>Vertical|Horizontal</value>

@@ -1309,7 +1309,7 @@
     <value>结点</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:值|label:显示文本|icon:图标|parentValue:父节点值</value>
+    <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>垂直|水平</value>

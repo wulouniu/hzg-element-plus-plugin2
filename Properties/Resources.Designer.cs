@@ -1663,7 +1663,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value:Value|label:Label|icon:Icon|parentValue:ParentValue.
+        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue|icon:Icon.
         /// </summary>
         public static string NavMenuCellType_bindingOptions_Columns {
             get {
