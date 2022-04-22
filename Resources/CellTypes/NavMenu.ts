@@ -114,7 +114,7 @@ namespace ElementCellTypes {
                         <template #title>
                            <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
                            <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
-                           <span>{{item.label}}</span>
+                           <span class="fgc-el-menu-transparent">{{item.label}}</span>
                            <el-badge :value="item.notice" class="fgc-menu-badge-item" />
                         </template>
                     
@@ -302,9 +302,9 @@ namespace ElementCellTypes {
                         this.options = optionsTree;
 
                         /**
-                         * 这是Element的bug
-                         * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
-                         */
+                           * 这是Element的bug
+                           * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
+                           */
                         if (!isVertical) {
                             this.$nextTick(() => this.ellipsis = true);
                         } else {
@@ -314,6 +314,23 @@ namespace ElementCellTypes {
                         }
 
                         NavMenuCellType.recalcIcon(this.options, self);
+                    },
+                    setCollapse(collapse) {
+                        if (collapse) {
+                            if (cellType.collapseTransition) {
+                                this.options.map(option => option?.children && this.$refs.menu.close(option.index));
+
+                                setTimeout(() => {
+                                    $(".fgc-el-menu-transparent", self.vueContainer).css("opacity", "0");
+                                    this.collapse = true;
+                                }, 300);
+
+                            } else {
+                                this.collapse = true;
+                            }
+                        } else {
+                            this.collapse = false;
+                        }
                     },
                     refreshNotice() {
                         NavMenuCellType.recalcNotice(this.options, self);
@@ -345,7 +362,7 @@ namespace ElementCellTypes {
             <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
             <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
             <template #title>
-                <span>{{item.label}}</span>
+                <span class="fgc-el-menu-transparent">{{item.label}}</span>
                 <el-badge :value="item.notice" class="fgc-menu-badge-item" />
             </template>`;
         }
@@ -467,7 +484,7 @@ namespace ElementCellTypes {
         }
         // RunTimeMethod
         public SetCollapse(collapse) {
-            this.vue.collapse = collapse;
+            this.vue.setCollapse(collapse);
         }
         // RunTimeMethod
         public HideItems(items) {
