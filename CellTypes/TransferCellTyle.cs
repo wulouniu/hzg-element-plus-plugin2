@@ -143,7 +143,7 @@ namespace ElementUI
 
     public class TransferOptionItem
     {
-        [SRDisplayName(nameof(Resources.TransferCellTyle_key))]
+        [SRDisplayName(nameof(Resources.Common_Value))]
         public string key { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_label))]

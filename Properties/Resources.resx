@@ -422,6 +422,12 @@
   </data>
   <data name="NavMenuCellType_uniqueOpened" xml:space="preserve">
     <value>Unique Opened</value>
+  </data>  
+	<data name="NavMenuCellType_DefaultExpansion" xml:space="preserve">
+    <value>Default Expansion</value>
+  </data>	
+	<data name="NavMenuCellType_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>expand|collapse</value>
   </data>
   <data name="NavMenuCellType_menuTrigger" xml:space="preserve">
     <value>Menu Trigger</value>
@@ -745,7 +751,10 @@
     <value>Error</value>
   </data>
   <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
-    <value>UpdateProcessState</value>
+    <value>Update Process State</value>
+  </data>
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>State</value>
   </data>
   <data name="StepsCellType_success" xml:space="preserve">
     <value>Success</value>
@@ -920,9 +929,6 @@
   </data>
   <data name="TransferCellTyle_unshift" xml:space="preserve">
     <value>Insert new items to first</value>
-  </data>
-  <data name="TransferCellTyle_key" xml:space="preserve">
-    <value>Key</value>
   </data>
   <data name="TransferCellTyle_label" xml:space="preserve">
     <value>Label</value>
@@ -1300,7 +1306,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>Node</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:Value|label:Label|icon:Icon|parentValue:ParentValue</value>
+    <value>value:Value|label:Label|parentValue:ParentValue|icon:Icon</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>Vertical|Horizontal</value>
@@ -1603,6 +1609,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>[{
           value: 'guide',
           label: 'Guide',
+		        "icon": {
+                "Name": "Application/130_list_2.svg",
+                "BuiltIn": true,
+		        "UseCellTypeForeColor":true,
+                "Color": "Background 1 -25"
+          },
           children: [{
             value: 'disciplines',
             label: 'Disciplines',
@@ -1633,6 +1645,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'component',
           label: 'Component',
+		  "icon": {
+                "Name": "Navigation/196_settings_8.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
             value: 'basic',
             label: 'Basic',
@@ -1784,6 +1802,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'resource',
           label: 'Resource',
+		        "icon": {
+                "Name": "Mobile/419_share_1.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
             value: 'docs',
             label: 'Design Documentation'
@@ -1984,7 +2008,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>success|info|warning|danger</value>
   </data>
 	<data name="HideItems_Display" xml:space="preserve">
-    <value>HiddenMenuItems</value>
+    <value>HideMenuItems</value>
   </data>
 	<data name="HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
@@ -1993,7 +2017,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
-    <value>HiddenItems</value>
+    <value>HideItems</value>
   </data>
 	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>

@@ -37,8 +37,9 @@ namespace ElementCellTypes {
     export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
         public setDataSource(dataSource: any[]) {
+            const cloneDataSource = [...dataSource];
             if (this.cellType.AllowAddEmptyItem) {
-                
+
                 const label = this.cellType.EmptyItemLabel ?? "";
 
                 if (!label) {
@@ -48,9 +49,9 @@ namespace ElementCellTypes {
                 /**
                  * Element Plus 不接受一个null,会报 warning
                  */
-                dataSource.unshift({ value: "", label });
+                cloneDataSource.unshift({ value: "", label });
             }
-            return this.vue.setOptions(dataSource);
+            return this.vue.setOptions(cloneDataSource);
         }
 
         public onPageLoaded() {
@@ -68,7 +69,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options;
+                options = cellType.options.map(o => ({ ...o, value: o.value ?? ""}));
             }
             const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
                 top: cellType.filterInServerOptions.defaultMaxOptionsCount,
@@ -117,7 +118,7 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        value: [],
+                        value: "",
                         options: options,
                         placeholder: cellType.placeholder,
                         clearable: cellType.clearable,
@@ -256,7 +257,7 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         if (options) {
-                            this.options = options;
+                            this.options = options.map(o => ({ ...o, value: o.value ?? "" }));
                         } else {
                             this.options = [];
                         }

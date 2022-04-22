@@ -176,6 +176,20 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.fgc-calendar-ellipsis {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    border: 1px solid #a5a5a5;
+    background-color: #a5a5a5;
+}
+
+.calendar-date-container > div {
+    width: 19px;
+    display: flex;
+    justify-content: center;
+}
 /* -------------------------Calendar End-------------------------*/
 
 
@@ -298,8 +312,8 @@
 
 .fgc-menu-badge-item{
     display:flex;
-    right:2%;
-    top:-2%;
+    right:1%;
+    top:-14%;
 }
 
 /* -------------------------Menu End-------------------------*/

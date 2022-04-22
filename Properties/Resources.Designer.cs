@@ -1163,6 +1163,12 @@ namespace ElementUI.Properties {
         ///   Looks up a localized string similar to [{
         ///          value: &apos;guide&apos;,
         ///          label: &apos;Guide&apos;,
+        ///		        &quot;icon&quot;: {
+        ///                &quot;Name&quot;: &quot;Application/130_list_2.svg&quot;,
+        ///                &quot;BuiltIn&quot;: true,
+        ///		        &quot;UseCellTypeForeColor&quot;:true,
+        ///                &quot;Color&quot;: &quot;Background 1 -25&quot;
+        ///          },
         ///          children: [{
         ///            value: &apos;disciplines&apos;,
         ///            label: &apos;Disciplines&apos;,
@@ -1171,13 +1177,7 @@ namespace ElementUI.Properties {
         ///              label: &apos;Consistency&apos;
         ///            }, {
         ///              value: &apos;feedback&apos;,
-        ///              label: &apos;Feedback&apos;
-        ///            }, {
-        ///              value: &apos;efficiency&apos;,
-        ///              label: &apos;Efficiency&apos;
-        ///            }, {
-        ///              value: &apos;controllability&apos;,
-        ///              label: &apos;Contro [rest of string was truncated]&quot;;.
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         public static string DefaultTreeSource {
             get {
@@ -1231,7 +1231,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HiddenMenuItems.
+        ///   Looks up a localized string similar to HideMenuItems.
         /// </summary>
         public static string HideItems_Display {
             get {
@@ -1663,7 +1663,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value:Value|label:Label|icon:Icon|parentValue:ParentValue.
+        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue|icon:Icon.
         /// </summary>
         public static string NavMenuCellType_bindingOptions_Columns {
             get {
@@ -1686,6 +1686,24 @@ namespace ElementUI.Properties {
         public static string NavMenuCellType_collapseTransition {
             get {
                 return ResourceManager.GetString("NavMenuCellType_collapseTransition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Expansion.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to expand|collapse.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion_DisplayName {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion_DisplayName", resourceCulture);
             }
         }
         
@@ -3756,6 +3774,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to State.
+        /// </summary>
+        public static string StepsCellType_State {
+            get {
+                return ResourceManager.GetString("StepsCellType_State", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Step1.
         /// </summary>
         public static string StepsCellType_step1 {
@@ -3828,7 +3855,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UpdateProcessState.
+        ///   Looks up a localized string similar to Update Process State.
         /// </summary>
         public static string StepsCellType_UpdateProcessState {
             get {
@@ -3900,7 +3927,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HiddenItems.
+        ///   Looks up a localized string similar to HideItems.
         /// </summary>
         public static string TabHeader_HideItems_Display {
             get {
@@ -4753,15 +4780,6 @@ namespace ElementUI.Properties {
         public static string TransferCellTyle_filterPlaceholder {
             get {
                 return ResourceManager.GetString("TransferCellTyle_filterPlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Key.
-        /// </summary>
-        public static string TransferCellTyle_key {
-            get {
-                return ResourceManager.GetString("TransferCellTyle_key", resourceCulture);
             }
         }
         

@@ -84,6 +84,7 @@ namespace ElementCellTypes {
                         this.data = formatData(options);
                     },
                     handleChange() {
+                        this.value = this.value?.filter(val => this.data.find(({ key }) => key === val));
                         self.commitValue();
                     },
                     renderContent(h, option) {

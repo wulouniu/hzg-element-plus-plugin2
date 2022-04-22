@@ -70,6 +70,10 @@ namespace ElementUI
         [BoolProperty]
         public bool uniqueOpened { get; set; }
 
+        [SRDisplayName(nameof(Resources.NavMenuCellType_DefaultExpansion))]
+        [SRComboProperty(ValueList = "expand|collapse", DisplayList = nameof(Resources.NavMenuCellType_DefaultExpansion_DisplayName))]
+        public string DefaultExpansion { get; set; } = "expand";
+
         [SRDisplayName(nameof(Resources.NavMenuCellType_menuTrigger))]
         [SRComboProperty(ValueList = "hover|click", DisplayList = nameof(Resources.NavMenuCellType_menuTrigger_DisplayList))]
         public string menuTrigger { get; set; } = "hover";
@@ -165,6 +169,9 @@ namespace ElementUI
             {
                 return mode == "vertical";
             }
+            if (propertyName == nameof(DefaultExpansion)) {
+                return mode == "vertical" && !uniqueOpened && useBinding;
+            }
             return base.GetDesignerPropertyVisible(propertyName);
         }
 
@@ -238,24 +245,10 @@ namespace ElementUI
     }
     public class MenuNode : TreeNodeBase<MenuNode>
     {
-        private object _icon;
-
         [SRDisplayName(nameof(Resources.NavMenuCellType_icon))]
         [IconProperty(SupportUseCellColor = true)]
-        public object icon
-        {
-            get
-            {
-                return _icon;
-            }
-            set
-            {
-                if (value is ImageValue || value is null)
-                {
-                    _icon = value;
-                }
-            }
-        }
+        public ImageValue icon { get; set; }
+
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_notification))]
         [FormulaProperty]

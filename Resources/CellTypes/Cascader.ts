@@ -46,7 +46,7 @@ namespace ElementCellTypes {
                 el: "#" + this.uId,
                 template: `
 <el-cascader
-v-model="cascaderValue"
+v-model="value"
 :options="options"
 :props="props"
 :placeholder="placeholder"
@@ -67,7 +67,7 @@ style="height:100%;width:100%"
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        cascaderValue: null,
+                        value: null,
                         props: {
                             expandTrigger: cellType.expandTrigger === ExpendTrigger.Click ? "click" : "hover",
                             multiple: cellType.multiple,
@@ -90,7 +90,7 @@ style="height:100%;width:100%"
                         self.validate();
                     },
                     getValue() {
-                        const value = this.cascaderValue;
+                        const value = this.value;
 
                         if (value instanceof Array) {
                             return value.join(",");
@@ -99,16 +99,21 @@ style="height:100%;width:100%"
                     },
                     setValue(value) {
                         if (self.isEmpty(value)) {
-                            this.cascaderValue = null;
+                            this.value = null;
                             return;
                         }
-                        const valueIsString = typeof (value) === "string";
-                        const stringValue = valueIsString ? value : value.toString();
+
+                        const flatOptions = TreeHelper.flat(this.options);
 
                         if (valueIsArrayStructure) {
-                            this.cascaderValue = valueIsString ? value.split(",") : [stringValue];
+                            const stringValues: string[] = value.toString().split(",");
+                            const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
+                            this.value = options.map(o => o.value);;
                         } else {
-                            this.cascaderValue = stringValue;
+                            // 这里认为字符串数字与数字等价，双等号不能去掉
+                            // eslint-disable-next-line
+                            const option = flatOptions.find(o => o.value == value);
+                            this.value = option?.value ?? null;
                         }
                     },
                     disable() {
@@ -141,7 +146,7 @@ style="height:100%;width:100%"
             const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
-                    data => this.setDataSource(TreeHelper.build(data.map(item => ({ ...item, value: item.value?.toString() })))));
+                    data => this.setDataSource(TreeHelper.build(data)));
             }
         }
         public reload() {

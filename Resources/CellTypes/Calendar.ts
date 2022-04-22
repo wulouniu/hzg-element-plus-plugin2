@@ -47,9 +47,9 @@ namespace ElementCellTypes {
             const template = `
             <el-calendar v-model="value">
                 <template #dateCell="{ data }">
-                     ${ dateCellStr || self.getDefaultDateCellSlot() }
+                     ${dateCellStr || self.getDefaultDateCellSlot()}
                 </template>
-                ${ calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : "" }
+                ${calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : ""}
             </el-calendar>
 `;
             const option = {
@@ -60,12 +60,16 @@ namespace ElementCellTypes {
                         value: null,
                         options: [],
                         scheduleMap: {},
+                        insufficientHeight: false,
                         firstDayOfWeek: cellType.firstDayOfWeek,
                         calendarContainerStyle: null,
                     };
                 },
                 mounted() {
                     const height = Math.floor($(".el-calendar-day", this.$el).height());
+                    if (height <= 30) {
+                        this.insufficientHeight = true;
+                    }
                     this.calendarContainerStyle = `height:${height}px;`;
                 },
                 created() {
@@ -180,8 +184,11 @@ namespace ElementCellTypes {
             <div class="calendar-container" :style="calendarContainerStyle" v-if="calendarContainerStyle" @dblclick="handleDoubleClick(data)">
                 <div class="calendar-date-container">
                     <div>{{ formatDay(data.day)}}</div>
+                    <div>
+                        <div class="fgc-calendar-ellipsis" v-if="insufficientHeight && getOptionsByDay(data).length"/>
+                    </div>
                 </div>
-                <div class="calendar-schedule-container">
+                <div class="calendar-schedule-container" v-if="!insufficientHeight">
                     <el-scrollbar>
                         <div class="calendar-schedule-item" v-for="option in getOptionsByDay(data)" 
                             @click="scheduleOnClick(option)" @dblclick="scheduleOnDoubleClick($event,option)">

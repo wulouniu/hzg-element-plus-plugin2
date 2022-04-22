@@ -13,8 +13,12 @@ namespace ElementCellTypes {
         uniqueOpened: boolean;
         collapseTransition: boolean;
         menuTrigger: "hover" | "click";
+        DefaultExpansion: "expand" | "collapse";
     }
 
+    interface ITreeNode extends ITreeNodeBase {
+        index: string;
+    }
     interface IMenuNode extends ITreeNodeBase {
         icon: Icon;
         svgIcon: string;
@@ -36,8 +40,19 @@ namespace ElementCellTypes {
 
         private _scrollBarDataKey = `${this._pageName}_${this.ID}`;
 
+        private _firstRender = true;
+
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
+        }
+
+        public generateIndex(options, parentIndex = null) {
+            return options.map((option, index) => {
+                if (option?.children?.length) {
+                    option.children = this.generateIndex(option.children, index);
+                }
+                return { ...option, index: parentIndex !== null ? `${parentIndex}-${index}` : index.toString() };
+            });
         }
 
         public onPageLoaded() {
@@ -56,7 +71,7 @@ namespace ElementCellTypes {
 
             if (!cellType.useBinding && cellType.options) {
 
-                options = cellType.options;
+                options = this.generateIndex(cellType.options);
 
                 NavMenuCellType.recalcNotice(options, this);
 
@@ -83,12 +98,11 @@ namespace ElementCellTypes {
             const menuItemOption = {
                 name: "menu-item",
                 template: `
-                    <el-menu-item :index="index" :key="item.value">
+                    <el-menu-item :index="item.index" :key="item.value">
                         ${contentStr || self.getDefaultMenuItemSlot()}
                     </el-menu-item>
                 `,
                 props: {
-                    index: String,
                     item: Object,
                 },
             };
@@ -96,7 +110,7 @@ namespace ElementCellTypes {
             const subMenuOption = {
                 name: "sub-menu",
                 template: `
-                    <el-sub-menu :index="index" :key="item.value" popper-class="${subMenuPopperClass}">
+                    <el-sub-menu :index="item.index" :key="item.value" popper-class="${subMenuPopperClass}">
                         <template #title>
                            <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
                            <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
@@ -104,24 +118,18 @@ namespace ElementCellTypes {
                            <el-badge :value="item.notice" class="fgc-menu-badge-item" />
                         </template>
                     
-                        <template v-for="(subItem,subIndex) in item.children">
-                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :index="generateMenuItemIndex(index,subIndex)" :item="subItem" />
-                            <menu-item v-else :index="generateMenuItemIndex(index,subIndex)" :item="subItem" />
+                        <template v-for="subItem in item.children">
+                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem" />
+                            <menu-item v-else :item="subItem" />
                         </template>
                     
                     </el-sub-menu>
                 `,
                 props: {
-                    index: String,
                     item: Object
                 },
                 components: {
                     "menu-item": menuItemOption,
-                },
-                methods: {
-                    generateMenuItemIndex(index, subIndex) {
-                        return `${index}-${subIndex}`;
-                    }
                 },
             };
 
@@ -130,6 +138,8 @@ namespace ElementCellTypes {
                 template: `
 <el-scrollbar>
     <el-menu
+        v-if="options?.length"
+        ref="menu"
         :mode="mode"
         :background-color="backgroundColor"
         :text-color="textColor"
@@ -144,9 +154,9 @@ namespace ElementCellTypes {
         @select="handleSelect"
         @open="handleOpen"
     >
-        <template v-for="(item,index) in options">
-            <sub-menu v-if="item?.children?.length" :index="index.toString()" :item="item" />
-            <menu-item v-else :index="index.toString()" :item="item" />
+        <template v-for="item in options">
+            <sub-menu v-if="item?.children?.length" :item="item" />
+            <menu-item v-else :item="item" />
         </template>
     </el-menu>
 </el-scrollbar>
@@ -263,11 +273,33 @@ namespace ElementCellTypes {
                         this.defaultActive = key;
                     },
                     setOptions(options) {
+
+                        const optionsTree = self.generateIndex(options ? TreeHelper.build(options) : []);
+
+                        const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand";
+
+                        const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
+
+                        const { _firstRender } = self;
+
+                        if (_firstRender && isExpand) {
+                            self._firstRender = false;
+
+                            const defaultOpeneds = [];
+
+                            flatOptions.forEach((option) => {
+                                if (option?.children?.length) {
+                                    defaultOpeneds.push(option.index);
+                                }
+                            });
+                            this.defaultOpeneds = defaultOpeneds;
+                        }
+
                         if (!isVertical) {
                             this.ellipsis = false;
                         }
 
-                        this.options = options ? TreeHelper.build(options) : [];
+                        this.options = optionsTree;
 
                         /**
                          * 这是Element的bug
@@ -275,6 +307,10 @@ namespace ElementCellTypes {
                          */
                         if (!isVertical) {
                             this.$nextTick(() => this.ellipsis = true);
+                        } else {
+                            if (!_firstRender && isExpand) {
+                                this.$nextTick(() => flatOptions.forEach((option) => this.$refs?.menu.open(option.index)));
+                            }
                         }
 
                         NavMenuCellType.recalcIcon(this.options, self);
