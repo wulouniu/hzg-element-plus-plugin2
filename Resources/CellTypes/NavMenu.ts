@@ -276,12 +276,16 @@ namespace ElementCellTypes {
 
                         const optionsTree = self.generateIndex(options ? TreeHelper.build(options) : []);
 
-                        if (self._firstRender && !cellType.uniqueOpened && cellType.DefaultExpansion === "expand") {
+                        const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand";
+
+                        const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
+
+                        const { _firstRender } = self;
+
+                        if (_firstRender && isExpand) {
                             self._firstRender = false;
 
                             const defaultOpeneds = [];
-
-                            const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
 
                             flatOptions.forEach((option) => {
                                 if (option?.children?.length) {
@@ -303,6 +307,10 @@ namespace ElementCellTypes {
                          */
                         if (!isVertical) {
                             this.$nextTick(() => this.ellipsis = true);
+                        } else {
+                            if (!_firstRender && isExpand) {
+                                this.$nextTick(() => flatOptions.forEach((option) => this.$refs?.menu.open(option.index)));
+                            }
                         }
 
                         NavMenuCellType.recalcIcon(this.options, self);
