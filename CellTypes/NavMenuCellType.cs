@@ -72,7 +72,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_DefaultExpansion))]
         [SRComboProperty(ValueList = "expand|collapse", DisplayList = nameof(Resources.NavMenuCellType_DefaultExpansion_DisplayName))]
-        public string DefaultExpansion { get; set; }
+        public string DefaultExpansion { get; set; } = "expand";
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_menuTrigger))]
         [SRComboProperty(ValueList = "hover|click", DisplayList = nameof(Resources.NavMenuCellType_menuTrigger_DisplayList))]

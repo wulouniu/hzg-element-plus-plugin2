@@ -82,16 +82,9 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         this.data = formatData(options);
-
-                        const oldValueLength = this.value?.length;
-
-                        this.value = this.value.filter(item => this.data.find(({ key }) => key === item));
-
-                        if (oldValueLength !== this.value?.length) {
-                            self.commitValue();
-                        }
                     },
                     handleChange() {
+                        this.value = this.value?.filter(val => this.data.find(({ key }) => key === val));
                         self.commitValue();
                     },
                     renderContent(h, option) {

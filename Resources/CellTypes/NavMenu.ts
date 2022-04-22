@@ -48,7 +48,7 @@ namespace ElementCellTypes {
 
         public generateIndex(options, parentIndex = null) {
             return options.map((option, index) => {
-                if (option.children?.length) {
+                if (option?.children?.length) {
                     option.children = this.generateIndex(option.children, index);
                 }
                 return { ...option, index: parentIndex !== null ? `${parentIndex}-${index}` : index.toString() };
@@ -284,7 +284,7 @@ namespace ElementCellTypes {
                             const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
 
                             flatOptions.forEach((option) => {
-                                if (option.children?.length) {
+                                if (option?.children?.length) {
                                     defaultOpeneds.push(option.index);
                                 }
                             });
