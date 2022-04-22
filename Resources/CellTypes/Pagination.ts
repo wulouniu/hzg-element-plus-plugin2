@@ -134,7 +134,6 @@ namespace ElementCellTypes {
             };
             this.vue = Vue.createApp(option);
 
-            this.vue.updateSize();
             if (listview) {
                 const currentInfo = listview.getPaginationInfo();
                 this.vue.total = currentInfo?.TotalRowCount;
