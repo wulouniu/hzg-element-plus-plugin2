@@ -156,7 +156,7 @@
             this.fontDom?.css(this.getStyles());
         }
 
-        private static generateID(prefix = "fgc-el") {
+        public static generateID(prefix = "fgc-el") {
             return `${prefix}-${new Date().getTime().toString(36)}-${Math.random().toString(36).slice(2)}`;
         }
 

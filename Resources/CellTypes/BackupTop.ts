@@ -38,11 +38,35 @@ namespace ElementCellTypes {
 
             const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
 
+            const findHasScrollBarDom = (el: JQuery) => {
+                const overflowY = el.css("overflow-y");
+
+                if (overflowY === "auto" || overflowY === "scroll") {
+                    return el;
+                }
+
+                const parent = el?.parent();
+
+                return parent ? findHasScrollBarDom(parent) : null;
+            };
+
+            let targetTemplate;
+
+            const el: JQuery | null = findHasScrollBarDom(this.vueContainer);
+
+            if (el?.length) {
+                if (!el.attr("id")) {
+                    el.attr("id", ElementCellTypeBase.generateID("fgc-el-backupTop-random-id"));
+                }
+
+                targetTemplate = `target="#${el.attr("id")}"`;
+            }
+
             const option = {
                 el: `#${this.uId}`,
                 template: `
-<el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom">
-    ${contentSlot || this.CellElement?.Value || "" }
+<el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom" ${targetTemplate} >
+    ${contentSlot || this.CellElement?.Value || ""}
 </el-backtop>`,
                 data() {
                     return Object.assign({
