@@ -65,6 +65,8 @@ namespace ElementCellTypes {
 
             let options = [];
 
+            const openeds: Set<string> = new Set();
+
             let defaultOpeneds = [];
 
             const isVertical = cellType.mode === "vertical";
@@ -77,6 +79,7 @@ namespace ElementCellTypes {
 
                 if (isVertical) {
                     defaultOpeneds = this.getDefaultOpeneds(cellType.options);
+                    defaultOpeneds.forEach((index) => openeds.add(index));
                 }
             }
 
@@ -153,6 +156,7 @@ namespace ElementCellTypes {
         :ellipsis="ellipsis"
         @select="handleSelect"
         @open="handleOpen"
+        @close="handleClose"
     >
         <template v-for="item in options">
             <sub-menu v-if="item?.children?.length" :item="item" />
@@ -180,7 +184,8 @@ namespace ElementCellTypes {
                         textColor: Forguncy.ConvertToCssColor(cellType.textColor),
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
                         defaultOpeneds: defaultOpeneds,
-                        ellipsis: true
+                        ellipsis: true,
+                        openeds
                     };
                 },
                 mounted() {
@@ -232,13 +237,18 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(commands, initValue, "select");
                     },
                     handleOpen(index) {
-                        defaultOpeneds = defaultOpeneds?.filter((key) => {
-                            if (key.substr(0, key.lastIndexOf("-")) === index) {
-                                this.$refs.menu.open(key);
-                                return false;
-                            }
-                            return true;
-                        });
+                        this.openeds.add(index);
+                    },
+                    handleClose(index) {
+                        this.openeds.delete(index);
+                    },
+                    openMenuItem(index) {
+                        this.handleOpen(index);
+                        this.$refs.menu.open(index);
+                    },
+                    closeMenuItem(index) {
+                        this.handleClose(index);
+                        this.$refs.menu.close(index);
 
                     },
                     getNodeKey(value: string, data: any[] = this.options, index = "") {
@@ -293,10 +303,13 @@ namespace ElementCellTypes {
                                 }
                             });
                             this.defaultOpeneds = defaultOpeneds;
+                            defaultOpeneds.forEach((index) => this.openeds.add(index));
                         }
 
                         if (!isVertical) {
                             this.ellipsis = false;
+                        } else if (!_firstRender) {
+                            document.documentElement.style.setProperty('--el-transition-duration', "0s");
                         }
 
                         this.options = optionsTree;
@@ -309,7 +322,12 @@ namespace ElementCellTypes {
                             this.$nextTick(() => this.ellipsis = true);
                         } else {
                             if (!_firstRender && isExpand) {
-                                this.$nextTick(() => flatOptions.forEach((option) => this.$refs?.menu.open(option.index)));
+                                this.$nextTick(() => {
+                                    flatOptions.forEach((option) => this.$refs?.menu.open(option.index));
+                                    this.$nextTick(() => {
+                                        document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
+                                    });
+                                });
                             }
                         }
 
@@ -318,12 +336,14 @@ namespace ElementCellTypes {
                     setCollapse(collapse) {
                         if (collapse) {
                             if (cellType.collapseTransition) {
-                                this.options.map(option => option?.children && this.$refs.menu.close(option.index));
+                                const timeout = this.openeds.size ? 300 : 0;
+
+                                this.openeds.forEach(index => this.closeMenuItem(index));
 
                                 setTimeout(() => {
                                     $(".fgc-el-menu-transparent", self.vueContainer).css("opacity", "0");
                                     this.collapse = true;
-                                }, 300);
+                                }, timeout);
 
                             } else {
                                 this.collapse = true;
