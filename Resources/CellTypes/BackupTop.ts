@@ -1,16 +1,9 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
-
-    enum LocationTypeEnum {
-        FOR_WINDOW = 'forWindow',
-        CURRENT_CELL_LOCATION = 'currenCellLocation',
-    }
-
     interface IBackupTopCellTypeParam {
         VisibilityHeight: number;
         Right: number;
         Bottom: number;
-        LocationType: LocationTypeEnum;
     }
 
     export class BackupTopCellType extends ElementCellTypeBase {
@@ -21,24 +14,19 @@ namespace ElementCellTypes {
 
             const initData = {};
 
-            if (cellType.LocationType === LocationTypeEnum.FOR_WINDOW) {
-                // do nothing
-                Object.assign(initData, {
-                    style: '',
-                    right: cellType.Right,
-                    bottom: cellType.Bottom
-                });
-            } else if (cellType.LocationType === LocationTypeEnum.CURRENT_CELL_LOCATION) {
-                Object.assign(initData, {
-                    style: 'position: absolute;',
-                    right: cellType.Right ?? 'auto',
-                    bottom: cellType.Bottom ?? 'auto'
-                });
-            }
+            // do nothing
+            Object.assign(initData, {
+                style: '',
+                right: cellType.Right,
+                bottom: cellType.Bottom
+            });
 
             const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
 
             const findHasScrollBarDom = (el: JQuery) => {
+                if (el) {
+                    return null;
+                }
                 const overflowY = el.css("overflow-y");
 
                 if (overflowY === "auto" || overflowY === "scroll") {

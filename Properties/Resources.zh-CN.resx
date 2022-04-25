@@ -2068,12 +2068,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="NavMenuCellType_SetCollapse_Collapse" xml:space="preserve">
     <value>折叠</value>
   </data>
-  <data name="BackupTopCellType_LocationType" xml:space="preserve">
-    <value>显示位置</value>
-  </data>
-  <data name="BackupTopCellType_LocationType_DisplayList" xml:space="preserve">
-    <value>浏览器窗口|当前单元格位置</value>
-  </data>
   <data name="CascaderCellType_checkStrictly_Description" xml:space="preserve">
     <value>勾选此选项后，取消父子节点关联，可以选择任意一级选项。</value>
   </data>

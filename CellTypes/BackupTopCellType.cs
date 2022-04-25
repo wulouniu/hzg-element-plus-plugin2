@@ -31,10 +31,6 @@ namespace ElementUI
         [DefaultValue(0)]
         public int? Bottom { get; set; } = 0;
 
-        [SRDisplayName(nameof(Resources.BackupTopCellType_LocationType))]
-        [SRRadioGroupProperty(ValueList = "forWindow|currenCellLocation", DisplayList = nameof(Resources.BackupTopCellType_LocationType_DisplayList))]
-        public string LocationType { get; set; } = "forWindow";
-
         public override string ToString()
         {
             return Resources.BackupTopCellType_PluginName;

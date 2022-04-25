@@ -1992,12 +1992,6 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="NavMenuCellType_SetCollapse_Collapse" xml:space="preserve">
     <value>Collapse</value>
   </data>
-  <data name="BackupTopCellType_LocationType" xml:space="preserve">
-    <value>Display Location</value>
-  </data>
-  <data name="BackupTopCellType_LocationType_DisplayList" xml:space="preserve">
-    <value>Brower Window|Current Cell Location</value>
-  </data>
   <data name="SliderCellType_formatTooltipStr_VariableContext" xml:space="preserve">
     <value>Value:Silder's value</value>
   </data>  
