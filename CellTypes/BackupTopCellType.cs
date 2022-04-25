@@ -12,6 +12,16 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
+    public class BackupTopCellTypeDesigner : CellTypeDesigner<BackupTopCellType>
+    {
+        public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
+        {
+            var control = new BackupTopDrawingObject(drawingHelper);
+            return control;
+        }
+    }
+
+    [Designer("ElementUI.BackupTopCellTypeDesigner, ElementUI")]
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/BackupTop.png")]
     [OrderWeight((int)Utils.OrderWeight.BackupTop)]
     public class BackupTopCellType : ElementCellTypeBase
