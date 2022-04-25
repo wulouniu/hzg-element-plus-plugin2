@@ -2040,4 +2040,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="Select_EmptyItemText" xml:space="preserve">
     <value>Empty Item Text</value>
   </data>
+  <data name="NavMenuCellType_SetCollapse_Description" xml:space="preserve">
+    <value></value>
+  </data>
 </root>

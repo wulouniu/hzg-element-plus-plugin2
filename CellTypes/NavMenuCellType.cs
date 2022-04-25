@@ -198,6 +198,7 @@ namespace ElementUI
         {
         }
         [SRDisplayName(nameof(Resources.NavMenuCellType_SetCollapse))]
+        [SRDescription(nameof(Resources.NavMenuCellType_SetCollapse_Description))]
         [RunTimeMethod]
         public void SetCollapse([BoolProperty][SRItemDisplayName(nameof(Resources.NavMenuCellType_SetCollapse_Collapse))] bool collapse = true)
         {
