@@ -19,7 +19,7 @@ namespace ElementCellTypes {
     interface ITreeNode extends ITreeNodeBase {
         index: string;
     }
-    interface IMenuNode extends ITreeNodeBase {
+    interface IMenuNode extends ITreeNode {
         icon: Icon;
         svgIcon: string;
         iconSrc: string;
@@ -219,8 +219,8 @@ namespace ElementCellTypes {
                     handleSelectInternal(key: string, preventCommandExecution = false) {
                         this.selectedKey = key;
                         const options = <Array<any>>this.options;
-                        const nodes = NavMenuCellType.getNodePath(key, options);
-                        const node = nodes[nodes.length - 1];
+                        const flatOptions = <IMenuNode[]>TreeHelper.flat(options);
+                        const node = flatOptions.find(option => option.index === key);
                         this.selectedValue = node?.value;
                         self.commitValue();
 
@@ -252,25 +252,8 @@ namespace ElementCellTypes {
 
                     },
                     getNodeKey(value: string, data: any[] = this.options, index = "") {
-                        for (let i = 0; i < data?.length; i++) {
-
-                            const item = data[i];
-
-                            if (item?.children) {
-
-                                const result = this.getNodeKey(value, item?.children, `${index}${i}-`);
-
-                                if (result) {
-                                    return result;
-                                }
-
-                                continue;
-                            }
-
-                            if (item.value === value) {
-                                return index + i;
-                            }
-                        }
+                        const flatOptions: IMenuNode[] = <IMenuNode[]>TreeHelper.flat(data);
+                        return flatOptions?.find(option => option.value === value)?.index;
                     },
                     getValue() {
                         return this.selectedValue;
@@ -459,11 +442,11 @@ namespace ElementCellTypes {
             }
             const keys = key.split("-");
 
-            let node = options[Number(keys[0])];
+            let node = options.find(option => option.index === keys[0]);
             const nodes = [node];
 
             for (let i = 1; i < keys.length; i++) {
-                node = node.children[Number(keys[i])];
+                node = node.children.find(option => option.index === keys[i]);
                 nodes.push(node);
             }
             return nodes;
