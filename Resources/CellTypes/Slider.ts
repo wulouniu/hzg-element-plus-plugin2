@@ -13,6 +13,7 @@ namespace ElementCellTypes {
         showStops: boolean;
         showTooltip: boolean;
         range: boolean;
+        Marks: { Value: any, Label: any }[];
     }
 
     export class SliderCellType extends InputCellTypeBase {
@@ -22,14 +23,36 @@ namespace ElementCellTypes {
 
             const self = this;
 
+            const isVertical = cellType.layout === "vertical";
+
+            const marks = cellType.Marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+
+            if (isVertical) {
+                this.getContainer().css("box-sizing", "content-box");
+            }
+
+            if (0 in marks) {
+                if (isVertical) {
+                    this.getContainer().css("padding-top", "20px");
+                } else {
+                    this.vueContainer.css("padding-left", "20px")
+                }
+            }
+            
+            if (100 in marks) {
+                if (isVertical) {
+                    this.getContainer().css("padding-bottom", "20px");
+                }
+            }
+
             const option = {
                 el: "#" + this.uId,
-                template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', { 'is-vertical': vertical }]">
+                template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', 'hasMarks',{ 'is-vertical': vertical }]">
                                <el-slider
                                    v-model="value" :min="min" :max="max" :disabled="disabled" :showTooltip="showTooltip"
                                    :step="step" :show-input="showInput" :show-input-controls="showInputControls"
                                    :show-stops="showStops" :range="range" :vertical="vertical" :height="height"
-                                   :formatTooltip="formatTooltip"
+                                   :formatTooltip="formatTooltip" :marks="marks"
                                    @change="handleChange"
                                />
                             </div> 
@@ -47,7 +70,8 @@ namespace ElementCellTypes {
                         showInputControls: !!cellType.showInputControls,
                         showStops: cellType.showStops,
                         range: cellType.range,
-                        vertical: cellType.layout === "vertical",
+                        vertical: isVertical,
+                        marks
                     };
                 },
                 mounted() {

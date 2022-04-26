@@ -39,6 +39,11 @@ namespace ElementUI
         [Browsable(false)]
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        
+        [SRDisplayName(nameof(Resources.SliderCellType_Marks))] 
+        [ListProperty]
+        public List<Mark> Marks { get; set; } = new List<Mark>();
+        
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         #endregion
 
@@ -141,6 +146,15 @@ namespace ElementUI
             public int StartValue { get; set; }
             [SRDisplayName(nameof(Resources.SliderCellType_EndValue))]
             public int EndValue { get; set; }
+        }
+
+        public class Mark
+        {
+            [SRDisplayName(nameof(Resources.Common_Value))]
+            public string Value { get; set; }
+            
+            [SRDisplayName(nameof(Resources.SliderCellType_label))]
+            public string Label { get; set; }
         }
     }
 }

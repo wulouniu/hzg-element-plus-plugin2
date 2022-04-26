@@ -3522,6 +3522,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string SliderCellType_label {
+            get {
+                return ResourceManager.GetString("SliderCellType_label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Config Marks.
+        /// </summary>
+        public static string SliderCellType_Marks {
+            get {
+                return ResourceManager.GetString("SliderCellType_Marks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max.
         /// </summary>
         public static string SliderCellType_max {

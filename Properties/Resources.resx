@@ -2042,5 +2042,11 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
   <data name="NavMenuCellType_Collapse_Description" xml:space="preserve">
     <value></value>
+  </data>  
+  <data name="SliderCellType_label" xml:space="preserve">
+    <value>Label</value>
+  </data>  
+  <data name="SliderCellType_Marks" xml:space="preserve">
+    <value>Config Marks</value>
   </data>
 </root>
