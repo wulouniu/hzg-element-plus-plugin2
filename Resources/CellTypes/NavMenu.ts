@@ -176,7 +176,7 @@ namespace ElementCellTypes {
                         selectedKey: null,
                         options,
                         mode: cellType.mode,
-                        collapse: isVertical && cellType.collapse,
+                        collapse: isVertical && !!cellType.collapse,
                         uniqueOpened: cellType.uniqueOpened,
                         menuTrigger: cellType.menuTrigger,
                         collapseTransition: !!cellType.collapseTransition,
