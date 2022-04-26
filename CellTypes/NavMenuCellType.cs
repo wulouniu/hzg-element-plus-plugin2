@@ -29,6 +29,7 @@ namespace ElementUI
                 item.expend = true; // 默认展开一层
             }
             this.CellType.options = list.OfType<ITreeNode>().ToList();
+            this.CellType.backgroundColor = "#ffffff";
         }
     }
 
@@ -131,7 +132,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_backgroundColor))]
         [ColorProperty(SupportNoFill=true)]
-        public string backgroundColor { get; set; } = "#ffffff";
+        public string backgroundColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_textColor))]
         [ColorProperty]
