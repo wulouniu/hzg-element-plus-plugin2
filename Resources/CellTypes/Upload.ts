@@ -99,7 +99,8 @@ namespace ElementCellTypes {
                         fileList: [],
                         dialogImageUrl: '',
                         dialogVisible: false,
-                        readOnly: null
+                        readOnly: null,
+                        successSet:new Set()
                     };
                 },
                 methods: {
@@ -147,6 +148,7 @@ namespace ElementCellTypes {
                         this.readOnly = readOnly;
                     },
                     handleSuccess(response, file, fileList) {
+                        this.successSet.add(file.uid)
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
@@ -184,6 +186,9 @@ namespace ElementCellTypes {
                         });
                     },
                     handlePreview(file) {
+                        if(!this.successSet.has(file.uid)){
+                            return;
+                        }
                         if (UploadCellType.isImage(file.name)) {
                             this.dialogImageUrl = file.url;
                             this.dialogVisible = true;
