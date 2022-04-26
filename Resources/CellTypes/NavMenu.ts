@@ -319,9 +319,11 @@ namespace ElementCellTypes {
                     setCollapse(collapse) {
                         if (collapse) {
                             if (cellType.collapseTransition) {
-                                const timeout = this.openeds.size ? 300 : 0;
-
-                                this.openeds.forEach(index => this.closeMenuItem(index));
+                                const openeds = this.options.filter(option=>this.openeds.has(option.index));
+                               
+                                const timeout = openeds.length ? 300 : 0;
+                                
+                                openeds.forEach(({index}) => this.closeMenuItem(index));
 
                                 setTimeout(() => {
                                     $(".fgc-el-menu-transparent", self.vueContainer).css("opacity", "0");
