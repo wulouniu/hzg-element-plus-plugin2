@@ -1663,6 +1663,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string NavMenuCellType_Collapse_Description {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_Collapse_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Collapse Transition.
         /// </summary>
         public static string NavMenuCellType_collapseTransition {
@@ -1840,15 +1849,6 @@ namespace ElementUI.Properties {
         public static string NavMenuCellType_SetCollapse_Collapse {
             get {
                 return ResourceManager.GetString("NavMenuCellType_SetCollapse_Collapse", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string NavMenuCellType_SetCollapse_Description {
-            get {
-                return ResourceManager.GetString("NavMenuCellType_SetCollapse_Description", resourceCulture);
             }
         }
         
