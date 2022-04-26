@@ -74,9 +74,12 @@ ref="elInput"
                 mounted() {
                     const refs = this.$refs?.elInput?.$refs;
                     const input = refs?.input ?? refs?.textarea;
+
                     if (input) {
-                        self.fontDom = $(input);
-                        self.setFontToDom();
+                        const inputJqel = $(input);
+
+                        self.fontDom = inputJqel;
+                        Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, self.isInListview);
                     }
                 }
             };

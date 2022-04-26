@@ -19,7 +19,7 @@ namespace ElementCellTypes {
     interface ITreeNode extends ITreeNodeBase {
         index: string;
     }
-    interface IMenuNode extends ITreeNodeBase {
+    interface IMenuNode extends ITreeNode {
         icon: Icon;
         svgIcon: string;
         iconSrc: string;
@@ -65,6 +65,8 @@ namespace ElementCellTypes {
 
             let options = [];
 
+            const openeds: Set<string> = new Set();
+
             let defaultOpeneds = [];
 
             const isVertical = cellType.mode === "vertical";
@@ -77,6 +79,7 @@ namespace ElementCellTypes {
 
                 if (isVertical) {
                     defaultOpeneds = this.getDefaultOpeneds(cellType.options);
+                    defaultOpeneds.forEach((index) => openeds.add(index));
                 }
             }
 
@@ -153,6 +156,7 @@ namespace ElementCellTypes {
         :ellipsis="ellipsis"
         @select="handleSelect"
         @open="handleOpen"
+        @close="handleClose"
     >
         <template v-for="item in options">
             <sub-menu v-if="item?.children?.length" :item="item" />
@@ -172,7 +176,7 @@ namespace ElementCellTypes {
                         selectedKey: null,
                         options,
                         mode: cellType.mode,
-                        collapse: isVertical && cellType.collapse,
+                        collapse: isVertical && !!cellType.collapse,
                         uniqueOpened: cellType.uniqueOpened,
                         menuTrigger: cellType.menuTrigger,
                         collapseTransition: !!cellType.collapseTransition,
@@ -180,7 +184,8 @@ namespace ElementCellTypes {
                         textColor: Forguncy.ConvertToCssColor(cellType.textColor),
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
                         defaultOpeneds: defaultOpeneds,
-                        ellipsis: true
+                        ellipsis: true,
+                        openeds
                     };
                 },
                 mounted() {
@@ -214,8 +219,8 @@ namespace ElementCellTypes {
                     handleSelectInternal(key: string, preventCommandExecution = false) {
                         this.selectedKey = key;
                         const options = <Array<any>>this.options;
-                        const nodes = NavMenuCellType.getNodePath(key, options);
-                        const node = nodes[nodes.length - 1];
+                        const flatOptions = <IMenuNode[]>TreeHelper.flat(options);
+                        const node = flatOptions.find(option => option.index === key);
                         this.selectedValue = node?.value;
                         self.commitValue();
 
@@ -232,35 +237,23 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(commands, initValue, "select");
                     },
                     handleOpen(index) {
-                        defaultOpeneds = defaultOpeneds?.filter((key) => {
-                            if (key.substr(0, key.lastIndexOf("-")) === index) {
-                                this.$refs.menu.open(key);
-                                return false;
-                            }
-                            return true;
-                        });
+                        this.openeds.add(index);
+                    },
+                    handleClose(index) {
+                        this.openeds.delete(index);
+                    },
+                    openMenuItem(index) {
+                        this.handleOpen(index);
+                        this.$refs.menu.open(index);
+                    },
+                    closeMenuItem(index) {
+                        this.handleClose(index);
+                        this.$refs.menu.close(index);
 
                     },
                     getNodeKey(value: string, data: any[] = this.options, index = "") {
-                        for (let i = 0; i < data?.length; i++) {
-
-                            const item = data[i];
-
-                            if (item?.children) {
-
-                                const result = this.getNodeKey(value, item?.children, `${index}${i}-`);
-
-                                if (result) {
-                                    return result;
-                                }
-
-                                continue;
-                            }
-
-                            if (item.value === value) {
-                                return index + i;
-                            }
-                        }
+                        const flatOptions: IMenuNode[] = <IMenuNode[]>TreeHelper.flat(data);
+                        return flatOptions?.find(option => option.value === value)?.index;
                     },
                     getValue() {
                         return this.selectedValue;
@@ -293,10 +286,13 @@ namespace ElementCellTypes {
                                 }
                             });
                             this.defaultOpeneds = defaultOpeneds;
+                            defaultOpeneds.forEach((index) => this.openeds.add(index));
                         }
 
                         if (!isVertical) {
                             this.ellipsis = false;
+                        } else if (!_firstRender) {
+                            document.documentElement.style.setProperty('--el-transition-duration', "0s");
                         }
 
                         this.options = optionsTree;
@@ -309,7 +305,12 @@ namespace ElementCellTypes {
                             this.$nextTick(() => this.ellipsis = true);
                         } else {
                             if (!_firstRender && isExpand) {
-                                this.$nextTick(() => flatOptions.forEach((option) => this.$refs?.menu.open(option.index)));
+                                this.$nextTick(() => {
+                                    flatOptions.forEach((option) => this.$refs?.menu.open(option.index));
+                                    this.$nextTick(() => {
+                                        document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
+                                    });
+                                });
                             }
                         }
 
@@ -318,12 +319,16 @@ namespace ElementCellTypes {
                     setCollapse(collapse) {
                         if (collapse) {
                             if (cellType.collapseTransition) {
-                                this.options.map(option => option?.children && this.$refs.menu.close(option.index));
+                                const openeds = this.options.filter(option=>this.openeds.has(option.index));
+                               
+                                const timeout = openeds.length ? 300 : 0;
+                                
+                                openeds.forEach(({index}) => this.closeMenuItem(index));
 
                                 setTimeout(() => {
                                     $(".fgc-el-menu-transparent", self.vueContainer).css("opacity", "0");
                                     this.collapse = true;
-                                }, 300);
+                                }, timeout);
 
                             } else {
                                 this.collapse = true;
@@ -439,11 +444,11 @@ namespace ElementCellTypes {
             }
             const keys = key.split("-");
 
-            let node = options[Number(keys[0])];
+            let node = options.find(option => option.index === keys[0]);
             const nodes = [node];
 
             for (let i = 1; i < keys.length; i++) {
-                node = node.children[Number(keys[i])];
+                node = node.children.find(option => option.index === keys[i]);
                 nodes.push(node);
             }
             return nodes;

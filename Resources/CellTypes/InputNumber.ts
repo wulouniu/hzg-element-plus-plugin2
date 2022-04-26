@@ -84,8 +84,10 @@ ref="elInput"
                     }
                 },
                 mounted() {
-                    self.fontDom = $("input", `#${self.uId}`);
-                    self.setFontToDom();
+                    const inputJqel = $("input", self.vueContainer);
+                    self.fontDom = inputJqel;
+
+                    Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, self.isInListview);
                 },
                 watch: {
                     input(value) {

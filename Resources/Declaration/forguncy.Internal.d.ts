@@ -6,6 +6,10 @@
         Korean = "KR",
     }
 
+    class FocusMoveHelper {
+        public static AllowMoveFocusByEnterKey(control: JQuery, isInListview: boolean): void
+    }
+
     class RS {
         static Culture: ForguncySupportCultures;
     }
@@ -46,6 +50,7 @@ declare namespace Forguncy.Plugin {
     }
 
     interface CellTypeBase {
+        isInListview: boolean;
         runTimePageName: string;
         onPageLoaded(): void;
         getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
