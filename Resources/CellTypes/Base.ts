@@ -386,6 +386,21 @@
 
     export class InputCellTypeBase<T = object> extends ElementCellTypeBase {
         public cellType: T = <any>this.CellElement.CellType;
+        private _inputTextCache: string;
+        public onPageLoaded() {
+            this._inputTextCache = this.getValueFromElement()?.toString();
+            this.getContainer().keyup(() => {
+                if (this._inputTextCache !== this.getValueFromElement()?.toString()) {
+                    this.hideValidateTooltip();
+                }
+                this._inputTextCache = this.getValueFromElement()?.toString();
+            });
+            super.onPageLoaded();
+        }
+        public setValueToElement(jElement: JQuery, value: any) {
+            super.setValueToElement(jElement, value);
+            this._inputTextCache = this.getValueFromElement()?.toString();
+        }
     }
 
     export class SupportDataSourceCellType {

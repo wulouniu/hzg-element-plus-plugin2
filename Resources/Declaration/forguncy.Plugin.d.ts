@@ -375,6 +375,12 @@ declare namespace Forguncy.Plugin {
          * <cn>重新加载此单元格类型的数据。如果该单元格类型使用表或视图的数据，则实现此方法。当表的数据可能发生更改时，将触发此方法。</cn>
          */
         reload(): void;
+
+        /**
+         * <cn>隐藏数据校验的Tooltip。</cn>
+         */
+        hideValidateTooltip(): void;
+
         /**
          * <cn>计算公式的值。</cn>
          * <cn>公式。</cn>
