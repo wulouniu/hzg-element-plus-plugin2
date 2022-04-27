@@ -2049,4 +2049,10 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="SliderCellType_Marks" xml:space="preserve">
     <value>Config Marks</value>
   </data>
+  <data name="SliderCellType_SetMarks" xml:space="preserve">
+    <value>SetMarks</value>
+  </data>
+  <data name="SliderCellType_SetMarks_Marks" xml:space="preserve">
+    <value>Marks</value>
+  </data>
 </root>

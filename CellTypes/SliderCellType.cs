@@ -134,10 +134,10 @@ namespace ElementUI
         {
         }
 
-        [DisplayName("SetMarks")]
+        [SRDisplayName(nameof(Resources.SliderCellType_SetMarks))]
         [RunTimeMethod]
         public void SetMarks(
-            [ItemDisplayName("Marks")] 
+            [SRItemDisplayName(nameof(Resources.SliderCellType_SetMarks_Marks))] 
             [ListProperty]List<Mark> marks)
         {
             
