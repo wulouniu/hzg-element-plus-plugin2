@@ -25,7 +25,7 @@ namespace ElementCellTypes {
 
             const isVertical = cellType.layout === "vertical";
 
-            this.getContainer().css("overflow","")
+            this.getContainer().css("overflow", "");
 
             const marks = cellType.Marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
 
@@ -70,10 +70,13 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
+                        if (Array.isArray(this.value)) {
+                            return this.value.join(",");
+                        }
                         return this.value;
                     },
                     setValue(value) {
-                        if (value === null || value === "" || value === undefined) {
+                        if (self.isEmpty(value)) {
                             this.value = undefined;
                         }
                         else if (typeof value === "number") {
