@@ -1303,7 +1303,7 @@
     <value>使目标计数器获取键盘焦点</value>
   </data>
   <data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
-    <value>值|显示文本</value>
+    <value>值|显示文本|父节点值</value>
   </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>结点</value>

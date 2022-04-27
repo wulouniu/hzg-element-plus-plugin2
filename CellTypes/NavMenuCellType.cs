@@ -39,7 +39,7 @@ namespace ElementUI
     public class NavMenuCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
-        [SRCustomCommandObject(InitParamProperties = "value|label", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object SelectCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_useBinding))]

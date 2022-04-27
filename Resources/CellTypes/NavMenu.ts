@@ -48,10 +48,12 @@ namespace ElementCellTypes {
 
         public generateIndex(options, parentIndex = null) {
             return options.map((option, index) => {
+                const key = parentIndex !== null ? `${parentIndex}-${index}` : index.toString();
+                
                 if (option?.children?.length) {
-                    option.children = this.generateIndex(option.children, index);
+                    option.children = this.generateIndex(option.children, key);
                 }
-                return { ...option, index: parentIndex !== null ? `${parentIndex}-${index}` : index.toString() };
+                return { ...option, index:key};
             });
         }
 
@@ -189,23 +191,29 @@ namespace ElementCellTypes {
                     };
                 },
                 mounted() {
-                    const scrollTop = () => {
-                        const scrollBarElement = this.getScrollBarElement();
-                        if (scrollBarElement) {
-                            scrollBarElement.scrollTop(scrollTopData[self._scrollBarDataKey]);
-                            clearTimers();
-                        }
-                    };
-
-                    if (!isVertical) {
-                        $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
-                    }
-
-                    timeoutTimer = setTimeout(clearTimers, 2000);
-
-                    intervalTimer = setInterval(scrollTop, 50);
+                   this.elMenuOnRendered();
                 },
                 methods: {
+                    elMenuOnRendered(){
+                        if(!this.$refs.menu){
+                            return;
+                        }
+                        const scrollTop = () => {
+                            const scrollBarElement = this.getScrollBarElement();
+                            if (scrollBarElement) {
+                                scrollBarElement.scrollTop(scrollTopData[self._scrollBarDataKey]);
+                                clearTimers();
+                            }
+                        };
+
+                        if (!isVertical) {
+                            $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
+                        }
+
+                        timeoutTimer = setTimeout(clearTimers, 2000);
+
+                        intervalTimer = setInterval(scrollTop, 50);
+                    },
                     getScrollBarElement() {
                         return $(".el-scrollbar__wrap", $(this.$el));
                     },
@@ -220,7 +228,18 @@ namespace ElementCellTypes {
                         this.selectedKey = key;
                         const options = <Array<any>>this.options;
                         const flatOptions = <IMenuNode[]>TreeHelper.flat(options);
-                        const node = flatOptions.find(option => option.index === key);
+                        let node;
+                        let pNode;
+                        const pNodeIndex = key.substring(0,key.lastIndexOf("-"));
+                        flatOptions.forEach((option:IMenuNode)=>{
+                            if(option.index === key){
+                                node = option;
+                                return;
+                            }  
+                            if(option.index === pNodeIndex){
+                                pNode = option;
+                            }
+                        })
                         this.selectedValue = node?.value;
                         self.commitValue();
 
@@ -232,6 +251,7 @@ namespace ElementCellTypes {
                         if (commands?.ParamProperties) {
                             initValue[commands.ParamProperties["value"]] = node?.value;
                             initValue[commands.ParamProperties["label"]] = node?.label;
+                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
                         }
 
                         self.executeCustomCommandObject(commands, initValue, "select");
@@ -269,7 +289,7 @@ namespace ElementCellTypes {
 
                         const optionsTree = self.generateIndex(options ? TreeHelper.build(options) : []);
 
-                        const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand";
+                        const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand" && isVertical;
 
                         const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
 
@@ -304,7 +324,9 @@ namespace ElementCellTypes {
                         if (!isVertical) {
                             this.$nextTick(() => this.ellipsis = true);
                         } else {
-                            if (!_firstRender && isExpand) {
+                            if(_firstRender){
+                                this.elMenuOnRendered();
+                            }else if (isExpand) {
                                 this.$nextTick(() => {
                                     flatOptions.forEach((option) => this.$refs?.menu.open(option.index));
                                     this.$nextTick(() => {
