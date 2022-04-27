@@ -20,6 +20,16 @@ namespace ElementCellTypes {
 
     export class TimePickerCellType extends InputCellTypeBase {
 
+
+        public getSelectTime(value) {
+            // 8 是 "00:00:00" 的长度
+            return this.numberToTime(value ? value : 0).substring(0, 8);
+        }
+
+        public numberToTime(value) {
+            return Forguncy.ConvertOADateToDate(value).toLocaleTimeString('en-GB');
+        }
+
         public onPageLoaded() {
             const self = this;
             const cellType = <ITimePickerCellTypeParam>this.CellElement.CellType;
@@ -39,6 +49,9 @@ namespace ElementCellTypes {
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 :format="format"
+:disabled-hours="disabledHours"
+:disabled-minutes="disabledMinutes"
+:disabled-seconds="disabledSeconds"
 :readonly="readOnly"
 ${cellType.isRange ? rangeTemplate : ""}
 @change="handleChange">
@@ -64,6 +77,11 @@ ${cellType.isRange ? rangeTemplate : ""}
 
             this.addCustomClass(isSelect ? "el-time-select-custom" : "el-time-picker-custom");
 
+            const startTime = this.getSelectTime(cellType.StartTime);
+            const endTime = this.getSelectTime(cellType.EndTime);
+            const [startHour, startMinutes, startSeconds] = startTime.split(":").map(Number);
+            const [endHour, endMinutes, endSeconds] = endTime.split(":").map(Number);
+
             const option = {
                 el: "#" + this.uId,
                 template: useTemplate,
@@ -79,16 +97,42 @@ ${cellType.isRange ? rangeTemplate : ""}
                         rangeSeparator: cellType.rangeSeparator,
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
-                        step: this.getSelectTime(cellType.step),
+                        step: self.getSelectTime(cellType.step),
                         format: "HH:mm:ss",
-                        start: this.getSelectTime(cellType.StartTime),
-                        end: this.getSelectTime(cellType.EndTime)
+                        start: startTime,
+                        end: endTime
                     };
                 },
                 methods: {
                     handleChange() {
                         self.commitValue();
                         self.validate();
+                    },
+                    makeRange(start: number, end: number) {
+                        const result: number[] = []
+                        for (let i = start; i <= end; i++) {
+                            result.push(i)
+                        }
+                        return result
+                    },
+                    disabledHours() {
+                        return this.makeRange(0, startHour - 1).concat(this.makeRange(endHour + 1, 23));
+                    },
+                    disabledMinutes(hour: number) {
+                        if (hour === startHour) {
+                            return this.makeRange(0, startMinutes - 1);
+                        }
+                        if (hour === endHour) {
+                            return this.makeRange(endMinutes + 1, 59);
+                        }
+                    },
+                    disabledSeconds(hour: number, minute: number) {
+                        if (hour === startHour && minute === startMinutes) {
+                            return this.makeRange(0, startSeconds - 1);
+                        }
+                        if (hour === endHour && minute === endMinutes) {
+                            return this.makeRange(endSeconds + 1, 59);
+                        }
                     },
                     convertDateToOADate(value: Date) {
                         const date = Forguncy.ConvertOADateToDate(0);
@@ -116,19 +160,19 @@ ${cellType.isRange ? rangeTemplate : ""}
                                 return null;
                             }
                             if (cellType.mode === "select") {
-                                return this.getSelectTime(value);
+                                return self.getSelectTime(value);
                             }
                             if (typeof value === "number") {
                                 return Forguncy.ConvertOADateToDate(value);
                             }
                             if (typeof value === "string") {
-                                const converTimeToDateOptions = { year: 1970, month: 0, day: 1 };
+                                const convertTimeToDateOptions = {year: 1970, month: 0, day: 1};
 
                                 if (cellType.isRange) {
-                                    return value.split(",").map((item) => DateUtil.ConverTimeToDate(item, converTimeToDateOptions));
+                                    return value.split(",").map((item) => DateUtil.ConverTimeToDate(item, convertTimeToDateOptions));
                                 }
 
-                                return DateUtil.ConverTimeToDate(value, converTimeToDateOptions);
+                                return DateUtil.ConverTimeToDate(value, convertTimeToDateOptions);
                             }
                             return value;
                         };
@@ -146,15 +190,9 @@ ${cellType.isRange ? rangeTemplate : ""}
                         this.readOnly = value;
                     },
                     getSelectableRange() {
-                        const startTime = this.numberToTime(cellType.StartTime ? cellType.StartTime : 0);
-                        const endTime = this.numberToTime(cellType.EndTime);
+                        const startTime = self.numberToTime(cellType.StartTime ? cellType.StartTime : 0);
+                        const endTime = self.numberToTime(cellType.EndTime);
                         return startTime + "-" + endTime;
-                    },
-                    getSelectTime(value) {
-                        return this.numberToTime(value ? value : 0).substr(0, 5);
-                    },
-                    numberToTime(value) {
-                        return Forguncy.ConvertOADateToDate(value).toLocaleTimeString('en-GB');
                     },
                     boolConvertor(value) {
                         return value ? true : false;

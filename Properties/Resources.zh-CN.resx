@@ -2128,4 +2128,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="SliderCellType_Marks" xml:space="preserve">
     <value>配置标记</value>
   </data>
+  <data name="SliderCellType_SetMarks" xml:space="preserve">
+    <value>设置标记</value>
+  </data>
+  <data name="SliderCellType_SetMarks_Marks" xml:space="preserve">
+    <value>标记</value>
+  </data>
 </root>

@@ -1,6 +1,8 @@
 /// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
+    type TMarks = { Value: number, Label: any }[];
+    
     interface ISliderCellTypeParam {
         min: any;
         max: any;
@@ -13,11 +15,15 @@ namespace ElementCellTypes {
         showStops: boolean;
         showTooltip: boolean;
         range: boolean;
-        Marks: { Value: any, Label: any }[];
+        Marks: TMarks
     }
 
     export class SliderCellType extends InputCellTypeBase {
 
+        public convertToObjectMarks(marks:TMarks){
+            return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+        }
+        
         public onPageLoaded() {
             const cellType = <ISliderCellTypeParam>this.CellElement.CellType;
 
@@ -25,9 +31,9 @@ namespace ElementCellTypes {
 
             const isVertical = cellType.layout === "vertical";
 
-            this.getContainer().css("overflow","")
+            this.getContainer().css("overflow", "");
 
-            const marks = cellType.Marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+            const marks =this.convertToObjectMarks(cellType.Marks);
 
             const option = {
                 el: "#" + this.uId,
@@ -70,10 +76,13 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
+                        if (Array.isArray(this.value)) {
+                            return this.value.join(",");
+                        }
                         return this.value;
                     },
                     setValue(value) {
-                        if (value === null || value === "" || value === undefined) {
+                        if (self.isEmpty(value)) {
                             this.value = undefined;
                         }
                         else if (typeof value === "number") {
@@ -127,6 +136,10 @@ namespace ElementCellTypes {
         }
         public SetMaxValue(value) {
             this.vue.max = Number(value);
+        }
+        
+        public SetMarks(marks){
+            this.vue.marks = this.convertToObjectMarks(marks?.$values || []);
         }
 
         public GetSelectedRange() {
