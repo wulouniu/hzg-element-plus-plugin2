@@ -92,6 +92,7 @@ namespace ElementCellTypes {
                     onCurrentChanged() {
                         this.updatePage();
                         this.executeCommand();
+                        self.commitValue();
                     },
                     executeCommand() {
                         if (cellType.PagingChangeCommands?.Commands?.length) {
@@ -103,8 +104,12 @@ namespace ElementCellTypes {
                             self.executeCustomCommandObject(commands, initParam, "CurrentPageChangeCommands_" + self.ID);
                         }
                     },
-                    setValue() {
-                        // 方法保留，但无实际意义
+                    setValue(value) {
+                        this.currentPage = Number(value);
+                        this.updatePage();
+                    },
+                    getValue() {
+                        return this.currentPage;
                     },
                     updateSize() {
                         if (listview) {

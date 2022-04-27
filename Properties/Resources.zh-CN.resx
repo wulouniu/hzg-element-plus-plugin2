@@ -460,7 +460,7 @@
     <value>每页显示行数</value>
   </data>
   <data name="PaginationCellType_pagerCount" xml:space="preserve">
-    <value>页码按钮的数量</value>
+    <value>最大页码按钮显示数</value>
   </data>
   <data name="PaginationCellType_layout" xml:space="preserve">
     <value>控件布局</value>
