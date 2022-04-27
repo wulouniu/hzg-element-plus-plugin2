@@ -1,4 +1,5 @@
 ﻿using ElementUI.WpfControls;
+using ElementUI.WpfControls;
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Commands;
 using GrapeCity.Forguncy.Plugin;
@@ -133,6 +134,16 @@ namespace ElementUI
         public void SetMaxValue([SRItemDisplayName(nameof(Resources.SliderCellType_max))][Required] object value)
         {
         }
+
+        [DisplayName("SetMarks")]
+        [RunTimeMethod]
+        public void SetMarks(
+            [ItemDisplayName("Marks")] 
+            [ListProperty]List<Mark> marks)
+        {
+            
+        }
+        
         [SRDisplayName(nameof(Resources.SliderCellType_GetSelectedRange))]
         [RunTimeMethod]
         public SliderRangeResult GetSelectedRange()
