@@ -1,6 +1,8 @@
 /// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
+    type TMarks = { Value: number, Label: any }[];
+    
     interface ISliderCellTypeParam {
         min: any;
         max: any;
@@ -13,11 +15,15 @@ namespace ElementCellTypes {
         showStops: boolean;
         showTooltip: boolean;
         range: boolean;
-        Marks: { Value: any, Label: any }[];
+        Marks: TMarks
     }
 
     export class SliderCellType extends InputCellTypeBase {
 
+        public convertToObjectMarks(marks:TMarks){
+            return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+        }
+        
         public onPageLoaded() {
             const cellType = <ISliderCellTypeParam>this.CellElement.CellType;
 
@@ -27,7 +33,7 @@ namespace ElementCellTypes {
 
             this.getContainer().css("overflow", "");
 
-            const marks = cellType.Marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+            const marks =this.convertToObjectMarks(cellType.Marks);
 
             const option = {
                 el: "#" + this.uId,
@@ -130,6 +136,10 @@ namespace ElementCellTypes {
         }
         public SetMaxValue(value) {
             this.vue.max = Number(value);
+        }
+        
+        public SetMarks(marks){
+            this.vue.marks = this.convertToObjectMarks(marks?.$values || []);
         }
 
         public GetSelectedRange() {

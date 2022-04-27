@@ -3567,6 +3567,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SetMarks.
+        /// </summary>
+        public static string SliderCellType_SetMarks {
+            get {
+                return ResourceManager.GetString("SliderCellType_SetMarks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marks.
+        /// </summary>
+        public static string SliderCellType_SetMarks_Marks {
+            get {
+                return ResourceManager.GetString("SliderCellType_SetMarks_Marks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SetMaxValue.
         /// </summary>
         public static string SliderCellType_SetMaxValue {
