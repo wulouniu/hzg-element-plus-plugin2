@@ -25,25 +25,9 @@ namespace ElementCellTypes {
 
             const isVertical = cellType.layout === "vertical";
 
+            this.getContainer().css("overflow","")
+
             const marks = cellType.Marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
-
-            if (isVertical) {
-                this.getContainer().css("box-sizing", "content-box");
-            }
-
-            if (0 in marks) {
-                if (isVertical) {
-                    this.getContainer().css("padding-top", "20px");
-                } else {
-                    this.vueContainer.css("padding-left", "20px")
-                }
-            }
-            
-            if (100 in marks) {
-                if (isVertical) {
-                    this.getContainer().css("padding-bottom", "20px");
-                }
-            }
 
             const option = {
                 el: "#" + this.uId,

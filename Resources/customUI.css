@@ -84,6 +84,10 @@
     padding: 0px 12px;
 }
 
+.fgc-slider .el-slider__marks-text{
+    word-break: keep-all;
+}
+
     .fgc-slider.is-vertical {
         padding: 12px 0;
     }

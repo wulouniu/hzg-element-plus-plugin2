@@ -119,10 +119,11 @@ namespace ElementCellTypes {
                         this.updatingFileList = null;
                         if (value) {
                             const values = value.split("|");
-                            this.fileList = values.filter(i => i).map(i => {
+                              this.fileList = values.filter(i => i).map(i => {
                                 if (i && i.length > 37 && i.charAt(36) === "_") {
                                     const fileName = i.substring(37);
                                     return {
+                                        isBoundData:true,
                                         name: fileName,
                                         fgc_fileName: i,
                                         url: UploadCellType.getFileUrl(i)
@@ -186,7 +187,7 @@ namespace ElementCellTypes {
                         });
                     },
                     handlePreview(file) {
-                        if(!this.successSet.has(file.uid)){
+                        if(!file.isBoundData && !this.successSet.has(file.uid)){
                             return;
                         }
                         if (UploadCellType.isImage(file.name)) {
