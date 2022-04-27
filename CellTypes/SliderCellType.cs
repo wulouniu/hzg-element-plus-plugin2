@@ -1,5 +1,4 @@
 ﻿using ElementUI.WpfControls;
-using ElementUI.WpfControls;
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Commands;
 using GrapeCity.Forguncy.Plugin;
