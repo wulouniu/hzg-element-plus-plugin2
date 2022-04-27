@@ -161,7 +161,8 @@ namespace ElementUI
         public class Mark
         {
             [SRDisplayName(nameof(Resources.Common_Value))]
-            public string Value { get; set; }
+            [DoubleProperty]
+            public double Value { get; set; }
             
             [SRDisplayName(nameof(Resources.SliderCellType_label))]
             public string Label { get; set; }

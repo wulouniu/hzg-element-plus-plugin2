@@ -10,19 +10,16 @@
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <local:BoolToVisibilityInverseConverter x:Key="BoolToVisibilityInverseConverter"/>
         <DataTemplate x:Key="StopsTemplate">
-            <Border Background="White" Height="6" Width="6" CornerRadius="3" HorizontalAlignment="Left">
+            <Border Background="White" Height="6" Width="6" CornerRadius="3">
             </Border>
         </DataTemplate>
         <ItemsPanelTemplate x:Key="StopsPanelTemplate">
-            <UniformGrid Rows="1"></UniformGrid>
+            <Canvas></Canvas>
         </ItemsPanelTemplate>
         <DataTemplate x:Key="StopsVerTemplate">
             <Border Background="White" Height="6" Width="6" CornerRadius="3" VerticalAlignment="Bottom">
             </Border>
         </DataTemplate>
-        <ItemsPanelTemplate x:Key="StopsVerPanelTemplate">
-            <UniformGrid Columns="1"></UniformGrid>
-        </ItemsPanelTemplate>
         <Style x:Key="SliderPoint" TargetType="{x:Type Border}">
             <Setter Property="Height" Value="16"></Setter>
             <Setter Property="Width" Value="16"></Setter>
@@ -49,7 +46,7 @@
             <Setter Property="Margin" Value="8 0 0 0"/>
         </Style>
     </UserControl.Resources>
-    <Grid>
+    <Grid Margin="{Binding Margin}">
 
         <!--水平-->
         <Grid Visibility="{Binding Vertical, Converter={StaticResource BoolToVisibilityInverseConverter}}">
@@ -62,10 +59,32 @@
             <Border Style="{StaticResource SliderRecHor}" BorderBrush="{Binding SliderBarColor}"></Border>
             <Border Grid.Column="1" Style="{StaticResource SliderRecHor}" BorderBrush="#E4E7ED"></Border>
 
-            <ItemsControl VerticalAlignment="Center" ItemsSource="{Binding Stops}"
+            <!--标记点-->
+            <ItemsControl Height="6" VerticalAlignment="Center" ItemsSource="{Binding Stops}"
                           ItemTemplate="{StaticResource StopsTemplate}"
                           ItemsPanel="{StaticResource StopsPanelTemplate}"
-                          Grid.Column="1" Visibility="{Binding ShowStops,Converter={StaticResource BoolToVisibilityConverter}}">
+                          Grid.ColumnSpan="2" Visibility="{Binding ShowStops,Converter={StaticResource BoolToVisibilityConverter}}">
+                <ItemsControl.ItemContainerStyle>
+                    <Style>
+                        <Setter Property="Canvas.Left" Value="{Binding Left}"></Setter>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+
+            <!--标记文本-->
+            <ItemsControl Height="60" VerticalAlignment="Center" ItemsSource="{Binding MarkerText}"
+                          Grid.ColumnSpan="2" ItemsPanel="{StaticResource StopsPanelTemplate}">
+                <ItemsControl.ItemContainerStyle>
+                    <Style>
+                        <Setter Property="Canvas.Left" Value="{Binding Left}"></Setter>
+                        <Setter Property="Canvas.Top" Value="49"></Setter>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock FontSize="14" Foreground="#909399" HorizontalAlignment="Center" Text="{Binding MarkerText}"></TextBlock>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
             </ItemsControl>
 
             <!--滑块-->
@@ -100,11 +119,35 @@
             <Border Style="{StaticResource SliderRecVer}" BorderBrush="#E4E7ED"></Border>
             <Border Grid.Row="1" Style="{StaticResource SliderRecVer}" BorderBrush="{Binding SliderBarColor}"></Border>
 
+            <!--标记点-->
             <ItemsControl ItemsSource="{Binding Stops}" HorizontalAlignment="Left" Margin="13 0 0 0" VerticalAlignment="Stretch"
                           ItemTemplate="{StaticResource StopsVerTemplate}"
-                          ItemsPanel="{StaticResource StopsVerPanelTemplate}"
+                          ItemsPanel="{StaticResource StopsPanelTemplate}"
+                          Grid.RowSpan ="2"
                           Visibility="{Binding ShowStops,Converter={StaticResource BoolToVisibilityConverter}}">
+                <ItemsControl.ItemContainerStyle>
+                    <Style>
+                        <Setter Property="Canvas.Top" Value="{Binding Top}"></Setter>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
             </ItemsControl>
+
+
+            <!--标记文本-->
+            <ItemsControl Margin="23,0,0,0" VerticalAlignment="Top" ItemsSource="{Binding MarkerText}"
+                          Grid.RowSpan="2" ItemsPanel="{StaticResource StopsPanelTemplate}">
+                <ItemsControl.ItemContainerStyle>
+                    <Style>
+                        <Setter Property="Canvas.Top" Value="{Binding Top}"></Setter>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock FontSize="14" Foreground="#909399" Text="{Binding MarkerText}"></TextBlock>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
             <!--滑块-->
             <Border Grid.RowSpan="2" VerticalAlignment="Center" HorizontalAlignment="Left" Style="{StaticResource SliderPointVer}" BorderBrush="{Binding SliderBarColor}"></Border>
 
