@@ -9,6 +9,7 @@ namespace ElementCellTypes {
         textColor: string;
         activeTextColor: string;
         SelectCommand: Forguncy.Plugin.ICustomCommandObject;
+        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
         collapse: boolean;
         uniqueOpened: boolean;
         collapseTransition: boolean;
@@ -49,11 +50,11 @@ namespace ElementCellTypes {
         public generateIndex(options, parentIndex = null) {
             return options.map((option, index) => {
                 const key = parentIndex !== null ? `${parentIndex}-${index}` : index.toString();
-                
+
                 if (option?.children?.length) {
                     option.children = this.generateIndex(option.children, key);
                 }
-                return { ...option, index:key};
+                return { ...option, index: key };
             });
         }
 
@@ -66,6 +67,7 @@ namespace ElementCellTypes {
             const { CssClassName } = this.CellElement;
 
             let options = [];
+            let flatOptions = [];
 
             const openeds: Set<string> = new Set();
 
@@ -76,6 +78,7 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.options) {
 
                 options = this.generateIndex(cellType.options);
+                flatOptions = TreeHelper.flat(options)
 
                 NavMenuCellType.recalcNotice(options, this);
 
@@ -115,7 +118,7 @@ namespace ElementCellTypes {
             const subMenuOption = {
                 name: "sub-menu",
                 template: `
-                    <el-sub-menu :index="item.index" :key="item.value" popper-class="${subMenuPopperClass}">
+                    <el-sub-menu :index="item.index" :key="item.value" popper-class="${subMenuPopperClass}" @click.stop="handleClick(item.index)">
                         <template #title>
                            <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
                            <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
@@ -124,7 +127,7 @@ namespace ElementCellTypes {
                         </template>
                     
                         <template v-for="subItem in item.children">
-                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem" />
+                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem"  @click.stop="handleClick(subItem.index)"/>
                             <menu-item v-else :item="subItem" />
                         </template>
                     
@@ -136,6 +139,11 @@ namespace ElementCellTypes {
                 components: {
                     "menu-item": menuItemOption,
                 },
+                methods: {
+                    handleClick(index) {
+                        this.$emit("handleClick", index);
+                    }
+                }
             };
 
             const option = {
@@ -161,7 +169,7 @@ namespace ElementCellTypes {
         @close="handleClose"
     >
         <template v-for="item in options">
-            <sub-menu v-if="item?.children?.length" :item="item" />
+            <sub-menu v-if="item?.children?.length" :item="item" @handleClick="handleClick"/>
             <menu-item v-else :item="item" />
         </template>
     </el-menu>
@@ -187,15 +195,16 @@ namespace ElementCellTypes {
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
                         defaultOpeneds: defaultOpeneds,
                         ellipsis: true,
-                        openeds
+                        openeds,
+                        flatOptions
                     };
                 },
                 mounted() {
-                   this.elMenuOnRendered();
+                    this.elMenuOnRendered();
                 },
                 methods: {
-                    elMenuOnRendered(){
-                        if(!this.$refs.menu){
+                    elMenuOnRendered() {
+                        if (!this.$refs.menu) {
                             return;
                         }
                         const scrollTop = () => {
@@ -224,22 +233,41 @@ namespace ElementCellTypes {
                         this.setScrollTopValue();
                         this.handleSelectInternal(key);
                     },
-                    handleSelectInternal(key: string, preventCommandExecution = false) {
-                        this.selectedKey = key;
-                        const options = <Array<any>>this.options;
-                        const flatOptions = <IMenuNode[]>TreeHelper.flat(options);
+                    getNodeAndParentNode(index) {
                         let node;
                         let pNode;
-                        const pNodeIndex = key.substring(0,key.lastIndexOf("-"));
-                        flatOptions.forEach((option:IMenuNode)=>{
-                            if(option.index === key){
+                        const pNodeIndex = index.substring(0, index.lastIndexOf("-"));
+                        this.flatOptions.forEach((option:IMenuNode)=>{
+                            if(option.index === index){
                                 node = option;
                                 return;
-                            }  
+                            }
                             if(option.index === pNodeIndex){
                                 pNode = option;
                             }
-                        })
+                        });
+
+                        return { node, pNode };
+                    },
+                    handleClick(index) {
+                        const { node, pNode } = this.getNodeAndParentNode(index);
+                        this.execClickCommand(node, pNode)
+                    },
+                    execClickCommand(node, pNode) {
+                        const commands = cellType.ClickCommand;
+                        const initValue = {};
+                        if (commands?.ParamProperties) {
+                            initValue[commands.ParamProperties["value"]] = node?.value;
+                            initValue[commands.ParamProperties["label"]] = node?.label;
+                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
+                        }
+
+                        self.executeCustomCommandObject(commands, initValue, "click");
+                    },
+                    handleSelectInternal(key: string, preventCommandExecution = false) {
+                        this.selectedKey = key;
+                        const { node, pNode } = this.getNodeAndParentNode(key);
+
                         this.selectedValue = node?.value;
                         self.commitValue();
 
@@ -255,6 +283,7 @@ namespace ElementCellTypes {
                         }
 
                         self.executeCustomCommandObject(commands, initValue, "select");
+                        this.execClickCommand(node, pNode);
                     },
                     handleOpen(index) {
                         this.openeds.add(index);
@@ -271,9 +300,8 @@ namespace ElementCellTypes {
                         this.$refs.menu.close(index);
 
                     },
-                    getNodeKey(value: string, data: any[] = this.options, index = "") {
-                        const flatOptions: IMenuNode[] = <IMenuNode[]>TreeHelper.flat(data);
-                        return flatOptions?.find(option => option.value === value)?.index;
+                    getNodeKey(value: string) {
+                        return this.flatOptions?.find(option => option.value === value)?.index;
                     },
                     getValue() {
                         return this.selectedValue;
@@ -316,11 +344,12 @@ namespace ElementCellTypes {
                         }
 
                         this.options = optionsTree;
+                        this.flatOptions = flatOptions;
 
                         /**
-                           * 这是Element的bug
-                           * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
-                           */
+                         * 这是Element的bug
+                         * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
+                         */
                         if (!isVertical) {
                             this.$nextTick(() => this.ellipsis = true);
                         } else {
@@ -342,9 +371,9 @@ namespace ElementCellTypes {
                         if (collapse) {
                             if (cellType.collapseTransition) {
                                 const openeds = this.options.filter(option=>this.openeds.has(option.index));
-                               
+
                                 const timeout = openeds.length ? 300 : 0;
-                                
+
                                 openeds.forEach(({index}) => this.closeMenuItem(index));
 
                                 setTimeout(() => {

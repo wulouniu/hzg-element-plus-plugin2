@@ -394,7 +394,7 @@
     <value>Focus</value>
   </data>
   <data name="NavMenuCellType_SelectCommand" xml:space="preserve">
-    <value>Edit Select Command</value>
+    <value>Edit ValueChanged Command</value>
   </data>
   <data name="NavMenuCellType_useBinding" xml:space="preserve">
     <value>Use Binding</value>
@@ -2054,5 +2054,8 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
   <data name="SliderCellType_SetMarks_Marks" xml:space="preserve">
     <value>Marks</value>
+  </data>
+  <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
+    <value>Edit Click Command</value>
   </data>
 </root>

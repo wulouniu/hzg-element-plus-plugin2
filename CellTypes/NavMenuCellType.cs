@@ -41,6 +41,10 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object SelectCommand { get; set; }
+        
+        [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
+        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+        public object ClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_useBinding))]
         [BoolProperty]

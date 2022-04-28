@@ -1654,6 +1654,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit Click Command.
+        /// </summary>
+        public static string NavMenuCellType_ClicktCommand {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_ClicktCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Collapse.
         /// </summary>
         public static string NavMenuCellType_collapse {
@@ -1817,7 +1826,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit Select Command.
+        ///   Looks up a localized string similar to Edit ValueChanged Command.
         /// </summary>
         public static string NavMenuCellType_SelectCommand {
             get {
@@ -1826,7 +1835,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value|Label.
+        ///   Looks up a localized string similar to Value|Label|ParentId.
         /// </summary>
         public static string NavMenuCellType_SelectCommand_InitParamValues {
             get {
