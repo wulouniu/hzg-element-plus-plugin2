@@ -54,6 +54,12 @@ namespace ElementCellTypes {
             return this.vue.setOptions(cloneDataSource);
         }
 
+        public defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
+            top: this.cellType.filterInServerOptions.defaultMaxOptionsCount,
+            queryConditions: [],
+            distinct: true
+        };
+
         public onPageLoaded() {
 
             const optionStr = this.getCustomSlotByPath(SlotPath.selectOption);
@@ -71,11 +77,6 @@ namespace ElementCellTypes {
             if (cellType.options && !cellType.useBinding) {
                 options = cellType.options.map(o => ({ ...o, value: o.value ?? ""}));
             }
-            const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
-                top: cellType.filterInServerOptions.defaultMaxOptionsCount,
-                queryConditions: [],
-                distinct: true
-            };
             let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
@@ -230,7 +231,7 @@ namespace ElementCellTypes {
                         return notMatchItems;
                     },
                     remoteMethod(query: any) {
-                        let queryDataOption = defaultQueryDataOption;
+                        let queryDataOption = this.defaultQueryDataOption;
                         if (query) {
                             queryDataOption = <Forguncy.Plugin.queryDataOption>{
                                 queryConditions: [{
@@ -275,14 +276,7 @@ namespace ElementCellTypes {
             this.vue = Vue.createApp(option);
 
             if (cellType.useBinding) {
-                if (cellType.filterable && cellType.filterInServer) {
-                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), defaultQueryDataOption);
-                }
-                else {
-                    SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
-                        distinct: true
-                    });
-                }
+                self.ReloadBindingItems();
             }
             super.onPageLoaded();
         }
@@ -304,9 +298,16 @@ namespace ElementCellTypes {
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
             if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+                if (cellType.filterable && cellType.filterInServer) {
+                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), this.defaultQueryDataOption);
+                } else {
+                    SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
+                        distinct: true
+                    });
+                }
             }
         }
+
         public reload() {
             this.ReloadBindingItems();
         }
