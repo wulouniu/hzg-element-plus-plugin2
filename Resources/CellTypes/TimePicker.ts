@@ -20,14 +20,22 @@ namespace ElementCellTypes {
 
     export class TimePickerCellType extends InputCellTypeBase {
 
-
-        public getSelectTime(value) {
-            // 8 是 "00:00:00" 的长度
-            return this.numberToTime(value ? value : 0).substring(0, 8);
+        public resolveTimeNumber(value: number) {
+            return value < 10 ? `0${value}` : value;
         }
 
-        public numberToTime(value) {
-            return Forguncy.ConvertOADateToDate(value).toLocaleTimeString('en-GB');
+        public parseTime(value, needSeconds = true) {
+            const date = Forguncy.ConvertOADateToDate(value);
+            const hours = date.getHours();
+            const minutes = date.getMinutes();
+            const seconds = date.getSeconds();
+
+            let time = `${this.resolveTimeNumber(hours)}:${this.resolveTimeNumber(minutes)}`;
+
+            if (needSeconds) {
+                time += ":" + this.resolveTimeNumber(seconds);
+            }
+            return { hours, minutes, seconds, time }
         }
 
         public onPageLoaded() {
@@ -77,10 +85,19 @@ ${cellType.isRange ? rangeTemplate : ""}
 
             this.addCustomClass(isSelect ? "el-time-select-custom" : "el-time-picker-custom");
 
-            const startTime = this.getSelectTime(cellType.StartTime);
-            const endTime = this.getSelectTime(cellType.EndTime);
-            const [startHour, startMinutes, startSeconds] = startTime.split(":").map(Number);
-            const [endHour, endMinutes, endSeconds] = endTime.split(":").map(Number);
+            const {
+                time: startTime,
+                hours: startHour,
+                minutes: startMinutes,
+                seconds: startSeconds
+            } = this.parseTime(cellType.StartTime);
+
+            const {
+                time: endTime,
+                hours: endHour,
+                minutes: endMinutes,
+                seconds: endSeconds
+            } = this.parseTime(cellType.EndTime);
 
             const option = {
                 el: "#" + this.uId,
@@ -97,7 +114,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                         rangeSeparator: cellType.rangeSeparator,
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
-                        step: self.getSelectTime(cellType.step),
+                        step: self.parseTime(cellType.step, false).time,
                         format: "HH:mm:ss",
                         start: startTime,
                         end: endTime
@@ -160,7 +177,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                                 return null;
                             }
                             if (cellType.mode === "select") {
-                                return self.getSelectTime(value);
+                                return self.parseTime(value, false).time;
                             }
                             if (typeof value === "number") {
                                 return Forguncy.ConvertOADateToDate(value);
@@ -188,11 +205,6 @@ ${cellType.isRange ? rangeTemplate : ""}
                     },
                     setReadOnly(value) {
                         this.readOnly = value;
-                    },
-                    getSelectableRange() {
-                        const startTime = self.numberToTime(cellType.StartTime ? cellType.StartTime : 0);
-                        const endTime = self.numberToTime(cellType.EndTime);
-                        return startTime + "-" + endTime;
                     },
                     boolConvertor(value) {
                         return value ? true : false;

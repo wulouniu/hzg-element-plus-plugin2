@@ -202,6 +202,14 @@ namespace ElementCellTypes {
                 mounted() {
                     this.elMenuOnRendered();
                 },
+                watch: {
+                    options: {
+                        deep: true,
+                        handler: function () {
+                            this.flatOptions = TreeHelper.flat(this.options);
+                        }
+                    }
+                },
                 methods: {
                     elMenuOnRendered() {
                         if (!this.$refs.menu) {
@@ -561,7 +569,7 @@ namespace ElementCellTypes {
             }
             for (let i = options.length - 1; i >= 0; i--) {
                 const option = options[i];
-                if (hideArray.indexOf(option.value) !== -1) {
+                if (hideArray.find((value) => option.value == value)) {
                     options.splice(i, 1);
                 }
                 else {

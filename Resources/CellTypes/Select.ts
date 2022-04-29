@@ -276,7 +276,11 @@ namespace ElementCellTypes {
             this.vue = Vue.createApp(option);
 
             if (cellType.useBinding) {
-                self.ReloadBindingItems();
+                if (cellType.filterable && cellType.filterInServer) {
+                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), this.defaultQueryDataOption);
+                } else {
+                    self.ReloadBindingItems();
+                }
             }
             super.onPageLoaded();
         }
@@ -297,19 +301,15 @@ namespace ElementCellTypes {
 
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
-            if (cellType.useBinding) {
-                if (cellType.filterable && cellType.filterInServer) {
-                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), this.defaultQueryDataOption);
-                } else {
-                    SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
-                        distinct: true
-                    });
-                }
-            }
+            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
+                distinct: true
+            });
         }
 
         public reload() {
-            this.ReloadBindingItems();
+            if (this.cellType.useBinding) {
+                this.ReloadBindingItems();
+            }
         }
 
         public SetDataSourceByStringArray(dataSource: string[]) {
