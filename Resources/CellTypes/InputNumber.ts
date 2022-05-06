@@ -87,6 +87,18 @@ ref="elInput"
                     const inputJqel = $("input", self.vueContainer);
                     self.fontDom = inputJqel;
 
+                    let value = inputJqel.val();
+
+                    inputJqel.on("input", () => {
+                        value = inputJqel.val();
+                    });
+
+                    inputJqel.on("blur", () => {
+                        if (value === "") {
+                            this.input = undefined;
+                        }
+                    });
+
                     Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, self.isInListview);
                 },
                 watch: {
