@@ -163,7 +163,7 @@ namespace ElementCellTypes {
         :collapse="collapse"
         :collapse-transition="collapseTransition"
         :menu-trigger="menuTrigger"
-        :ellipsis="ellipsis"
+        :ellipsis="false"
         @select="handleSelect"
         @open="handleOpen"
         @close="handleClose"
