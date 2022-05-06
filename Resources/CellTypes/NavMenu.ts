@@ -569,6 +569,8 @@ namespace ElementCellTypes {
             }
             for (let i = options.length - 1; i >= 0; i--) {
                 const option = options[i];
+                // 此处比较需要忽略类型，使用双等号
+                // eslint-disable-next-line
                 if (hideArray.find((value) => option.value == value)) {
                     options.splice(i, 1);
                 }
