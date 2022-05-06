@@ -118,8 +118,9 @@ namespace ElementUI.WpfControls
             var today = DateTime.Now;
             // 当前日期
             var first = new DateTime(today.Year, today.Month, 1);
-            var currentDay = (int)first.DayOfWeek;
-            var lastMonthDays = Week.IndexOf(_weekList[currentDay - 1]);
+            var dayOfWeek = (int)first.DayOfWeek;
+            var currentDay = dayOfWeek == 0 ? 6 : dayOfWeek - 1;
+            var lastMonthDays = Week.IndexOf(_weekList[currentDay]);
 
             for (var i = lastMonthDays; i > 0; i--)
             {
