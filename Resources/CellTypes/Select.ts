@@ -81,6 +81,8 @@ namespace ElementCellTypes {
             if (cellType.useBinding && cellType.filterInServer) {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
             const option = {
                 template: `
 <el-select
@@ -97,6 +99,7 @@ namespace ElementCellTypes {
     :no-match-text = "noMatchText"
     :no-data-text = "noDataText"
     :remote="filterInServer"
+    popper-class="${popperClass}"
     ${remoteFilterBinding}
     :loading-text="loadingText"
     :loading="loading"
