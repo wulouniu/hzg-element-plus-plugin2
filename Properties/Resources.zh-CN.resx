@@ -307,7 +307,7 @@
     <value>文本框可输入</value>
   </data>
   <data name="DatePickerCellType_clearable" xml:space="preserve">
-    <value>显示清除按钮</value>
+    <value>显示清空按钮</value>
   </data>
   <data name="DatePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>获取选择范围</value>
@@ -886,7 +886,7 @@
     <value>文本框可输入</value>
   </data>
   <data name="TimePickerCellType_clearable" xml:space="preserve">
-    <value>显示清除按钮</value>
+    <value>显示清空按钮</value>
   </data>
   <data name="TimePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>获取选择范围</value>
