@@ -20,7 +20,7 @@ namespace ElementCellTypes {
         DefautWeekFormat: string;
     }
 
-    export class DatePickerCellType extends InputCellTypeBase {
+    export class DatePickerCellType extends InputCellTypeBase<IDatePickerCellTypeParam> {
         public onPageLoaded() {
 
             const separaterStr = this.getCustomSlotByPath(SlotPath.datePickerRangeSeparater);
@@ -28,7 +28,7 @@ namespace ElementCellTypes {
 
             const self = this;
             this.addCustomClass("el-date-picker-custom");
-            const cellType = <IDatePickerCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const rangeTemplate = `
 :is-range="true"
@@ -60,7 +60,6 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 </el-date-picker>
 `;
             const option = {
-                el: "#" + this.uId,
                 template: template,
                 data() {
                     return {
@@ -197,7 +196,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             super.onPageLoaded();
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);

@@ -23,7 +23,7 @@ namespace ElementCellTypes {
         date: Date;
     }
 
-    export class CalendarCellType extends ElementCellTypeBase {
+    export class CalendarCellType extends ElementCellTypeBase<ICalendarCellTypeParam> {
 
         private _timer;
 
@@ -42,7 +42,7 @@ namespace ElementCellTypes {
             const dateCellStr = this.getCustomSlotByPath(SlotPath.calendarCell);
             const calendarHeaderStr = this.getCustomSlotByPath(SlotPath.calendarHeader);
             const self = this;
-            const cellType = <ICalendarCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             this.addCustomClass("el-calendar-custom");
             const template = `
             <el-calendar v-model="value">
@@ -53,7 +53,6 @@ namespace ElementCellTypes {
             </el-calendar>
 `;
             const option = {
-                el: "#" + this.uId,
                 template,
                 data() {
                     return {
@@ -165,7 +164,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                 this.vue.options = dataSource;
@@ -174,7 +173,7 @@ namespace ElementCellTypes {
             super.onPageLoaded();
         }
         public reload() {
-            const cellType = <ICalendarCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                 this.vue.options = dataSource;
             });

@@ -5,9 +5,9 @@ namespace ElementCellTypes {
         separator: string;
         ClickCommand: Forguncy.Plugin.ICustomCommandObject;
     }
-    export class BreadcrumbCellType extends ElementCellTypeBase {
+    export class BreadcrumbCellType extends ElementCellTypeBase<IBreadcrumbCellTypeParam> {
         public onPageLoaded() {
-            const cellType = <IBreadcrumbCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const self = this;
             const option = {
                 el: "#" + this.uId,
@@ -62,7 +62,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             super.onPageLoaded();
         }

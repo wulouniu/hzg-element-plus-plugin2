@@ -26,15 +26,14 @@ namespace ElementCellTypes {
         strokeWidth: number;
     }
 
-    export class ProgressCellType extends ElementCellTypeBase {
+    export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
         public onPageLoaded() {
-            const cellType = <IProgressCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const self = this;
             const containerId = `${this.uId}`;
 
             const alignItems = cellType.type === ProgressType.line ? "" : "align-items:center";
             const option = {
-                el: "#" + this.uId,
                 template: `<div class="fgc-el-progress" style="${alignItems};">
                               <el-progress
                                   :percentage="percentage"
@@ -91,7 +90,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.textFormula)) {
                     const old = this.vue.percentage;

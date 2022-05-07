@@ -13,7 +13,7 @@ namespace ElementCellTypes {
         controls: boolean;
     }
 
-    export class InputNumberCellType extends InputCellTypeBase {
+    export class InputNumberCellType extends InputCellTypeBase<IInputNumberCellTypeParam> {
         public setValueToElement(jelement: JQuery, value: any) {
 
             if (value === null) {
@@ -25,7 +25,7 @@ namespace ElementCellTypes {
 
         public onPageLoaded() {
             const self = this;
-            const cellType = <IInputNumberCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             this.addCustomClass("el-input-number-custom");
             if (cellType.controlsPosition) {
@@ -33,7 +33,6 @@ namespace ElementCellTypes {
             }
 
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-input-number v-model="input"
 :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :precision="precision" :disabled="disabled"
@@ -114,7 +113,7 @@ ref="elInput"
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.min)) {

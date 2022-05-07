@@ -29,26 +29,14 @@
         return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
     };
 
-    export class ElementCellTypeBase extends Forguncy.Plugin.CellTypeBase {
+    export class ElementCellTypeBase<T = object> extends Forguncy.Plugin.CellTypeBase {
         protected uId;
-        private _vue;
+        public vue;
         private _vueApp;
         private _fontDom;
         private _fontSelector: string | string[];
         public vueContainer: JQuery;
-
-        public get vue() {
-            return this._vue;
-        }
-
-        public set vue(vueApp) {
-            vueApp.use(window.ElementPlus, {
-                locale: window[CultureEnum[Forguncy.RS.Culture]],
-            });
-            vueApp.mount(`#${this.uId}`);
-            this._vueApp = vueApp;
-            this._vue = vueApp._instance.proxy;
-        }
+        public cellType: T = <any>this.CellElement.CellType;
 
         public get fontDom() {
             return this._fontDom;
@@ -66,6 +54,30 @@
         public set fontSelector(value) {
             this._fontSelector = value;
             this.setFontStyleElement();
+        }
+
+        public createVueApp(option: any) {
+            const self = this;
+
+            if (option.beforeCreate) {
+                const beforeCreate = option.beforeCreate;
+
+                option.beforeCreate = function () {
+                    self.vue = this;
+                    beforeCreate();
+                };
+            } else {
+                option.beforeCreate = function () {
+                    self.vue = this;
+                };
+            }
+
+            const vueApp = Vue.createApp(option);
+            vueApp.use(window.ElementPlus, {
+                locale: window[CultureEnum[Forguncy.RS.Culture]],
+            });
+            vueApp.mount(`#${this.uId}`);
+            this._vueApp = vueApp;
         }
 
         protected _cellStyle: Forguncy.Plugin.StyleMetaData = {};
@@ -384,8 +396,7 @@
     export class InputCellTypeBaseParam {
     }
 
-    export class InputCellTypeBase<T = object> extends ElementCellTypeBase {
-        public cellType: T = <any>this.CellElement.CellType;
+    export class InputCellTypeBase<T = object> extends ElementCellTypeBase<T> {
         private _inputTextCache: string;
         public onPageLoaded() {
             this._inputTextCache = this.getValueFromElement()?.toString();

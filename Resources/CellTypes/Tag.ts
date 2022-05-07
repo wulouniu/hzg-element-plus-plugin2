@@ -28,9 +28,9 @@ namespace ElementCellTypes {
         space: number;
     }
 
-    export class TagCellType extends InputCellTypeBase {
+    export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
         public onPageLoaded() {
-            const cellType = <ITagCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const self = this;
             const colorList = cellType.ColorList;
             let marginBottom = "";
@@ -78,7 +78,6 @@ namespace ElementCellTypes {
 `
                 ;
             const option = {
-                el: "#" + this.uId,
                 template,
                 data() {
                     return {
@@ -241,7 +240,7 @@ namespace ElementCellTypes {
                     },
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             super.onPageLoaded();
         }
 
@@ -266,7 +265,7 @@ namespace ElementCellTypes {
         }
 
         protected clickable(): boolean {
-            const cellType = <ITagCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             return (!this.isReadOnly() && !this.isDisabled()) || (cellType?.ClickCommand?.Commands && cellType.ClickCommand.Commands.length > 0);
         }
     }

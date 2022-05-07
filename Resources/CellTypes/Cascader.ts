@@ -23,7 +23,7 @@ namespace ElementCellTypes {
         tagType: "success" | "info" | "warning" | "danger";
     }
 
-    export class CascaderCellType extends InputCellTypeBase {
+    export class CascaderCellType extends InputCellTypeBase<ICascaderCellTypeParam> {
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
@@ -31,7 +31,7 @@ namespace ElementCellTypes {
         public onPageLoaded() {
             const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
-            const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             let options = [];
             if (!cellType.useBinding && cellType.options) {
                 options = cellType.options;
@@ -43,7 +43,6 @@ namespace ElementCellTypes {
             const valueIsArrayStructure = emitPath || cellType.multiple;
 
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-cascader
 v-model="value"
@@ -135,7 +134,7 @@ style="height:100%;width:100%"
                     self.setFontToDom();
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             self.ReloadBindingItems();
 
@@ -143,7 +142,7 @@ style="height:100%;width:100%"
         }
 
         public ReloadBindingItems() {
-            const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
                     data => this.setDataSource(TreeHelper.build(data)));

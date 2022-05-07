@@ -21,16 +21,15 @@ namespace ElementCellTypes {
         DisplayContentType: RateDisplayContentType;
     }
 
-    export class RateCellType extends ElementCellTypeBase {
+    export class RateCellType extends ElementCellTypeBase<IRateCellTypeParam> {
         public onPageLoaded() {
-            const cellType = <IRateCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const self = this;
 
             const { DisplayContentType } = cellType;
 
             const option = {
-                el: "#" + this.uId,
                 template: `
                         <div style="display:flex;align-items:center;width:100%;height:100%">
                             <el-rate
@@ -84,7 +83,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             super.onPageLoaded();
         }
 

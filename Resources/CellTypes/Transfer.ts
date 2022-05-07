@@ -19,13 +19,13 @@ namespace ElementCellTypes {
         options: { content: string; timestamp: string }[];
     }
 
-    export class TransferCellType extends InputCellTypeBase {
+    export class TransferCellType extends InputCellTypeBase<ITransferCellTypeParam> {
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
 
         public onPageLoaded() {
-            const cellType = <ITransferCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const containerId = `${this.uId}-el-transfer`;
 
@@ -38,7 +38,6 @@ namespace ElementCellTypes {
             }));
 
             const option = {
-                el: "#" + this.uId,
                 template: `<div id="${containerId}" style="width: 100%;height: 100%;overflow: auto">
                                 <el-transfer
                                      v-model="value"
@@ -93,7 +92,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));

@@ -26,10 +26,10 @@ namespace ElementCellTypes {
         showSystemAvatar: boolean;
     }
 
-    export class AvatarCellType extends ElementCellTypeBase {
+    export class AvatarCellType extends ElementCellTypeBase<IAvatarCellTypeParam> {
 
         public onPageLoaded() {
-            const cellType = <IAvatarCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const self = this;
             const badge = this.evaluateFormula(cellType.badge);
 
@@ -40,7 +40,6 @@ namespace ElementCellTypes {
             }
 
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-badge :value="badge" :hidden="!badge">
         <el-avatar
@@ -105,7 +104,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.badge)) {

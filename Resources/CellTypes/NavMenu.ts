@@ -35,7 +35,7 @@ namespace ElementCellTypes {
 
     const scrollTopData: { [name: string]: number } = {};
 
-    export class NavMenuCellType extends ElementCellTypeBase {
+    export class NavMenuCellType extends ElementCellTypeBase<INavMenuCellTypeParam> {
 
         private _pageName = this.IsInMasterPage ? Page.getMasterPageName() : Page.getPageName();
 
@@ -63,7 +63,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-menu-custom");
             const self = this;
 
-            const cellType = <INavMenuCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const { CssClassName } = this.CellElement;
 
             let options = [];
@@ -78,7 +78,7 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.options) {
 
                 options = this.generateIndex(cellType.options);
-                flatOptions = TreeHelper.flat(options)
+                flatOptions = TreeHelper.flat(options);
 
                 NavMenuCellType.recalcNotice(options, this);
 
@@ -147,7 +147,6 @@ namespace ElementCellTypes {
             };
 
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-scrollbar>
     <el-menu
@@ -405,7 +404,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
@@ -432,7 +431,7 @@ namespace ElementCellTypes {
         }
 
         public ReloadBindingItems() {
-            const cellType = <INavMenuCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }

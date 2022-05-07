@@ -82,7 +82,6 @@ namespace ElementCellTypes {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-select
     v-model="value"
@@ -273,7 +272,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 if (cellType.filterable && cellType.filterInServer) {

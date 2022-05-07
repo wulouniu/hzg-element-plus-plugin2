@@ -24,11 +24,11 @@ namespace ElementCellTypes {
         CommandList: object[];
         valueParamName: string;
     }
-    export class PaginationCellType extends ElementCellTypeBase {
+    export class PaginationCellType extends ElementCellTypeBase<IPaginationCellTypeParam> {
         _listview: Forguncy.ListView;
         _pagingChangedCallBack: Function;
         public createContent() {
-            const cellType = <IPaginationCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.ListviewName) {
                 Forguncy.ForguncyData.initListviewPaginationInfo(this.runTimePageName, cellType.ListviewName, cellType.pageSize);
             }
@@ -39,14 +39,13 @@ namespace ElementCellTypes {
         public onPageLoaded() {
             const self = this;
             this.addCustomClass("el-pagination-custom");
-            const cellType = <IPaginationCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.ListviewName) {
                 this._listview = Forguncy.Page.getListViews(true)
                     .filter(i => i.getName() === cellType.ListviewName && i.getRunTimePageName() === this.runTimePageName)[0];
             }
             const listview = this._listview;
             const option = {
-                el: "#" + this.uId,
                 template: `<div class="fgc-pagination">
 <el-pagination
     :small="small"
@@ -137,7 +136,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (listview) {
                 const currentInfo = listview.getPaginationInfo();

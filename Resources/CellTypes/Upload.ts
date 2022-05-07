@@ -20,11 +20,11 @@ namespace ElementCellTypes {
         pictureCard,
     }
 
-    export class UploadCellType extends InputCellTypeBase {
+    export class UploadCellType extends InputCellTypeBase<IUploadCellTypeParam> {
         public onPageLoaded() {
             const self = this;
 
-            const cellType = <IUploadCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const bindingStr =
                 `action="#"
@@ -220,7 +220,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             super.onPageLoaded();
         }
 

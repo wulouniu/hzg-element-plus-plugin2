@@ -6,10 +6,10 @@ namespace ElementCellTypes {
         Bottom: number;
     }
 
-    export class BackupTopCellType extends ElementCellTypeBase {
+    export class BackupTopCellType extends ElementCellTypeBase<IBackupTopCellTypeParam> {
         private containerId: string;
         public onPageLoaded() {
-            const cellType = <IBackupTopCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             this.containerId = `${this.uId}-el-backuptop`;
 
             const initData = {};
@@ -62,7 +62,7 @@ namespace ElementCellTypes {
                     }, initData);
                 },
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             super.onPageLoaded();
         }
     }

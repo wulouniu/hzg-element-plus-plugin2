@@ -13,14 +13,13 @@ namespace ElementCellTypes {
         resize: string;
     }
 
-    export class InputCellType extends InputCellTypeBase {
+    export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
         public onPageLoaded() {
             const self = this;
 
             this.addCustomClass("el-input-custom");
-            const cellType = <IInputCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-input v-model="input"
 :type="type" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
@@ -84,7 +83,7 @@ ref="elInput"
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.maxlength)) {

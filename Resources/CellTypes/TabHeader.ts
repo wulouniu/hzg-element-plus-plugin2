@@ -20,8 +20,7 @@ namespace ElementCellTypes {
 
     const setElTransitionDurationPropertyTimeOut = 0.3 * 1000;
 
-    export class TabHeaderCellType extends ElementCellTypeBase {
-        cellType: ITabHeaderCellTypeParam;
+    export class TabHeaderCellType extends ElementCellTypeBase<ITabHeaderCellTypeParam> {
 
         _setElTransitionDurationPropertyTimer;
 
@@ -39,8 +38,7 @@ namespace ElementCellTypes {
         }
 
         public onPageLoaded() {
-            const cellType = <ITabHeaderCellTypeParam>this.CellElement.CellType;
-            this.cellType = cellType;
+            const cellType = this.cellType;
             const self = this;
             let tabs = [];
             if (!cellType.useBinding && cellType.Tabs) {
@@ -52,7 +50,6 @@ namespace ElementCellTypes {
             const activeName = (cellType.DefaultIndex - 1).toString();
             const classStr = "fgc-" + cellType.type;
             const option = {
-                el: "#" + this.uId,
                 template: `<el-tabs v-model="activeName" class="${classStr}" :type="type" :stretch="stretch" :tab-position="position" @tab-click="ItemClick">
 <template v-for="(tab,index) in tabs">
   <el-tab-pane :name="tab.ValueStr" :label="tab.Name"></el-tab-pane>
@@ -95,7 +92,7 @@ namespace ElementCellTypes {
                     },
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {

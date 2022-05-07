@@ -18,7 +18,7 @@ namespace ElementCellTypes {
         endPlaceholder: string;
     }
 
-    export class TimePickerCellType extends InputCellTypeBase {
+    export class TimePickerCellType extends InputCellTypeBase<ITimePickerCellTypeParam> {
 
         public resolveTimeNumber(value: number) {
             return value < 10 ? `0${value}` : value;
@@ -35,12 +35,12 @@ namespace ElementCellTypes {
             if (needSeconds) {
                 time += ":" + this.resolveTimeNumber(seconds);
             }
-            return { hours, minutes, seconds, time }
+            return { hours, minutes, seconds, time };
         }
 
         public onPageLoaded() {
             const self = this;
-            const cellType = <ITimePickerCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const rangeTemplate = `
 :is-range="true"
@@ -126,11 +126,11 @@ ${cellType.isRange ? rangeTemplate : ""}
                         self.validate();
                     },
                     makeRange(start: number, end: number) {
-                        const result: number[] = []
+                        const result: number[] = [];
                         for (let i = start; i <= end; i++) {
-                            result.push(i)
+                            result.push(i);
                         }
-                        return result
+                        return result;
                     },
                     disabledHours() {
                         return this.makeRange(0, startHour - 1).concat(this.makeRange(endHour + 1, 23));
@@ -216,7 +216,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             super.onPageLoaded();
 

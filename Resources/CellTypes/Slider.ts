@@ -18,14 +18,14 @@ namespace ElementCellTypes {
         Marks: TMarks
     }
 
-    export class SliderCellType extends InputCellTypeBase {
+    export class SliderCellType extends InputCellTypeBase<ISliderCellTypeParam> {
 
-        public convertToObjectMarks(marks:TMarks){
+        public convertToObjectMarks(marks: TMarks){
             return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
         }
         
         public onPageLoaded() {
-            const cellType = <ISliderCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const self = this;
 
@@ -36,7 +36,6 @@ namespace ElementCellTypes {
             const marks =this.convertToObjectMarks(cellType.Marks);
 
             const option = {
-                el: "#" + this.uId,
                 template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', 'hasMarks',{ 'is-vertical': vertical }]">
                                <el-slider
                                    v-model="value" :min="min" :max="max" :disabled="disabled" :showTooltip="showTooltip"
@@ -127,7 +126,7 @@ namespace ElementCellTypes {
                     this.vue.step = this.calcNumber(cellType.step);
                 }
             });
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             super.onPageLoaded();
         }
 
