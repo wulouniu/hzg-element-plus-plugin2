@@ -183,7 +183,7 @@ ${cellType.isRange ? rangeTemplate : ""}
                                 return Forguncy.ConvertOADateToDate(value);
                             }
                             if (typeof value === "string") {
-                                const convertTimeToDateOptions = {year: 1970, month: 0, day: 1};
+                                const convertTimeToDateOptions = { year: 1970, month: 0, day: 1 };
 
                                 if (cellType.isRange) {
                                     return value.split(",").map((item) => DateUtil.ConverTimeToDate(item, convertTimeToDateOptions));
