@@ -104,8 +104,14 @@ namespace ElementCellTypes {
                         }
                     },
                     setValue(value) {
-                        this.currentPage = Number(value);
-                        this.updatePage();
+                        let pageIndex = Math.max(1, Number(value));
+                        if (Number.isNaN(pageIndex)) {
+                            pageIndex = 1;
+                        }
+                        if (pageIndex !== this.currentPage) {
+                            this.currentPage = pageIndex;
+                            this.updatePage();
+                        }
                     },
                     getValue() {
                         return this.currentPage;
