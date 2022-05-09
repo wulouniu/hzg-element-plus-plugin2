@@ -24,7 +24,7 @@ namespace ElementCellTypes {
             return value < 10 ? `0${value}` : value;
         }
 
-        public parseTime(value, needSeconds = true) {
+        public parseTime(value = 0, needSeconds = true) {
             const date = Forguncy.ConvertOADateToDate(value);
             const hours = date.getHours();
             const minutes = date.getMinutes();
