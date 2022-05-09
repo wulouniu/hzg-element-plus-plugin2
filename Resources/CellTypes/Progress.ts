@@ -27,7 +27,7 @@ namespace ElementCellTypes {
     }
 
     export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
             const containerId = `${this.uId}`;
@@ -102,7 +102,7 @@ namespace ElementCellTypes {
                 }
             });
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         protected clickable(): boolean {
             return false;

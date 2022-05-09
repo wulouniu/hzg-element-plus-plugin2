@@ -23,7 +23,7 @@ namespace ElementCellTypes {
             return super.setValueToElement(jelement, value);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
             const cellType = this.cellType;
 
@@ -126,7 +126,7 @@ ref="elInput"
                     this.vue.step = this.calcNumber(cellType.step);
                 }
             });
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         public SetMinValue(value) {
             this.vue.min = Number(value);

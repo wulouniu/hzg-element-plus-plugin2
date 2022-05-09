@@ -38,7 +38,7 @@ namespace ElementCellTypes {
             return { hours, minutes, seconds, time };
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
             const cellType = this.cellType;
 
@@ -223,7 +223,7 @@ popper-class="${popperClass}"
 
             this.createVueApp(option);
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
 

@@ -33,7 +33,7 @@ namespace ElementCellTypes {
             return this.vue.setOptions(dataSource);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
             const containerId = `${this.uId}-el-steps`;

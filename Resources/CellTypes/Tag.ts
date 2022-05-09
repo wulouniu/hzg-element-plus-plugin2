@@ -29,7 +29,7 @@ namespace ElementCellTypes {
     }
 
     export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
             const colorList = cellType.ColorList;
@@ -241,7 +241,7 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         public disable() {

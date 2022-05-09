@@ -21,7 +21,7 @@ namespace ElementCellTypes {
     }
 
     export class UploadCellType extends InputCellTypeBase<IUploadCellTypeParam> {
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
 
             const cellType = this.cellType;
@@ -221,7 +221,7 @@ namespace ElementCellTypes {
             };
 
             this.createVueApp(option);
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         static getFileUrl(fileName: string) {

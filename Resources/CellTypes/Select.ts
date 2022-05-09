@@ -60,7 +60,7 @@ namespace ElementCellTypes {
             distinct: true
         };
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
             const optionStr = this.getCustomSlotByPath(SlotPath.selectOption);
             const prefixStr = this.getCustomSlotByPath(SlotPath.selectPrefix);
@@ -284,7 +284,7 @@ namespace ElementCellTypes {
                     self.ReloadBindingItems();
                 }
             }
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         private getSelectedItem() {

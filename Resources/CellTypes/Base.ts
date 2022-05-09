@@ -228,15 +228,18 @@
             return (this.vue?.setReadOnly || this.loop)(this.isReadOnly());
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             this.setFontToDom();
-            this.setReadOnly(this.isReadOnly());
+            this.setReadOnly(info.isReadOnly);
 
-            if (this.isDisabled()) {
+            if (info.isDisabled) {
                 this.disable();
             }
             else {
                 this.enable();
+            }
+            if (this.vue?.setValue) {
+                this.vue.setValue(info.value);
             }
         }
         public calcNumber(value) {
@@ -398,7 +401,7 @@
 
     export class InputCellTypeBase<T = object> extends ElementCellTypeBase<T> {
         private _inputTextCache: string;
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             this._inputTextCache = this.getValueFromElement()?.toString();
             this.getContainer().keyup(() => {
                 if (this._inputTextCache !== this.getValueFromElement()?.toString()) {
@@ -406,7 +409,7 @@
                 }
                 this._inputTextCache = this.getValueFromElement()?.toString();
             });
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         public setValueToElement(jElement: JQuery, value: any) {
             super.setValueToElement(jElement, value);

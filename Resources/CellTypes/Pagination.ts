@@ -36,7 +36,7 @@ namespace ElementCellTypes {
             return super.createContent();
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
             this.addCustomClass("el-pagination-custom");
             const cellType = this.cellType;
@@ -151,7 +151,7 @@ namespace ElementCellTypes {
                 };
                 listview.bind(Forguncy.ListViewEvents.PageingInfoChanged, this._pagingChangedCallBack);
             }
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         destroy() {

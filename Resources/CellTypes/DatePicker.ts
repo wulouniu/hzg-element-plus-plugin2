@@ -21,7 +21,7 @@ namespace ElementCellTypes {
     }
 
     export class DatePickerCellType extends InputCellTypeBase<IDatePickerCellTypeParam> {
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
             const separaterStr = this.getCustomSlotByPath(SlotPath.datePickerRangeSeparater);
             const cellStr = this.getCustomSlotByPath(SlotPath.datePickerCell);
@@ -202,7 +202,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 
             this.createVueApp(option);
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
         }
 

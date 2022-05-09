@@ -28,7 +28,7 @@ namespace ElementCellTypes {
             return this.vue.setOptions(dataSource);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
             const cellType = this.cellType;
@@ -142,7 +142,7 @@ style="height:100%;width:100%"
 
             self.ReloadBindingItems();
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         public ReloadBindingItems() {

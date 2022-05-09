@@ -52,12 +52,17 @@ declare namespace Forguncy.Plugin {
     interface CellTypeBase {
         isInListview: boolean;
         runTimePageName: string;
-        onPageLoaded(): void;
+        onPageLoaded(info: CellTypeInfo): void;
         getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
         getValueFromDataModel(): any;
         executeCustomCommandObject(command: ICustomCommandObject, initParam: { [paramName: string]: any }, eventType?: string)
     }
-
+    interface CellTypeInfo {
+        value: any;
+        isReadOnly: boolean;
+        isDisabled: boolean;
+        styleData: StyleMetaData;
+    }
     interface CommandBase {
         CommandExecutingInfo: {
             commandId: string;

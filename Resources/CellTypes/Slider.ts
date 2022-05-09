@@ -24,7 +24,7 @@ namespace ElementCellTypes {
             return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
         }
         
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
 
             const self = this;
@@ -127,7 +127,7 @@ namespace ElementCellTypes {
                 }
             });
             this.createVueApp(option);
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         public SetMinValue(value) {

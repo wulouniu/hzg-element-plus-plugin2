@@ -38,7 +38,7 @@ namespace ElementCellTypes {
             this._timer = setTimeout(fn, 300);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const dateCellStr = this.getCustomSlotByPath(SlotPath.calendarCell);
             const calendarHeaderStr = this.getCustomSlotByPath(SlotPath.calendarHeader);
             const self = this;
@@ -170,7 +170,7 @@ namespace ElementCellTypes {
                 this.vue.options = dataSource;
             });
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         public reload() {
             const cellType = this.cellType;

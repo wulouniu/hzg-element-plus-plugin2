@@ -14,7 +14,7 @@ namespace ElementCellTypes {
     }
 
     export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
 
             this.addCustomClass("el-input-custom");
@@ -92,7 +92,7 @@ ref="elInput"
                     this.vue.maxlength = this.getMaxLength();
                 }
             });
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
             super.getIconComponent(cellType.suffixIcon, icon => this.vue.suffixIcon = icon);

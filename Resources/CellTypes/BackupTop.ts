@@ -8,7 +8,7 @@ namespace ElementCellTypes {
 
     export class BackupTopCellType extends ElementCellTypeBase<IBackupTopCellTypeParam> {
         private containerId: string;
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             this.containerId = `${this.uId}-el-backuptop`;
 
@@ -63,7 +63,7 @@ namespace ElementCellTypes {
                 },
             };
             this.createVueApp(option);
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
     }
 }

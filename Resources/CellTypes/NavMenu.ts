@@ -58,7 +58,7 @@ namespace ElementCellTypes {
             });
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
             this.addCustomClass("el-menu-custom");
             const self = this;
@@ -414,7 +414,7 @@ namespace ElementCellTypes {
                 this.vue.refreshNotice();
             });
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             NavMenuCellType.recalcIcon(this.vue.options, this);
 

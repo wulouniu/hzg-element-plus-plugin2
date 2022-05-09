@@ -28,7 +28,7 @@ namespace ElementCellTypes {
 
     export class AvatarCellType extends ElementCellTypeBase<IAvatarCellTypeParam> {
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
             const badge = this.evaluateFormula(cellType.badge);
@@ -112,7 +112,7 @@ namespace ElementCellTypes {
                 }
             });
             this.getContainer().css("overflow", "");
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.icon, (icon, result: IconResult) => {
                 if (result.isSvg) {
