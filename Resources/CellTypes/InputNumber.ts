@@ -14,6 +14,9 @@ namespace ElementCellTypes {
     }
 
     export class InputNumberCellType extends InputCellTypeBase<IInputNumberCellTypeParam> {
+
+        public inputValue;
+
         public setValueToElement(jelement: JQuery, value: any) {
 
             if (value === null) {
@@ -68,6 +71,9 @@ ref="elInput"
                         else {
                             this.input = undefined;
                         }
+                        if (self.isEmpty(self.inputValue)) {
+                            self.inputValue = this.input;
+                        }
                     },
                     disable() {
                         this.disabled = true;
@@ -86,14 +92,12 @@ ref="elInput"
                     const inputJqel = $("input", self.vueContainer);
                     self.fontDom = inputJqel;
 
-                    let value = inputJqel.val();
-
                     inputJqel.on("input", () => {
-                        value = inputJqel.val();
+                        self.inputValue = inputJqel.val();
                     });
 
                     inputJqel.on("blur", () => {
-                        if (value === "") {
+                        if (self.inputValue === "") {
                             this.input = undefined;
                         }
                     });
