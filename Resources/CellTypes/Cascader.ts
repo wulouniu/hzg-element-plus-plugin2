@@ -42,6 +42,9 @@ namespace ElementCellTypes {
 
             const valueIsArrayStructure = emitPath || cellType.multiple;
 
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+
             const option = {
                 template: `
 <el-cascader
@@ -56,6 +59,7 @@ v-model="value"
 :separator = "separator"
 :filterable = "filterable"
 :tag-type="tagType"
+popper-class="${popperClass}"
 ref="elInput"
 @change="handleChange"
 style="height:100%;width:100%"

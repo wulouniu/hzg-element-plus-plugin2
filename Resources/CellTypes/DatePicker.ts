@@ -38,6 +38,9 @@ namespace ElementCellTypes {
 
             const isRange = cellType.type.indexOf("range") !== -1;
 
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+
             const template = `
 <el-date-picker v-model="input"
 :type="type"
@@ -48,6 +51,7 @@ namespace ElementCellTypes {
 :readonly="readOnly"
 :format="format"
 :prefix-icon="prefixIcon"
+popper-class="${popperClass}"
 :picker-options="pickerOptions"
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 @change="handleChange">

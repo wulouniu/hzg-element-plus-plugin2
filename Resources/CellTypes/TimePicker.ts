@@ -42,6 +42,9 @@ namespace ElementCellTypes {
             const self = this;
             const cellType = this.cellType;
 
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+
             const rangeTemplate = `
 :is-range="true"
 :range-separator="rangeSeparator"
@@ -61,6 +64,7 @@ namespace ElementCellTypes {
 :disabled-minutes="disabledMinutes"
 :disabled-seconds="disabledSeconds"
 :readonly="readOnly"
+popper-class="${popperClass}"
 ${cellType.isRange ? rangeTemplate : ""}
 @change="handleChange">
 </el-time-picker>`;
@@ -76,6 +80,7 @@ ${cellType.isRange ? rangeTemplate : ""}
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 :readonly="readOnly"
+popper-class="${popperClass}"
 @change="handleChange">
 </el-time-select>`;
 
