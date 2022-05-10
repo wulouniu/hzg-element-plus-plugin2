@@ -54,7 +54,7 @@ namespace ElementCellTypes {
                 el: `#${this.uId}`,
                 template: `
 <el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom" ${targetTemplate} >
-    ${contentSlot || this.CellElement?.Value || ""}
+    ${contentSlot || info?.value || ""}
 </el-backtop>`,
                 data() {
                     return Object.assign({

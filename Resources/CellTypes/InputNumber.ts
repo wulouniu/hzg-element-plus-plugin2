@@ -102,7 +102,7 @@ ref="elInput"
                         }
                     });
 
-                    Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, self.isInListview);
+                    Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                 },
                 watch: {
                     input(value) {

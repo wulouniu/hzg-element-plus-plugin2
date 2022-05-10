@@ -46,16 +46,12 @@ declare namespace Forguncy.Plugin {
     interface CellContentElement {
         ServerPropertiesId?: { [propertyName: string]: string };
         CssClassName?: string;
-        Value: any
     }
 
     interface CellTypeBase {
-        isInListview: boolean;
         runTimePageName: string;
         onPageLoaded(info: CellTypeInfo): void;
-        getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
         getValueFromDataModel(): any;
-        executeCustomCommandObject(command: ICustomCommandObject, initParam: { [paramName: string]: any }, eventType?: string)
     }
     interface CellTypeInfo {
         value: any;
@@ -65,57 +61,7 @@ declare namespace Forguncy.Plugin {
     }
     interface CommandBase {
         CommandExecutingInfo: {
-            commandId: string;
             suspend: boolean;
-            eventType: string;
-            runTimePageName: string;
         };
-        executeCustomCommandObject(command: ICustomCommandObject, initParam: { [paramName: string]: any }, eventType?: string)
-    }
-
-    interface queryDataOption {
-        top: number,
-        queryConditions: queryCondition[],
-        relationType?: relationType,
-        distinct?: boolean
-    }
-
-    interface queryCondition {
-        columnName: string;
-        compareType: compareType;
-        compareValue: any;
-    }
-
-    const enum compareType {
-        EqualsTo,
-        NotEqualsTo,
-
-        GreaterThan,
-        GreaterThanOrEqualsTo,
-
-        LessThan,
-        LessThanOrEqualsTo,
-
-        BeginsWith,
-        NotBeginWith,
-
-        EndsWith,
-        NotEndWith,
-
-        Contains,
-        NotContains,
-
-        In,
-        NotIn
-    }
-
-    const enum relationType {
-        And,
-        Or
-    }
-
-    interface ICustomCommandObject {
-        Commands: any[];
-        ParamProperties: { [name: string]: string };
     }
 }

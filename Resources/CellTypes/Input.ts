@@ -79,7 +79,7 @@ ref="elInput"
 
                         self.fontDom = inputJqel;
                         if (cellType.type !== "textarea") {
-                            Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, self.isInListview);
+                            Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                         }
                     }
                 }
