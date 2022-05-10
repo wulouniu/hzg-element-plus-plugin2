@@ -45,6 +45,22 @@
         <Style x:Key="SliderPointVer" BasedOn="{StaticResource SliderPoint}" TargetType="{x:Type Border}">
             <Setter Property="Margin" Value="8 0 0 0"/>
         </Style>
+        <Style x:Key="ControlButton" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="#f5f7fa"></Setter>
+            <Setter Property="BorderBrush" Value="#DCDFE6"></Setter>
+            <Setter Property="Width" Value="32"></Setter>
+            <Setter Property="TextBlock.FontSize" Value="16"></Setter>
+            <Setter Property="TextBlock.Foreground" Value="#606266"></Setter>
+        </Style>
+        <Style x:Key="LeftControlButton" TargetType="{x:Type Border}" BasedOn="{StaticResource ControlButton}">
+            <Setter Property="BorderThickness" Value="0 0 1 0"></Setter>
+            <Setter Property="DockPanel.Dock" Value="Left"></Setter>
+        </Style>
+        <Style x:Key="RightControlButton" TargetType="{x:Type Border}" BasedOn="{StaticResource ControlButton}">
+            <Setter Property="BorderThickness" Value="1 0 0 0"></Setter>
+            <Setter Property="DockPanel.Dock" Value="Right"></Setter>
+            <Setter Property="CornerRadius" Value="0 4 4 0"></Setter>
+        </Style>
     </UserControl.Resources>
     <Grid Margin="{Binding Margin}">
 
@@ -97,10 +113,10 @@
             <Border BorderBrush="#DCDFE6" BorderThickness="1" Height="32" Visibility="{Binding ShowInput, Converter={StaticResource BoolToVisibilityConverter}}"
                 CornerRadius="1" Margin="10 0 0 0" Grid.Column="2" Width="132">
                 <DockPanel LastChildFill="False" HorizontalAlignment="Stretch" Visibility="{Binding InputControlsVisibility, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <Border BorderBrush="#DCDFE6" BorderThickness="0 0 1 0" Width="32" DockPanel.Dock="Left">
+                    <Border Style="{StaticResource LeftControlButton}">
                         <TextBlock Text="-" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                     </Border>
-                    <Border BorderBrush="#DCDFE6" BorderThickness="1 0 0 0" CornerRadius="0 4 4 0" Width="32" DockPanel.Dock="Right">
+                    <Border Style="{StaticResource RightControlButton}">
                         <TextBlock Text="+" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                     </Border>
                 </DockPanel>
@@ -113,8 +129,11 @@
                 <RowDefinition></RowDefinition>
                 <RowDefinition></RowDefinition>
                 <RowDefinition Height="auto"></RowDefinition>
-                <RowDefinition Height="auto"></RowDefinition>
             </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
 
             <Border Style="{StaticResource SliderRecVer}" BorderBrush="#E4E7ED"></Border>
             <Border Grid.Row="1" Style="{StaticResource SliderRecVer}" BorderBrush="{Binding SliderBarColor}"></Border>
@@ -154,19 +173,17 @@
             <Border Grid.RowSpan="2" VerticalAlignment="Bottom" HorizontalAlignment="Left" Style="{StaticResource SliderPointVer}" 
                     BorderBrush="{Binding SliderBarColor}"
                     Visibility="{Binding IsRange, Converter={StaticResource BoolToVisibilityConverter}}" ></Border>
-            <Border BorderBrush="#DCDFE6" BorderThickness="1" Height="32" Visibility="{Binding ShowInput, Converter={StaticResource BoolToVisibilityConverter}}" HorizontalAlignment="Left"
-                CornerRadius="1" Grid.Column="2" Width="32" Grid.Row="2" >
+            <Border Grid.RowSpan="3" VerticalAlignment="Center" BorderBrush="#DCDFE6" BorderThickness="1" Grid.Column="1" Height="32" Visibility="{Binding ShowInput, Converter={StaticResource BoolToVisibilityConverter}}"
+                CornerRadius="1" Margin="10 0 0 0" Width="132">
+                <DockPanel LastChildFill="False" HorizontalAlignment="Stretch" Visibility="{Binding InputControlsVisibility, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border Style="{StaticResource LeftControlButton}">
+                        <TextBlock Text="-" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Style="{StaticResource RightControlButton}">
+                        <TextBlock Text="+" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                </DockPanel>
             </Border>
-
-            <DockPanel LastChildFill="False" Grid.Row="3" Width="32" HorizontalAlignment="Left" Visibility="{Binding InputControlsVisibility, Converter={StaticResource BoolToVisibilityConverter}}">
-                <Border BorderBrush="#DCDFE6" Background="#F5F7FA" BorderThickness="1" CornerRadius="4 0 0 4" Width="16" Height="32" DockPanel.Dock="Left">
-                    <TextBlock Text="-" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                </Border>
-                <Border BorderBrush="#DCDFE6" Background="#F5F7FA" BorderThickness="1" CornerRadius="0 4 4 0" Width="16" Height="32" DockPanel.Dock="Right">
-                    <TextBlock Text="+" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                </Border>
-            </DockPanel>
-
         </Grid>
     </Grid>
 
