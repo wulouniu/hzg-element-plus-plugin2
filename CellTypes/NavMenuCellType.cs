@@ -16,7 +16,7 @@ namespace ElementUI
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
-            var control = new NavMenuDrawingControl(this.CellType);
+            var control = new NavMenuDrawingControl(this.CellType, drawingHelper);
 
             return control;
         }
