@@ -82,7 +82,7 @@ namespace ElementCellTypes {
                     },
                     setValue(value) {
                         if (!value) {
-                            this.src = undefined;
+                            this.src = self._defaultSrc;
                             this.text = undefined;
                             return;
                         }
@@ -116,12 +116,14 @@ namespace ElementCellTypes {
 
             super.getIconComponent(cellType.icon, (icon, result: IconResult) => {
                 if (result.isSvg) {
-                    this.vue.src = getBase64FromSvgElement(result.icon);
+                    self._defaultSrc = getBase64FromSvgElement(result.icon);
                 } else {
-                    this.vue.src = result.icon;
+                    self._defaultSrc = result.icon;
                 }
+                this.vue.src = self._defaultSrc;
             });
         }
+        private _defaultSrc: string;
         public onWindowResized() {
             this.vue.size = Math.min(this.vueContainer.width(), this.vueContainer.height());
         }
