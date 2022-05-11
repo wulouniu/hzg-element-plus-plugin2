@@ -16,7 +16,7 @@
                         <Viewbox VerticalAlignment="Center" Stretch="Uniform" Width="{Binding IconWidth}" Visibility="{Binding CloseButtonVisibility}">
                             <Border Width="16" Margin="4,0,0,0">
                                 <ContentControl VerticalAlignment="Center" HorizontalAlignment="Right"
-                                                   Content="{Binding closeIcon}" Width="12" Height="12" 
+                                                   Content="{Binding closeIcon}" Width="10" Height="10" 
                                                    ></ContentControl>
 
                             </Border>
