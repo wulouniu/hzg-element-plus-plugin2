@@ -364,7 +364,7 @@ namespace ElementCellTypes {
                                 this.elMenuOnRendered();
                             }else if (isExpand) {
                                 this.$nextTick(() => {
-                                    flatOptions.forEach((option) => this.$refs?.menu.open(option.index));
+                                    flatOptions.forEach((option) => option?.children && this.$refs?.menu.open(option.index));
                                     this.$nextTick(() => {
                                         document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
                                     });
