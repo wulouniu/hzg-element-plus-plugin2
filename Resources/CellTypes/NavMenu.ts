@@ -364,7 +364,7 @@ namespace ElementCellTypes {
                                 this.elMenuOnRendered();
                             }else if (isExpand) {
                                 this.$nextTick(() => {
-                                    flatOptions.forEach((option) => this.$refs?.menu.open(option.index));
+                                    flatOptions.forEach((option) => option?.children && this.$refs?.menu.open(option.index));
                                     this.$nextTick(() => {
                                         document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
                                     });
@@ -503,10 +503,12 @@ namespace ElementCellTypes {
             const keys = key.split("-");
 
             let node = options.find(option => option.index === keys[0]);
+            let index = keys[0];
             const nodes = [node];
 
             for (let i = 1; i < keys.length; i++) {
-                node = node.children.find(option => option.index === keys[i]);
+                index += "-" + keys[i];
+                node = node.children.find(option => option.index === index);
                 nodes.push(node);
             }
             return nodes;

@@ -29,6 +29,20 @@ namespace ElementCellTypes {
     }
 
     export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
+
+        getColor(color) {
+            color = Forguncy.ConvertToCssColor(color);
+            switch (this.cellType.effect) {
+                case "dark":
+                    return "#fff";
+                case "light":
+                    return color;
+                case "plain":
+                    return color;
+                default:
+            }
+        };
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
@@ -43,6 +57,27 @@ namespace ElementCellTypes {
 
             this.fontSelector = [".el-tag__content", ".el-button-new-tag"];
 
+            let html = '';
+
+            for (let i = 0; i < colorList.length; i++) {
+                const color = this.getColor(colorList[i % colorList.length].color);
+
+                const isDark = this.cellType.effect === "dark";
+
+                html += `#${this.uId} .fgc-tag-container-tag-${i}  svg {
+                             color: ${color};
+                         }
+                         #${this.uId} .fgc-tag-container-tag-${i} svg:hover{
+                             color: #fff;
+                         }
+                         #${this.uId} .fgc-tag-container-tag-${i} .el-icon:hover{
+                             background-color: ${!isDark ? color : Forguncy.ColorHelper.UpdateTint(color, 30, 128)};
+                         }
+`
+            }
+
+            this.getStyleContainerElement("tags").innerHTML = html;
+
             const template = `
 <el-scrollbar class="fgc-tag-scrollbar ${WordWrap ? 'fgc-tag-word-wrap' : ''}">
     <div class="fgc-tag-container">
@@ -55,9 +90,11 @@ namespace ElementCellTypes {
                 :hit="hit"
                 :closable="!disabled&&!readonly"
                 :disableTransitions="disableTransitions"
+                :class="item.class"
                 @click="onClick"
                 @close="onClose"
-                :style="{marginRight:item.itemSpace+'px'${marginBottom},cursor:item.cursor, backgroundColor:item.background, borderColor:item.border, color: item.color}"
+                :color="item.background"
+                :style="{marginRight:item.itemSpace+'px'${marginBottom},cursor:item.cursor, borderColor:item.border, color: item.color}"
                 >
                 {{ item.label }}
              </el-tag>
@@ -75,8 +112,8 @@ namespace ElementCellTypes {
             <el-button clickable="true" :size="addButtonSize" :style="{display:!disabled&&!readonly&&allowAdd?'':'none',flexShrink:0, width:addButtonWidth+'px'${marginBottom}}" v-else class="el-button-new-tag" @click="showInput">{{addButtonText}}</el-button>
     </div>
 </el-scrollbar>
-`
-                ;
+`;
+            
             const option = {
                 template,
                 data() {
@@ -111,6 +148,7 @@ namespace ElementCellTypes {
                             this.items = strItems.map((value, index, array) => <item>{
                                 key: cellType.distinct ? value : index,
                                 label: value,
+                                class: `fgc-tag-container-tag-${index % colorList.length}`,
                                 background: this.getBackground(colorList[index % colorList.length].color),
                                 color: this.getColor(colorList[index % colorList.length].color),
                                 border: this.getBorder(colorList[index % colorList.length].color),

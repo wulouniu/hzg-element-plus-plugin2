@@ -79,7 +79,7 @@ namespace ElementCellTypes {
                         return Forguncy.ConvertDateToOADate(this.value);
                     },
                     setValue(value) {
-                        self.cacheOldValue = Forguncy.ConvertOADateToDate(value);
+                        self.cacheOldValue = value ? Forguncy.ConvertOADateToDate(value) : null;
                         this.value = self.cacheOldValue;
                     },
                     formatDay(value: string) {

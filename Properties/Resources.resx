@@ -1818,7 +1818,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>yyyy MM</value>
   </data>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
-    <value>Week WW</value>
+    <value>[Week] WW</value>
   </data>
   <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
     <value>The file count limit is ${limit}, This time choosed file count is ${length} ,totally ${total} </value>
