@@ -35,6 +35,7 @@
         private _vueApp;
         private _fontDom;
         private _fontSelector: string | string[];
+        private _styleContainerIdSet: Set<string> = new Set<string>();
         public vueContainer: JQuery;
         public cellType: T = <any>this.CellElement.CellType;
 
@@ -117,12 +118,9 @@
             return styles;
         }
 
-        private removeFontStyleElement() {
-            document.getElementById(`${this.uId}-style`)?.remove();
-        }
-
-        private getFontStyleElement() {
-            const id = `${this.uId}-style`;
+        public getStyleContainerElement(prefix?: string) {
+            const id = `${this.uId}-style-${prefix}`;
+            this._styleContainerIdSet.add(id);
 
             const el = document.getElementById(id);
             if (el) {
@@ -161,7 +159,7 @@
 
             const selector = (<string[]>selectorArray).map(item => `.${this.uId} ${item}`).join(",");
 
-            this.getFontStyleElement().innerHTML = `${selector}{${str}}`;
+            this.getStyleContainerElement("font").innerHTML = `${selector}{${str}}`;
         }
 
         protected setFontToDom() {
@@ -262,7 +260,7 @@
             this._vueApp?.unmount();
             this._fontDom = null;
             this.fontSelector = null;
-            this.removeFontStyleElement();
+            this._styleContainerIdSet.forEach(eid => document.getElementById(eid)?.remove());
             super.destroy();
         }
 
