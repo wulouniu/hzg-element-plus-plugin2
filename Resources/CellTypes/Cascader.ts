@@ -106,13 +106,21 @@ style="height:100%;width:100%"
                             return;
                         }
 
-                        const flatOptions = TreeHelper.flat(this.options);
-
                         if (valueIsArrayStructure) {
+                            const values = [];
+
                             const stringValues: string[] = value.toString().split(",");
-                            const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
-                            this.value = options.map(o => o.value);;
+
+                            stringValues.reduce((options: ITreeNodeBase[], cur) => {
+                                const item = options.find(item => item.value === cur);
+                                values.push(item.value);
+                                return item.children;
+                            }, this.options);
+
+                            this.value = values;
                         } else {
+                            const flatOptions = TreeHelper.flat(this.options);
+
                             // 这里认为字符串数字与数字等价，双等号不能去掉
                             // eslint-disable-next-line
                             const option = flatOptions.find(o => o.value == value);
