@@ -120,7 +120,9 @@ namespace ElementCellTypes {
                 } else {
                     self._defaultSrc = result.icon;
                 }
-                this.vue.src = self._defaultSrc;
+                if (this.isEmpty(this.vue.src)) {
+                    this.vue.src = self._defaultSrc;
+                }
             });
         }
         private _defaultSrc: string;
