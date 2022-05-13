@@ -24,7 +24,7 @@ namespace ElementCellTypes {
             const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
 
             const findHasScrollBarDom = (el: JQuery) => {
-                if (el) {
+                if (!el) {
                     return null;
                 }
                 const overflowY = el.css("overflow-y");
