@@ -112,6 +112,9 @@ style="height:100%;width:100%"
                             const stringValues: string[] = value.toString().split(",");
 
                             stringValues.reduce((options: ITreeNodeBase[], cur) => {
+                                if(!Array.isArray(options) || !options.length){
+                                    return [];
+                                }
                                 // 此处比较需要忽略类型，使用双等号
                                 // eslint-disable-next-line
                                 const item = options.find(item => item.value == cur);
