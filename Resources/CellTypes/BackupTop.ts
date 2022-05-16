@@ -24,18 +24,22 @@ namespace ElementCellTypes {
             const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
 
             const findHasScrollBarDom = (el: JQuery) => {
-                if (!el) {
+                try {
+                    if (!el) {
+                        return null;
+                    }
+                    const overflowY = el.css("overflow-y");
+
+                    if (overflowY === "auto" || overflowY === "scroll") {
+                        return el;
+                    }
+
+                    const parent = el?.parent();
+
+                    return parent ? findHasScrollBarDom(parent) : null;
+                } catch {
                     return null;
                 }
-                const overflowY = el.css("overflow-y");
-
-                if (overflowY === "auto" || overflowY === "scroll") {
-                    return el;
-                }
-
-                const parent = el?.parent();
-
-                return parent ? findHasScrollBarDom(parent) : null;
             };
 
             let targetTemplate;
