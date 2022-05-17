@@ -113,6 +113,7 @@ namespace ElementUI
         public bool distinct { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.Tag_disableTransitions))]
+        [Browsable(false)]
         public bool disableTransitions { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_hit))]
