@@ -49,8 +49,6 @@ namespace ElementCommands {
                 }
             } = <ShowMessageBoxParam>this.CommandParam;
 
-            console.log(this.CommandParam);
-
             const title = this.evaluateFormula(Title);
             const message = this.evaluateFormula(Message);
             const type = this.evaluateFormula(Type);
