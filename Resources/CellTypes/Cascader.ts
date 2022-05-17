@@ -107,24 +107,29 @@ style="height:100%;width:100%"
                         }
 
                         if (valueIsArrayStructure) {
-                            const values = [];
+                            let values = [];
 
                             const stringValues: string[] = value.toString().split(",");
 
-                            stringValues.reduce((options: ITreeNodeBase[], cur) => {
-                                if(!Array.isArray(options) || !options.length){
-                                    return [];
-                                }
-                                // 此处比较需要忽略类型，使用双等号
-                                // eslint-disable-next-line
-                                const item = options.find(item => item.value == cur);
-                                if (!item) {
-                                    return [];
-                                }
-                                values.push(item.value);
-                                return item.children;
-                            }, this.options);
-
+                            if (cellType.multiple) {
+                                const flatOptions = TreeHelper.flat(this.options);
+                                const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
+                                values = options.map(o => o.value);
+                            } else {
+                                stringValues.reduce((options: ITreeNodeBase[], cur) => {
+                                    if (!Array.isArray(options) || !options.length) {
+                                        return [];
+                                    }
+                                    // 此处比较需要忽略类型，使用双等号
+                                    // eslint-disable-next-line
+                                    const item = options.find(item => item.value == cur);
+                                    if (!item) {
+                                        return [];
+                                    }
+                                    values.push(item.value);
+                                    return item.children;
+                                }, this.options);
+                            }
                             this.value = values;
                         } else {
                             const flatOptions = TreeHelper.flat(this.options);
@@ -168,9 +173,11 @@ style="height:100%;width:100%"
                     data => this.setDataSource(TreeHelper.build(data)));
             }
         }
+
         public reload() {
             this.ReloadBindingItems();
         }
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
