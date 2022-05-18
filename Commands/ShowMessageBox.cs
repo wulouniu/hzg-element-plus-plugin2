@@ -94,7 +94,7 @@ namespace ElementUI.Commands
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_InputPlaceholder))]
-        public string InputPlaceholder { get; set; }
+        public object InputPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_InputType))]
         public InputType InputType { get; set; } = InputType.text;
