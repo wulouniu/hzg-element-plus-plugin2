@@ -66,11 +66,10 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
-                        return this.value;
+                        return this.activeName;
                     },
                     setValue(value) {
                         document.documentElement.style.setProperty('--el-transition-duration', "0s");
-                        this.value = value;
                         this.activeName = value?.toString();
 
                         self.setElTransitionDurationProperty(true);
