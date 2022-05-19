@@ -31,7 +31,9 @@ namespace ElementCellTypes {
                     const overflowY = el.css("overflow-y");
 
                     if (overflowY === "auto" || overflowY === "scroll") {
-                        return el;
+                        if (el[0].scrollHeight > el[0].offsetHeight) {
+                            return el;
+                        }
                     }
 
                     const parent = el?.parent();
