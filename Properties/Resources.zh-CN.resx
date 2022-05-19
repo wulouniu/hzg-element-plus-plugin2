@@ -1325,7 +1325,7 @@
   </data>
   <data name="NavMenuCellType_GetSelectPath_Description" xml:space="preserve">
     <value>选择路径的结果是一个数组
-可以使用 =TEXTJOIN(""/"",1,路径结果数组) 公式把路径转成字符串使用
+可以使用 =TEXTJOIN("/",1,路径结果数组) 公式把路径转成字符串使用
 也可以使用循环命令遍历路径的每一项分别处理</value>
   </data>
   <data name="NavMenuCellType_GetSelectPath_DisplayList" xml:space="preserve">
