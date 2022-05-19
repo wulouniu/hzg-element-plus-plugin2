@@ -264,6 +264,22 @@ namespace ElementCellTypes {
                         } else {
                             this.options = [];
                         }
+                        if (Array.isArray(this.value)) {
+                            const values = [];
+                            const set = new Set(this.value.map(toString));
+                            
+                            options.forEach(option=>{
+                                if(set.has(option.value.toString())){
+                                    values.push(option.value);
+                                }
+                            })
+                            this.value = values;
+                        } else {
+                            if (!options.find(o => o.value == this.value)) {
+                                this.value = "";
+                            }
+                        }
+                        self.commitValue();
                     }
                 },
                 mounted() {
