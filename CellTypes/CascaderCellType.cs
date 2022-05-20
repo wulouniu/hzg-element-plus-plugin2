@@ -55,7 +55,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_options))]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
-        [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true)]
+        [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
         [SRDisplayName(nameof(Resources.CascaderCellType_bindingOptions))]
         public object bindingOptions { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_expandTrigger))]
