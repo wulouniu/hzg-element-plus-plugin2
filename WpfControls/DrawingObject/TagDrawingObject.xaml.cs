@@ -62,7 +62,12 @@ namespace ElementUI.WpfControls.DrawingObject
                 var isLast = (i == strs.Length - 1);
                 if (isLast)
                 {
-                    item.Margin = new Thickness(0, 0, 0, _cellInfo.WordWrap ? cellType.itemSpace : 0);
+                    var marginRight = 0.0;
+                    if (_cellType.allowAdd && !_cellType.ReadOnly && !_cellType.IsDisabled)
+                    {
+                        marginRight = _cellType.addButtonSettings.space;
+                    }
+                    item.Margin = new Thickness(0, 0, marginRight, _cellInfo.WordWrap ? cellType.itemSpace : 0);
                 }
                 else
                 {
@@ -231,7 +236,7 @@ namespace ElementUI.WpfControls.DrawingObject
         {
             get
             {
-                return new Thickness(_cellType.addButtonSettings.space, 0, 0, _cellInfo.WordWrap ? _cellType.itemSpace : 0);
+                return new Thickness(0, 0, 0, _cellInfo.WordWrap ? _cellType.itemSpace : 0);
             }
         }
 
