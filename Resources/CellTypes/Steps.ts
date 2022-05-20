@@ -28,15 +28,16 @@ namespace ElementCellTypes {
         bindingOptions: any;
     }
 
-    export class StepsCellType extends ElementCellTypeBase {
+    export class StepsCellType extends ElementCellTypeBase<IStepsCellTypeParam> {
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
 
-        public onPageLoaded() {
-            const cellType = <IStepsCellTypeParam>this.CellElement.CellType;
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
             const self = this;
             const containerId = `${this.uId}-el-steps`;
+            this.addCustomClass("el-steps-custom");
 
             const option = {
                 el: "#" + this.uId,
@@ -108,7 +109,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             self.recalcIcon();
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
@@ -123,7 +124,7 @@ namespace ElementCellTypes {
         }
 
         public ReloadBindingItems() {
-            const cellType = <IStepsCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }

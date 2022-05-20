@@ -25,13 +25,71 @@ namespace ElementUI.WpfControls
     {
         public SliderDrawingControl(IDrawingHelper drawingHelper, SliderCellType cellType)
         {
+            var inputHeight = cellType.showInput ? 32 : 0;
+            var width = drawingHelper.GetImageCellSize().Width - 24 - (cellType.showInput ? 132 : 0);
+            var height = drawingHelper.GetImageCellSize().Height - 24 - inputHeight; 
+            if (width < 0)
+            {
+                InitializeComponent();
+                return;
+            }
             var viewModel = new SliderDrawingControlViewModel();
+            viewModel.Margin = cellType.layout == "vertical" ?  new Thickness(0, 12, 0, 12) : new Thickness(12, 0, 12, 0);
             viewModel.Disabled = cellType.IsDisabled;
             viewModel.ShowInput = cellType.showInput && !cellType.range;
             viewModel.Vertical = cellType.layout == "vertical";
             viewModel.ShowInputControls = cellType.showInputControls;
             viewModel.IsRange = cellType.range;
-            viewModel.ShowStops = cellType.showStops;
+            double.TryParse((cellType.min ?? 0).ToString(), out var min);
+
+            if (!double.TryParse((cellType.max ?? 0).ToString(), out var max))
+            {
+                max = 100;
+            }
+            if (cellType.Marks != null && cellType.Marks.Count > 0)
+            {
+                if (min < max)
+                {
+                    foreach (var mark in cellType.Marks)
+                    {
+                        if (mark.Value < min || mark.Value > max)
+                        {
+                            continue;
+                        }
+
+                        viewModel.Stops.Add(new StopViewModel()
+                        {
+                            Left = width * (mark.Value - min) / (max - min),
+                            Top = height - height * (mark.Value - min) / (max - min)
+                        });
+
+                        var textBlock = new TextBlock { Text = mark.Label, FontSize = 14 };
+                        // auto sized
+                        textBlock.Measure(new Size(Double.PositiveInfinity, Double.PositiveInfinity));
+                        textBlock.Arrange(new Rect(textBlock.DesiredSize));
+
+                        viewModel.MarkerText.Add(new MarkerTextViewModel()
+                        {
+                            MarkerText = mark.Label,
+                            Left = width * (mark.Value - min) / (max - min) - textBlock.ActualWidth / 2,
+                            Top = height - (height * (mark.Value - min) / (max - min)) - textBlock.ActualHeight / 2,
+                        });
+                    }
+                }
+            }
+            if (cellType.showStops)
+            {
+                for (int i = 6; i < 10; i++)
+                {
+                    viewModel.Stops.Add(new StopViewModel()
+                    {
+                        Left = width * i / 10,
+                        Top = height * (i - 5) / 10
+                    });
+                }
+            }
+            viewModel.ShowStops = viewModel.Stops.Count > 0;
+
             viewModel.BorderBrush = drawingHelper.GetBrush("Accent 1");
             this.DataContext = viewModel;
             InitializeComponent();
@@ -40,6 +98,8 @@ namespace ElementUI.WpfControls
 
     public class SliderDrawingControlViewModel : ModelBase
     {
+        public Thickness Margin { get; set; }
+
         private bool _showInput;
 
         public bool ShowInput
@@ -167,9 +227,9 @@ namespace ElementUI.WpfControls
             }
         }
 
-        public ObservableCollection<string> _stops = new ObservableCollection<string>() { "", "", "" };
+        public ObservableCollection<StopViewModel> _stops = new ObservableCollection<StopViewModel>();
 
-        public ObservableCollection<string> Stops
+        public ObservableCollection<StopViewModel> Stops
         {
             get
             {
@@ -182,6 +242,8 @@ namespace ElementUI.WpfControls
             }
         }
 
+        public List<MarkerTextViewModel> MarkerText { get; set; } = new List<MarkerTextViewModel>();
+
         public bool InputControlsVisibility
         {
             get
@@ -191,6 +253,18 @@ namespace ElementUI.WpfControls
         }
 
         public Brush BorderBrush { get; set; }
+    }
+
+    public class StopViewModel
+    {
+        public double Left { get; set; }
+        public double Top { get; set; }
+    }
+    public class MarkerTextViewModel
+    {
+        public double Left { get; set; }
+        public double Top { get; set; }
+        public string MarkerText { get; set; }
     }
 
     public class BoolToVisibilityConverter : IValueConverter

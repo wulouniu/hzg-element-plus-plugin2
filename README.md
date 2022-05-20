@@ -3,7 +3,7 @@
 ### 快速开始
 
 #### 编译
-- 依赖 typescript, 请确保电脑安装有 4x版本以上的SDK。
+- 依赖 typescript 4.4.4, 请确保电脑安装有 4x版本以上的SDK。
 - 插件会在 设计器的默认安装路径下 获取引用,如果你的设计器是自定义的安装路径，需要更新引用的路径，具体可阅读 [活字格-插件开发-插件开发流程](https://help.grapecity.com.cn/pages/viewpage.action?pageId=56534757)。
 
 #### 分支管理

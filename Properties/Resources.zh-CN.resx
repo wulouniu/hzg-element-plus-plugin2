@@ -307,7 +307,7 @@
     <value>文本框可输入</value>
   </data>
   <data name="DatePickerCellType_clearable" xml:space="preserve">
-    <value>显示清除按钮</value>
+    <value>显示清空按钮</value>
   </data>
   <data name="DatePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>获取选择范围</value>
@@ -394,7 +394,7 @@
     <value>设置焦点</value>
   </data>
   <data name="NavMenuCellType_SelectCommand" xml:space="preserve">
-    <value>编辑命令</value>
+    <value>编辑值变更命令</value>
   </data>
   <data name="NavMenuCellType_useBinding" xml:space="preserve">
     <value>从数据库生成菜单项目</value>
@@ -422,6 +422,12 @@
   </data>
   <data name="NavMenuCellType_uniqueOpened" xml:space="preserve">
     <value>只保持一个子菜单的展开</value>
+  </data>
+	<data name="NavMenuCellType_DefaultExpansion" xml:space="preserve">
+    <value>默认展开方式</value>
+  </data>
+	<data name="NavMenuCellType_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>全部展开|全部收起</value>
   </data>
   <data name="NavMenuCellType_menuTrigger" xml:space="preserve">
     <value>子菜单打开的触发方式</value>
@@ -454,7 +460,7 @@
     <value>每页显示行数</value>
   </data>
   <data name="PaginationCellType_pagerCount" xml:space="preserve">
-    <value>页码按钮的数量</value>
+    <value>最大页码按钮显示数</value>
   </data>
   <data name="PaginationCellType_layout" xml:space="preserve">
     <value>控件布局</value>
@@ -748,7 +754,10 @@
     <value>成功</value>
   </data>
   <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
-    <value>更新当前步骤条状态</value>
+    <value>设置当前步骤的状态</value>
+  </data>  
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>状态</value>
   </data>
   <data name="Tag_ClickCommand" xml:space="preserve">
     <value>编辑标签点击命令</value>
@@ -877,7 +886,7 @@
     <value>文本框可输入</value>
   </data>
   <data name="TimePickerCellType_clearable" xml:space="preserve">
-    <value>显示清除按钮</value>
+    <value>显示清空按钮</value>
   </data>
   <data name="TimePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>获取选择范围</value>
@@ -920,9 +929,6 @@
   </data>
   <data name="TransferCellTyle_unshift" xml:space="preserve">
     <value>新加入的元素排在最前</value>
-  </data>
-  <data name="TransferCellTyle_key" xml:space="preserve">
-    <value>主键</value>
   </data>
   <data name="TransferCellTyle_label" xml:space="preserve">
     <value>显示文字</value>
@@ -1276,7 +1282,7 @@
     <value>结束日期</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>YYYY 年|YYYY年MM月DD日|YYYY/MM/DD HH:mm:ss</value>
+    <value>yyyy 年|yyyy年MM月DD日|yyyy/MM/DD HH:mm:ss</value>
   </data>
   <data name="InputCellType_type_DisplayList" xml:space="preserve">
     <value>文本框|多行文本框|密码框</value>
@@ -1297,13 +1303,13 @@
     <value>使目标计数器获取键盘焦点</value>
   </data>
   <data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
-    <value>值|显示文本</value>
+    <value>值|显示文本|父节点值</value>
   </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>结点</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:值|label:显示文本|icon:图标|parentValue:父节点值</value>
+    <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>垂直|水平</value>
@@ -1319,7 +1325,7 @@
   </data>
   <data name="NavMenuCellType_GetSelectPath_Description" xml:space="preserve">
     <value>选择路径的结果是一个数组
-可以使用 =TEXTJOIN(""/"",1,路径结果数组) 公式把路径转成字符串使用
+可以使用 =TEXTJOIN("/",1,路径结果数组) 公式把路径转成字符串使用
 也可以使用循环命令遍历路径的每一项分别处理</value>
   </data>
   <data name="NavMenuCellType_GetSelectPath_DisplayList" xml:space="preserve">
@@ -1488,7 +1494,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>根据时间戳自动排序，反之则是默认的数据顺序</value>
   </data>
   <data name="Timeline_format_ValueList" xml:space="preserve">
-    <value>YYYY年|YYYY/MM|YYYY/MM/dd|YYYY/MM/dd HH:mm:ss</value>
+    <value>yyyy年|yyyy/MM|yyyy/MM/dd|yyyy/MM/dd HH:mm:ss</value>
   </data>
   <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
     <value>小|大</value>
@@ -1527,7 +1533,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>点击上传</value>
   </data>
   <data name="UploadCellType_tipText_DefaultValue" xml:space="preserve">
-    <value>只能上传jpg/png文件，且不超过1MB</value>
+    <value>只能上传jpg/png文件</value>
   </data>
   <data name="ShowMessage_Message_DefaultValue" xml:space="preserve">
     <value>消息内容</value>
@@ -1612,6 +1618,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Application/130_list_2.svg",
           "BuiltIn": true,
+		  "UseCellTypeForeColor":true,
           "Color": "Background 1 -25"
         },
     "children": [
@@ -1659,7 +1666,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Navigation/196_settings_8.svg",
           "BuiltIn": true,
-          "Color": "Background 1 -25"
+          "Color": "Background 1 -25",
+		  "UseCellTypeForeColor":true
         },
     "children": [
       {
@@ -1870,17 +1878,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     "icon": {
           "Name": "Mobile/419_share_1.svg",
           "BuiltIn": true,
-          "Color": "Background 1 -25"
+          "Color": "Background 1 -25",
+		  "UseCellTypeForeColor":true
         },
     "children": [
-      {
-        "value": "axure",
-        "label": "Axure Components"
-      },
-      {
-        "value": "sketch",
-        "label": "Sketch Templates"
-      },
       {
         "value": "jiaohu",
         "label": "组件交互文档"
@@ -1890,10 +1891,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 ]</value>
   </data>
   <data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
-    <value>YYYY"年"MM"月"</value>
+    <value>yyyy"年"MM"月"</value>
   </data>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
-    <value>YYYY 第 WW 周</value>
+    <value>yyyy 第 WW 周</value>
   </data>
   <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
     <value>当前限制选择 ${limit} 个文件，本次选择了 ${length} 个文件，共选择了 ${total} 个文件</value>
@@ -1909,10 +1910,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
   <data name="Other" xml:space="preserve">
     <value>其他</value>
-  </data>
-  <data name="Common_DataValidationLinkDescription" xml:space="preserve">
-    <value>只有通过更新命令或服务端命令等提交数据时会触发数据验证。
-离开焦点时不会立即触发数据验证。</value>
   </data>
   <data name="Common_ValueChangeCommand" xml:space="preserve">
     <value>编辑值变更命令</value>
@@ -1988,19 +1985,19 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>配置标签项</value>
   </data>
   <data name="TabHeader_bindingOptions_Columns" xml:space="preserve">
-    <value>Value:值|Name:名称</value>
+    <value>Value:值|Name:标题</value>
   </data>
   <data name="TabHeader_tab_value" xml:space="preserve">
     <value>值</value>
   </data>
   <data name="TabHeader_tab_name" xml:space="preserve">
-    <value>名称</value>
+    <value>标题</value>
   </data>
   <data name="TabHeader_ClickCommand" xml:space="preserve">
     <value>编辑标签点击命令</value>
   </data>
   <data name="TabHeaderCellType_ClickCommand_InitParamValues" xml:space="preserve">
-    <value>页签编号|页签值|页签文本</value>
+    <value>页签编号|页签值|页签标题</value>
   </data>
   <data name="TabHeader_type" xml:space="preserve">
     <value>风格类型</value>
@@ -2071,12 +2068,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="NavMenuCellType_SetCollapse_Collapse" xml:space="preserve">
     <value>折叠</value>
   </data>
-  <data name="BackupTopCellType_LocationType" xml:space="preserve">
-    <value>显示位置</value>
-  </data>
-  <data name="BackupTopCellType_LocationType_DisplayList" xml:space="preserve">
-    <value>浏览器窗口|当前单元格位置</value>
-  </data>
   <data name="CascaderCellType_checkStrictly_Description" xml:space="preserve">
     <value>勾选此选项后，取消父子节点关联，可以选择任意一级选项。</value>
   </data>
@@ -2088,5 +2079,62 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>  
   <data name="Cascader_TagType_DisplayList" xml:space="preserve">
     <value>成功|信息|警告|危险</value>
+  </data>
+	<data name="HideItems_Display" xml:space="preserve">
+    <value>隐藏菜单项</value>
+  </data>
+	<data name="HideItemsParam_Items" xml:space="preserve">
+    <value>菜单项</value>
+  </data>
+	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>多个菜单项可以用英文逗号分隔，如：菜单1,菜单2。</value>
+  </data>
+	<data name="TabHeader_HideItems_Display" xml:space="preserve">
+    <value>隐藏标签项</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
+    <value>标签项</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>多个标签项可以用英文逗号分隔，如：标签1,标签2。</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge" xml:space="preserve">
+    <value>设置徽标</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_itemValue" xml:space="preserve">
+    <value>目标项目值</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
+    <value>徽标值</value>
+  </data>
+	<data name="GetDisplayText" xml:space="preserve">
+    <value>获取显示文本</value>
+  </data>
+	<data name="DisplayText" xml:space="preserve">
+    <value>显示文本</value>
+  </data>
+	<data name="Select_AllowAddEmptyItem" xml:space="preserve">
+    <value>添加空项</value>
+  </data>	
+	<data name="Select_EmptyItemText" xml:space="preserve">
+    <value>空项目文本</value>
+  </data>
+	<data name="NavMenuCellType_Collapse_Description" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SliderCellType_label" xml:space="preserve">
+    <value>显示文本</value>
+  </data>
+  <data name="SliderCellType_Marks" xml:space="preserve">
+    <value>配置标记</value>
+  </data>
+  <data name="SliderCellType_SetMarks" xml:space="preserve">
+    <value>设置标记</value>
+  </data>
+  <data name="SliderCellType_SetMarks_Marks" xml:space="preserve">
+    <value>标记</value>
+  </data>
+  <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
+    <value>编辑点击命令</value>
   </data>
 </root>

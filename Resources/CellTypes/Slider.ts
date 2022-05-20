@@ -1,6 +1,8 @@
 /// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
+    type TMarks = { Value: number, Label: any }[];
+    
     interface ISliderCellTypeParam {
         min: any;
         max: any;
@@ -13,23 +15,33 @@ namespace ElementCellTypes {
         showStops: boolean;
         showTooltip: boolean;
         range: boolean;
+        Marks: TMarks
     }
 
-    export class SliderCellType extends InputCellTypeBase {
+    export class SliderCellType extends InputCellTypeBase<ISliderCellTypeParam> {
 
-        public onPageLoaded() {
-            const cellType = <ISliderCellTypeParam>this.CellElement.CellType;
+        public convertToObjectMarks(marks: TMarks){
+            return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
+        }
+        
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
 
             const self = this;
 
+            const isVertical = cellType.layout === "vertical";
+
+            this.getContainer().css("overflow", "");
+
+            const marks =this.convertToObjectMarks(cellType.Marks);
+
             const option = {
-                el: "#" + this.uId,
-                template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', { 'is-vertical': vertical }]">
+                template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', 'hasMarks',{ 'is-vertical': vertical }]">
                                <el-slider
                                    v-model="value" :min="min" :max="max" :disabled="disabled" :showTooltip="showTooltip"
                                    :step="step" :show-input="showInput" :show-input-controls="showInputControls"
                                    :show-stops="showStops" :range="range" :vertical="vertical" :height="height"
-                                   :formatTooltip="formatTooltip"
+                                   :formatTooltip="formatTooltip" :marks="marks"
                                    @change="handleChange"
                                />
                             </div> 
@@ -47,7 +59,8 @@ namespace ElementCellTypes {
                         showInputControls: !!cellType.showInputControls,
                         showStops: cellType.showStops,
                         range: cellType.range,
-                        vertical: cellType.layout === "vertical",
+                        vertical: isVertical,
+                        marks
                     };
                 },
                 mounted() {
@@ -62,10 +75,13 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
+                        if (Array.isArray(this.value)) {
+                            return this.value.join(",");
+                        }
                         return this.value;
                     },
                     setValue(value) {
-                        if (value === null || value === "" || value === undefined) {
+                        if (self.isEmpty(value)) {
                             this.value = undefined;
                         }
                         else if (typeof value === "number") {
@@ -110,8 +126,8 @@ namespace ElementCellTypes {
                     this.vue.step = this.calcNumber(cellType.step);
                 }
             });
-            this.vue = Vue.createApp(option);
-            super.onPageLoaded();
+            this.createVueApp(option);
+            super.onPageLoaded(info);
         }
 
         public SetMinValue(value) {
@@ -119,6 +135,10 @@ namespace ElementCellTypes {
         }
         public SetMaxValue(value) {
             this.vue.max = Number(value);
+        }
+        
+        public SetMarks(marks){
+            this.vue.marks = this.convertToObjectMarks(marks?.$values || []);
         }
 
         public GetSelectedRange() {

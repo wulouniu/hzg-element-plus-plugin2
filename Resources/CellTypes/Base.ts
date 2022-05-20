@@ -9,6 +9,7 @@
     export interface Icon {
         Name: string;
         BuiltIn?: boolean;
+        UseCellTypeForeColor?: boolean;
         Color?: string;
     }
     export const iconComponent = Vue.defineComponent({
@@ -28,25 +29,15 @@
         return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
     };
 
-    export class ElementCellTypeBase extends Forguncy.Plugin.CellTypeBase {
+    export class ElementCellTypeBase<T = object> extends Forguncy.Plugin.CellTypeBase {
         protected uId;
-        private _vue;
+        public vue;
         private _vueApp;
         private _fontDom;
+        private _fontSelector: string | string[];
+        private _styleContainerIdSet: Set<string> = new Set<string>();
         public vueContainer: JQuery;
-
-        public get vue() {
-            return this._vue;
-        }
-
-        public set vue(vueApp) {
-            vueApp.use(window.ElementPlus, {
-                locale: window[CultureEnum[Forguncy.RS.Culture]],
-            });
-            vueApp.mount(`#${this.uId}`);
-            this._vueApp = vueApp;
-            this._vue = vueApp._instance.proxy;
-        }
+        public cellType: T = <any>this.CellElement.CellType;
 
         public get fontDom() {
             return this._fontDom;
@@ -55,6 +46,39 @@
         public set fontDom(value) {
             this._fontDom = value;
             this.setFontToDom();
+        }
+
+        public get fontSelector() {
+            return this._fontSelector;
+        }
+
+        public set fontSelector(value) {
+            this._fontSelector = value;
+            this.setFontStyleElement();
+        }
+
+        public createVueApp(option: any) {
+            const self = this;
+
+            if (option.beforeCreate) {
+                const beforeCreate = option.beforeCreate;
+
+                option.beforeCreate = function () {
+                    self.vue = this;
+                    beforeCreate();
+                };
+            } else {
+                option.beforeCreate = function () {
+                    self.vue = this;
+                };
+            }
+
+            const vueApp = Vue.createApp(option);
+            vueApp.use(window.ElementPlus, {
+                locale: window[CultureEnum[Forguncy.RS.Culture]],
+            });
+            vueApp.mount(`#${this.uId}`);
+            this._vueApp = vueApp;
         }
 
         protected _cellStyle: Forguncy.Plugin.StyleMetaData = {};
@@ -68,29 +92,81 @@
             currentStyleInfo.Strikethrough = styleInfo.Strikethrough;
             currentStyleInfo.Underline = styleInfo.Underline;
             this.setFontToDom();
+            this.setFontStyleElement();
+        }
+
+        protected getStyles() {
+            const styleInfo = this._cellStyle ?? {};
+
+            const styles = {
+                "font-family": styleInfo.FontFamily ?? "",
+                "font-size": styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "",
+                "font-style": styleInfo.FontStyle ? styleInfo.FontStyle.toLowerCase() : "",
+                "font-weight": styleInfo.FontWeight ? styleInfo.FontWeight.toLowerCase() : "",
+            };
+            const textDecoration = [];
+            if (styleInfo.Underline) {
+                textDecoration.push("underline");
+            }
+            if (styleInfo.Strikethrough) {
+                textDecoration.push("line-through");
+            }
+
+            styles["text-decoration"] = textDecoration.join(" ");
+            styles["color"] = styleInfo.Foreground ? Forguncy.ConvertToCssColor(styleInfo.Foreground) : "";
+
+            return styles;
+        }
+
+        public getStyleContainerElement(prefix?: string) {
+            const id = `${this.uId}-style-${prefix}`;
+            this._styleContainerIdSet.add(id);
+
+            const el = document.getElementById(id);
+            if (el) {
+                return el;
+            }
+
+            const style = document.createElement("style");
+            style.type = "text/css";
+            style.id = id;
+            document.getElementsByTagName("head")[0].appendChild(style);
+
+            return style;
+        }
+
+        protected setFontStyleElement() {
+            if (!this._fontSelector) {
+                return;
+            }
+
+            const styles = this.getStyles();
+
+            let str = "";
+
+            Object.keys(styles).forEach((key) => {
+                let value = styles[key];
+                if (!value) {
+                    return;
+                }
+                if (key === "font-size") {
+                    value += "px";
+                }
+                str += `${key}:${value} !important;`;
+            });
+
+            const selectorArray = typeof this._fontSelector === 'string' ? [this.fontSelector] : this.fontSelector;
+
+            const selector = (<string[]>selectorArray).map(item => `.${this.uId} ${item}`).join(",");
+
+            this.getStyleContainerElement("font").innerHTML = `${selector}{${str}}`;
         }
 
         protected setFontToDom() {
-            const fontDom = this.fontDom;
-            if (fontDom) {
-                const styleInfo = this._cellStyle ?? {};
-                fontDom.css("font-family", styleInfo.FontFamily ? styleInfo.FontFamily : "");
-                fontDom.css("font-size", styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "");
-                fontDom.css("font-style", styleInfo.FontStyle ? styleInfo.FontStyle.toLowerCase() : "");
-                fontDom.css("font-weight", styleInfo.FontWeight ? styleInfo.FontWeight.toLowerCase() : "");
-                const textDecoration = [];
-                if (styleInfo.Underline) {
-                    textDecoration.push("underline");
-                }
-                if (styleInfo.Strikethrough) {
-                    textDecoration.push("line-through");
-                }
-                fontDom.css("text-decoration", textDecoration.join(" "));
-                fontDom.css("color", styleInfo.Foreground ? Forguncy.ConvertToCssColor(styleInfo.Foreground) : "");
-            }
+            this.fontDom?.css(this.getStyles());
         }
 
-        private static generateID(prefix = "fgc-el") {
+        public static generateID(prefix = "fgc-el") {
             return `${prefix}-${new Date().getTime().toString(36)}-${Math.random().toString(36).slice(2)}`;
         }
 
@@ -98,7 +174,8 @@
             ElementTheme.updateCssAndAppend();
 
             this.uId = ElementCellTypeBase.generateID();
-            const container = $("<div id ='" + this.uId + "'></div>")
+            // 外边加一层Div，设置ID，否则在输入值是ValidateTooltip不消失
+            const container = $(`<div id=${this.ID}><div id ="${this.uId}" class="${this.uId}" style='width:100%;height:100%'></div></div>`)
                 .css("width", "100%")
                 .css("height", "100%");
 
@@ -149,15 +226,18 @@
             return (this.vue?.setReadOnly || this.loop)(this.isReadOnly());
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             this.setFontToDom();
-            this.setReadOnly(this.isReadOnly());
+            this.setReadOnly(info.isReadOnly);
 
-            if (this.isDisabled()) {
+            if (info.isDisabled) {
                 this.disable();
             }
             else {
                 this.enable();
+            }
+            if (this.vue?.setValue) {
+                this.vue.setValue(info.value);
             }
         }
         public calcNumber(value) {
@@ -177,8 +257,10 @@
         }
 
         public destroy() {
-            this._vueApp.unmount();
+            this._vueApp?.unmount();
             this._fontDom = null;
+            this.fontSelector = null;
+            this._styleContainerIdSet.forEach(eid => document.getElementById(eid)?.remove());
             super.destroy();
         }
 
@@ -219,7 +301,7 @@
             if (Forguncy.ImageDataHelper.IsSvg(src)) {
                 $.get(src, (data) => {
                     const svg = $(data.documentElement);
-                    Forguncy.ImageHelper.preHandleSvg(svg, icon.Color);
+                    Forguncy.ImageHelper.preHandleSvg(svg, icon.UseCellTypeForeColor ? "currentColor" : icon.Color);
                     callback({
                         "icon": svg[0].outerHTML,
                         isSvg: true
@@ -260,6 +342,51 @@
         public refreshUI() {
             (this.vue?.$forceUpdate || this.loop)();
         }
+
+        public isValidDate(date: any) {
+            return date instanceof Date && !isNaN(date.getTime());
+        }
+
+        public getCustomSlotByPath(slotPath: SlotPath): string {
+            const slot = this.getPropertyByPath((<any>window).FgcElement, slotPath.split("."));
+            let slotStr = "";
+            if (slot) {
+                const classNames = this.CellElement.CssClassName?.split(" ") ?? [];
+                for (const name of classNames) {
+                    const selectSlotFunc = slot[name];
+                    slotStr = selectSlotFunc ? selectSlotFunc() : "";
+                    slotStr = typeof slotStr === "string" ? slotStr : "";
+                    break;
+                }
+            }
+
+            return slotStr;
+        }
+
+        public getPropertyByPath(target: any, pathes: Array<string>): any {
+            let result = target ?? {};
+            for (const item of pathes) {
+                const property = result[item];
+                if (property !== undefined) {
+                    result = property;
+                } else {
+                    return null;
+                }
+            }
+            return result;
+        }
+    }
+
+    export enum SlotPath {
+        selectPrefix = "SelectSlots.Prefix",
+        selectOption = "SelectSlots.Option",
+        datePickerRangeSeparater = "DatePickerSlots.RangeSeparater",
+        datePickerCell = "DatePickerSlots.Cell",
+        cascaderNode = "CascaderSlots.Node",
+        calendarCell = "CalendarSlots.Cell",
+        calendarHeader = "CalendarSlots.Header",
+        menuItemContent = "MenuItemSlots.Content",
+        backTopContent = "BackTopSlots.Content"
     }
 
     export interface IconResult {
@@ -270,7 +397,22 @@
     export class InputCellTypeBaseParam {
     }
 
-    export class InputCellTypeBase extends ElementCellTypeBase {
+    export class InputCellTypeBase<T = object> extends ElementCellTypeBase<T> {
+        private _inputTextCache: string;
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            this._inputTextCache = this.getValueFromElement()?.toString();
+            this.getContainer().keyup(() => {
+                if (this._inputTextCache !== this.getValueFromElement()?.toString()) {
+                    this.hideValidateTooltip();
+                }
+                this._inputTextCache = this.getValueFromElement()?.toString();
+            });
+            super.onPageLoaded(info);
+        }
+        public setValueToElement(jElement: JQuery, value: any) {
+            super.setValueToElement(jElement, value);
+            this._inputTextCache = this.getValueFromElement()?.toString();
+        }
     }
 
     export class SupportDataSourceCellType {

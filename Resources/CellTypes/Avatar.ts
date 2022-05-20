@@ -1,10 +1,12 @@
-﻿/// <reference path = "Base.ts" />
+/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
     enum AvatarShape {
         circle,
         square
     }
+
+    // test webhook
 
     enum AvatarFit {
         fill,
@@ -24,10 +26,10 @@ namespace ElementCellTypes {
         showSystemAvatar: boolean;
     }
 
-    export class AvatarCellType extends ElementCellTypeBase {
+    export class AvatarCellType extends ElementCellTypeBase<IAvatarCellTypeParam> {
 
-        public onPageLoaded() {
-            const cellType = <IAvatarCellTypeParam>this.CellElement.CellType;
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
             const self = this;
             const badge = this.evaluateFormula(cellType.badge);
 
@@ -38,10 +40,8 @@ namespace ElementCellTypes {
             }
 
             const option = {
-                el: "#" + this.uId,
                 template: `
-<div style="width: 100%;height: 100%;">
-    <el-badge :value="badge" :hidden="!badge">
+<el-badge :value="badge" :hidden="!badge">
         <el-avatar
             :src="src"
             :icon="icon"            
@@ -50,8 +50,7 @@ namespace ElementCellTypes {
             :shape="shape"
             :size="size">{{text}}
         </el-avatar>
-    </el-badge>
-</div>`,
+    </el-badge>`,
                 data() {
                     return {
                         icon: "",
@@ -74,6 +73,8 @@ namespace ElementCellTypes {
                         avatarElement.css("cursor", "pointer");
                         avatarElement.click(() => (self.executeCommand(cellType.CommandList)));
                     }
+
+                    self.fontDom = $(".el-avatar", self.getContainer());
                 },
                 methods: {
                     getValue() {
@@ -81,7 +82,7 @@ namespace ElementCellTypes {
                     },
                     setValue(value) {
                         if (!value) {
-                            this.src = undefined;
+                            this.src = self._defaultSrc;
                             this.text = undefined;
                             return;
                         }
@@ -103,7 +104,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.badge)) {
@@ -111,16 +112,20 @@ namespace ElementCellTypes {
                 }
             });
             this.getContainer().css("overflow", "");
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.icon, (icon, result: IconResult) => {
                 if (result.isSvg) {
-                    this.vue.src = getBase64FromSvgElement(result.icon);
+                    self._defaultSrc = getBase64FromSvgElement(result.icon);
                 } else {
-                    this.vue.src = result.icon;
+                    self._defaultSrc = result.icon;
+                }
+                if (this.isEmpty(this.vue.src)) {
+                    this.vue.src = self._defaultSrc;
                 }
             });
         }
+        private _defaultSrc: string;
         public onWindowResized() {
             this.vue.size = Math.min(this.vueContainer.width(), this.vueContainer.height());
         }

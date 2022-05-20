@@ -50,6 +50,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TabHeader_tabs))]
@@ -73,6 +74,15 @@ namespace ElementUI
         public bool stretch { get; set; }
 
         public bool NeedFormatDefaultValue => false;
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TabHeader_HideItems_Display))]
+        public void HideItems(
+            [SRItemDisplayName(nameof(Resources.TabHeader_HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.TabHeader_HideItemsParam_ItemsDescription))]
+            object items)
+        {
+        }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {

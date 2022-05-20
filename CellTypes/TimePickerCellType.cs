@@ -15,7 +15,7 @@ using ElementUI.Properties;
 namespace ElementUI
 {
 
-    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>
+    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -31,6 +31,16 @@ namespace ElementUI
                 var control = new InputBoxDrawingControl(cellInfo, drawingHelper, cellStyle, this.CellType);
                 return control;
             }
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.startPlaceholder = Resources.TimePickerCellType_startPlaceholder_DefaultValue;
+            this.CellType.rangeSeparator = Resources.TimePickerCellType_rangeSeparator_DefaultValue;
+            this.CellType.endPlaceholder = Resources.TimePickerCellType_endPlaceholder_DefaultValue;
+            this.CellType.StartTime = new TimeSpan(9, 0, 0);
+            this.CellType.EndTime = new TimeSpan(18, 0, 0);
+            this.CellType.step = new TimeSpan(0, 15, 0);
         }
     }
 
@@ -48,10 +58,10 @@ namespace ElementUI
         #endregion
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_StartTime))]
-        public TimeSpan StartTime { get; set; } = new TimeSpan(9, 0, 0);
+        public TimeSpan StartTime { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_EndTime))]
-        public TimeSpan EndTime { get; set; } = new TimeSpan(18, 0, 0);
+        public TimeSpan EndTime { get; set; }
 
 
         [SRComboProperty(ValueList = "select|picker", DisplayList = nameof(Resources.TimePickerCellType_mode_DisplayList))]
@@ -59,20 +69,20 @@ namespace ElementUI
         public string mode { get; set; } = "picker";
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_step))]
-        public TimeSpan step { get; set; } = new TimeSpan(0, 15, 0);
+        public TimeSpan step { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_isRange))]
         [BoolProperty]
         public bool isRange { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_startPlaceholder))]
-        public string startPlaceholder { get; set; } = Resources.TimePickerCellType_startPlaceholder_DefaultValue;
+        public string startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_rangeSeparator))]
-        public string rangeSeparator { get; set; } = Resources.TimePickerCellType_rangeSeparator_DefaultValue;
+        public string rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_endPlaceholder))]
-        public string endPlaceholder { get; set; } = Resources.TimePickerCellType_endPlaceholder_DefaultValue;
+        public string endPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_placeholder))]
         public string placeholder { get; set; }
@@ -83,6 +93,7 @@ namespace ElementUI
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.TimePickerCellType_clearable))]
+        [DefaultValue(true)]
         public bool clearable { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_editable))]

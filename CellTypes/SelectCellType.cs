@@ -31,9 +31,14 @@ namespace ElementUI
             {
                 this.CellType.options.Add(new NormalItem()
                 {
-                    label = item
+                    value = item,
+                    label = item,
                 });
             }
+            this.CellType.placeholder = Resources.SelectCellType_placeholder_DefaultValue;
+            this.CellType.noDataText = Resources.SelectCellType_noDataText_DefaultValue;
+            this.CellType.noMatchText = Resources.SelectCellType_noMatchText_DefaultValue;
+            this.CellType.filterInServerOptions.loadingText = Resources.SelectCellType_loadingText_DefaultValue;
         }
     }
 
@@ -52,6 +57,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [ListProperty(IndentLevel = 1)]
@@ -62,12 +68,19 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
         public object bindingOptions { get; set; }
 
+        [SRDisplayName(nameof(Resources.Select_AllowAddEmptyItem))]
+        [BoolProperty]
+        public bool AllowAddEmptyItem { get; set; }
+
+        [SRDisplayName(nameof(Resources.Select_EmptyItemText))]
+        public string EmptyItemLabel { get; set; }
+
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
         [SearchableProperty]
-        public string placeholder { get; set; } = Resources.SelectCellType_placeholder_DefaultValue;
+        public string placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_noDataText))]
-        public string noDataText { get; set; } = Resources.SelectCellType_noDataText_DefaultValue;
+        public string noDataText { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_multiple))]
         [BoolProperty]
@@ -103,7 +116,7 @@ namespace ElementUI
         public bool allowCreate { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.SelectCellType_noMatchText))]
-        public string noMatchText { get; set; } = Resources.SelectCellType_noMatchText_DefaultValue;
+        public string noMatchText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
@@ -142,6 +155,17 @@ namespace ElementUI
             if (propertyName == nameof(filterInServerOptions))
             {
                 return useBinding && filterable && filterInServer;
+            }
+            if (propertyName == nameof(AllowAddEmptyItem))
+            {
+                return useBinding;
+            }
+            if (propertyName == nameof(EmptyItemLabel))
+            {
+                return useBinding && AllowAddEmptyItem;
+            }
+            if (propertyName == nameof(noDataText)) {
+                return !AllowAddEmptyItem || !useBinding;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }
@@ -194,6 +218,19 @@ namespace ElementUI
         public void ReloadBindingItems()
         {
         }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.GetDisplayText))]
+        public GetSelectedTextResult GetSelectedText()
+        {
+            return null;
+        }
+        public class GetSelectedTextResult
+        {
+            [SRDisplayName(nameof(Resources.DisplayText))]
+            public string SelectedText { get; set; }
+        }
+
         public override bool GetRunTimeMethodVisible(string name)
         {
             if (name == nameof(ReloadBindingItems))
@@ -215,15 +252,18 @@ namespace ElementUI
         public int maxFilterResultCount { get; set; } = 500;
 
         [SRDisplayName(nameof(Resources.SelectCellType_matchMethod))]
-        [SRComboProperty(ValueList = "contains|startWith", DisplayList =nameof(Resources.SelectCellType_matchMethod_DisplayList))]
+        [SRComboProperty(ValueList = "contains|startWith", DisplayList = nameof(Resources.SelectCellType_matchMethod_DisplayList))]
         public string matchMethod { get; set; } = "contains";
 
         [SRDisplayName(nameof(Resources.SelectCellType_loadingText))]
-        public string loadingText { get; set; } = Resources.SelectCellType_loadingText_DefaultValue;
+        public string loadingText { get; set; }
     }
 
     public class NormalItem
     {
+        [SRDisplayName(nameof(Resources.Common_Value))]
+        public string value { get; set; }
+
         [SRDisplayName(nameof(Resources.SelectCellType_label))]
         public string label { get; set; }
     }

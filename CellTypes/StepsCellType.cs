@@ -55,6 +55,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.StepsCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.StepsCellType_options))]
@@ -66,9 +67,11 @@ namespace ElementUI
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.StepsCellType_processStatus))]
+        [DefaultValue(Status.process)]
         public Status processStatus { get; set; } = Status.process;
 
         [SRDisplayName(nameof(Resources.StepsCellType_finishStatus))]
+        [DefaultValue(Status.finish)]
         public Status finishStatus { get; set; } = Status.finish;
 
         [SRDisplayName(nameof(Resources.layout))]
@@ -86,7 +89,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.StepsCellType_UpdateProcessState))]
         public void UpdateProcessState(
-            [SRItemDisplayName(nameof(Resources.StepsCellType_finishStatus))]
+            [SRItemDisplayName(nameof(Resources.StepsCellType_State))]
             Status state)
         {
 
@@ -145,7 +148,7 @@ namespace ElementUI
         private object _icon;
 
         [SRDisplayName(nameof(Resources.StepsCellType_icon))]
-        [IconProperty]
+        [IconProperty(DefaultUseCellColor = true, SupportUseCellColor = true)]
         public object icon
         {
             get

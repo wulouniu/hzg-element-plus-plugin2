@@ -20,11 +20,11 @@ namespace ElementCellTypes {
         pictureCard,
     }
 
-    export class UploadCellType extends InputCellTypeBase {
-        public onPageLoaded() {
+    export class UploadCellType extends InputCellTypeBase<IUploadCellTypeParam> {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
 
-            const cellType = <IUploadCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const bindingStr =
                 `action="#"
@@ -99,7 +99,8 @@ namespace ElementCellTypes {
                         fileList: [],
                         dialogImageUrl: '',
                         dialogVisible: false,
-                        readOnly: null
+                        readOnly: null,
+                        successSet:new Set()
                     };
                 },
                 methods: {
@@ -118,10 +119,11 @@ namespace ElementCellTypes {
                         this.updatingFileList = null;
                         if (value) {
                             const values = value.split("|");
-                            this.fileList = values.filter(i => i).map(i => {
+                              this.fileList = values.filter(i => i).map(i => {
                                 if (i && i.length > 37 && i.charAt(36) === "_") {
                                     const fileName = i.substring(37);
                                     return {
+                                        isBoundData:true,
                                         name: fileName,
                                         fgc_fileName: i,
                                         url: UploadCellType.getFileUrl(i)
@@ -147,6 +149,7 @@ namespace ElementCellTypes {
                         this.readOnly = readOnly;
                     },
                     handleSuccess(response, file, fileList) {
+                        this.successSet.add(file.uid)
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
@@ -184,6 +187,9 @@ namespace ElementCellTypes {
                         });
                     },
                     handlePreview(file) {
+                        if(!file.isBoundData && !this.successSet.has(file.uid)){
+                            return;
+                        }
                         if (UploadCellType.isImage(file.name)) {
                             this.dialogImageUrl = file.url;
                             this.dialogVisible = true;
@@ -214,8 +220,8 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
-            super.onPageLoaded();
+            this.createVueApp(option);
+            super.onPageLoaded(info);
         }
 
         static getFileUrl(fileName: string) {

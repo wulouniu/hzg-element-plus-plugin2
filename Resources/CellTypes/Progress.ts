@@ -26,18 +26,15 @@ namespace ElementCellTypes {
         strokeWidth: number;
     }
 
-    export class ProgressCellType extends ElementCellTypeBase {
-        public onPageLoaded() {
-            const cellType = <IProgressCellTypeParam>this.CellElement.CellType;
+    export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
             const self = this;
             const containerId = `${this.uId}`;
 
-            const containerHeight = cellType.strokeWidth;
             const alignItems = cellType.type === ProgressType.line ? "" : "align-items:center";
             const option = {
-                el: "#" + this.uId,
-                template: `<div style="width: 100%; height:100%; display:flex; flex-direction:column; justify-content:center;${alignItems};">
-                            <div class="fgc-el-progress" style="height: ${containerHeight};">
+                template: `<div class="fgc-el-progress" style="${alignItems};">
                               <el-progress
                                   :percentage="percentage"
                                   :stroke-width="strokeWidth"
@@ -49,7 +46,6 @@ namespace ElementCellTypes {
                                   :show-text="showText"
                                   :format="format"
                               />
-                           </div>
                         </div>
                           `,
                 data() {
@@ -94,7 +90,7 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.textFormula)) {
                     const old = this.vue.percentage;
@@ -106,7 +102,7 @@ namespace ElementCellTypes {
                 }
             });
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         protected clickable(): boolean {
             return false;

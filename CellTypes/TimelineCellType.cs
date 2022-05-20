@@ -39,6 +39,7 @@ namespace ElementUI
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
             CellType.options = GetDefaultOptions();
+            CellType.format = "yyyy-MM-dd";
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -56,6 +57,7 @@ namespace ElementUI
     {
         [SRDisplayName(nameof(Resources.TimelineCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TimelineCellType_options))]
@@ -84,7 +86,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.TimelineCellType_format))]
         [SRComboProperty(ValueList = nameof(Resources.Timeline_format_ValueList), IsSelectOnly = false)]
-        public string format { get; set; } = "yyyy-MM-dd";
+        public string format { get; set; }
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.Timeline_SetDataSource))]

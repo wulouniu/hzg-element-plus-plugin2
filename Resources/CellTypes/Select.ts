@@ -30,38 +30,60 @@ namespace ElementCellTypes {
         noDataText: string;
         filterInServer: boolean;
         filterInServerOptions: IfilterInServerOptions;
+        AllowAddEmptyItem: boolean;
+        EmptyItemLabel: string;
     }
 
-    export class SelectCellType extends InputCellTypeBase {
+    export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
-        public setDataSource(dataSource) {
-            return this.vue.setOptions(dataSource);
+        public setDataSource(dataSource: any[]) {
+            const cloneDataSource = [...dataSource];
+            if (this.cellType.AllowAddEmptyItem) {
+
+                const label = this.cellType.EmptyItemLabel ?? "";
+
+                if (!label) {
+                    this.vue.placeholder = null;
+                }
+
+                /**
+                 * Element Plus 不接受一个null,会报 warning
+                 */
+                cloneDataSource.unshift({ value: "", label });
+            }
+            return this.vue.setOptions(cloneDataSource);
         }
 
-        public onPageLoaded() {
+        public defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
+            top: this.cellType.filterInServerOptions.defaultMaxOptionsCount,
+            queryConditions: [],
+            distinct: true
+        };
+
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+
+            const optionStr = this.getCustomSlotByPath(SlotPath.selectOption);
+            const prefixStr = this.getCustomSlotByPath(SlotPath.selectPrefix);
+
             const self = this;
 
             const styleInfo = this._cellStyle ?? {};
 
             const fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
 
-            const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(i => <INormalItem>{ value: i.label, label: i.label });
+                options = cellType.options.map(o => ({ ...o, value: o.value ?? ""}));
             }
-            const defaultQueryDataOption: Forguncy.Plugin.queryDataOption = {
-                top: cellType.filterInServerOptions.defaultMaxOptionsCount,
-                queryConditions: [],
-                distinct: true
-            };
             let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-select
     v-model="value"
@@ -77,6 +99,7 @@ namespace ElementCellTypes {
     :no-match-text = "noMatchText"
     :no-data-text = "noDataText"
     :remote="filterInServer"
+    popper-class="${popperClass}"
     ${remoteFilterBinding}
     :loading-text="loadingText"
     :loading="loading"
@@ -85,22 +108,20 @@ namespace ElementCellTypes {
     @change="handleChange" style="height:100%;width:100%">
         <el-option
               style="font-size:${fontSize}px;"
-              v-for="item in options"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
+              v-for="option in options"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
         >
-            <div v-html="getOptionSlotTemplate(item)"></div>
+            ${optionStr}
         </el-option>
-        <template #prefix v-if="getPrefixSlotTemplate() !== ''">
-            <div v-html="getPrefixSlotTemplate()"></div>
-        </template>
+        ${prefixStr ? "<template #prefix>" + prefixStr + "</template>" : ""}
     </el-select>
 `,
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        value: [],
+                        value: "",
                         options: options,
                         placeholder: cellType.placeholder,
                         clearable: cellType.clearable,
@@ -120,6 +141,7 @@ namespace ElementCellTypes {
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
                     },
                     getValue() {
                         if (cellType.multiple && this.value instanceof Array) {
@@ -158,7 +180,7 @@ namespace ElementCellTypes {
                             }
                         }
                         else {
-                            this.value = undefined;
+                            this.value = "";
                         }
                     },
                     queryNotMatchItemsFromServer(notMatchItems: Array<any>) {
@@ -211,7 +233,7 @@ namespace ElementCellTypes {
                         return notMatchItems;
                     },
                     remoteMethod(query: any) {
-                        let queryDataOption = defaultQueryDataOption;
+                        let queryDataOption = this.defaultQueryDataOption;
                         if (query) {
                             queryDataOption = <Forguncy.Plugin.queryDataOption>{
                                 queryConditions: [{
@@ -238,16 +260,26 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         if (options) {
-                            this.options = options;
+                            this.options = options.map(o => ({ ...o, value: o.value ?? "" }));
                         } else {
                             this.options = [];
                         }
-                    },
-                    getOptionSlotTemplate(item) {
-                        return self.getOptionSlotTemplate(item);
-                    },
-                    getPrefixSlotTemplate() {
-                        return self.getPrefixSlotTemplate();
+                        if (Array.isArray(this.value)) {
+                            const values = [];
+                            const set = new Set(this.value.map(toString));
+                            
+                            options.forEach(option=>{
+                                if(set.has(option.value.toString())){
+                                    values.push(option.value);
+                                }
+                            })
+                            this.value = values;
+                        } else {
+                            if (!options.find(o => o.value == this.value)) {
+                                this.value = "";
+                            }
+                        }
+                        self.commitValue();
                     }
                 },
                 mounted() {
@@ -259,36 +291,43 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 if (cellType.filterable && cellType.filterInServer) {
-                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), defaultQueryDataOption);
-                }
-                else {
-                    SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
-                        distinct: true
-                    });
+                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), this.defaultQueryDataOption);
+                } else {
+                    self.ReloadBindingItems();
                 }
             }
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
+
+        private getSelectedItem() {
+            const { value, options } = this.vue;
+
+            let filterHandler;
+
+            if (value instanceof Array) {
+                filterHandler = (option) => value.includes(option.value);
+            } else {
+                filterHandler = (option) => value === option.value;
+            }
+
+            return options.filter(filterHandler);
+        }
+
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
-            if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
-            }
+            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
+                distinct: true
+            });
         }
+
         public reload() {
-            this.ReloadBindingItems();
-        }
-
-        public getOptionSlotTemplate(option: any): string {
-            return `<span>${option.label}</span>`;
-        }
-
-        public getPrefixSlotTemplate(): string {
-            return "";
+            if (this.cellType.useBinding) {
+                this.ReloadBindingItems();
+            }
         }
 
         public SetDataSourceByStringArray(dataSource: string[]) {
@@ -325,6 +364,12 @@ namespace ElementCellTypes {
 
         public Focus() {
             this.vue.$refs.elInput.focus();
+        }
+
+        public GetSelectedText() {
+            return {
+                SelectedText: this.getSelectedItem().map(item => item.label).join(",")
+            };
         }
     }
 }

@@ -32,6 +32,9 @@ namespace ElementUI
                     disabled = i % 5 == 0
                 });
             }
+            this.CellType.leftTitle = Resources.TransferCellType_leftTitle_DefaultValue;
+            this.CellType.rightTitle = Resources.TransferCellType_rightTitle_DefaultValue;
+            this.CellType.filterPlaceholder = Resources.TransferCellType_filterPlaceholder_DefaultValue;
         }
     }
 
@@ -53,6 +56,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_options))]
@@ -64,10 +68,10 @@ namespace ElementUI
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_leftTitle))]
-        public string leftTitle { get; set; } = Resources.TransferCellType_leftTitle_DefaultValue;
+        public string leftTitle { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_rightTitle))]
-        public string rightTitle { get; set; } = Resources.TransferCellType_rightTitle_DefaultValue;
+        public string rightTitle { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_targetOrder))]
         public TargetOrder targetOrder { get; set; } = TargetOrder.original;
@@ -77,7 +81,7 @@ namespace ElementUI
         public bool filterable { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_filterPlaceholder))]
-        public string filterPlaceholder { get; set; } = Resources.TransferCellType_filterPlaceholder_DefaultValue;
+        public string filterPlaceholder { get; set; }
 
         [Browsable(false)]
         public override bool IsDisabled { get; set; }
@@ -139,7 +143,7 @@ namespace ElementUI
 
     public class TransferOptionItem
     {
-        [SRDisplayName(nameof(Resources.TransferCellTyle_key))]
+        [SRDisplayName(nameof(Resources.Common_Value))]
         public string key { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_label))]

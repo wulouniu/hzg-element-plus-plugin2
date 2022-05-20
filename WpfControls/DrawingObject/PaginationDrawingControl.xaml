@@ -146,7 +146,7 @@
 
     <Grid Height="40">
         <DockPanel VerticalAlignment="Center">
-            <ListBox ItemsSource="{Binding LeftControlLayouts}" DockPanel.Dock="Left" Style="{StaticResource LayoutListBox}">
+            <ListBox Background="Transparent" ItemsSource="{Binding LeftControlLayouts}" DockPanel.Dock="Left" Style="{StaticResource LayoutListBox}">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel Style="{StaticResource PageWrapPanelContainer}" />
@@ -154,7 +154,7 @@
                 </ListBox.ItemsPanel>
             </ListBox>
 
-            <ListBox ItemsSource="{Binding RightControlLayouts}" DockPanel.Dock="Right" Style="{StaticResource LayoutListBox}">
+            <ListBox Background="Transparent" ItemsSource="{Binding RightControlLayouts}" DockPanel.Dock="Right" Style="{StaticResource LayoutListBox}">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel Style="{StaticResource PageWrapPanelContainer}" />

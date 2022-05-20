@@ -15,7 +15,7 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
-    public class UploadCellTypeDesigner : CellTypeDesigner<UploadCellType>
+    public class UploadCellTypeDesigner : CellTypeDesigner<UploadCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -34,6 +34,16 @@ namespace ElementUI
             {
                 return new UploadPictureListDrawingObject(drawingHelper, this.CellType);
             }
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.buttonText = Resources.UploadCellType_buttonText_DefaultValue;
+            this.CellType.tipText = Resources.UploadCellType_tipText_DefaultValue;
+            this.CellType.OverFileCountLimitError = Resources.UploadCellType_OverFileCountLimitError;
+            this.CellType.OverFileSizeLimitError = Resources.UploadCellType_OverFileSizeLimitError;
+            this.CellType.FileFormatError = Resources.UploadCellType_FileFormatError;
+            this.CellType.accept = ".jpg, .jpeg, .png";
         }
     }
 
@@ -57,7 +67,7 @@ namespace ElementUI
         public int? limit { get; set; }
 
         [SRDisplayName(nameof(Resources.UploadCellType_accept))]
-        public string accept { get; set; } = ".jpg, .jpeg, .png";
+        public string accept { get; set; }
 
         double? _sizeLimit;
         [SRDisplayName(nameof(Resources.UploadCellType_sizeLimit))]
@@ -82,13 +92,14 @@ namespace ElementUI
         public UploadListType listType { get; set; } = UploadListType.upload;
 
         [SRDisplayName(nameof(Resources.UploadCellType_buttonText))]
-        public string buttonText { get; set; } = Resources.UploadCellType_buttonText_DefaultValue;
+        public string buttonText { get; set; }
 
         [SRDisplayName(nameof(Resources.UploadCellType_tipText))]
-        public string tipText { get; set; } = Resources.UploadCellType_tipText_DefaultValue;
+        public string tipText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.UploadCellType_multiple))]
+        [DefaultValue(true)]
         public bool multiple { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.UploadCellType_IsDisabled))]
@@ -113,11 +124,11 @@ namespace ElementUI
         }
 
         [Browsable(false)]
-        public string OverFileCountLimitError { get; set; } = Resources.UploadCellType_OverFileCountLimitError;
+        public string OverFileCountLimitError { get; set; }
         [Browsable(false)]
-        public string OverFileSizeLimitError { get; set; } = Resources.UploadCellType_OverFileSizeLimitError;
+        public string OverFileSizeLimitError { get; set; }
         [Browsable(false)]
-        public string FileFormatError { get; set; } = Resources.UploadCellType_FileFormatError;
+        public string FileFormatError { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {

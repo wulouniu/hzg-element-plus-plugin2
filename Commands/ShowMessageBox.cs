@@ -14,12 +14,12 @@ namespace ElementUI.Commands
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_Title))]
         [Required]
-        public object Title { get; set; } = Resources.ShowMessage_Title_DefaultValue;
+        public object Title { get; set; }
 
         [FormulaProperty(AcceptsReturn = true)]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_Message))]
-        public object Message { get; set; } = Resources.ShowMessage_Message_Box_DefaultValue;
+        public object Message { get; set; }
 
         [SearchableProperty]
         [SRComboProperty(ValueList = "none|success|warning|info|error", DisplayList = nameof(Resources.ShowMessage_ShowMessage_Type_DisplayList))]
@@ -27,12 +27,13 @@ namespace ElementUI.Commands
         public string Type { get; set; } = "none";
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_ShowConfirmButton))]
+        [DefaultValue(true)]
         public bool ShowConfirmButton { get; set; } = true;
 
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_ConfirmButtonText))]
-        public object ConfirmButtonText { get; set; } = Resources.ShowMessage_ConfirmButtonText_DefaultValue;
+        public object ConfirmButtonText { get; set; }
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_ShowCancelButton))]
         public bool ShowCancelButton { get; set; }
@@ -40,9 +41,10 @@ namespace ElementUI.Commands
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_CancelButtonText))]
-        public object CancelButtonText { get; set; } = Resources.ShowMessage_CancelButtonText_DefaultValue;
+        public object CancelButtonText { get; set; }
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_ShowClose))]
+        [DefaultValue(true)]
         public bool ShowClose { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_DialogResult))]
@@ -73,6 +75,15 @@ namespace ElementUI.Commands
         {
             return Resources.ShowMessageBox;
         }
+
+        public override void InitDefaultPropertyValues()
+        {
+            base.InitDefaultPropertyValues();
+            this.Title = Resources.ShowMessage_Title_DefaultValue;
+            this.Message = Resources.ShowMessage_Message_Box_DefaultValue;
+            this.ConfirmButtonText = Resources.ShowMessage_ConfirmButtonText_DefaultValue;
+            this.CancelButtonText = Resources.ShowMessage_CancelButtonText_DefaultValue;
+        }
     }
 
     public class AdvancedSetting : ObjectPropertyBase
@@ -83,7 +94,7 @@ namespace ElementUI.Commands
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_InputPlaceholder))]
-        public string InputPlaceholder { get; set; }
+        public object InputPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.ShowMessageBox_InputType))]
         public InputType InputType { get; set; } = InputType.text;

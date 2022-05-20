@@ -1,4 +1,7 @@
-﻿/* -------------------------Input Start-------------------------*/
+﻿.el-input__inner, .el-textarea__inner {
+    background-color: transparent;
+}
+/* -------------------------Input Start-------------------------*/
 .el-input-custom > div,
 .el-input-custom .el-input,
 .el-input-custom .el-input__inner,
@@ -81,6 +84,10 @@
     padding: 0px 12px;
 }
 
+.fgc-slider .el-slider__marks-text{
+    word-break: keep-all;
+}
+
     .fgc-slider.is-vertical {
         padding: 12px 0;
     }
@@ -95,6 +102,11 @@
 
 .el-avatar-custom img {
     width: 100%;
+}
+
+.el-avatar-custom div:first-child {
+    display: flex;
+    justify-content: center;
 }
 
 /* -------------------------Avatar End-------------------------*/
@@ -128,9 +140,9 @@
 .el-calendar-custom .el-calendar {
     width: 100%;
     height: 100%;
+    background-color: transparent;
     display: flex;
     flex-direction: column;
-    
     /**
         user-select: none;
 
@@ -168,6 +180,20 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.fgc-calendar-ellipsis {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    border: 1px solid #a5a5a5;
+    background-color: #a5a5a5;
+}
+
+.calendar-date-container > div {
+    width: 19px;
+    display: flex;
+    justify-content: center;
+}
 /* -------------------------Calendar End-------------------------*/
 
 
@@ -198,29 +224,39 @@
 .el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 0px;
 }
+
 .el-tabs-custom .fgc-default .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 2px;
 }
+
 .el-tabs-custom .el-tabs__header.is-bottom { /*行高设置为自动时，会高出15个像素*/
     margin-top: 0px;
-}.el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
+}
+
+.el-tabs-custom .el-tabs__header.is-top { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 0px;
 }
+
 .el-tabs-custom .fgc-default .el-tabs__header.is-bottom { /*行高设置为自动时，会高出15个像素*/
     margin-bottom: 2px;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--top {
     border-bottom: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--bottom {
     border-top: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--left {
     border-right: none;
 }
+
 .el-tabs-custom .el-tabs--border-card.el-tabs--right {
     border-left: none;
 }
+
 .el-tabs-custom .el-tabs--left {
     height: 100%;
 }
@@ -268,4 +304,47 @@
 }
 /* -------------------------Tab End-------------------------*/
 
+/* -------------------------Menu Start-------------------------*/
+/*FORGUNCY-9476 [FromCN]elementUI menu icon not have selected style after collapse menu*/
+.el-menu-custom .el-menu--collapse .el-sub-menu.is-active .el-sub-menu__title {
+    color: var(--el-menu-active-color) !important;
+}
 
+.vertical-menu .el-menu-item {
+    line-height: normal;
+}
+
+.fgc-menu-badge-item{
+    display:flex;
+    right:1%;
+    top:-14%;
+}
+
+/* -------------------------Menu End-------------------------*/
+
+/* -------------------------Pagination Start-------------------------*/
+.el-pagination-custom .el-pager li {
+    background-color: transparent;
+}
+.el-pagination-custom .el-pagination button:disabled {
+    background-color: transparent;
+}
+.el-pagination-custom .el-pagination button {
+    background-color: transparent;
+}
+/* -------------------------Pagination End-------------------------*/
+/* -------------------------Progress Start-------------------------*/
+.fgc-el-progress {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* -------------------------Progress End-------------------------*/
+
+/* -------------------------Steps Start-------------------------*/
+.el-steps-custom .el-icon.el-step__icon-inner {
+    font-size: 24px;
+}
+/* -------------------------Steps Start-------------------------*/

@@ -18,11 +18,32 @@ namespace ElementCellTypes {
         endPlaceholder: string;
     }
 
-    export class TimePickerCellType extends InputCellTypeBase {
+    export class TimePickerCellType extends InputCellTypeBase<ITimePickerCellTypeParam> {
 
-        public onPageLoaded() {
+        public resolveTimeNumber(value: number) {
+            return value < 10 ? `0${value}` : value;
+        }
+
+        public parseTime(value = 0, needSeconds = true) {
+            const date = Forguncy.ConvertOADateToDate(value);
+            const hours = date.getHours();
+            const minutes = date.getMinutes();
+            const seconds = date.getSeconds();
+
+            let time = `${this.resolveTimeNumber(hours)}:${this.resolveTimeNumber(minutes)}`;
+
+            if (needSeconds) {
+                time += ":" + this.resolveTimeNumber(seconds);
+            }
+            return { hours, minutes, seconds, time };
+        }
+
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
-            const cellType = <ITimePickerCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
+
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
 
             const rangeTemplate = `
 :is-range="true"
@@ -33,26 +54,33 @@ namespace ElementCellTypes {
 
             const pickerTemplate = `
 <el-time-picker v-model="input"
-:picker-options="pickerOptions"
 :clearable="clearable"
 :disabled="disabled"
 :editable="editable"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
+:format="format"
+:disabled-hours="disabledHours"
+:disabled-minutes="disabledMinutes"
+:disabled-seconds="disabledSeconds"
 :readonly="readOnly"
+popper-class="${popperClass}"
 ${cellType.isRange ? rangeTemplate : ""}
 @change="handleChange">
 </el-time-picker>`;
 
             const selectTemplate = `
 <el-time-select v-model="input"
-:picker-options="pickerOptions"
 :clearable="clearable"
 :disabled="disabled"
 :editable="editable"
+:step="step"
+:start="start"
+:end="end"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 :readonly="readOnly"
+popper-class="${popperClass}"
 @change="handleChange">
 </el-time-select>`;
 
@@ -61,6 +89,20 @@ ${cellType.isRange ? rangeTemplate : ""}
             const useTemplate = isSelect ? selectTemplate : pickerTemplate;
 
             this.addCustomClass(isSelect ? "el-time-select-custom" : "el-time-picker-custom");
+
+            const {
+                time: startTime,
+                hours: startHour,
+                minutes: startMinutes,
+                seconds: startSeconds
+            } = this.parseTime(cellType.StartTime);
+
+            const {
+                time: endTime,
+                hours: endHour,
+                minutes: endMinutes,
+                seconds: endSeconds
+            } = this.parseTime(cellType.EndTime);
 
             const option = {
                 el: "#" + this.uId,
@@ -77,12 +119,42 @@ ${cellType.isRange ? rangeTemplate : ""}
                         rangeSeparator: cellType.rangeSeparator,
                         startPlaceholder: cellType.startPlaceholder,
                         endPlaceholder: cellType.endPlaceholder,
-                        pickerOptions: this.getPickerOptions(),
+                        step: self.parseTime(cellType.step, false).time,
+                        format: "HH:mm:ss",
+                        start: startTime,
+                        end: endTime
                     };
                 },
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    makeRange(start: number, end: number) {
+                        const result: number[] = [];
+                        for (let i = start; i <= end; i++) {
+                            result.push(i);
+                        }
+                        return result;
+                    },
+                    disabledHours() {
+                        return this.makeRange(0, startHour - 1).concat(this.makeRange(endHour + 1, 23));
+                    },
+                    disabledMinutes(hour: number) {
+                        if (hour === startHour) {
+                            return this.makeRange(0, startMinutes - 1);
+                        }
+                        if (hour === endHour) {
+                            return this.makeRange(endMinutes + 1, 59);
+                        }
+                    },
+                    disabledSeconds(hour: number, minute: number) {
+                        if (hour === startHour && minute === startMinutes) {
+                            return this.makeRange(0, startSeconds - 1);
+                        }
+                        if (hour === endHour && minute === endMinutes) {
+                            return this.makeRange(endSeconds + 1, 59);
+                        }
                     },
                     convertDateToOADate(value: Date) {
                         const date = Forguncy.ConvertOADateToDate(0);
@@ -110,19 +182,19 @@ ${cellType.isRange ? rangeTemplate : ""}
                                 return null;
                             }
                             if (cellType.mode === "select") {
-                                return this.getSelectTime(value);
+                                return self.parseTime(value, false).time;
                             }
                             if (typeof value === "number") {
                                 return Forguncy.ConvertOADateToDate(value);
                             }
                             if (typeof value === "string") {
-                                const converTimeToDateOptions = { year: 1970, month: 0, day: 1 };
+                                const convertTimeToDateOptions = { year: 1970, month: 0, day: 1 };
 
                                 if (cellType.isRange) {
-                                    return value.split(",").map((item) => DateUtil.ConverTimeToDate(item, converTimeToDateOptions));
+                                    return value.split(",").map((item) => DateUtil.ConverTimeToDate(item, convertTimeToDateOptions));
                                 }
 
-                                return DateUtil.ConverTimeToDate(value, converTimeToDateOptions);
+                                return DateUtil.ConverTimeToDate(value, convertTimeToDateOptions);
                             }
                             return value;
                         };
@@ -139,31 +211,9 @@ ${cellType.isRange ? rangeTemplate : ""}
                     setReadOnly(value) {
                         this.readOnly = value;
                     },
-                    getSelectableRange() {
-                        const startTime = this.numberToTime(cellType.StartTime ? cellType.StartTime : 0);
-                        const endTime = this.numberToTime(cellType.EndTime);
-                        return startTime + "-" + endTime;
-                    },
-                    getSelectTime(value) {
-                        return this.numberToTime(value ? value : 0).substr(0, 5);
-                    },
-                    numberToTime(value) {
-                        return Forguncy.ConvertOADateToDate(value).toLocaleTimeString('en-GB');
-                    },
                     boolConvertor(value) {
                         return value ? true : false;
                     },
-                    getPickerOptions() {
-                        return cellType.mode === "select" ? {
-                            start: this.getSelectTime(cellType.StartTime),
-                            step: this.getSelectTime(cellType.step),
-                            end: this.getSelectTime(cellType.EndTime)
-                        } :
-                            {
-                                selectableRange: this.getSelectableRange(),
-                                format: 'HH:mm:ss'
-                            };
-                    }
                 },
                 mounted() {
                     self.fontDom = $("input", `#${self.uId}`);
@@ -171,11 +221,12 @@ ${cellType.isRange ? rangeTemplate : ""}
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
+
         }
 
         public GetSelectedRange() {

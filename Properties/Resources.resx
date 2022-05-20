@@ -394,7 +394,7 @@
     <value>Focus</value>
   </data>
   <data name="NavMenuCellType_SelectCommand" xml:space="preserve">
-    <value>Edit Select Command</value>
+    <value>Edit ValueChanged Command</value>
   </data>
   <data name="NavMenuCellType_useBinding" xml:space="preserve">
     <value>Use Binding</value>
@@ -422,6 +422,12 @@
   </data>
   <data name="NavMenuCellType_uniqueOpened" xml:space="preserve">
     <value>Unique Opened</value>
+  </data>  
+	<data name="NavMenuCellType_DefaultExpansion" xml:space="preserve">
+    <value>Default Expansion</value>
+  </data>	
+	<data name="NavMenuCellType_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>expand|collapse</value>
   </data>
   <data name="NavMenuCellType_menuTrigger" xml:space="preserve">
     <value>Menu Trigger</value>
@@ -745,7 +751,10 @@
     <value>Error</value>
   </data>
   <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
-    <value>UpdateProcessState</value>
+    <value>Update Process State</value>
+  </data>
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>State</value>
   </data>
   <data name="StepsCellType_success" xml:space="preserve">
     <value>Success</value>
@@ -920,9 +929,6 @@
   </data>
   <data name="TransferCellTyle_unshift" xml:space="preserve">
     <value>Insert new items to first</value>
-  </data>
-  <data name="TransferCellTyle_key" xml:space="preserve">
-    <value>Key</value>
   </data>
   <data name="TransferCellTyle_label" xml:space="preserve">
     <value>Label</value>
@@ -1273,7 +1279,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>End Date</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>YYYY|YYYY/MM|MM/DD/YYYY HH:mm:ss</value>
+    <value>yyyy|yyyy/MM|MM/DD/yyyy HH:mm:ss</value>
   </data>
   <data name="InputCellType_type_DisplayList" xml:space="preserve">
     <value>Text|TextArea|Password</value>
@@ -1294,13 +1300,13 @@ The table format is a common multi-level data preservation format in databases</
     <value>Focus the input number box</value>
   </data>
   <data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
-    <value>Value|Label</value>
+    <value>Value|Label|ParentId</value>
   </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:Value|label:Label|icon:Icon|parentValue:ParentValue</value>
+    <value>value:Value|label:Label|parentValue:ParentValue|icon:Icon</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>Vertical|Horizontal</value>
@@ -1483,7 +1489,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>Automatic sorting based on timestamp, otherwise, use default data order</value>
   </data>
   <data name="Timeline_format_ValueList" xml:space="preserve">
-    <value>YYYY|YYYY/MM|YYYY/MM/DD|YYYY/MM/DD HH:mm:ss</value>
+    <value>yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss</value>
   </data>
   <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
     <value>Normal|Large</value>
@@ -1522,7 +1528,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>Click to upload</value>
   </data>
   <data name="UploadCellType_tipText_DefaultValue" xml:space="preserve">
-    <value>jpg/png files with a size less than 1MB</value>
+    <value>Only jpg/png files can be uploaded</value>
   </data>
   <data name="ShowMessage_Message_DefaultValue" xml:space="preserve">
     <value>Message</value>
@@ -1603,6 +1609,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>[{
           value: 'guide',
           label: 'Guide',
+		        "icon": {
+                "Name": "Application/130_list_2.svg",
+                "BuiltIn": true,
+		        "UseCellTypeForeColor":true,
+                "Color": "Background 1 -25"
+          },
           children: [{
             value: 'disciplines',
             label: 'Disciplines',
@@ -1633,6 +1645,12 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'component',
           label: 'Component',
+		  "icon": {
+                "Name": "Navigation/196_settings_8.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
             value: 'basic',
             label: 'Basic',
@@ -1784,23 +1802,23 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
         }, {
           value: 'resource',
           label: 'Resource',
+		        "icon": {
+                "Name": "Mobile/419_share_1.svg",
+                "BuiltIn": true,
+                "Color": "Background 1 -25",
+		        "UseCellTypeForeColor":true
+          },
           children: [{
-            value: 'axure',
-            label: 'Axure Components'
-          }, {
-            value: 'sketch',
-            label: 'Sketch Templates'
-          }, {
             value: 'docs',
             label: 'Design Documentation'
           }]
         }]</value>
   </data>
   <data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
-    <value>YYYY MM</value>
+    <value>yyyy MM</value>
   </data>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
-    <value>Week WW</value>
+    <value>[Week] WW</value>
   </data>
   <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
     <value>The file count limit is ${limit}, This time choosed file count is ${length} ,totally ${total} </value>
@@ -1816,9 +1834,6 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
   </data>
   <data name="Other" xml:space="preserve">
     <value>Other</value>
-  </data>
-  <data name="Common_DataValidationLinkDescription" xml:space="preserve">
-    <value>Executed only for update commands and server-side commands.</value>
   </data>
   <data name="Common_ValueChangeCommand" xml:space="preserve">
     <value>Edit ValueChanged Command</value>
@@ -1977,12 +1992,6 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="NavMenuCellType_SetCollapse_Collapse" xml:space="preserve">
     <value>Collapse</value>
   </data>
-  <data name="BackupTopCellType_LocationType" xml:space="preserve">
-    <value>Display Location</value>
-  </data>
-  <data name="BackupTopCellType_LocationType_DisplayList" xml:space="preserve">
-    <value>Brower Window|Current Cell Location</value>
-  </data>
   <data name="SliderCellType_formatTooltipStr_VariableContext" xml:space="preserve">
     <value>Value:Silder's value</value>
   </data>  
@@ -1991,5 +2000,62 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
   <data name="Cascader_TagType_DisplayList" xml:space="preserve">
     <value>success|info|warning|danger</value>
+  </data>
+	<data name="HideItems_Display" xml:space="preserve">
+    <value>HideMenuItems</value>
+  </data>
+	<data name="HideItemsParam_Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
+  </data>
+	<data name="TabHeader_HideItems_Display" xml:space="preserve">
+    <value>HideItems</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+	<data name="TabHeader_HideItemsParam_ItemsDescription" xml:space="preserve">
+    <value>Multiple menu items can be separated by English commas. Such as Tab1,Tab2.</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge" xml:space="preserve">
+    <value>SetBadge</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_itemValue" xml:space="preserve">
+    <value>Target item value</value>
+  </data>
+	<data name="RunTimeMethod_SetBadge_badgeValue" xml:space="preserve">
+    <value>Badge value</value>
+  </data>
+	<data name="GetDisplayText" xml:space="preserve">
+    <value>GetDisplayText</value>
+  </data>
+	<data name="DisplayText" xml:space="preserve">
+    <value>Display Text</value>
+  </data>	
+	<data name="Select_AllowAddEmptyItem" xml:space="preserve">
+    <value>Add Empty Item</value>
+  </data>
+	<data name="Select_EmptyItemText" xml:space="preserve">
+    <value>Empty Item Text</value>
+  </data>
+  <data name="NavMenuCellType_Collapse_Description" xml:space="preserve">
+    <value></value>
+  </data>  
+  <data name="SliderCellType_label" xml:space="preserve">
+    <value>Label</value>
+  </data>  
+  <data name="SliderCellType_Marks" xml:space="preserve">
+    <value>Config Marks</value>
+  </data>
+  <data name="SliderCellType_SetMarks" xml:space="preserve">
+    <value>SetMarks</value>
+  </data>
+  <data name="SliderCellType_SetMarks_Marks" xml:space="preserve">
+    <value>Marks</value>
+  </data>
+  <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
+    <value>Edit Click Command</value>
   </data>
 </root>

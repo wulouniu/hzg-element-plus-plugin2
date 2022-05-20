@@ -32,6 +32,8 @@ namespace ElementCommands {
         AdvancedSettings: AdvancedSetting;
     }
 
+    type TAction = "confirm" | "cancel" | "close";
+
     export class ShowMessageBox extends ElementCommandBase {
 
         public execute() {
@@ -46,8 +48,6 @@ namespace ElementCommands {
                     InputBoxResult, DistinguishCancelAndClose
                 }
             } = <ShowMessageBoxParam>this.CommandParam;
-
-            console.log(this.CommandParam);
 
             const title = this.evaluateFormula(Title);
             const message = this.evaluateFormula(Message);
@@ -71,9 +71,13 @@ namespace ElementCommands {
 
             const distinguishCancelAndClose = !!DistinguishCancelAndClose;
 
-            const callback = (action: "confirm" | "cancel" | "close", instance) => {
-                Forguncy.CommandHelper.setVariableValue(DialogResult, action);
-                Forguncy.CommandHelper.setVariableValue(InputBoxResult, instance.inputValue);
+            const callback = (parameter: TAction | { value: string; action: TAction }, instance) => {
+                if (typeof parameter === "string") {
+                    Forguncy.CommandHelper.setVariableValue(DialogResult, parameter);
+                } else {
+                    Forguncy.CommandHelper.setVariableValue(DialogResult, parameter.action);
+                    Forguncy.CommandHelper.setVariableValue(InputBoxResult, parameter.value);
+                }
                 this.CommandExecutingInfo.suspend = false;
             };
             Forguncy.PageBuilder.hidePageLoadingCover();

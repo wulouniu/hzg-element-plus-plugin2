@@ -16,7 +16,7 @@ namespace ElementUI
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
-            var control = new NavMenuDrawingControl(this.CellType);
+            var control = new NavMenuDrawingControl(this.CellType, drawingHelper);
 
             return control;
         }
@@ -29,6 +29,7 @@ namespace ElementUI
                 item.expend = true; // 默认展开一层
             }
             this.CellType.options = list.OfType<ITreeNode>().ToList();
+            this.CellType.backgroundColor = "#ffffff";
         }
     }
 
@@ -38,18 +39,23 @@ namespace ElementUI
     public class NavMenuCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
-        [SRCustomCommandObject(InitParamProperties = "value|label", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object SelectCommand { get; set; }
+        
+        [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
+        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+        public object ClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(MenuNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.NavMenuCellType_options))]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
-        [SRBindingDataSourceProperty(Columns = nameof(Resources.NavMenuCellType_bindingOptions_Columns), IndentLevel = 1)]
+        [SRBindingDataSourceProperty(Columns = nameof(Resources.NavMenuCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true)]
         [SRDisplayName(nameof(Resources.NavMenuCellType_bindingOptions))]
         public object bindingOptions { get; set; }
 
@@ -58,6 +64,7 @@ namespace ElementUI
         public string mode { get; set; } = "vertical";
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_collapse))]
+        [SRDescription(nameof(Resources.NavMenuCellType_Collapse_Description))]
         [BoolProperty]
         public bool collapse { get; set; }
 
@@ -68,6 +75,10 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.NavMenuCellType_uniqueOpened))]
         [BoolProperty]
         public bool uniqueOpened { get; set; }
+
+        [SRDisplayName(nameof(Resources.NavMenuCellType_DefaultExpansion))]
+        [SRComboProperty(ValueList = "expand|collapse", DisplayList = nameof(Resources.NavMenuCellType_DefaultExpansion_DisplayName))]
+        public string DefaultExpansion { get; set; } = "expand";
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_menuTrigger))]
         [SRComboProperty(ValueList = "hover|click", DisplayList = nameof(Resources.NavMenuCellType_menuTrigger_DisplayList))]
@@ -124,8 +135,8 @@ namespace ElementUI
         public string lastCustomActiveTextColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_backgroundColor))]
-        [ColorProperty]
-        public string backgroundColor { get; set; } = "#ffffff";
+        [ColorProperty(SupportNoFill=true)]
+        public string backgroundColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_textColor))]
         [ColorProperty]
@@ -164,6 +175,9 @@ namespace ElementUI
             {
                 return mode == "vertical";
             }
+            if (propertyName == nameof(DefaultExpansion)) {
+                return mode == "vertical" && !uniqueOpened && useBinding;
+            }
             return base.GetDesignerPropertyVisible(propertyName);
         }
 
@@ -196,6 +210,26 @@ namespace ElementUI
 
         }
 
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.HideItems_Display))]
+        public void HideItems(
+            [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            object items)
+        {
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.RunTimeMethod_SetBadge))]
+        public void SetBadge(
+            [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_itemValue))]
+            string itemValue,
+            [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_badgeValue))]
+            string badgeValue)
+        {
+
+        }
+
         public override bool GetRunTimeMethodVisible(string name)
         {
             if (name == nameof(ReloadBindingItems))
@@ -217,24 +251,10 @@ namespace ElementUI
     }
     public class MenuNode : TreeNodeBase<MenuNode>
     {
-        private object _icon;
-
         [SRDisplayName(nameof(Resources.NavMenuCellType_icon))]
-        [IconProperty]
-        public object icon
-        {
-            get
-            {
-                return _icon;
-            }
-            set
-            {
-                if (value is ImageValue || value is null)
-                {
-                    _icon = value;
-                }
-            }
-        }
+        [IconProperty(SupportUseCellColor = true)]
+        public ImageValue icon { get; set; }
+
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_notification))]
         [FormulaProperty]

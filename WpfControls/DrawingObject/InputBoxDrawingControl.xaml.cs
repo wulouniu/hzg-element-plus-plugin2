@@ -223,7 +223,7 @@ namespace ElementUI.WpfControls
             }
         }
 
-        private Brush _background = Brushes.White;
+        private Brush _background = Brushes.Transparent;
         public Brush Background
         {
             get

@@ -75,7 +75,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 item.Padding = GetPadding(cellType);
                 item.Height = GetHeight(cellType);
                 item.IconWidth = GetIconWidth(cellType);
-                item.closeIcon = IconHelper.GetBuiltInIcon("close", drawingHelper, (item.Foreground as SolidColorBrush).Color.ToString());
+                item.closeIcon = IconHelper.GetBuiltInIcon("close2", drawingHelper, (item.Foreground as SolidColorBrush).Color.ToString());
                 if (!_cellType.ReadOnly && !_cellType.IsDisabled)
                 {
                     item.CloseButtonVisibility = Visibility.Visible;

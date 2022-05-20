@@ -1,4 +1,7 @@
-﻿using System;
+﻿using GrapeCity.Forguncy.CellTypes;
+using GrapeCity.Forguncy.Plugin;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -21,77 +24,152 @@ namespace ElementUI.WpfControls.DrawingObject
     /// </summary>
     public partial class NavMenuDrawingControl : UserControl
     {
-        public NavMenuDrawingControl(NavMenuCellType navMenu)
+        public NavMenuDrawingControl(NavMenuCellType navMenu, IDrawingHelper drawingHelper)
         {
             var viewModel = new NavMenuDrawingControlViewModel();
-            viewModel.Mode = navMenu.mode;
+            viewModel.IsVertical = navMenu.mode == "vertical";
+            var cellSize = drawingHelper.GetImageCellSize();
+            var maxItemCount = int.MaxValue;
+            if (viewModel.IsVertical)
+            {
+                maxItemCount = (int)cellSize.Height / 56 + 1;
+                viewModel.Height = 56;
+            }
+            else
+            {
+                viewModel.Height = cellSize.Height;
+            }
+            viewModel.Background = drawingHelper.GetBrush(navMenu.backgroundColor);
+            var options = navMenu.options;
+            if (options == null || options.Count == 0)
+            {
+                var list = JsonConvert.DeserializeObject<List<MenuNode>>(Properties.Resources.DefaultTreeSource);
+                options = list.OfType<ITreeNode>().ToList();
+            }
+            AddItems(navMenu, viewModel, drawingHelper, options, GetDefaultItem(navMenu, viewModel, options), maxItemCount);
+
             this.DataContext = viewModel;
             InitializeComponent();
+        }
+
+        private ITreeNode GetDefaultItem(NavMenuCellType navMenu, NavMenuDrawingControlViewModel viewModel, List<ITreeNode> options)
+        {
+            if (!viewModel.IsVertical || navMenu.collapse)
+            {
+                return options.FirstOrDefault();
+            }
+            var first = options.FirstOrDefault();
+            if (first.Children != null && first.Children.Any())
+            {
+                return GetDefaultItem(navMenu, viewModel, first.Children?.ToList());
+            }
+            return first;
+        }
+
+        private void AddItems(NavMenuCellType navMenu, NavMenuDrawingControlViewModel viewModel, IDrawingHelper drawingHelper, List<ITreeNode> options, ITreeNode defaultItem, int maxItemCount, int level = 0)
+        {
+            if (options == null || options.Count == 0)
+            {
+                return;
+            }
+            if (!viewModel.IsVertical || navMenu.collapse)
+            {
+                if (level != 0)
+                {
+                    return;
+                }
+            }
+
+            foreach (var item in options)
+            {
+                bool isActive = item == defaultItem;
+                var textColor = isActive ? navMenu.activeTextColor : navMenu.textColor;
+                var itemViewModel = new MenuItemViewModel()
+                {
+                    Background = drawingHelper.GetBrush(navMenu.backgroundColor),
+                    Foreground = drawingHelper.GetBrush(textColor),
+                    Text = navMenu.collapse && viewModel.IsVertical ? null : item.Text,
+                    BorderHorizontalAlignment = navMenu.collapse ? HorizontalAlignment.Left : HorizontalAlignment.Stretch,
+                    Margin = new Thickness(level * 20, 0, 0, 0),
+                    TextGridWidth = navMenu.collapse && !viewModel.IsVertical ? GridLength.Auto : new GridLength(1, GridUnitType.Star),
+                    BorderThickness = viewModel.IsVertical ? new Thickness(0, 0, 1, 0) : (isActive ? new Thickness(0, 0, 0, 3) : new Thickness(0, 0, 0, 1)),
+                    BorderBrush = (viewModel.IsVertical || !isActive) ? drawingHelper.GetBrush("#dcdfe6") : drawingHelper.GetBrush(textColor),
+                    Height = viewModel.Height
+                };
+                if (item is MenuNode menuItem)
+                {
+                    if (menuItem.icon != null)
+                    {
+                        itemViewModel.Icon = IconHelper.GetIcon(menuItem.icon, drawingHelper, textColor);
+                    }
+                }
+                if (item.Children?.Any() == true && (!navMenu.collapse || !viewModel.IsVertical))
+                {
+                    itemViewModel.ArrowIcon = IconHelper.GetBuiltInIcon("down", drawingHelper, textColor);
+                }
+                viewModel.Items.Add(itemViewModel);
+
+                if (viewModel.Items.Count > maxItemCount)
+                {
+                    return;
+                }
+                AddItems(navMenu, viewModel, drawingHelper, item.Children?.ToList(), defaultItem, maxItemCount, level + 1);
+            }
         }
     }
 
     public class NavMenuDrawingControlViewModel
     {
-        public bool Vertical { get; set; }
+        public bool IsVertical { get; set; }
 
-        public string Mode
+        public Orientation Orientation
         {
             get
             {
-                return Vertical ? "vertical" : "horizontal";
-            }
-            set
-            {
-                if (value == "vertical")
-                {
-                    Vertical = true;
-                }
-                else if (value == "horizontal")
-                {
-                    Vertical = false;
-                }
+                return IsVertical ? Orientation.Vertical : Orientation.Horizontal;
             }
         }
+        public Brush Background { get; set; }
+        public double Height { get; set; }
+        public List<MenuItemViewModel> Items { get; set; } = new List<MenuItemViewModel>();
     }
 
-
-
-    public class BoolToVisibilityConverter : IValueConverter
+    public class MenuItemViewModel
     {
-
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public HorizontalAlignment BorderHorizontalAlignment { get; set; }
+        public Thickness Margin { get; set; }
+        public Thickness BorderThickness { get; set; }
+        public Brush BorderBrush { get; set; }
+        public Visibility IconVisiblity
         {
-            if ((bool)value)
+            get
             {
-                return Visibility.Visible;
+                return Icon != null ? Visibility.Visible : Visibility.Collapsed;
             }
-
-            return Visibility.Collapsed;
         }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Icon { get; set; }
+        public string Text { get; set; }
+        public Visibility TextVisibility
         {
-            throw new NotImplementedException();
-        }
-
-    }
-
-    public class BoolToVisibilityInverseConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if ((bool)value)
+            get
             {
-                return Visibility.Collapsed;
+                return !string.IsNullOrEmpty(Text) ? Visibility.Visible : Visibility.Collapsed;
             }
-
-            return Visibility.Visible;
         }
+        public Brush Foreground { get; set; }
+        public Brush Background { get; set; }
 
-        public object ConvertBack(object value, Type targetType, object parameter,
-            System.Globalization.CultureInfo culture)
+        public object ArrowIcon { get; set; }
+        public Visibility ArrowIconVisibility
         {
-            return null;
+            get
+            {
+                return ArrowIcon != null ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
+
+        public GridLength TextGridWidth { get; set; }
+
+        public double Height { get; set; }
     }
 }

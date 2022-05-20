@@ -20,11 +20,15 @@ namespace ElementCellTypes {
         DefautWeekFormat: string;
     }
 
-    export class DatePickerCellType extends InputCellTypeBase {
-        public onPageLoaded() {
+    export class DatePickerCellType extends InputCellTypeBase<IDatePickerCellTypeParam> {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+
+            const separaterStr = this.getCustomSlotByPath(SlotPath.datePickerRangeSeparater);
+            const cellStr = this.getCustomSlotByPath(SlotPath.datePickerCell);
+
             const self = this;
             this.addCustomClass("el-date-picker-custom");
-            const cellType = <IDatePickerCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             const rangeTemplate = `
 :is-range="true"
@@ -33,6 +37,9 @@ namespace ElementCellTypes {
 `;
 
             const isRange = cellType.type.indexOf("range") !== -1;
+
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
 
             const template = `
 <el-date-picker v-model="input"
@@ -44,19 +51,19 @@ namespace ElementCellTypes {
 :readonly="readOnly"
 :format="format"
 :prefix-icon="prefixIcon"
+popper-class="${popperClass}"
 :picker-options="pickerOptions"
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 @change="handleChange">
     <template #range-separator v-if="type.indexOf('range') !== -1">
-        <div v-html="getRangeSeparatorTemplate()"></div>
+        ${separaterStr || cellType.rangeSeparator}
     </template>
     <template #default="cell">
-        <div v-html="getDateCellTemplate(cell)"></div>
+        ${cellStr}
     </template>
 </el-date-picker>
 `;
             const option = {
-                el: "#" + this.uId,
                 template: template,
                 data() {
                     return {
@@ -78,6 +85,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
                     },
                     getValue() {
                         if (!this.input) {
@@ -148,25 +156,14 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             return true;
                         }
                         return isNaN(value.getTime());
-                    },
-                    getRangeSeparatorTemplate() {
-                        return self.getRangeSeparatorTemplate();
-                    },
-                    getDateCellTemplate(cell: any) {
-                        return self.getDateCellTemplate(cell);
                     }
                 },
                 created() {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
                 },
                 mounted() {
-                    const input = $('input', self.vueContainer)
-                        .add(".el-range-separator", self.vueContainer)
-                        .add(".el-input__icon", self.vueContainer);
-                    if (input) {
-                        self.fontDom = $(input);
-                        self.setFontToDom();
-                    }
+                    self.fontDom = $('input', self.vueContainer)
+                        .add(".el-date-editor", self.vueContainer);
                 },
                 watch: {
                     input(value: Date | Date[]) {
@@ -203,47 +200,10 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
-            super.onPageLoaded();
+            super.onPageLoaded(info);
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
-        }
-
-        public convertDate(startDaTe, endDate) {
-
-            if (!startDaTe || !endDate) {
-                return;
-            }
-
-            const cellType = <IDatePickerCellTypeParam>this.CellElement.CellType;
-
-            const setDay = () => {
-                const maxDay = new Date(endDate.getFullYear(), endDate.getMonth(), 0).getDate();
-
-                startDaTe.setDate(1);
-                endDate.setDate(maxDay);
-            };
-
-            const setHours = () => {
-                startDaTe.setHours(0, 0, 0, 0);
-                endDate.setHours(23, 59, 59, 999);
-            };
-
-            const setMilliSeconds = () => {
-                startDaTe.setMilliseconds(0);
-                endDate.setMilliseconds(999);
-            };
-
-            if (cellType.type === "datetimerange") {
-                setMilliSeconds();
-            }
-            else if (cellType.type === "daterange") {
-                setHours();
-            }
-            else if (cellType.type === "monthrange") {
-                setDay();
-                setHours();
-            }
         }
 
         public GetSelectedRange() {
@@ -251,21 +211,10 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 
             const [startDate, endDate]: Date[] = value || [];
 
-            this.convertDate(startDate, endDate);
-
             return {
                 StartValue: startDate,
                 EndValue: endDate,
             };
-        }
-
-        public getRangeSeparatorTemplate() {
-            const { rangeSeparator } = <IDatePickerCellTypeParam>this.CellElement.CellType;
-            return rangeSeparator || "";
-        }
-
-        public getDateCellTemplate(cell: any) {
-            return cell.text;
         }
     }
 }

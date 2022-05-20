@@ -21,16 +21,15 @@ namespace ElementCellTypes {
         DisplayContentType: RateDisplayContentType;
     }
 
-    export class RateCellType extends ElementCellTypeBase {
-        public onPageLoaded() {
-            const cellType = <IRateCellTypeParam>this.CellElement.CellType;
+    export class RateCellType extends ElementCellTypeBase<IRateCellTypeParam> {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
 
             const self = this;
 
             const { DisplayContentType } = cellType;
 
             const option = {
-                el: "#" + this.uId,
                 template: `
                         <div style="display:flex;align-items:center;width:100%;height:100%">
                             <el-rate
@@ -66,6 +65,9 @@ namespace ElementCellTypes {
                         showScore: DisplayContentType === RateDisplayContentType.Scope,
                     };
                 },
+                mounted() {
+                    self.fontDom = $(".el-rate__text", self.getContainer());
+                },
                 methods: {
                     getValue() {
                         return this.value;
@@ -81,8 +83,8 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
-            super.onPageLoaded();
+            this.createVueApp(option);
+            super.onPageLoaded(info);
         }
 
         public setReadOnly(value) {

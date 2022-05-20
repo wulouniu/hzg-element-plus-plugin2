@@ -1,4 +1,4 @@
-﻿/// <reference path="./Forguncy.d.ts" />
+﻿/// <reference path="./forguncy.d.ts" />
 
 /**
  */
@@ -375,6 +375,12 @@ declare namespace Forguncy.Plugin {
          * <cn>重新加载此单元格类型的数据。如果该单元格类型使用表或视图的数据，则实现此方法。当表的数据可能发生更改时，将触发此方法。</cn>
          */
         reload(): void;
+
+        /**
+         * <cn>隐藏数据校验的Tooltip。</cn>
+         */
+        hideValidateTooltip(): void;
+
         /**
          * <cn>计算公式的值。</cn>
          * <cn>公式。</cn>
@@ -413,6 +419,161 @@ declare namespace Forguncy.Plugin {
          * <cn>如果当前用户有权限返回True，否则返回False。</cn>
          */
         protected checkRoleAuthority(allowRoles: string[]): boolean;
+
+        /**
+         * <cn>执行自定义命令对象列表。</cn>
+         * @param command
+         * <cn>命令。</cn>
+         * @param initParam
+         * <cn>上下文参数值。</cn>
+         * @param eventType
+         * <cn>事件类型（可选，用于区分不同命令）。</cn>
+         */
+        executeCustomCommandObject(command: ICustomCommandObject, initParam: { [paramName: string]: any }, eventType?: string)
+
+        /**
+         * <cn>获取数据库数据。</cn>
+         * @param bindingDataSourceModel
+         * <cn>数据源查询模型，从设计器的BindingDataSourceProperty生成。</cn>
+         * @param options
+         * <cn>查询配置。</cn>
+         * @param callback
+         * <cn>查询结果回调</cn>
+         */
+        getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
+    }
+
+    /**
+     * <cn>自定义命令对象。</cn>
+     */
+    interface ICustomCommandObject {
+        /**
+         * <cn>命令列表。</cn>
+         */
+        Commands: any[];
+        /**
+         * <cn>上下文参数名配置。</cn>
+         */
+        ParamProperties: { [name: string]: string };
+    }
+
+
+    /**
+     * <cn>数据查询配置。</cn>
+     */
+    interface queryDataOption {
+        /**
+         * <cn>最大查询结果行数。</cn>
+         */
+        top: number,
+        /**
+         * <cn>查询条件。</cn>
+         */
+        queryConditions: queryCondition[],
+        /**
+         * <cn>查询条件关系。</cn>
+         */
+        relationType?: relationType,
+        /**
+         * <cn>是否去掉重复项。</cn>
+         */
+        distinct?: boolean
+    }
+    /**
+     * <cn>条件关系。</cn>
+     */
+    const enum relationType {
+        /**
+         * <cn>与关系。</cn>
+         */
+        And,
+        /**
+         * <cn>或关系。</cn>
+         */
+        Or
+    }
+    /**
+     * <cn>查询条件。</cn>
+     */
+    interface queryCondition {
+        /**
+         * <cn>列名。</cn>
+         */
+        columnName: string;
+        /**
+         * <cn>比较类型。</cn>
+         */
+        compareType: compareType;
+        /**
+         * <cn>比较值。</cn>
+         */
+        compareValue: any;
+    }
+    /**
+     * <cn>比较类型。</cn>
+     */
+    const enum compareType {
+        /**
+         * <cn>等于。</cn>
+         */
+        EqualsTo,
+        /**
+         * <cn>不等于。</cn>
+         */
+        NotEqualsTo,
+
+        /**
+         * <cn>大于。</cn>
+         */
+        GreaterThan,
+        /**
+         * <cn>大等于。</cn>
+         */
+        GreaterThanOrEqualsTo,
+
+        /**
+         * <cn>小于。</cn>
+         */
+        LessThan,
+        /**
+         * <cn>小于等于。</cn>
+         */
+        LessThanOrEqualsTo,
+
+        /**
+         * <cn>以指定字符串开头。</cn>
+         */
+        BeginsWith,
+        /**
+         * <cn>不以指定字符串开头。</cn>
+         */
+        NotBeginWith,
+        /**
+         * <cn>以指定字符串结尾。</cn>
+         */
+        EndsWith,
+        /**
+         * <cn>不以指定字符串结尾。</cn>
+         */
+        NotEndWith,
+
+        /**
+         * <cn>包含指定字符串。</cn>
+         */
+        Contains,
+        /**
+         * <cn>不包含指定字符串。</cn>
+         */
+        NotContains,
+
+        /**
+         * <cn>在里边。</cn>
+         */
+        In,
+        /**
+         * <cn>不在里边。</cn>
+         */
+        NotIn
     }
 
     /**
@@ -541,6 +702,18 @@ declare namespace Forguncy.Plugin {
          * <cn>日志内容。</cn>
          */
         public log(logText: string): void;
+
+
+        /**
+         * <cn>执行自定义命令对象列表。</cn>
+         * @param command
+         * <cn>命令。</cn>
+         * @param initParam
+         * <cn>上下文参数值。</cn>
+         * @param eventType
+         * <cn>事件类型（可选，用于区分不同命令）。</cn>
+         */
+        executeCustomCommandObject(command: ICustomCommandObject, initParam: { [paramName: string]: any }, eventType?: string)
     }
 
     /**

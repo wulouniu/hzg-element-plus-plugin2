@@ -13,20 +13,20 @@ namespace ElementCellTypes {
         resize: string;
     }
 
-    export class InputCellType extends InputCellTypeBase {
-        public onPageLoaded() {
+    export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
 
             this.addCustomClass("el-input-custom");
-            const cellType = <IInputCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-input v-model="input"
 :type="type" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
 :placeholder="placeholder" :clearable="clearable" :showPassword="showPassword" :resize="resize"
 ref="elInput"
-:disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon" 
+:disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon"
+@blur="handleBlur"
 @change="handleChange">
 </el-input>
 `,
@@ -48,6 +48,9 @@ ref="elInput"
                     };
                 },
                 methods: {
+                    handleBlur() {
+                        self.validate();
+                    },
                     handleChange() {
                         self.commitValue();
                     },
@@ -70,21 +73,26 @@ ref="elInput"
                 mounted() {
                     const refs = this.$refs?.elInput?.$refs;
                     const input = refs?.input ?? refs?.textarea;
+
                     if (input) {
-                        self.fontDom = $(input);
-                        self.setFontToDom();
+                        const inputJqel = $(input);
+
+                        self.fontDom = inputJqel;
+                        if (cellType.type !== "textarea") {
+                            Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
+                        }
                     }
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.maxlength)) {
                     this.vue.maxlength = this.getMaxLength();
                 }
             });
-            super.onPageLoaded();
+            super.onPageLoaded(info);
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
             super.getIconComponent(cellType.suffixIcon, icon => this.vue.suffixIcon = icon);
@@ -92,7 +100,11 @@ ref="elInput"
 
         public getMaxLength() {
             const maxLength = (<IInputCellTypeParam>this.CellElement.CellType).maxlength;
-            return this.calcNumber(maxLength);
+            const value = this.calcNumber(maxLength);
+            if (isNaN(value) || value < 1) {
+                return null;
+            }
+            return value;
         }
         public Focus() {
             this.vue.$refs.elInput.focus();

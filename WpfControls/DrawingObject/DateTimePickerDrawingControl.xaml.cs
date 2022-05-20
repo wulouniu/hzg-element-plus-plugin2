@@ -68,7 +68,7 @@ namespace ElementUI.WpfControls
 
         private CellTypeViewModelStyle _cellStyle;
 
-        private Brush _background = Brushes.White;
+        private Brush _background = Brushes.Transparent;
 
         public string RangeSeparator { get; set; }
 

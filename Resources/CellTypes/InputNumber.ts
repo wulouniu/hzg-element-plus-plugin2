@@ -13,7 +13,10 @@ namespace ElementCellTypes {
         controls: boolean;
     }
 
-    export class InputNumberCellType extends InputCellTypeBase {
+    export class InputNumberCellType extends InputCellTypeBase<IInputNumberCellTypeParam> {
+
+        public inputValue;
+
         public setValueToElement(jelement: JQuery, value: any) {
 
             if (value === null) {
@@ -23,9 +26,9 @@ namespace ElementCellTypes {
             return super.setValueToElement(jelement, value);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
-            const cellType = <IInputNumberCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
 
             this.addCustomClass("el-input-number-custom");
             if (cellType.controlsPosition) {
@@ -33,11 +36,12 @@ namespace ElementCellTypes {
             }
 
             const option = {
-                el: "#" + this.uId,
                 template: `
 <el-input-number v-model="input"
 :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :precision="precision" :disabled="disabled"
 :controls-position="controlsPosition" :placeholder="placeholder" :controls="controls"
+@blur="blurHandler"
+@change="changedHandler"
 ref="elInput"
 >
 </el-input-number>
@@ -67,17 +71,38 @@ ref="elInput"
                         else {
                             this.input = undefined;
                         }
+                        if (self.isEmpty(self.inputValue)) {
+                            self.inputValue = this.input;
+                        }
                     },
                     disable() {
                         this.disabled = true;
                     },
                     enable() {
                         this.disabled = false;
+                    },
+                    blurHandler() {
+                        self.validate();
+                    },
+                    changedHandler() {
+                        self.validate();
                     }
                 },
                 mounted() {
-                    self.fontDom = $("input", `#${self.uId}`);
-                    self.setFontToDom();
+                    const inputJqel = $("input", self.vueContainer);
+                    self.fontDom = inputJqel;
+
+                    inputJqel.on("input", () => {
+                        self.inputValue = inputJqel.val();
+                    });
+
+                    inputJqel.on("blur", () => {
+                        if (self.inputValue === "") {
+                            this.input = undefined;
+                        }
+                    });
+
+                    Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                 },
                 watch: {
                     input(value) {
@@ -92,7 +117,7 @@ ref="elInput"
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.min)) {
@@ -105,7 +130,7 @@ ref="elInput"
                     this.vue.step = this.calcNumber(cellType.step);
                 }
             });
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
         public SetMinValue(value) {
             this.vue.min = Number(value);

@@ -12,13 +12,20 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI
 {
-    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>
+    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
             var control = new SliderDrawingControl(drawingHelper, this.CellType);
 
             return control;
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.min = 0;
+            this.CellType.max = 100;
+            this.CellType.step = 1;
         }
     }
 
@@ -32,20 +39,25 @@ namespace ElementUI
         [Browsable(false)]
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        
+        [SRDisplayName(nameof(Resources.SliderCellType_Marks))] 
+        [ListProperty]
+        public List<Mark> Marks { get; set; } = new List<Mark>();
+        
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         #endregion
 
         [SRDisplayName(nameof(Resources.SliderCellType_min))]
         [FormulaProperty]
-        public object min { get; set; } = 0;
+        public object min { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_max))]
         [FormulaProperty]
-        public object max { get; set; } = 100;
+        public object max { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_step))]
         [FormulaProperty]
-        public object step { get; set; } = 1;
+        public object step { get; set; }
 
         [SRDisplayName(nameof(Resources.layout))]
         [SRRadioGroupProperty(ValueList = "horizontal|vertical", DisplayList = nameof(Resources.layout_DisplayList))]
@@ -121,6 +133,16 @@ namespace ElementUI
         public void SetMaxValue([SRItemDisplayName(nameof(Resources.SliderCellType_max))][Required] object value)
         {
         }
+
+        [SRDisplayName(nameof(Resources.SliderCellType_SetMarks))]
+        [RunTimeMethod]
+        public void SetMarks(
+            [SRItemDisplayName(nameof(Resources.SliderCellType_SetMarks_Marks))] 
+            [ListProperty]List<Mark> marks)
+        {
+            
+        }
+        
         [SRDisplayName(nameof(Resources.SliderCellType_GetSelectedRange))]
         [RunTimeMethod]
         public SliderRangeResult GetSelectedRange()
@@ -134,6 +156,16 @@ namespace ElementUI
             public int StartValue { get; set; }
             [SRDisplayName(nameof(Resources.SliderCellType_EndValue))]
             public int EndValue { get; set; }
+        }
+
+        public class Mark
+        {
+            [SRDisplayName(nameof(Resources.Common_Value))]
+            [DoubleProperty]
+            public double Value { get; set; }
+            
+            [SRDisplayName(nameof(Resources.SliderCellType_label))]
+            public string Label { get; set; }
         }
     }
 }

@@ -224,24 +224,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Display Location.
-        /// </summary>
-        public static string BackupTopCellType_LocationType {
-            get {
-                return ResourceManager.GetString("BackupTopCellType_LocationType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Brower Window|Current Cell Location.
-        /// </summary>
-        public static string BackupTopCellType_LocationType_DisplayList {
-            get {
-                return ResourceManager.GetString("BackupTopCellType_LocationType_DisplayList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to BackupTop.
         /// </summary>
         public static string BackupTopCellType_PluginName {
@@ -405,7 +387,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY MM.
+        ///   Looks up a localized string similar to yyyy MM.
         /// </summary>
         public static string CalendarCellType_DefaultFormatString {
             get {
@@ -917,15 +899,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Executed only for update commands and server-side commands..
-        /// </summary>
-        public static string Common_DataValidationLinkDescription {
-            get {
-                return ResourceManager.GetString("Common_DataValidationLinkDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to DefaultValue.
         /// </summary>
         public static string Common_DefaultValue {
@@ -1061,7 +1034,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY|YYYY/MM|MM/DD/YYYY HH:mm:ss.
+        ///   Looks up a localized string similar to yyyy|yyyy/MM|MM/DD/yyyy HH:mm:ss.
         /// </summary>
         public static string DatePickerCellType_format_ValueList {
             get {
@@ -1172,6 +1145,12 @@ namespace ElementUI.Properties {
         ///   Looks up a localized string similar to [{
         ///          value: &apos;guide&apos;,
         ///          label: &apos;Guide&apos;,
+        ///		        &quot;icon&quot;: {
+        ///                &quot;Name&quot;: &quot;Application/130_list_2.svg&quot;,
+        ///                &quot;BuiltIn&quot;: true,
+        ///		        &quot;UseCellTypeForeColor&quot;:true,
+        ///                &quot;Color&quot;: &quot;Background 1 -25&quot;
+        ///          },
         ///          children: [{
         ///            value: &apos;disciplines&apos;,
         ///            label: &apos;Disciplines&apos;,
@@ -1180,13 +1159,7 @@ namespace ElementUI.Properties {
         ///              label: &apos;Consistency&apos;
         ///            }, {
         ///              value: &apos;feedback&apos;,
-        ///              label: &apos;Feedback&apos;
-        ///            }, {
-        ///              value: &apos;efficiency&apos;,
-        ///              label: &apos;Efficiency&apos;
-        ///            }, {
-        ///              value: &apos;controllability&apos;,
-        ///              label: &apos;Contro [rest of string was truncated]&quot;;.
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         public static string DefaultTreeSource {
             get {
@@ -1200,6 +1173,15 @@ namespace ElementUI.Properties {
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display Text.
+        /// </summary>
+        public static string DisplayText {
+            get {
+                return ResourceManager.GetString("DisplayText", resourceCulture);
             }
         }
         
@@ -1218,6 +1200,42 @@ namespace ElementUI.Properties {
         public static string ElementUI_DisplayName {
             get {
                 return ResourceManager.GetString("ElementUI_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GetDisplayText.
+        /// </summary>
+        public static string GetDisplayText {
+            get {
+                return ResourceManager.GetString("GetDisplayText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HideMenuItems.
+        /// </summary>
+        public static string HideItems_Display {
+            get {
+                return ResourceManager.GetString("HideItems_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items.
+        /// </summary>
+        public static string HideItemsParam_Items {
+            get {
+                return ResourceManager.GetString("HideItemsParam_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2..
+        /// </summary>
+        public static string HideItemsParam_ItemsDescription {
+            get {
+                return ResourceManager.GetString("HideItemsParam_ItemsDescription", resourceCulture);
             }
         }
         
@@ -1627,11 +1645,20 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value:Value|label:Label|icon:Icon|parentValue:ParentValue.
+        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue|icon:Icon.
         /// </summary>
         public static string NavMenuCellType_bindingOptions_Columns {
             get {
                 return ResourceManager.GetString("NavMenuCellType_bindingOptions_Columns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Click Command.
+        /// </summary>
+        public static string NavMenuCellType_ClicktCommand {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_ClicktCommand", resourceCulture);
             }
         }
         
@@ -1645,11 +1672,38 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string NavMenuCellType_Collapse_Description {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_Collapse_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Collapse Transition.
         /// </summary>
         public static string NavMenuCellType_collapseTransition {
             get {
                 return ResourceManager.GetString("NavMenuCellType_collapseTransition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Expansion.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to expand|collapse.
+        /// </summary>
+        public static string NavMenuCellType_DefaultExpansion_DisplayName {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_DefaultExpansion_DisplayName", resourceCulture);
             }
         }
         
@@ -1772,7 +1826,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit Select Command.
+        ///   Looks up a localized string similar to Edit ValueChanged Command.
         /// </summary>
         public static string NavMenuCellType_SelectCommand {
             get {
@@ -1781,7 +1835,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value|Label.
+        ///   Looks up a localized string similar to Value|Label|ParentId.
         /// </summary>
         public static string NavMenuCellType_SelectCommand_InitParamValues {
             get {
@@ -2609,6 +2663,51 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SetBadge.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Badge value.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge_badgeValue {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge_badgeValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target item value.
+        /// </summary>
+        public static string RunTimeMethod_SetBadge_itemValue {
+            get {
+                return ResourceManager.GetString("RunTimeMethod_SetBadge_itemValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Empty Item.
+        /// </summary>
+        public static string Select_AllowAddEmptyItem {
+            get {
+                return ResourceManager.GetString("Select_AllowAddEmptyItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty Item Text.
+        /// </summary>
+        public static string Select_EmptyItemText {
+            get {
+                return ResourceManager.GetString("Select_EmptyItemText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allow Create.
         /// </summary>
         public static string SelectCellType_allowCreate {
@@ -3432,6 +3531,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string SliderCellType_label {
+            get {
+                return ResourceManager.GetString("SliderCellType_label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Config Marks.
+        /// </summary>
+        public static string SliderCellType_Marks {
+            get {
+                return ResourceManager.GetString("SliderCellType_Marks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max.
         /// </summary>
         public static string SliderCellType_max {
@@ -3455,6 +3572,24 @@ namespace ElementUI.Properties {
         public static string SliderCellType_range {
             get {
                 return ResourceManager.GetString("SliderCellType_range", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SetMarks.
+        /// </summary>
+        public static string SliderCellType_SetMarks {
+            get {
+                return ResourceManager.GetString("SliderCellType_SetMarks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marks.
+        /// </summary>
+        public static string SliderCellType_SetMarks_Marks {
+            get {
+                return ResourceManager.GetString("SliderCellType_SetMarks_Marks", resourceCulture);
             }
         }
         
@@ -3675,6 +3810,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to State.
+        /// </summary>
+        public static string StepsCellType_State {
+            get {
+                return ResourceManager.GetString("StepsCellType_State", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Step1.
         /// </summary>
         public static string StepsCellType_step1 {
@@ -3747,7 +3891,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to UpdateProcessState.
+        ///   Looks up a localized string similar to Update Process State.
         /// </summary>
         public static string StepsCellType_UpdateProcessState {
             get {
@@ -3815,6 +3959,33 @@ namespace ElementUI.Properties {
         public static string TabHeader_ClickCommand {
             get {
                 return ResourceManager.GetString("TabHeader_ClickCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HideItems.
+        /// </summary>
+        public static string TabHeader_HideItems_Display {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItems_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items.
+        /// </summary>
+        public static string TabHeader_HideItemsParam_Items {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItemsParam_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Tab1,Tab2..
+        /// </summary>
+        public static string TabHeader_HideItemsParam_ItemsDescription {
+            get {
+                return ResourceManager.GetString("TabHeader_HideItemsParam_ItemsDescription", resourceCulture);
             }
         }
         
@@ -4210,7 +4381,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to YYYY|YYYY/MM|YYYY/MM/DD|YYYY/MM/DD HH:mm:ss.
+        ///   Looks up a localized string similar to yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss.
         /// </summary>
         public static string Timeline_format_ValueList {
             get {
@@ -4649,15 +4820,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Key.
-        /// </summary>
-        public static string TransferCellTyle_key {
-            get {
-                return ResourceManager.GetString("TransferCellTyle_key", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Label.
         /// </summary>
         public static string TransferCellTyle_label {
@@ -4946,7 +5108,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to jpg/png files with a size less than 1MB.
+        ///   Looks up a localized string similar to Only jpg/png files can be uploaded.
         /// </summary>
         public static string UploadCellType_tipText_DefaultValue {
             get {

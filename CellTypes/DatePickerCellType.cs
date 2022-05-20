@@ -14,7 +14,7 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
-    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>
+    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>, ISupportPropertyInitialize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -30,6 +30,14 @@ namespace ElementUI
                 var control = new InputBoxDrawingControl(cellInfo, drawingHelper, cellStyle, this.CellType);
                 return control;
             }
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            this.CellType.startPlaceholder = Resources.DatePickerCellType_startPlaceholder_DefaultValue;
+            this.CellType.rangeSeparator = Resources.DatePickerCellType_rangeSeparator_DefaultValue;
+            this.CellType.endPlaceholder = Resources.DatePickerCellType_endPlaceholder_DefaultValue;
+            this.CellType.DefautWeekFormat = Resources.Data_DefautWeekFormat;
         }
     }
 
@@ -54,13 +62,13 @@ namespace ElementUI
         public string placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_startPlaceholder))]
-        public string startPlaceholder { get; set; } = Resources.DatePickerCellType_startPlaceholder_DefaultValue;
+        public string startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_rangeSeparator))]
-        public string rangeSeparator { get; set; } = Resources.DatePickerCellType_rangeSeparator_DefaultValue;
+        public string rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_endPlaceholder))]
-        public string endPlaceholder { get; set; } = Resources.DatePickerCellType_endPlaceholder_DefaultValue;
+        public string endPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_format))]
         [SRComboProperty(ValueList = nameof(Resources.DatePickerCellType_format_ValueList), IsSelectOnly = false)]
@@ -102,7 +110,7 @@ namespace ElementUI
         public override bool IsDisabled { get; set; }
 
         [Browsable(false)]
-        public string DefautWeekFormat { get; set; } = Resources.Data_DefautWeekFormat;
+        public string DefautWeekFormat { get; set; }
 
         public override string ToString()
         {

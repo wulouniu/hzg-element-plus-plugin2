@@ -24,11 +24,11 @@ namespace ElementCellTypes {
         CommandList: object[];
         valueParamName: string;
     }
-    export class PaginationCellType extends ElementCellTypeBase {
+    export class PaginationCellType extends ElementCellTypeBase<IPaginationCellTypeParam> {
         _listview: Forguncy.ListView;
         _pagingChangedCallBack: Function;
         public createContent() {
-            const cellType = <IPaginationCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.ListviewName) {
                 Forguncy.ForguncyData.initListviewPaginationInfo(this.runTimePageName, cellType.ListviewName, cellType.pageSize);
             }
@@ -36,16 +36,16 @@ namespace ElementCellTypes {
             return super.createContent();
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
-            const cellType = <IPaginationCellTypeParam>this.CellElement.CellType;
+            this.addCustomClass("el-pagination-custom");
+            const cellType = this.cellType;
             if (cellType.ListviewName) {
                 this._listview = Forguncy.Page.getListViews(true)
                     .filter(i => i.getName() === cellType.ListviewName && i.getRunTimePageName() === this.runTimePageName)[0];
             }
             const listview = this._listview;
             const option = {
-                el: "#" + this.uId,
                 template: `<div class="fgc-pagination">
 <el-pagination
     :small="small"
@@ -91,6 +91,7 @@ namespace ElementCellTypes {
                     onCurrentChanged() {
                         this.updatePage();
                         this.executeCommand();
+                        self.commitValue();
                     },
                     executeCommand() {
                         if (cellType.PagingChangeCommands?.Commands?.length) {
@@ -102,8 +103,18 @@ namespace ElementCellTypes {
                             self.executeCustomCommandObject(commands, initParam, "CurrentPageChangeCommands_" + self.ID);
                         }
                     },
-                    setValue() {
-                        // 方法保留，但无实际意义
+                    setValue(value) {
+                        let pageIndex = Math.max(1, Number(value));
+                        if (Number.isNaN(pageIndex)) {
+                            pageIndex = 1;
+                        }
+                        if (pageIndex !== this.currentPage) {
+                            this.currentPage = pageIndex;
+                            this.updatePage();
+                        }
+                    },
+                    getValue() {
+                        return this.currentPage;
                     },
                     updateSize() {
                         if (listview) {
@@ -131,9 +142,8 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
-            this.vue.updateSize();
             if (listview) {
                 const currentInfo = listview.getPaginationInfo();
                 this.vue.total = currentInfo?.TotalRowCount;
@@ -147,7 +157,7 @@ namespace ElementCellTypes {
                 };
                 listview.bind(Forguncy.ListViewEvents.PageingInfoChanged, this._pagingChangedCallBack);
             }
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         destroy() {

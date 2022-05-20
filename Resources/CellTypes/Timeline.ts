@@ -50,14 +50,14 @@ namespace ElementCellTypes {
     }
 
 
-    export class TimelineCellType extends ElementCellTypeBase {
+    export class TimelineCellType extends ElementCellTypeBase<ITimelineCellTypeParam> {
 
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
 
-        public onPageLoaded() {
-            const cellType = <ITimelineCellTypeParam>this.CellElement.CellType;
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
 
             const self = this;
             const option = {
@@ -122,14 +122,16 @@ namespace ElementCellTypes {
                                 return isInvalidDate ? getDate(false) : date;
                             }
 
-                            const dateString = isNumber ? Number(timestamp) : (<string>timestamp).replace(/-/g, "/");
+                            const dateString = isNumber ? Number(timestamp) : (<string>timestamp)?.replace(/-/g, "/");
 
                             return new Date(dateString);
                         };
 
                         const date = getDate();
 
-                        const newTimestamp = formatDate(date, cellType.format || "yyyy-MM-dd");
+                        const newTimestamp = self.isValidDate(date)
+                            ? formatDate(date, cellType.format || "yyyy/MM/dd")
+                            : timestamp;
 
                         return {
                             ...option,
@@ -147,7 +149,7 @@ namespace ElementCellTypes {
                 }
             };
 
-            this.vue = Vue.createApp(option);
+            this.createVueApp(option);
 
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
@@ -164,7 +166,7 @@ namespace ElementCellTypes {
             }
         }
         public ReloadBindingItems() {
-            const cellType = <ITimelineCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }

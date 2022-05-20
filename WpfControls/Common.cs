@@ -240,14 +240,14 @@ namespace ElementUI.WpfControls
 
     public class IconHelper
     {
-        public static object GetIcon(ImageValue image, IDrawingHelper drawingHelper)
+        public static object GetIcon(ImageValue image, IDrawingHelper drawingHelper, string color = null)
         {
             if (string.IsNullOrEmpty(image?.Name))
             {
                 return null;
             }
             var path = drawingHelper.GetForguncyImageFullFileName(image.Name, image.BuiltIn);
-            return drawingHelper.GetForguncyImageControl(path, image.Color);
+            return drawingHelper.GetForguncyImageControl(path, image.UseCellTypeForeColor && color != null ? color : image.Color);
         }
 
         public static object GetBuiltInIcon(string name, IDrawingHelper drawingHelper, string color = "#c0c4cc")

@@ -15,7 +15,7 @@ namespace ElementUI
 {
     [DependenceRuntimModule("vue3")]
     [SRCategory(nameof(Resources.ElementUI_DisplayName))]
-    [SupportUsingScope(PageScope.AllPage, ListViewScope.None)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
     public abstract class ElementCellTypeBase : CellType, IDisablePropertySettings
     {
         public virtual ForguncyDisabledSettings GetDisabledPropertySettings(ForguncyPageKind pageType)
@@ -44,7 +44,6 @@ namespace ElementUI
         public virtual CommandExcuteKind CommandExcuteKind => CommandExcuteKind.OnValueChanged;
 
         [SRDisplayName(nameof(Resources.Common_DataValidationLink))]
-        [SRDescription(nameof(Resources.Common_DataValidationLinkDescription))]
         [JsonIgnore]
         [DefaultValue(null)]
         public virtual DataValidationLink DataValidationLink { get; set; }

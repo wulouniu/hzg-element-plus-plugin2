@@ -1,51 +1,75 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
-
-    enum LocationTypeEnum {
-        FOR_WINDOW = 'forWindow',
-        CURRENT_CELL_LOCATION = 'currenCellLocation',
-    }
-
     interface IBackupTopCellTypeParam {
         VisibilityHeight: number;
         Right: number;
         Bottom: number;
-        LocationType: LocationTypeEnum;
     }
 
-    export class BackupTopCellType extends ElementCellTypeBase {
+    export class BackupTopCellType extends ElementCellTypeBase<IBackupTopCellTypeParam> {
         private containerId: string;
-        public onPageLoaded() {
-            const cellType = <IBackupTopCellTypeParam>this.CellElement.CellType;
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const cellType = this.cellType;
             this.containerId = `${this.uId}-el-backuptop`;
 
-            const initData = {
-                style: ""
+            const initData = {};
+
+            // do nothing
+            Object.assign(initData, {
+                style: '',
+                right: cellType.Right,
+                bottom: cellType.Bottom
+            });
+
+            const contentSlot = this.getCustomSlotByPath(SlotPath.backTopContent);
+
+            const findHasScrollBarDom = (el: JQuery) => {
+                try {
+                    if (!el) {
+                        return null;
+                    }
+                    const overflowY = el.css("overflow-y");
+
+                    if (overflowY === "auto" || overflowY === "scroll") {
+                        if (el[0].scrollHeight > el[0].offsetHeight) {
+                            return el;
+                        }
+                    }
+
+                    const parent = el?.parent();
+
+                    return parent ? findHasScrollBarDom(parent) : null;
+                } catch {
+                    return null;
+                }
             };
 
-            if (cellType.LocationType === LocationTypeEnum.FOR_WINDOW) {
-                // do nothing
-            } else if (cellType.LocationType === LocationTypeEnum.CURRENT_CELL_LOCATION) {
-                initData.style = `position: absolute;`;
+            let targetTemplate;
+
+            const el: JQuery | null = findHasScrollBarDom(this.vueContainer);
+
+            if (el?.length) {
+                if (!el.attr("id")) {
+                    el.attr("id", ElementCellTypeBase.generateID("fgc-el-backupTop-random-id"));
+                }
+
+                targetTemplate = `target="#${el.attr("id")}"`;
             }
 
             const option = {
                 el: `#${this.uId}`,
                 template: `
-<el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom">
-    ${(this.CellElement as any)?.Value ? (this.CellElement as any).Value : ""}
+<el-backtop id="${this.containerId}" :style="style" :visibilityHeight="visibilityHeight" :right="right" :bottom="bottom" ${targetTemplate} >
+    ${contentSlot || info?.value || ""}
 </el-backtop>`,
                 data() {
-                    return {
-                        style: initData.style,
+                    return Object.assign({
                         visibilityHeight: cellType.VisibilityHeight,
-                        right: cellType.Right ?? "auto",
-                        bottom: cellType.Bottom ?? "auto"
-                    };
+                    }, initData);
                 },
             };
-            this.vue = Vue.createApp(option);
-            super.onPageLoaded();
+            this.createVueApp(option);
+            super.onPageLoaded(info);
         }
     }
 }

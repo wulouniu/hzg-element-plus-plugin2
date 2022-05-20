@@ -25,6 +25,7 @@ namespace ElementUI
             {
                 context.Cell.Value = Resources.BreadcrumbCellType_NullPreview;
             }
+            this.CellType.separator = "/";
         }
     }
 
@@ -43,7 +44,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.Breadcrumb_separator))]
         [ComboProperty(ValueList = "/|>", IsSelectOnly = false)]
-        public string separator { get; set; } = "/";
+        public string separator { get; set; }
         public bool NeedFormatDefaultValue => false;
 
         public override string ToString()

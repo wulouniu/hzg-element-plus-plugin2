@@ -16,7 +16,7 @@
                         <Viewbox VerticalAlignment="Center" Stretch="Uniform" Width="{Binding IconWidth}" Visibility="{Binding CloseButtonVisibility}">
                             <Border Width="16" Margin="4,0,0,0">
                                 <ContentControl VerticalAlignment="Center" HorizontalAlignment="Right"
-                                                   Content="{Binding closeIcon}" Width="12" Height="12" 
+                                                   Content="{Binding closeIcon}" Width="10" Height="10" 
                                                    ></ContentControl>
 
                             </Border>
@@ -25,7 +25,7 @@
                 </Border>
             </DataTemplate>
             <DataTemplate DataType="{x:Type drawing:AddButtonItem}">
-                <Border CornerRadius="4" Margin="{Binding AddButtonMargin}" BorderThickness="1" BorderBrush="{Binding AddButtonBorder}" Visibility="{Binding AddButtonVisiblity}" VerticalAlignment="Center" Height="{Binding AddButtonHeight}" Width="{Binding AddButtonWidth}">
+                <Border CornerRadius="4" Margin="{Binding AddButtonMargin}" BorderThickness="1" BorderBrush="{Binding AddButtonBorder}" Visibility="{Binding AddButtonVisiblity}" VerticalAlignment="Center" Height="{Binding AddButtonHeight}" Width="{Binding AddButtonWidth}" Background="White">
                     <TextBlock FontSize="{Binding AddButtonFontSize}" Foreground="{Binding AddButtonForeground}" VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding AddButtonText}"></TextBlock>
                 </Border>
             </DataTemplate>

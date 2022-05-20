@@ -27,6 +27,8 @@ namespace ElementUI
         {
             var list = JsonConvert.DeserializeObject<List<TreeNode>>(Properties.Resources.DefaultTreeSource);
             this.CellType.options = list.OfType<ITreeNode>().ToList();
+            this.CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
+            this.CellType.separator = "/";
         }
     }
 
@@ -46,13 +48,14 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.CascaderCellType_useBinding))]
         [BoolProperty]
+        [MergableProperty(false)]
         public bool useBinding { get; set; } = false;
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.CascaderCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.CascaderCellType_options))]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
-        [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1)]
+        [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true)]
         [SRDisplayName(nameof(Resources.CascaderCellType_bindingOptions))]
         public object bindingOptions { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_expandTrigger))]
@@ -60,11 +63,11 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.CascaderCellType_placeholder))]
         [SearchableProperty]
-        public string placeholder { get; set; } = Resources.CascaderCellType_placeholder_DefaultValue;
+        public string placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_separator))]
         [SearchableProperty]
-        public string separator { get; set; } = "/";
+        public string separator { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_multiple))]
         [BoolProperty]
@@ -116,6 +119,10 @@ namespace ElementUI
             if (propertyName == nameof(tagType))
             {
                 return multiple;
+            }          
+            if (propertyName == nameof(emitPath))
+            {
+                return !multiple;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

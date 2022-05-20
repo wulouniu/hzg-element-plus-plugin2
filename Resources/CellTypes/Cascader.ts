@@ -23,23 +23,32 @@ namespace ElementCellTypes {
         tagType: "success" | "info" | "warning" | "danger";
     }
 
-    export class CascaderCellType extends InputCellTypeBase {
+    export class CascaderCellType extends InputCellTypeBase<ICascaderCellTypeParam> {
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
 
-        public onPageLoaded() {
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
-            const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             let options = [];
             if (!cellType.useBinding && cellType.options) {
                 options = cellType.options;
             }
             this.addCustomClass("el-cascader-custom");
+
+            const emitPath = cellType.emitPath && !cellType.multiple;
+
+            const valueIsArrayStructure = emitPath || cellType.multiple;
+
+            const { CssClassName } = this.CellElement;
+            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+
             const option = {
-                el: "#" + this.uId,
                 template: `
-          <el-cascader v-model="cascaderValue"
+<el-cascader
+v-model="value"
 :options="options"
 :props="props"
 :placeholder="placeholder"
@@ -50,17 +59,22 @@ namespace ElementCellTypes {
 :separator = "separator"
 :filterable = "filterable"
 :tag-type="tagType"
+popper-class="${popperClass}"
 ref="elInput"
-@change="handleChange" style="height:100%;width:100%"></el-cascader>
+@change="handleChange"
+style="height:100%;width:100%"
+>
+    ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
+</el-cascader>
 `,
                 data() {
                     return {
                         disabled: cellType.IsDisabled,
-                        cascaderValue: [],
+                        value: null,
                         props: {
                             expandTrigger: cellType.expandTrigger === ExpendTrigger.Click ? "click" : "hover",
                             multiple: cellType.multiple,
-                            emitPath: cellType.emitPath ? true : false,
+                            emitPath: !!emitPath,
                             checkStrictly: cellType.checkStrictly
                         },
                         options: options,
@@ -76,21 +90,55 @@ ref="elInput"
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
                     },
                     getValue() {
-                        const value = this.cascaderValue;
+                        const value = this.value;
+
                         if (value instanceof Array) {
                             return value.join(",");
                         }
                         return value;
                     },
                     setValue(value) {
-                        if (cellType.multiple) {
-                            if (typeof (value) === "string") {
-                                value = value.split(",");
-                            }
+                        if (self.isEmpty(value)) {
+                            this.value = null;
+                            return;
                         }
-                        this.cascaderValue = value;
+
+                        if (valueIsArrayStructure) {
+                            let values = [];
+
+                            const stringValues: string[] = value.toString().split(",");
+
+                            if (cellType.multiple) {
+                                const flatOptions = TreeHelper.flat(this.options);
+                                const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
+                                values = options.map(o => o.value);
+                            } else {
+                                stringValues.reduce((options: ITreeNodeBase[], cur) => {
+                                    if (!Array.isArray(options) || !options.length) {
+                                        return [];
+                                    }
+                                    // 此处比较需要忽略类型，使用双等号
+                                    // eslint-disable-next-line
+                                    const item = options.find(item => item.value == cur);
+                                    if (!item) {
+                                        return [];
+                                    }
+                                    values.push(item.value);
+                                    return item.children;
+                                }, this.options);
+                            }
+                            this.value = values;
+                        } else {
+                            const flatOptions = TreeHelper.flat(this.options);
+
+                            // 这里认为字符串数字与数字等价，双等号不能去掉
+                            // eslint-disable-next-line
+                            const option = flatOptions.find(o => o.value == value);
+                            this.value = option?.value ?? null;
+                        }
                     },
                     disable() {
                         this.disabled = true;
@@ -111,24 +159,25 @@ ref="elInput"
                     self.setFontToDom();
                 }
             };
+            this.createVueApp(option);
 
-            this.vue = Vue.createApp(option);
+            self.ReloadBindingItems();
 
-            if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, data => this.setDataSource(TreeHelper.build(data)));
-            }
-            super.onPageLoaded();
+            super.onPageLoaded(info);
         }
 
         public ReloadBindingItems() {
-            const cellType = <ICascaderCellTypeParam>this.CellElement.CellType;
+            const cellType = this.cellType;
             if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, data => this.setDataSource(TreeHelper.build(data)));
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
+                    data => this.setDataSource(TreeHelper.build(data)));
             }
         }
+
         public reload() {
             this.ReloadBindingItems();
         }
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
@@ -170,6 +219,7 @@ ref="elInput"
                 dataSource = JSON.parse(dataSource);
             }
             const treeObj = TreeHelper.build(dataSource.map(i => <IItem>{
+                ...i,
                 value: i[valueProperty],
                 label: i[labelProperty],
                 parentValue: i[parentValue],
