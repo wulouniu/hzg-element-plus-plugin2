@@ -59,6 +59,7 @@ namespace ElementCellTypes {
                     return {
                         tabs,
                         activeName,
+                        value: null,
                         type: cellType.type === "default" ? undefined : cellType.type,
                         position: cellType.position,
                         stretch: cellType.stretch
@@ -66,10 +67,11 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
-                        return this.activeName;
+                        return this.value;
                     },
                     setValue(value) {
                         document.documentElement.style.setProperty('--el-transition-duration', "0s");
+                        this.value = value;
                         this.activeName = value?.toString();
 
                         self.setElTransitionDurationProperty(true);
@@ -79,13 +81,15 @@ namespace ElementCellTypes {
 
                         setTimeout(() => {
                             const index = Number(tab.index);
+                            const value = this.tabs[index].Value;
                             if (cellType.ClickCommand?.Commands?.length) {
                                 const initValue = {};
                                 initValue[cellType.ClickCommand.ParamProperties["itemIndex"]] = index + 1;
-                                initValue[cellType.ClickCommand.ParamProperties["itemValue"]] = this.tabs[index].Value;
+                                initValue[cellType.ClickCommand.ParamProperties["itemValue"]] = value;
                                 initValue[cellType.ClickCommand.ParamProperties["itemText"]] = tab.props.label;
                                 self.executeCustomCommandObject(cellType.ClickCommand, initValue);
                             }
+                            this.value = value;
                             self.commitValue();
                         }, transitionDuration * 1000);
                     },
