@@ -13,6 +13,7 @@ namespace ElementCellTypes {
         separator: string;
         allowAdd: boolean;
         addButtonSettings: AddButtonSettings;
+       
     }
     interface item {
         label: string;
@@ -26,6 +27,9 @@ namespace ElementCellTypes {
         width: number;
         text: string;
         space: number;
+        InputMaxLength: number;
+        InputPlaceHolder: string;
+        InputClearable: boolean;
     }
 
     export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
@@ -99,6 +103,9 @@ namespace ElementCellTypes {
                 {{ item.label }}
              </el-tag>
             <el-input
+                  :maxlength="maxlength"
+                  :placeholder="placeholder" 
+                  :clearable="clearable" 
                   :size="addButtonSize"
                   class="el-input-new-tag"
                   v-if="inputVisible"
@@ -113,11 +120,14 @@ namespace ElementCellTypes {
     </div>
 </el-scrollbar>
 `;
-            
+
             const option = {
                 template,
                 data() {
                     return {
+                        maxlength: cellType.addButtonSettings.InputMaxLength,
+                        placeholder: cellType.addButtonSettings.InputPlaceHolder,
+                        clearable: cellType.addButtonSettings.InputClearable,
                         items: [],
                         size: cellType.size === "mini" ? "small" : cellType.size,
                         effect: cellType.effect,

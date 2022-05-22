@@ -944,7 +944,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Week WW.
+        ///   Looks up a localized string similar to [Week] WW.
         /// </summary>
         public static string Data_DefautWeekFormat {
             get {
@@ -4107,7 +4107,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Config Add Button Settings.
+        ///   Looks up a localized string similar to Config Add Tag Settings.
         /// </summary>
         public static string Tag_addButtonSettings {
             get {
@@ -4179,6 +4179,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Input Max Length.
+        /// </summary>
+        public static string Tag_InputMaxLength {
+            get {
+                return ResourceManager.GetString("Tag_InputMaxLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Input Placeholder.
+        /// </summary>
+        public static string Tag_InputPlaceholder {
+            get {
+                return ResourceManager.GetString("Tag_InputPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item Space.
         /// </summary>
         public static string Tag_itemSpace {
@@ -4224,7 +4242,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text.
+        ///   Looks up a localized string similar to Button Text.
         /// </summary>
         public static string Tag_text {
             get {

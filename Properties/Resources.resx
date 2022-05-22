@@ -793,13 +793,19 @@
     <value>Allow Add</value>
   </data>
   <data name="Tag_addButtonSettings" xml:space="preserve">
-    <value>Config Add Button Settings</value>
+    <value>Config Add Tag Settings</value>
   </data>
   <data name="Tag_width" xml:space="preserve">
     <value>Width</value>
   </data>
+  <data name="Tag_InputMaxLength" xml:space="preserve">
+    <value>Input Max Length</value>
+  </data>
+  <data name="Tag_InputPlaceholder" xml:space="preserve">
+    <value>Input Placeholder</value>
+  </data>
   <data name="Tag_text" xml:space="preserve">
-    <value>Text</value>
+    <value>Button Text</value>
   </data>
   <data name="Tag_space" xml:space="preserve">
     <value>Space</value>
