@@ -1361,7 +1361,7 @@ Can use formula =TEXTJOIN("/",1,valuePath) convert array to string, or use loop 
     <value>When multiple select and searchable, whether to retain the current search keyword after selecting an option</value>
   </data>
   <data name="NoLimit" xml:space="preserve">
-    <value>Not Limit</value>
+    <value>Unlimited</value>
   </data>
   <data name="SelectCellType_noMatchText_DefaultValue" xml:space="preserve">
     <value>No Match</value>
