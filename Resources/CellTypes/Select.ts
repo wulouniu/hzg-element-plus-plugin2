@@ -364,7 +364,16 @@ namespace ElementCellTypes {
         public Focus() {
             this.vue.$refs.elInput.focus();
         }
-
+        
+        public setFocus() {
+            this.Focus();
+        }
+        
+        public hasFocus() {
+            const dom = $(".el-input__inner",this.vueContainer);
+            return dom.length && document.activeElement === dom[0];
+        }
+        
         public GetSelectedText() {
             return {
                 SelectedText: this.getSelectedItem().map(item => item.label).join(",")
