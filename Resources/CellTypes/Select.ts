@@ -268,18 +268,17 @@ namespace ElementCellTypes {
                             const values = [];
                             const set = new Set(this.value.map(toString));
                             
-                            options.forEach(option=>{
-                                if(set.has(option.value.toString())){
+                            options.forEach(option => {
+                                if (set.has(option.value.toString())) {
                                     values.push(option.value);
                                 }
-                            })
+                            });
                             this.value = values;
                         } else {
                             if (!options.find(o => o.value == this.value)) {
                                 this.value = "";
                             }
                         }
-                        self.commitValue();
                     }
                 },
                 mounted() {
@@ -365,7 +364,16 @@ namespace ElementCellTypes {
         public Focus() {
             this.vue.$refs.elInput.focus();
         }
-
+        
+        public setFocus() {
+            this.Focus();
+        }
+        
+        public hasFocus() {
+            const dom = $(".el-input__inner",this.vueContainer);
+            return dom.length && document.activeElement === dom[0];
+        }
+        
         public GetSelectedText() {
             return {
                 SelectedText: this.getSelectedItem().map(item => item.label).join(",")

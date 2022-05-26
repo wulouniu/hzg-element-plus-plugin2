@@ -793,13 +793,19 @@
     <value>允许添加标签</value>
   </data>
   <data name="Tag_addButtonSettings" xml:space="preserve">
-    <value>添加按钮设置</value>
+    <value>添加标签设置</value>
   </data>
   <data name="Tag_width" xml:space="preserve">
     <value>宽度</value>
+  </data>  
+  <data name="Tag_InputMaxLength" xml:space="preserve">
+    <value>文本框最大长度</value>
+  </data>  
+  <data name="Tag_InputPlaceholder" xml:space="preserve">
+    <value>文本占位文本</value>
   </data>
   <data name="Tag_text" xml:space="preserve">
-    <value>文本</value>
+    <value>按钮文本</value>
   </data>
   <data name="Tag_space" xml:space="preserve">
     <value>按钮间距</value>

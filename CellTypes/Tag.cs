@@ -156,5 +156,13 @@ namespace ElementUI
         [DefaultValue(20d)]
         [DoubleProperty(Min = 0)]
         public double space { get; set; } = 20;
+
+        [SRDisplayName(nameof(Resources.Tag_InputMaxLength))]
+        [FormulaProperty]
+        public object InputMaxLength { get; set; }
+
+        [SRDisplayName(nameof(Resources.Tag_InputPlaceholder))]
+        [FormulaProperty]
+        public object InputPlaceHolder { get; set; }
     }
 }

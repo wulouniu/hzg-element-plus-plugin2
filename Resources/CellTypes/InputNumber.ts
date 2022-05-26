@@ -144,6 +144,15 @@ ref="elInput"
         public Focus() {
             this.vue.$refs.elInput.focus();
         }
+        
+        public setFocus() {
+            this.Focus();
+        }
+
+        public hasFocus() {
+            const dom = $(this.vue.$refs.elInput.input);
+            return dom.length && document.activeElement === dom[0];
+        }
     }
 
 }

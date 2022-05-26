@@ -82,7 +82,7 @@ ref="elInput"
                             Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                         }
                     }
-                }
+                } 
             };
 
             this.createVueApp(option);
@@ -105,7 +105,17 @@ ref="elInput"
                 return null;
             }
             return value;
+        } 
+        
+        public setFocus() {
+            this.Focus();
         }
+
+        public hasFocus() {
+            const dom = $(this.vue.$refs.elInput.input);
+            return dom.length && document.activeElement === dom[0];
+        }
+
         public Focus() {
             this.vue.$refs.elInput.focus();
         }
