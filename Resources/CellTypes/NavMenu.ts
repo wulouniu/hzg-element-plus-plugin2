@@ -77,7 +77,9 @@ namespace ElementCellTypes {
 
             if (!cellType.useBinding && cellType.options) {
 
-                options = this.generateIndex(cellType.options);
+                const permission = this.getUIPermission(Forguncy.Plugin.UIPermissionScope.Visible);
+                options = this.filterOptionsByPermission(cellType.options, permission.Children);
+                options = this.generateIndex(options);
                 flatOptions = TreeHelper.flat(options);
 
                 NavMenuCellType.recalcNotice(options, this);
@@ -418,6 +420,22 @@ namespace ElementCellTypes {
 
             NavMenuCellType.recalcIcon(this.vue.options, this);
 
+        }
+
+        private filterOptionsByPermission(options: IMenuNode[], permissions: Forguncy.Plugin.SubUIPermission[]): IMenuNode[] {
+            if (!permissions) {
+                return options;
+            }
+            return options.filter((option, index) => {
+                if (permissions[index]) {
+                    const hasPermission = this.checkRoleAuthority(permissions[index].AllowRoles);
+                    if (hasPermission) {
+                        option.children = this.filterOptionsByPermission(option.children, permissions[index].Children);
+                    }
+                    return hasPermission;
+                }
+                return true;
+            });
         }
 
         private getDefaultMenuItemSlot() {

@@ -2143,4 +2143,19 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
     <value>编辑点击命令</value>
   </data>
+	<data name="NavMenuCellType_Permission" xml:space="preserve">
+    <value>权限设置</value>
+  </data>
+	<data name="MenuItemsEditor_Anonymous" xml:space="preserve">
+    <value>匿名用户</value>
+  </data>
+	<data name="MenuItemsEditor_AllRoleCanAccess" xml:space="preserve">
+    <value>全部角色可访问</value>
+  </data>
+	<data name="MenuItemsEditor_LoginUser" xml:space="preserve">
+    <value>登录用户</value>
+  </data>
+	<data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
 </root>
