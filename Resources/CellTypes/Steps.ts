@@ -55,6 +55,7 @@ namespace ElementCellTypes {
                                         :key="item.title" 
                                         :title="item.title" 
                                         :icon="item.iconComponent" 
+                                        :class="{'custom-icon':item.iconComponent}"
                                         :description="item.description" 
                                     />
                                  </el-steps>

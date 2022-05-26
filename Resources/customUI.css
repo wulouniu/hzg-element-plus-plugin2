@@ -344,7 +344,7 @@
 /* -------------------------Progress End-------------------------*/
 
 /* -------------------------Steps Start-------------------------*/
-.el-steps-custom .el-icon.el-step__icon-inner {
+.el-steps-custom .custom-icon .el-icon.el-step__icon-inner {
     font-size: 24px;
 }
 /* -------------------------Steps Start-------------------------*/
