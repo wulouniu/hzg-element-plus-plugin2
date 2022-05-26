@@ -196,6 +196,13 @@
     <Compile Include="WpfControls\DrawingObject\TransferListControl.xaml.cs">
       <DependentUpon>TransferListControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="WpfControls\EditorSettings\CanVisitRoleListEditorSetting.cs" />
+    <Compile Include="WpfControls\EditorSettings\RoleListEditor.xaml.cs">
+      <DependentUpon>RoleListEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WpfControls\EditorSettings\RoleSelecotrDialog.xaml.cs">
+      <DependentUpon>RoleSelecotrDialog.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="tsconfig.json">
@@ -394,6 +401,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="WpfControls\DrawingObject\TransferListControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WpfControls\EditorSettings\RoleListEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WpfControls\EditorSettings\RoleSelecotrDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

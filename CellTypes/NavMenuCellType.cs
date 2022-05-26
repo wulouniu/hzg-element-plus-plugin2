@@ -33,10 +33,22 @@ namespace ElementUI
         }
     }
 
+    public class MenuNodeDesigner : ObjectDesigner
+    {
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+        {
+            if(property.Name == nameof(MenuNode.CanVisitRoleList))
+            {
+                return new CanVisitRoleListEditorSetting(contextBase);
+            }
+            return base.GetEditorSetting(property, contextBase);
+        }
+    }
+
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/NavMenu.png")]
     [OrderWeight((int)Utils.OrderWeight.NavMenu)]
     [Designer("ElementUI.NavMenuCellTypeDesigner, ElementUI")]
-    public class NavMenuCellType : ElementCellTypeBase
+    public class NavMenuCellType : ElementCellTypeBase, ISupportUIPermission
     {
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
@@ -146,6 +158,88 @@ namespace ElementUI
         [ColorProperty]
         public string activeTextColor { get; set; } = "Accent 1";
 
+        [Browsable(false)]
+        [SaveJsonIgnore]
+        [PageMetadataJsonIgnore]
+        public List<UIPermission> UIPermissions 
+        {
+            get
+            {
+                if (useBinding)
+                {
+                    return new List<UIPermission>();
+                }
+                var permission = new UIPermission()
+                {
+                    Scope = UIPermissionScope.Visible,
+                    Enabled = true,
+                    Ignore = true,
+                    AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                    Children = GetSubUIPermisison(this.options.OfType<MenuNode>().ToList())
+                };
+
+                return new List<UIPermission>() { permission };
+            }
+            set
+            {
+                //When get server ui permissions will set values
+                var visiblePermission = value?.FirstOrDefault(item => item.Scope == UIPermissionScope.Visible);
+                if (visiblePermission == null)
+                {
+                    return;
+                }
+                SetSubUIPermission(this.options?.OfType<MenuNode>().ToList(), visiblePermission.Children);
+            }
+        }
+
+        private void SetSubUIPermission(List<MenuNode> menuItems, List<SubUIPermission> uiPermissions)
+        {
+            if (menuItems == null || uiPermissions == null)
+            {
+                return;
+            }
+
+            foreach (var item in menuItems)
+            {
+                var permission = uiPermissions.FirstOrDefault(p => p.Name == item.label);
+                if (permission == null)
+                {
+                    continue;
+                }
+                //Find menu item with same name
+                item.CanVisitRoleList.Clear();
+                var allowRoles = permission.AllowRoles;
+                if (allowRoles != null)
+                {
+                    item.CanVisitRoleList.AddRange(allowRoles.Select(r => r));
+                }
+
+                SetSubUIPermission(item.children, permission.Children);
+            }
+        }
+
+        private List<SubUIPermission> GetSubUIPermisison(List<MenuNode> items)
+        {
+            var list = new List<SubUIPermission>();
+            foreach (var item in items)
+            {
+                var itemPermission = new SubUIPermission()
+                {
+                    Name = item.label,
+                    AllowRoles = item.CanVisitRoleList.Any() ? item.CanVisitRoleList.Select(r => r).ToList() : new List<string> { DefaultRoleManager.FGC_Anonymous },
+                };
+
+                if (item.children?.Any() == true)
+                {
+                    itemPermission.Children = GetSubUIPermisison(item.children);
+                }
+                list.Add(itemPermission);
+            }
+
+            return list;
+        }
+
+
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(backgroundColor) ||
@@ -249,18 +343,51 @@ namespace ElementUI
             public object PathArray { get; set; }
         }
     }
+
+
+    [Designer("ElementUI.MenuNodeDesigner, ElementUI")]
     public class MenuNode : TreeNodeBase<MenuNode>
     {
+        public override string value { get => base.value; set => base.value = value; }
+        public override string label { get => base.label; set => base.label = value; }
+
+
         [SRDisplayName(nameof(Resources.NavMenuCellType_icon))]
         [IconProperty(SupportUseCellColor = true)]
         public ImageValue icon { get; set; }
-
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_notification))]
         [FormulaProperty]
         public object notification { get; set; }
 
+        private List<string> _canVisitRoleList;
+
+        [PageMetadataJsonIgnore]
+        [SRDisplayName(nameof(Resources.NavMenuCellType_Permission))]
+        public List<string> CanVisitRoleList
+        {
+            get
+            {
+                if (_canVisitRoleList == null)
+                {
+                    _canVisitRoleList = new List<string>();
+                }
+
+                return _canVisitRoleList;
+            }
+            set
+            {
+                _canVisitRoleList = value;
+            }
+        }
+
         [SRDisplayName(nameof(Resources.NavMenuCellType_expend))]
         public bool expend { get; set; }
+    }
+
+    public class DefaultRoleManager
+    {
+        public static readonly string FGC_Anonymous = "FGC_Anonymous";
+        public static readonly string FGC_LoginUser = "FGC_LoginUser";
     }
 }

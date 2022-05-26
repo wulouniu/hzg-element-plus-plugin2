@@ -241,10 +241,10 @@ namespace ElementUI
     {
         [SRDisplayName(nameof(Resources.CascaderCellType_value))]
         [Required]
-        public string value { get; set; }
+        public virtual string value { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_label))]
         [Required]
-        public string label { get; set; }
+        public virtual string label { get; set; }
 
         public List<T> children { get; set; } = new List<T>();
 

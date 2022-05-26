@@ -2058,4 +2058,19 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
     <value>Edit Click Command</value>
   </data>
+	<data name="NavMenuCellType_Permission" xml:space="preserve">
+    <value>UI Permission</value>
+  </data>
+  <data name="MenuItemsEditor_Anonymous" xml:space="preserve">
+    <value>Anonymous</value>
+  </data>
+	<data name="MenuItemsEditor_AllRoleCanAccess" xml:space="preserve">
+    <value>Allow Everyone</value>
+  </data>
+  <data name="MenuItemsEditor_LoginUser" xml:space="preserve">
+    <value>Authenticated Users</value>
+  </data>
+	<data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
 </root>
