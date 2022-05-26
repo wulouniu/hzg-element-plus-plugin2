@@ -76,7 +76,16 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     getValue() {
-                        return Forguncy.ConvertDateToOADate(this.value);
+                        if (this.value !== null) {
+                            const newDate = new Date(this.value.getTime());
+                            newDate.setHours(0);
+                            newDate.setMinutes(0);
+                            newDate.setSeconds(0);
+                            newDate.setMilliseconds(0);
+
+                            return Forguncy.ConvertDateToOADate(newDate);
+                        }
+                        return null;
                     },
                     setValue(value) {
                         self.cacheOldValue = value ? Forguncy.ConvertOADateToDate(value) : null;
