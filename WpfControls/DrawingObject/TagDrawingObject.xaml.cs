@@ -27,6 +27,21 @@ namespace ElementUI.WpfControls.DrawingObject
             var viewModel = new TagDrawingObjectViewModel(drawingHelper, cellType, cellInfo);
             viewModel.SeperateStr = cellType.separator;
             viewModel.SetItems(cellInfo.Text, cellType, drawingHelper);
+
+            switch (cellInfo.HorizontalAlignment)
+            {
+                case ForguncyCellHorizontalAlignment.Left:
+                    viewModel.HorizontalAlignment = HorizontalAlignment.Left;
+                    break;
+                case ForguncyCellHorizontalAlignment.Center:
+                    viewModel.HorizontalAlignment = HorizontalAlignment.Center;
+                    break;
+
+                case ForguncyCellHorizontalAlignment.Right:
+                    viewModel.HorizontalAlignment = HorizontalAlignment.Right;
+                    break;
+            }
+
             this.DataContext = viewModel;
             InitializeComponent();
         }
@@ -95,7 +110,9 @@ namespace ElementUI.WpfControls.DrawingObject
             this.Items = itemList;
         }
         public string SeperateStr { get; set; }
-        
+
+        public HorizontalAlignment HorizontalAlignment { get; set; }
+
         public Visibility NoWrapVisibiliy
         {
             get
@@ -185,7 +202,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 default:
                     return 20;
             }
-        }  
+        }
         public double GetIconWidth(Tag cellType)
         {
             switch (cellType.size)
