@@ -13,7 +13,7 @@ namespace ElementCellTypes {
         separator: string;
         allowAdd: boolean;
         addButtonSettings: AddButtonSettings;
-       
+
     }
     interface item {
         label: string;
@@ -52,7 +52,7 @@ namespace ElementCellTypes {
             const colorList = cellType.ColorList;
             let marginBottom = "";
 
-            const { WordWrap } = this.CellElement.StyleInfo;
+            const { WordWrap, HorizontalAlignment } = this.CellElement.StyleInfo;
 
             if (WordWrap) {
                 marginBottom = ",marginBottom:itemSpace+'px'";
@@ -76,13 +76,15 @@ namespace ElementCellTypes {
                          #${this.uId} .fgc-tag-container-tag-${i} .el-icon:hover{
                              background-color: ${!isDark ? color : Forguncy.ColorHelper.UpdateTint(color, 30, 128)};
                          }
-`
+`;
             }
 
             this.getStyleContainerElement("tags").innerHTML = html;
 
+            const horizontalAlignmentClass = "fgc-flex-justify-content-" + ["left", "center", "right"][HorizontalAlignment];
+
             const template = `
-<el-scrollbar class="fgc-tag-scrollbar ${WordWrap ? 'fgc-tag-word-wrap' : ''}">
+<el-scrollbar class="fgc-tag-scrollbar  ${horizontalAlignmentClass} ${WordWrap ? 'fgc-tag-word-wrap' : ''}">
     <div class="fgc-tag-container">
             <el-tag
                 ref="tags"

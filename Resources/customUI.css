@@ -1,6 +1,18 @@
 ﻿.el-input__inner, .el-textarea__inner {
     background-color: transparent;
 }
+
+.fgc-flex-justify-content-left{
+    justify-content:left;
+}
+
+.fgc-flex-justify-content-center {
+    justify-content: center;
+}
+
+.fgc-flex-justify-content-right {
+    justify-content: right;
+}
 /* -------------------------Input Start-------------------------*/
 .el-input-custom > div,
 .el-input-custom .el-input,

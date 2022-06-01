@@ -2,12 +2,8 @@
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Commands;
 using GrapeCity.Forguncy.Plugin;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
 
@@ -138,6 +134,16 @@ namespace ElementUI
         public override string ToString()
         {
             return Resources.Tag;
+        }
+
+        public override ForguncyDisabledSettings GetDisabledPropertySettings(ForguncyPageKind pageType)
+        {
+            return ForguncyDisabledSettings.Bold |
+                ForguncyDisabledSettings.Underline |
+                ForguncyDisabledSettings.Italic |
+                ForguncyDisabledSettings.TopAlignment |
+                ForguncyDisabledSettings.MiddleAlignment |
+                ForguncyDisabledSettings.BottomAlignment;
         }
 
         public override bool NeedFormatDefaultValue => false;
