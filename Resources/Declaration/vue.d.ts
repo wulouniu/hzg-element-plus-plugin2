@@ -3,4 +3,5 @@ declare class Vue {
     public static h(component:any, props?:any): any;
     public static createApp(option: any): any;
     public static defineComponent(option: any): any;
+    public static toRaw(value: any): any;
 }

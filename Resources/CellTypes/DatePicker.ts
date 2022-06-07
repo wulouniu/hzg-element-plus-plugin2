@@ -91,7 +91,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                         if (!this.input) {
                             return null;
                         }
-                        if (this.input.length) {
+                        if (isRange) {
                             return this.input.map(Forguncy.ConvertDateToOADate).join(",");
                         }
                         return Forguncy.ConvertDateToOADate(this.input);
@@ -119,7 +119,29 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             return value;
                         };
 
-                        this.input = covertValueToInput();
+                        this.input = this.getLegalValue(covertValueToInput());
+                    },
+                    getLegalValue(value) {
+                        const { isInvalidDate } = this;
+
+                        if (!value) {
+                            return null;
+                        }
+
+                        if (!isRange) {
+                            return isInvalidDate(value) ? null : value;
+                        }
+
+                        if (!(value instanceof Array) || value.length !== 2) {
+                            return [];
+                        }
+
+
+                        if (isInvalidDate(value[0]) || isInvalidDate(value[1])) {
+                            return [];
+                        }
+
+                        return value;
                     },
                     disable() {
                         this.disabled = true;
@@ -165,39 +187,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                     self.fontDom = $('input', self.vueContainer)
                         .add(".el-date-editor", self.vueContainer);
                 },
-                watch: {
-                    input(value: Date | Date[]) {
-                        const { isInvalidDate } = this;
-
-                        const getLegalValue = () => {
-
-                            if (!value) {
-                                return null;
-                            }
-
-                            if (!isRange) {
-                                return isInvalidDate(value) ? null : value;
-                            }
-
-                            if (!(value instanceof Array)) {
-                                return [];
-                            }
-
-                            if (isInvalidDate(value[0]) || isInvalidDate(value[1])) {
-                                return [];
-                            }
-
-                            return value;
-
-                        };
-
-                        const legalValue = getLegalValue();
-
-                        if (legalValue !== value) {
-                            this.input = legalValue;
-                        }
-                    }
-                }
+            
             };
 
             this.createVueApp(option);
