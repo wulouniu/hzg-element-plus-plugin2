@@ -25,7 +25,7 @@
   "name_kr": "엘리멘트UI",
   "pluginType": "cellType,command",
   "guid": "2CCB2F02-D923-491E-94E4-72C9BD8C5ABE",
-  "version": "8.0.1.1",
+  "version": "8.0.3.0",
   "dependenceVersion": "8.0.1.0",
   "bundleJavaScript": false,
   "bundleCSS": true
