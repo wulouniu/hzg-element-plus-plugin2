@@ -36,7 +36,11 @@ namespace ElementCellTypes {
 
     export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
-        public setDataSource(dataSource: any[]) {
+        public setDataSource(dataSource: any[], userAction: boolean) {
+            if (userAction) {
+                this.vue.value = null;
+                this.commitValue();
+            }
             const cloneDataSource = [...dataSource];
             if (this.cellType.AllowAddEmptyItem) {
 
@@ -248,7 +252,7 @@ namespace ElementCellTypes {
                         }
                         this.loading = true;
                         SupportDataSourceCellType.refreshDataWithOption(self, cellType.bindingOptions, dataSource => {
-                            self.setDataSource(dataSource);
+                            self.setDataSource(dataSource, false);
                             this.loading = false;
                         }, queryDataOption, false);
                     },
@@ -294,7 +298,7 @@ namespace ElementCellTypes {
 
             if (cellType.useBinding) {
                 if (cellType.filterable && cellType.filterInServer) {
-                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), this.defaultQueryDataOption);
+                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), this.defaultQueryDataOption);
                 } else {
                     self.ReloadBindingItems();
                 }
@@ -318,7 +322,7 @@ namespace ElementCellTypes {
 
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
-            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource), <Forguncy.Plugin.queryDataOption>{
+            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), <Forguncy.Plugin.queryDataOption>{
                 distinct: true
             });
         }
@@ -340,7 +344,7 @@ namespace ElementCellTypes {
                 "value": i,
                 "label": i,
             });
-            this.setDataSource(objSource);
+            this.setDataSource(objSource, false);
         }
 
         public SetDataSourceByObjArray(dataSource: any[], valueProperty: string, labelProperty: string) {
@@ -358,7 +362,7 @@ namespace ElementCellTypes {
                 "value": i[valueProperty],
                 "label": i[labelProperty],
             }));
-            this.setDataSource(objSource);
+            this.setDataSource(objSource, false);
         }
 
         public Focus() {

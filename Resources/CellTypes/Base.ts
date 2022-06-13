@@ -421,13 +421,13 @@
             this.refreshDataWithOption(cellType, bindingDataSourceModel, callBack, options);
         }
 
-        public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true) {
+        public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true, userAction = false) {
             cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource) => {
-                callBack(dataSource);
+                callBack(dataSource, userAction);
             });
             if (watchOnDependenceChange) {
-                cellType.onDependenceCellValueChanged(() => {
-                    this.refreshDataWithOption(cellType, bindingDataSourceModel, callBack, options, false);
+                cellType.onDependenceCellValueChanged((userAction) => {
+                    this.refreshDataWithOption(cellType, bindingDataSourceModel, callBack, options, false, userAction);
                 });
             }
         }
