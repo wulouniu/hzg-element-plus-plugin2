@@ -208,7 +208,7 @@
     <value>多选下折叠标签</value>
   </data>
   <data name="CascaderCellType_checkStrictly" xml:space="preserve">
-    <value>严格的遵守父子节点不互相关联</value>
+    <value>允许选择任意一级选项</value>
   </data>
   <data name="CascaderCellType_emitPath" xml:space="preserve">
     <value>值返回完整路径</value>
