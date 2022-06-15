@@ -36,6 +36,15 @@ namespace ElementUI.WpfControls
                 return this.DataContext as RoleSelecotrDialogViewModel;
             }
         }
+        public override bool Validate()
+        {
+            if(ViewModel.Result.Count == 0)
+            {
+                MessageBox.Show(Properties.Resources.AtLeastSelectOneItem);
+                return false;
+            }
+            return base.Validate();
+        }
     }
     public class RoleSelecotrDialogViewModel : ModelBase
     {

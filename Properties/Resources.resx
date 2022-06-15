@@ -2079,4 +2079,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
+	<data name="AtLeastSelectOneItem" xml:space="preserve">
+    <value>At least select on item</value>
+  </data>
 </root>

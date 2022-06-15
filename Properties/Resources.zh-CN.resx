@@ -2158,4 +2158,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="Edit" xml:space="preserve">
     <value>编辑</value>
   </data>
+	<data name="AtLeastSelectOneItem" xml:space="preserve">
+    <value>至少选择一项</value>
+  </data>
 </root>
