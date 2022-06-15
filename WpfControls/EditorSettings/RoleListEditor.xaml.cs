@@ -118,7 +118,8 @@ namespace ElementUI.WpfControls
             dialogWindow.Width = 500;
             dialogWindow.Height = 300;
             dialogWindow.ResizeMode = ResizeMode.CanResize;
-            if(dialogWindow.ShowDialog() == true)
+            dialogWindow.Title = Properties.Resources.NavMenuCellType_Permission;
+            if (dialogWindow.ShowDialog() == true)
             {
                 var propertySetting = this.DataContext as IEditorSettingsDataContext;
                 if (propertySetting == null)
