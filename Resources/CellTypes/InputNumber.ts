@@ -26,22 +26,19 @@ namespace ElementCellTypes {
             return super.setValueToElement(jelement, value);
         }
 
-        calcMinOrMax(type: "min" | "max", value) {
-            const calcValue = this.calcNumber(value);
+        calcMinOrMax(value) {
+            const calcValue = this.evaluateFormula(value);
 
-            if (isNaN(calcValue) || calcValue == 0) {
-                return type === "min" ? -Infinity : Infinity;
+            if (this.isEmpty(calcValue) || isNaN(calcValue)) {
+                /**
+                 * 只能返回 undefined,切勿改成 null!!!!
+                 * 
+                 * 在这里，null和undefined不等价，只有是undefined,组件内部才会使用默认值,Infinity 或者 -Infinity
+                 */
+                return undefined;
             }
 
-            return calcValue;
-        }
-
-        public calcMin(value) {
-            return this.calcMinOrMax("min", value);
-        }
-
-        public calcMax(value) {
-            return this.calcMinOrMax("max", value);
+            return Number(calcValue);
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
@@ -67,8 +64,8 @@ ref="elInput"
                 data() {
                     return {
                         input: undefined,
-                        min: self.calcMin(cellType.min),
-                        max: self.calcMin(cellType.max),
+                        min: self.calcMinOrMax(cellType.min),
+                        max: self.calcMinOrMax(cellType.max),
                         step: self.calcNumber(cellType.step),
                         stepStrictly: cellType.stepStrictly,
                         precision: cellType.precision,
@@ -139,10 +136,10 @@ ref="elInput"
 
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.min)) {
-                    this.vue.min = this.calcMin(cellType.min);
+                    this.vue.min = this.calcMinOrMax(cellType.min);
                 }
                 if (this.isFormula(cellType.max)) {
-                    this.vue.max = this.calcMax(cellType.max);
+                    this.vue.max = this.calcMinOrMax(cellType.max);
                 }
                 if (this.isFormula(cellType.step)) {
                     this.vue.step = this.calcNumber(cellType.step);
@@ -151,10 +148,10 @@ ref="elInput"
             super.onPageLoaded(info);
         }
         public SetMinValue(value) {
-            this.vue.min = this.calcMin(value);
+            this.vue.min = this.calcMinOrMax(value);
         }
         public SetMaxValue(value) {
-            this.vue.max = this.calcMin(value);
+            this.vue.max = this.calcMinOrMax(value);
         }
         public SetStep(value) {
             this.vue.step = Number(value);
