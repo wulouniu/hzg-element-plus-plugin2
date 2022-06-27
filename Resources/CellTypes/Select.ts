@@ -157,7 +157,7 @@ namespace ElementCellTypes {
                         this.setValueInternal(value, true);
                     },
                     setValueInternal(value, loadNotMathItems = false) {
-                        if (value) {
+                        if (!self.isEmpty(value)) {
                             let arrayValue;
                             if (cellType.multiple) {
                                 if (value instanceof Array) {
