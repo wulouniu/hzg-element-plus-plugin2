@@ -33,9 +33,7 @@
     class ModuleLoader {
         static getCdnUrl(url: string);
     }
-    class FormatHelper {
-        static format(formatString: string, value: any): any;
-    }
+
     class PageBuilder {
         public static get pageLoadingCover(): JQuery;
         public static get pageLoadingText(): JQuery;
