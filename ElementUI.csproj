@@ -108,6 +108,7 @@
     <Compile Include="CellTypes\SelectCellType.cs" />
     <Compile Include="CellTypes\BackupTopCellType.cs" />
     <Compile Include="CellTypes\TabHeader.cs" />
+    <Compile Include="CellTypes\TableCellType.cs" />
     <Compile Include="CellTypes\Tag.cs" />
     <Compile Include="CellTypes\TransferCellTyle.cs" />
     <Compile Include="CellTypes\TimelineCellType.cs" />
@@ -216,6 +217,7 @@
     </None>
     <TypeScriptCompile Include="Resources\CellTypes\BackupTop.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\TabHeader.ts" />
+    <TypeScriptCompile Include="Resources\CellTypes\Table.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Tag.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Pagination.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Breadcrumb.ts" />
