@@ -394,7 +394,7 @@
     <value>Focus</value>
   </data>
   <data name="NavMenuCellType_SelectCommand" xml:space="preserve">
-    <value>Edit ValueChanged Command</value>
+    <value>Edit Selection Command</value>
   </data>
   <data name="NavMenuCellType_useBinding" xml:space="preserve">
     <value>Use Binding</value>

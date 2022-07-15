@@ -394,7 +394,7 @@
     <value>设置焦点</value>
   </data>
   <data name="NavMenuCellType_SelectCommand" xml:space="preserve">
-    <value>编辑值变更命令</value>
+    <value>编辑选择命令</value>
   </data>
   <data name="NavMenuCellType_useBinding" xml:space="preserve">
     <value>从数据库生成菜单项目</value>
