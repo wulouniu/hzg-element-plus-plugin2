@@ -28,7 +28,8 @@ namespace ElementUI
             Steps,
             Timeline,
             Transfer,
-            BackupTop
+            BackupTop,
+            Table
         };
 
         public static List<UIPermission> GetDefaultPermission(params UIPermissionScope[] scopes)
