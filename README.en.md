@@ -9,7 +9,7 @@ Software architecture description
 #### Installation
 
 1.  xxxxx
-2.  xxxx
+2.  xxxxX
 3.  xxxx
  
 #### Instructions
