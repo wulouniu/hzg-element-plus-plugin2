@@ -282,10 +282,30 @@
                     if (ElementCellTypeBase.isAttachment(src)) {
                         src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
                     }
-                    callback({
-                        icon: src,
-                        isSvg: false
-                    });
+                    if (src.endsWith(".svg")) {
+                        $.get(src, (data) => {
+                            if (data.documentElement) {
+                                const svg = $(data.documentElement);
+                                Forguncy.ImageHelper.preHandleSvg(svg, null);
+                                callback({
+                                    "icon": svg[0].outerHTML,
+                                    isSvg: true
+                                });
+                            }
+                            else {
+                                callback({
+                                    icon: src,
+                                    isSvg: false
+                                });
+                            }
+                        });
+                    }
+                    else {
+                        callback({
+                            icon: src,
+                            isSvg: false
+                        });
+                    }
                 }
             }
             if (!icon?.Name) {

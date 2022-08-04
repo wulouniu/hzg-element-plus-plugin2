@@ -473,25 +473,15 @@ namespace ElementCellTypes {
             const nodes = TreeHelper.flat(option);
             for (const node of nodes) {
                 const menuNode = <IMenuNode>node;
-                if (typeof (menuNode.icon) === "string") {
-                    let src = <string>menuNode.icon;
-                    if (this.isAttachment(menuNode.icon)) {
-                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(menuNode.icon);
-                    }
-                    menuNode.iconSrc = src;
-                }
-                else {
-                    if (menuNode && (<Icon>menuNode.icon)?.Name) {
-
-                        cellType.getIcon(menuNode.icon, icon => {
-                            if (icon.isSvg) {
-                                menuNode.svgIcon = icon.icon;
-                            }
-                            else {
-                                menuNode.iconSrc = icon.icon;
-                            }
-                        });
-                    }
+                if (menuNode && menuNode.icon) {
+                    cellType.getIcon(menuNode.icon, icon => {
+                        if (icon.isSvg) {
+                            menuNode.svgIcon = icon.icon;
+                        }
+                        else {
+                            menuNode.iconSrc = icon.icon;
+                        }
+                    });
                 }
             }
         }
