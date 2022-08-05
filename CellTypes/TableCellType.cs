@@ -36,7 +36,8 @@ namespace ElementUI
                 iconWidth = 18,
                 iconHeight = 18
             });
-            CellType.autoGenerateColumnsByDataSource = true;
+            CellType.sumText = Resources.TableCellType_Summary;
+            CellType.emptyText = Resources.TableCellType_NoData;
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -90,7 +91,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
         public IBindingDataSource bindingOptions { get; set; }
 
-        bool _autoGenerateColumnsByDataSource;
+        bool _autoGenerateColumnsByDataSource = true;
         [DefaultValue(true)]
         [SRDisplayName(nameof(Resources.TableCellType_AutoGenerateColumnByDataSource))]
         public bool autoGenerateColumnsByDataSource
@@ -159,14 +160,16 @@ namespace ElementUI
         public bool showSummary { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TableCellType_SummaryText))]
-        public string sumText { get; set; } = Resources.TableCellType_Summary;
+        [DefaultValue(null)]
+        public string sumText { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_tableSize))]
         [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
         public string size { get; set; } = "default";
 
         [Browsable(false)]
-        public string emptyText { get; set; } = Resources.TableCellType_NoData;
+        [DefaultValue(null)]
+        public string emptyText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Category_Options))]
         [SRDisplayName(nameof(Resources.TableCellType_ShowHeader))]
