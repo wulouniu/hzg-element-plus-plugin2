@@ -142,6 +142,9 @@
     <Compile Include="WpfControls\DrawingObject\TabHeaderDrawingObject.xaml.cs">
       <DependentUpon>TabHeaderDrawingObject.xaml</DependentUpon>
     </Compile>
+    <Compile Include="WpfControls\DrawingObject\TableDrawingObject.xaml.cs">
+      <DependentUpon>TableDrawingObject.xaml</DependentUpon>
+    </Compile>
     <Compile Include="WpfControls\DrawingObject\TagDrawingObject.xaml.cs">
       <DependentUpon>TagDrawingObject.xaml</DependentUpon>
     </Compile>
@@ -333,6 +336,10 @@
     <Page Include="WpfControls\DrawingObject\TabHeaderDrawingObject.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WpfControls\DrawingObject\TableDrawingObject.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="WpfControls\DrawingObject\TagDrawingObject.xaml">
       <SubType>Designer</SubType>
