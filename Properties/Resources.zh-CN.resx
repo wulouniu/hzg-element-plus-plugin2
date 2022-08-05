@@ -492,6 +492,12 @@
   <data name="PaginationCellType_value" xml:space="preserve">
     <value>每页显示行数</value>
   </data>
+	<data name="PaginationCellType_SelectElementTable" xml:space="preserve">
+    <value>选择Element表格</value>
+  </data>
+	<data name="PaginationCellType_ElementTable" xml:space="preserve">
+    <value>Element表格</value>
+  </data>
   <data name="ProgressCellType_type" xml:space="preserve">
     <value>显示类型</value>
   </data>
@@ -2160,5 +2166,218 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
 	<data name="AtLeastSelectOneItem" xml:space="preserve">
     <value>至少选择一项</value>
+  </data>
+	<data name="TableCellType_Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+	<data name="TableCellType_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+	<data name="TableCellType_RowClickCommand" xml:space="preserve">
+    <value>行点击命令</value>
+  </data>
+	<data name="TableCellType_RowDoubleClickCommand" xml:space="preserve">
+    <value>行双击命令</value>
+  </data>
+	<data name="TableCellType_CurrentRowChangedCommand" xml:space="preserve">
+    <value>编辑当前行变更命令</value>
+  </data>
+	<data name="TableCellType_DataSource" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+	<data name="TableCellType_AutoGenerateColumnByDataSource" xml:space="preserve">
+    <value>自动根据数据源生成列</value>
+  </data>
+	<data name="TableCellType_GenerateColumnManually" xml:space="preserve">
+    <value>手动配置表格列</value>
+  </data>
+	<data name="TableCellType_TableColumn" xml:space="preserve">
+    <value>表格列</value>
+  </data>
+	<data name="TableCellType_DateTimeFormat" xml:space="preserve">
+    <value>yyyy"年"m"月"d"日"</value>
+  </data>
+	<data name="TableCellType_RowData" xml:space="preserve">
+    <value>行数据</value>
+  </data>
+	<data name="TableCellType_tableSize" xml:space="preserve">
+    <value>表格的尺寸</value>
+  </data>
+	<data name="TableCellType_tableSizeDisplayList" xml:space="preserve">
+    <value>大|中|小</value>
+  </data>
+	<data name="TableCellType_EmptyText" xml:space="preserve">
+    <value>空数据时显示的文本内容</value>
+  </data>
+	<data name="TableCellType_NoData" xml:space="preserve">
+    <value>暂无数据</value>
+  </data>
+	<data name="TableCellType_ColumnAutoSize" xml:space="preserve">
+    <value>列的宽度是否自撑开</value>
+  </data>
+	<data name="TableCellType_ShowHeader" xml:space="preserve">
+    <value>显示表头</value>
+  </data>
+	<data name="TableCellType_HighlightCurrentRow" xml:space="preserve">
+    <value>高亮当前行</value>
+  </data>
+	<data name="TableCellType_Stripe" xml:space="preserve">
+    <value>斑马纹</value>
+  </data>
+	<data name="TableCellType_Border" xml:space="preserve">
+    <value>带有纵向边框</value>
+  </data>
+	<data name="TableCellType_ShowIndexColumn" xml:space="preserve">
+    <value>显示行号</value>
+  </data>
+	<data name="TableCellType_ShowSelectColumn" xml:space="preserve">
+    <value>显示选择列</value>
+  </data>
+	<data name="TableCellType_ShowActionButtons" xml:space="preserve">
+    <value>显示操作按钮</value>
+  </data>
+	<data name="TableCellType_Button" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+	<data name="TableCellType_ConfigActionButtons" xml:space="preserve">
+    <value>配置操作按钮</value>
+  </data>
+	<data name="TableCellType_ShowSummary" xml:space="preserve">
+    <value>在表尾显示合计行</value>
+  </data>
+	<data name="TableCellType_SummaryText" xml:space="preserve">
+    <value>合计行第一列的文本</value>
+  </data>
+	<data name="TableCellType_Summary" xml:space="preserve">
+    <value>合计</value>
+  </data>
+	<data name="TableCellType_DisplayName" xml:space="preserve">
+    <value>EL-表格</value>
+  </data>
+	<data name="TableCellType_ColumnName" xml:space="preserve">
+    <value>列名</value>
+  </data>
+	<data name="TableCellType_ColumnNameFromDataSource" xml:space="preserve">
+    <value>绑定字段</value>
+  </data>
+	<data name="TableCellType_ColumnWidth" xml:space="preserve">
+    <value>列的宽度</value>
+  </data>
+	<data name="TableCellType_ColumnMinWidth" xml:space="preserve">
+    <value>列的最小宽度</value>
+  </data>
+	<data name="TableCellType_ColumnFormatString" xml:space="preserve">
+    <value>格式字符串</value>
+  </data>
+	<data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
+    <value>yyyy年m月d日|yyyy/mm/dd|HH:mm</value>
+  </data>
+	<data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
+    <value>左|中|右</value>
+  </data>
+	<data name="TableCellType_ColumnAlign" xml:space="preserve">
+    <value>对齐方式</value>
+  </data>
+	<data name="TableCellType_ColumnHeaderAlign" xml:space="preserve">
+    <value>表头对齐方式</value>
+  </data>
+	<data name="TableCellType_ColumnResizable" xml:space="preserve">
+    <value>可以通过拖动改变宽度</value>
+  </data>
+	<data name="TableCellType_ShowColumnOverflowTooltip" xml:space="preserve">
+    <value>当内容过长被隐藏时显示 tooltip</value>
+  </data>
+	<data name="TableCellType_HorizontalMode" xml:space="preserve">
+    <value>水平</value>
+  </data>
+	<data name="TableCellType_VerticalMode" xml:space="preserve">
+    <value>垂直</value>
+  </data>
+	<data name="TableCellType_ActionButtonType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+	<data name="TableCellType_ActionButtonTypeDisplayList" xml:space="preserve">
+    <value>按钮|链接|图片</value>
+  </data>
+	<data name="TableCellType_ActionButtonText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+	<data name="TableCellType_ActionButtonIcon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+	<data name="TableCellType_ActionButtonIconWidth" xml:space="preserve">
+    <value>图标宽度</value>
+  </data>
+	<data name="TableCellType_ActionButtonIconHeight" xml:space="preserve">
+    <value>图标高度</value>
+  </data>
+	<data name="TableCellType_ActionButtonStyle" xml:space="preserve">
+    <value>样式</value>
+  </data>
+	<data name="TableCellType_ActionButtonStyleDisplayList" xml:space="preserve">
+    <value>默认|主要|成功|警告|危险|提示</value>
+  </data>
+	<data name="TableCellType_ActionButtonShape" xml:space="preserve">
+    <value>形状</value>
+  </data>
+	<data name="TableCellType_ActionButtonShapeDisplayList" xml:space="preserve">
+    <value>默认|圆角|圆形</value>
+  </data>
+	<data name="TableCellType_ActionButtonCommand" xml:space="preserve">
+    <value>编辑命令</value>
+  </data>
+	<data name="TableCellType_Operations" xml:space="preserve">
+    <value>操作</value>
+  </data>
+	<data name="TableCellType_TableName" xml:space="preserve">
+    <value>表格名</value>
+  </data>
+	<data name="TableCellType_TableNameDuplicateError" xml:space="preserve">
+    <value>Element表格名“{0}”重复</value>
+  </data>
+	<data name="TableCellType_OperationColumnWidth" xml:space="preserve">
+    <value>操作列宽度</value>
+  </data>
+	<data name="ElementCellType_None" xml:space="preserve">
+    <value>空</value>
+  </data>
+	<data name="TableCellType_ClearSelection" xml:space="preserve">
+    <value>清空用户选择</value>
+  </data>
+	<data name="TableCellType_SetCurrentRow" xml:space="preserve">
+    <value>设置当前行</value>
+  </data>
+	<data name="TableCellType_GetSelectedRow" xml:space="preserve">
+    <value>获取选择行</value>
+  </data>
+	<data name="TableCellType_ResetTable" xml:space="preserve">
+    <value>重载表格</value>
+  </data>
+	<data name="TableCellType_ClearSort" xml:space="preserve">
+    <value>清空排序</value>
+  </data>
+	<data name="TableCellType_ClearFilter" xml:space="preserve">
+    <value>清空过滤</value>
+  </data>
+	<data name="TableCellType_SelectedRow" xml:space="preserve">
+    <value>选择行</value>
+  </data>
+	<data name="TableCellType_RowIndex" xml:space="preserve">
+    <value>行号</value>
+  </data>
+	<data name="TableCellType_SetJsonDataSource" xml:space="preserve">
+    <value>设置JSON数据源</value>
+  </data>
+	<data name="TableCellType_SetJsonDataSource_Description" xml:space="preserve">
+    <value>使用动态JSON字符串数组作为单元格的数据源，JSON格式示例如下
+[
+    { "ID": 1, "Column": "Column content" },
+    { "ID": 2, "Column": "Column content" },
+    { "ID": 3, "Column": "Column content" }
+]
+通常情况下，数据源可以通过HTTP请求命令从Web服务获取，也可以通过服务端命令获取</value>
+  </data>
+	<data name="TableCellType_JsonData" xml:space="preserve">
+    <value>JSON数据</value>
   </data>
 </root>

@@ -12,6 +12,8 @@ namespace ElementCellTypes {
         small: boolean;
         background: boolean;
         hideOnSinglePage: boolean;
+        ElementTableName?: string;
+        AttachElementTable: boolean;
     }
 
     interface PageLayout {
@@ -24,8 +26,10 @@ namespace ElementCellTypes {
         CommandList: object[];
         valueParamName: string;
     }
+
     export class PaginationCellType extends ElementCellTypeBase<IPaginationCellTypeParam> {
         _listview: Forguncy.ListView;
+        _elementTable: TableCellType;
         _pagingChangedCallBack: Function;
         public createContent() {
             const cellType = this.cellType;
@@ -40,13 +44,17 @@ namespace ElementCellTypes {
             const self = this;
             this.addCustomClass("el-pagination-custom");
             const cellType = this.cellType;
-            if (cellType.ListviewName) {
+            if (cellType.AttachElementTable) {
+                this._elementTable = PaginationCellType.getElementTableCellTypeByName(cellType.ElementTableName, this.runTimePageName);
+            } else if (cellType.ListviewName) {
                 this._listview = Forguncy.Page.getListViews(true)
                     .filter(i => i.getName() === cellType.ListviewName && i.getRunTimePageName() === this.runTimePageName)[0];
             }
             const listview = this._listview;
+            const elementTable = this._elementTable;
             const option = {
-                template: `<div class="fgc-pagination">
+                template: `
+<div class="fgc-pagination" style="height: 100%;display: flex;align-items: center;">
 <el-pagination
     :small="small"
     :background="background"
@@ -78,7 +86,7 @@ namespace ElementCellTypes {
                         prevText: cellType.prevText,
                         nextText: cellType.nextText,
                         disabled: undefined,
-                        currentPage: 0,
+                        currentPage: 1,
                         hideOnSinglePage: cellType.hideOnSinglePage,
                     };
                 },
@@ -117,12 +125,16 @@ namespace ElementCellTypes {
                         return this.currentPage;
                     },
                     updateSize() {
-                        if (listview) {
+                        if (elementTable) {
+                            self.queryElTable();
+                        } else if (listview) {
                             listview.usePaginationDisplay(this.pageSize);
                         }
                     },
                     updatePage() {
-                        if (listview) {
+                        if (elementTable) {
+                            self.queryElTable();
+                        } else if (listview) {
                             listview.goToSpecifiedPage(this.currentPage);
                         }
                     },
@@ -144,7 +156,9 @@ namespace ElementCellTypes {
             };
             this.createVueApp(option);
 
-            if (listview) {
+            if (elementTable) {
+                this.queryElTable();
+            } else if (listview) {
                 const currentInfo = listview.getPaginationInfo();
                 this.vue.total = currentInfo?.TotalRowCount;
                 this.vue.currentPage = currentInfo ? currentInfo.PageIndex : 1;
@@ -165,6 +179,42 @@ namespace ElementCellTypes {
             if (this._listview) {
                 this._listview.unbind(Forguncy.ListViewEvents.PageingInfoChanged, this._pagingChangedCallBack);
             }
+        }
+
+        public static getElementTableCellTypeByName(elTableName: string, pageName: string): TableCellType {
+            if (elTableName === null || elTableName === undefined || elTableName === "") {
+                return null;
+            }
+            const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([pageName]);
+            const allElTableCells = allCells?.filter(cell => cell.cellType instanceof TableCellType);
+            return allElTableCells.find(({ cellType }) => cellType.cellType.ElTableName === elTableName)?.cellType;
+        }
+
+        public queryElTable() {
+            this.queryElTableTotalRecords().then(total => {
+                this.vue.total = total;
+                this.queryElTableByPager();
+            });
+        }
+
+        public queryElTableByPager() {
+            const tableCellType = this._elementTable.CellElement.CellType as any;
+            const option = <Forguncy.Plugin.queryDataOption>{
+                top: this.vue.pageSize,
+                offset: this.vue.pageSize * (this.vue.currentPage - 1),
+                pagerMode: true
+            };
+            SupportDataSourceCellType.refreshDataWithOption(this._elementTable, tableCellType.bindingOptions, dataSource => this._elementTable.setDataSource(dataSource), option);
+        }
+
+        public queryElTableTotalRecords(): Promise<any> {
+            const tableCellType = this._elementTable.CellElement.CellType as any;
+            return new Promise(resolve => {
+                const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
+                SupportDataSourceCellType.refreshDataWithOption(this._elementTable, tableCellType.bindingOptions, total => {
+                    resolve(total);
+                }, option);
+            });
         }
 
         // RunTimeMethods

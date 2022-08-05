@@ -1,8 +1,10 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
     interface ITableCellTypeParam {
+        ElTableName: string;
         RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
+        CurrentRowChangedCommand: Forguncy.Plugin.ICustomCommandObject;
         bindingOptions: any;
         bindingColumns: IColumn[];
         autoGenerateColumnsByDataSource: boolean;
@@ -20,16 +22,19 @@ namespace ElementCellTypes {
         showSelectColumn: boolean;
         showActionButtons: boolean;
         actionButtons: IActionButton[];
-
+        operationColumnName: string;
+        operationColumnWidth: number;
     }
     interface IActionButton {
+        type: string;
         Name: string;
-        icon: string;
+        icon: Icon;
+        isIconSvg: boolean;
         styleType: string;
         shape: string;
         Commands: Forguncy.Plugin.ICustomCommandObject;
-        plain: boolean;
-        iconOnly: boolean;
+        iconWidth: number;
+        iconHeight: number;
     }
     interface IColumn {
         key: string;
@@ -61,7 +66,9 @@ namespace ElementCellTypes {
             const option = {
                 el: "#" + this.uId,
                 template: `
-<el-table :data="tableData"
+<el-table
+ref="elTable"
+:data="tableData"
 :stripe="stripe"
 :border="border"
 :fit="fit"
@@ -70,9 +77,11 @@ namespace ElementCellTypes {
 :empty-text="emptyText"
 :show-summary="showSummary"
 :sum-text="sumText"
+height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
-:size="size" style="width: 100%">
+@current-change="handleCurrentRowChange"
+:size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
        <el-table-column type="index"></el-table-column>
   </template>
@@ -83,11 +92,11 @@ namespace ElementCellTypes {
       <el-table-column
         :column-key="item.key"
         :prop="item.dataColumnName"
-        :show-overflow-tooltip="item.showOverflowTooltip"
+        :show-overflow-tooltip="!!item.showOverflowTooltip"
         :width="item.width"
         :minWidth="item.minWidth"
         :fix="item.freezeColumn"
-        :resizable="item.resizable"
+        :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
         :headerAlign="item.headerAlign"
@@ -95,12 +104,34 @@ namespace ElementCellTypes {
       </el-table-column>
   </template>
   <template v-if="showActionButtons" >
-       <el-table-column label="操作" width="200">
+       <el-table-column :label="operationColumnName" :width="operationColumnWidth">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <el-button @click="handleActionClick(scope.row, item)" :icon="item.icon" :type="item.styleType" :plain="item.plain">
-                         <template v-if="!item.iconOnly">{{item.Name}}</template>
+                    <template v-if="item.type === 'icon'">
+                        <el-icon
+                            v-if="item.isIconSvg"
+                            v-html="item.icon.props.icon"
+                            :title="item.Name"
+                            :style="getOperateIconStyle(item)"
+                            @click="handleActionClick(scope.row, item)" />
+                        <el-image v-else
+                            class="el-icon"
+                            fit="contain"
+                            :src="item.icon.props.src"
+                            :title="item.Name"
+                            :style="getOperateIconStyle(item)"
+                            @click="handleActionClick(scope.row, item)" />
+                    </template>
+                    <el-button v-else-if="item.type === 'button'"
+                        :round="item.shape === 'round'"
+                        :circle="item.shape === 'circle'"
+                        @click="handleActionClick(scope.row, item)"
+                        :icon="item.icon" style="margin: 0 10px;"
+                        :type="item.styleType"
+                    >
+                        {{ item.Name }}
                     </el-button>
+                    <el-link v-else :type="item.styleType" @click="handleActionClick(scope.row, item)" style="margin: 0 10px;">{{ item.Name }}</el-link>
                 </template>
              </template>
        </el-table-column>
@@ -110,19 +141,21 @@ namespace ElementCellTypes {
                     return {
                         tableData: undefined,
                         columns: cellType.columns,
-                        border: cellType.border,
+                        border: !!cellType.border,
                         emptyText: cellType.emptyText,
-                        fit: cellType.fit,
-                        highlightCurrentRow: cellType.highlightCurrentRow,
-                        showHeader: cellType.showHeader,
-                        showIndexColumn: cellType.showIndexColumn,
-                        showSelectColumn: cellType.showSelectColumn,
-                        showActionButtons: cellType.showActionButtons,
+                        fit: !!cellType.fit,
+                        highlightCurrentRow: !!cellType.highlightCurrentRow,
+                        showHeader: !!cellType.showHeader,
+                        showIndexColumn: !!cellType.showIndexColumn,
+                        showSelectColumn: !!cellType.showSelectColumn,
+                        showActionButtons: !!cellType.showActionButtons,
                         actionButtons: cellType.actionButtons,
-                        showSummary: cellType.showSummary,
+                        showSummary: !!cellType.showSummary,
                         size: cellType.size,
-                        stripe: cellType.stripe,
+                        stripe: !!cellType.stripe,
                         sumText: cellType.sumText,
+                        operationColumnName: cellType.operationColumnName,
+                        operationColumnWidth: cellType.operationColumnWidth ?? 200
                     };
                 },
                 methods: {
@@ -143,9 +176,11 @@ namespace ElementCellTypes {
                     },
                     handleActionClick(row, actionButton: IActionButton) {
                         const commands = actionButton.Commands;
-                        const initParam = {};
-                        initParam[commands.ParamProperties["dataRow"]] = row;
-                        self.executeCustomCommandObject(commands, initParam);
+                        if (commands) {
+                            const initParam = {};
+                            initParam[commands.ParamProperties["dataRow"]] = row;
+                            self.executeCustomCommandObject(commands, initParam);
+                        }
                     },
                     handleDoubleRowClick(row) {
                         this.handleClick(row, cellType.RowDoubleClickCommand, "doubleClick");
@@ -156,13 +191,98 @@ namespace ElementCellTypes {
                             initParam[commands.ParamProperties["dataRow"]] = row;
                             self.executeCustomCommandObject(commands, initParam, eventType);
                         }
+                    },
+                    handleCurrentRowChange(currentRow) {
+                        if (cellType.CurrentRowChangedCommand) {
+                            const commands = cellType.CurrentRowChangedCommand;
+                            const initParam = {};
+                            initParam[commands.ParamProperties["dataRow"]] = currentRow;
+                            self.executeCustomCommandObject(commands, initParam);
+                        }
+                    },
+                    getOperateIconStyle(button: IActionButton) {
+                        return {
+                            cursor: "pointer",
+                            margin: "0 10px",
+                            verticalAlign: "middle",
+                            width: button.iconWidth + 'px',
+                            height: button.iconHeight + 'px'
+                        };
                     }
+                },
+                created() {
+                    this.actionButtons.forEach((button: IActionButton) => {
+                        self.getIconComponent(button.icon, (icon, result: IconResult) => {
+                            button.icon = icon;
+                            button.isIconSvg = result.isSvg;
+                        });
+                    });
                 }
             };
             this.createVueApp(option);
+            if (!this.IsElTablePaging()) {
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+            }
 
-            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             super.onPageLoaded(info);
+        }
+
+        public IsElTablePaging(): boolean {
+            const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
+            if (this.isEmpty(tableCellType.ElTableName)) {
+                return false;
+            }
+            const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
+            const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
+            return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === tableCellType.ElTableName);
+        }
+
+        // RunTimeMethods
+        SetJsonDataSource(json: string) {
+            const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+            const data = JSON.parse(this.evaluateFormula(json));
+            if (Array.isArray(data) && data.length > 0 && cellType.autoGenerateColumnsByDataSource) {
+                const sample = data[0];
+                if (this.isPlainObject(sample)) {
+                    this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                        return {
+                            key: columnName + index,
+                            label: columnName,
+                            dataColumnName: columnName,
+                            headerAlign: "center",
+                            resizable: true
+                        };
+                    });
+                }
+            }
+            this.setDataSource(data);
+        }
+
+        ClearSelection() {
+            this.vue.$refs["elTable"].clearSelection();
+        }
+        SetCurrentRow(rowIndex: string) {
+            if (this.isEmpty(rowIndex)) {
+                this.vue.$refs["elTable"].setCurrentRow();
+                return;
+            }
+            const index = Number(this.evaluateFormula(rowIndex));
+            if (!isNaN(index) && index > 0 && this.vue.tableData.length >= index) {
+                this.vue.$refs["elTable"].setCurrentRow(this.vue.tableData[index - 1]);
+            }
+        }
+        GetSelectedRow() {
+            return {
+                SelectedRow: this.vue.$refs["elTable"].getSelectionRows()
+            };
+        }
+        ResetTable(clearSort: boolean, clearFilter: boolean) {
+            if (clearSort) {
+                this.vue.$refs["elTable"].clearSort();
+            }
+            if (clearFilter) {
+                this.vue.$refs["elTable"].clearFilter();
+            }
         }
     }
 }

@@ -31,6 +31,12 @@ namespace ElementUI.CellTypes
                 this.CellType.pageSizes.Add(new PageSize() { value = pageSize });
             }
             this.CellType.ListviewName = context.EnumAllListViewInfos(context.PageName).FirstOrDefault()?.ListViewName;
+            var allCellTypes = context.EnumAllCellTypes(context.PageName);
+            var firstElementTable = allCellTypes?.FirstOrDefault(cell => cell.GetType() == typeof(TableCellType));
+            if (firstElementTable is TableCellType elementTable)
+            {
+                this.CellType.ElementTableName = elementTable.ElTableName;
+            }
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -38,6 +44,29 @@ namespace ElementUI.CellTypes
             var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
             var control = new PaginationDrawingControl(cellStyle, this.CellType, drawingHelper);
             return control;
+        }
+
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
+        {
+            if (property.Name == nameof(CellType.ElementTableName))
+            {
+                var allElementTableNames = builderContext.EnumAllCellTypes(builderContext.PageName)
+                    ?.Where(cell => cell.GetType() == typeof(TableCellType))
+                    .Select(cell => new ComboItem()
+                    {
+                        Name = (cell as TableCellType).ElTableName,
+                        Value = (cell as TableCellType).ElTableName
+                    });
+                List<ComboItem> source = new List<ComboItem>();
+                source.Add(new ComboItem() { Name = Resources.ElementCellType_None, Value = null });
+                if (allElementTableNames != null)
+                {
+                    source.AddRange(allElementTableNames.Where(x => !string.IsNullOrEmpty(x.Value)));
+                }
+                return new ComboEditorSetting(source, nameof(ComboItem.Name), nameof(ComboItem.Value));
+            }
+
+            return base.GetEditorSetting(property, builderContext);
         }
     }
 
@@ -50,9 +79,19 @@ namespace ElementUI.CellTypes
         [SRDisplayName(nameof(Resources.PaginationCellType_PagingChangeCommands))]
         public object PagingChangeCommands { get; set; }
 
+        [SRDisplayName(nameof(Resources.PaginationCellType_SelectElementTable))]
+        [BoolProperty]
+        [DefaultValue(false)]
+        public bool AttachElementTable { get; set; }
+
         [SRDisplayName(nameof(Resources.PaginationCellType_ListviewName))]
         [ListviewProperty]
         public string ListviewName { get; set; }
+
+        [DefaultValue(null)]
+        [SRDisplayName(nameof(Resources.PaginationCellType_ElementTable))]
+        [SRComboProperty]
+        public string ElementTableName { get; set; }
 
         [IntProperty(Min = 1)]
         [SRDisplayName(nameof(Resources.PaginationCellType_pageSize))]
@@ -130,7 +169,7 @@ namespace ElementUI.CellTypes
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.PaginationCellType_SetTotal))]
-        public void SetTotal([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))]int total)
+        public void SetTotal([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))] int total)
         {
 
         }
@@ -173,6 +212,14 @@ namespace ElementUI.CellTypes
             if (propertyName == nameof(nextText))
             {
                 return this.layout.Any(i => i.layoutItem == "next");
+            }
+            if (propertyName == nameof(ListviewName))
+            {
+                return !AttachElementTable;
+            }
+            if (propertyName == nameof(ElementTableName))
+            {
+                return AttachElementTable;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

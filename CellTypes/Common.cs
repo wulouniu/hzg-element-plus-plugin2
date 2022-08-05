@@ -240,6 +240,14 @@ namespace ElementUI
             set => base.Watermark = value; 
         }
     }
+    internal class SRObjectListPropertyAttribute : ObjectListPropertyAttribute
+    {
+        public override string DefaultName
+        {
+            get => ResourceHelper.GetString(base.DefaultName);
+            set => base.DefaultName = value;
+        }
+    }
     internal class IconPropertyAttribute : ImageValuePropertyAttribute
     {
         public IconPropertyAttribute()
@@ -264,5 +272,11 @@ namespace ElementUI
             }
             return srStr;
         }
+    }
+    internal class ComboItem
+    {
+        public string Name { get; set; }
+
+        public string Value { get; set; }
     }
 }

@@ -1204,6 +1204,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string ElementCellType_None {
+            get {
+                return ResourceManager.GetString("ElementCellType_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ElementPlus.
         /// </summary>
         public static string ElementUI_DisplayName {
@@ -2132,6 +2141,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Element Table.
+        /// </summary>
+        public static string PaginationCellType_ElementTable {
+            get {
+                return ResourceManager.GetString("PaginationCellType_ElementTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ExecuteCommand.
         /// </summary>
         public static string PaginationCellType_ExecuteCommand {
@@ -2281,6 +2299,15 @@ namespace ElementUI.Properties {
         public static string PaginationCellType_prevText {
             get {
                 return ResourceManager.GetString("PaginationCellType_prevText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select Element Table.
+        /// </summary>
+        public static string PaginationCellType_SelectElementTable {
+            get {
+                return ResourceManager.GetString("PaginationCellType_SelectElementTable", resourceCulture);
             }
         }
         
@@ -4139,6 +4166,624 @@ namespace ElementUI.Properties {
         public static string TabHeaderDefaultValue {
             get {
                 return ResourceManager.GetString("TabHeaderDefaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Command.
+        /// </summary>
+        public static string TableCellType_ActionButtonCommand {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon.
+        /// </summary>
+        public static string TableCellType_ActionButtonIcon {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon Height.
+        /// </summary>
+        public static string TableCellType_ActionButtonIconHeight {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonIconHeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon Width.
+        /// </summary>
+        public static string TableCellType_ActionButtonIconWidth {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonIconWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shape.
+        /// </summary>
+        public static string TableCellType_ActionButtonShape {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonShape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to default|round|circle.
+        /// </summary>
+        public static string TableCellType_ActionButtonShapeDisplayList {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonShapeDisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Style.
+        /// </summary>
+        public static string TableCellType_ActionButtonStyle {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to default|primary|success|warning|danger|information.
+        /// </summary>
+        public static string TableCellType_ActionButtonStyleDisplayList {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonStyleDisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string TableCellType_ActionButtonText {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        public static string TableCellType_ActionButtonType {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Button|Link|Icon.
+        /// </summary>
+        public static string TableCellType_ActionButtonTypeDisplayList {
+            get {
+                return ResourceManager.GetString("TableCellType_ActionButtonTypeDisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generate Columns By Data Source Automatically.
+        /// </summary>
+        public static string TableCellType_AutoGenerateColumnByDataSource {
+            get {
+                return ResourceManager.GetString("TableCellType_AutoGenerateColumnByDataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Border.
+        /// </summary>
+        public static string TableCellType_Border {
+            get {
+                return ResourceManager.GetString("TableCellType_Border", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Button.
+        /// </summary>
+        public static string TableCellType_Button {
+            get {
+                return ResourceManager.GetString("TableCellType_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear Filter.
+        /// </summary>
+        public static string TableCellType_ClearFilter {
+            get {
+                return ResourceManager.GetString("TableCellType_ClearFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear Selection.
+        /// </summary>
+        public static string TableCellType_ClearSelection {
+            get {
+                return ResourceManager.GetString("TableCellType_ClearSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear Sort.
+        /// </summary>
+        public static string TableCellType_ClearSort {
+            get {
+                return ResourceManager.GetString("TableCellType_ClearSort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Align.
+        /// </summary>
+        public static string TableCellType_ColumnAlign {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnAlign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to left|center|right.
+        /// </summary>
+        public static string TableCellType_ColumnAlignDisplayList {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnAlignDisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fit Column Width Automatically.
+        /// </summary>
+        public static string TableCellType_ColumnAutoSize {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnAutoSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format String.
+        /// </summary>
+        public static string TableCellType_ColumnFormatString {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnFormatString", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to yyyy/mm/dd|HH:mm.
+        /// </summary>
+        public static string TableCellType_ColumnFormatStringValueList {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnFormatStringValueList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Header Align.
+        /// </summary>
+        public static string TableCellType_ColumnHeaderAlign {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnHeaderAlign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Min Width.
+        /// </summary>
+        public static string TableCellType_ColumnMinWidth {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnMinWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Name.
+        /// </summary>
+        public static string TableCellType_ColumnName {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Name From Data Source.
+        /// </summary>
+        public static string TableCellType_ColumnNameFromDataSource {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnNameFromDataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Resizable.
+        /// </summary>
+        public static string TableCellType_ColumnResizable {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnResizable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column Width.
+        /// </summary>
+        public static string TableCellType_ColumnWidth {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Config Operation Buttons.
+        /// </summary>
+        public static string TableCellType_ConfigActionButtons {
+            get {
+                return ResourceManager.GetString("TableCellType_ConfigActionButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current Row Changed Command.
+        /// </summary>
+        public static string TableCellType_CurrentRowChangedCommand {
+            get {
+                return ResourceManager.GetString("TableCellType_CurrentRowChangedCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data Source.
+        /// </summary>
+        public static string TableCellType_DataSource {
+            get {
+                return ResourceManager.GetString("TableCellType_DataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to yyyy/mm/dd.
+        /// </summary>
+        public static string TableCellType_DateTimeFormat {
+            get {
+                return ResourceManager.GetString("TableCellType_DateTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string TableCellType_Delete {
+            get {
+                return ResourceManager.GetString("TableCellType_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table.
+        /// </summary>
+        public static string TableCellType_DisplayName {
+            get {
+                return ResourceManager.GetString("TableCellType_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit.
+        /// </summary>
+        public static string TableCellType_Edit {
+            get {
+                return ResourceManager.GetString("TableCellType_Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty Text.
+        /// </summary>
+        public static string TableCellType_EmptyText {
+            get {
+                return ResourceManager.GetString("TableCellType_EmptyText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Config Columns Manually.
+        /// </summary>
+        public static string TableCellType_GenerateColumnManually {
+            get {
+                return ResourceManager.GetString("TableCellType_GenerateColumnManually", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Selected Row.
+        /// </summary>
+        public static string TableCellType_GetSelectedRow {
+            get {
+                return ResourceManager.GetString("TableCellType_GetSelectedRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight Current Row.
+        /// </summary>
+        public static string TableCellType_HighlightCurrentRow {
+            get {
+                return ResourceManager.GetString("TableCellType_HighlightCurrentRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Horizontal.
+        /// </summary>
+        public static string TableCellType_HorizontalMode {
+            get {
+                return ResourceManager.GetString("TableCellType_HorizontalMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON Data.
+        /// </summary>
+        public static string TableCellType_JsonData {
+            get {
+                return ResourceManager.GetString("TableCellType_JsonData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Data.
+        /// </summary>
+        public static string TableCellType_NoData {
+            get {
+                return ResourceManager.GetString("TableCellType_NoData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operation Column Width.
+        /// </summary>
+        public static string TableCellType_OperationColumnWidth {
+            get {
+                return ResourceManager.GetString("TableCellType_OperationColumnWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operations.
+        /// </summary>
+        public static string TableCellType_Operations {
+            get {
+                return ResourceManager.GetString("TableCellType_Operations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Table.
+        /// </summary>
+        public static string TableCellType_ResetTable {
+            get {
+                return ResourceManager.GetString("TableCellType_ResetTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row Click Command.
+        /// </summary>
+        public static string TableCellType_RowClickCommand {
+            get {
+                return ResourceManager.GetString("TableCellType_RowClickCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row Data.
+        /// </summary>
+        public static string TableCellType_RowData {
+            get {
+                return ResourceManager.GetString("TableCellType_RowData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row Double-click Command.
+        /// </summary>
+        public static string TableCellType_RowDoubleClickCommand {
+            get {
+                return ResourceManager.GetString("TableCellType_RowDoubleClickCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row Index.
+        /// </summary>
+        public static string TableCellType_RowIndex {
+            get {
+                return ResourceManager.GetString("TableCellType_RowIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selected Row.
+        /// </summary>
+        public static string TableCellType_SelectedRow {
+            get {
+                return ResourceManager.GetString("TableCellType_SelectedRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Current Row.
+        /// </summary>
+        public static string TableCellType_SetCurrentRow {
+            get {
+                return ResourceManager.GetString("TableCellType_SetCurrentRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set JSON Data Source.
+        /// </summary>
+        public static string TableCellType_SetJsonDataSource {
+            get {
+                return ResourceManager.GetString("TableCellType_SetJsonDataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Using a dynamic JSON string array as the data source for cells, json format example is as follows
+        ///[
+        ///    { &quot;ID&quot;: 1, &quot;Column&quot;: &quot;Column content&quot; },
+        ///    { &quot;ID&quot;: 2, &quot;Column&quot;: &quot;Column content&quot; },
+        ///    { &quot;ID&quot;: 3, &quot;Column&quot;: &quot;Column content&quot; }
+        ///]
+        ///Usually, the data source can be obtained from a web service through an HTTP request command, or it can be obtained through a server-side command.
+        /// </summary>
+        public static string TableCellType_SetJsonDataSource_Description {
+            get {
+                return ResourceManager.GetString("TableCellType_SetJsonDataSource_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Operation Buttons.
+        /// </summary>
+        public static string TableCellType_ShowActionButtons {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowActionButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Overflow Tooltip.
+        /// </summary>
+        public static string TableCellType_ShowColumnOverflowTooltip {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowColumnOverflowTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Table Header.
+        /// </summary>
+        public static string TableCellType_ShowHeader {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Index Column.
+        /// </summary>
+        public static string TableCellType_ShowIndexColumn {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowIndexColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Select Column.
+        /// </summary>
+        public static string TableCellType_ShowSelectColumn {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowSelectColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Summary At Footer.
+        /// </summary>
+        public static string TableCellType_ShowSummary {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stripe.
+        /// </summary>
+        public static string TableCellType_Stripe {
+            get {
+                return ResourceManager.GetString("TableCellType_Stripe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Summary.
+        /// </summary>
+        public static string TableCellType_Summary {
+            get {
+                return ResourceManager.GetString("TableCellType_Summary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Summary Text.
+        /// </summary>
+        public static string TableCellType_SummaryText {
+            get {
+                return ResourceManager.GetString("TableCellType_SummaryText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table Column.
+        /// </summary>
+        public static string TableCellType_TableColumn {
+            get {
+                return ResourceManager.GetString("TableCellType_TableColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Element Table Name.
+        /// </summary>
+        public static string TableCellType_TableName {
+            get {
+                return ResourceManager.GetString("TableCellType_TableName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Element table name &apos;{0}&apos; is repeated.
+        /// </summary>
+        public static string TableCellType_TableNameDuplicateError {
+            get {
+                return ResourceManager.GetString("TableCellType_TableNameDuplicateError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table Size.
+        /// </summary>
+        public static string TableCellType_tableSize {
+            get {
+                return ResourceManager.GetString("TableCellType_tableSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to large|medium|small.
+        /// </summary>
+        public static string TableCellType_tableSizeDisplayList {
+            get {
+                return ResourceManager.GetString("TableCellType_tableSizeDisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical.
+        /// </summary>
+        public static string TableCellType_VerticalMode {
+            get {
+                return ResourceManager.GetString("TableCellType_VerticalMode", resourceCulture);
             }
         }
         

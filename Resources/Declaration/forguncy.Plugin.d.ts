@@ -467,6 +467,10 @@ declare namespace Forguncy.Plugin {
          */
         top: number,
         /**
+         * <cn>跳过的记录数。</cn>
+         * */
+        offset?: number,
+        /**
          * <cn>查询条件。</cn>
          */
         queryConditions: queryCondition[],
@@ -477,7 +481,24 @@ declare namespace Forguncy.Plugin {
         /**
          * <cn>是否去掉重复项。</cn>
          */
-        distinct?: boolean
+        distinct?: boolean,
+        /**
+         * <cn>分页模式</cn>
+         */
+        pagerMode?: boolean,
+        /**
+         * <cn>查询类型</cn>
+         */
+        queryValueType?: TableValueType
+    }
+    /**
+    * <cn>查询类型</cn>
+    */
+    const enum TableValueType {
+        SingleValue = 0,
+        SingleRecord = 1,
+        Table = 2,
+        Count = 3
     }
     /**
      * <cn>条件关系。</cn>

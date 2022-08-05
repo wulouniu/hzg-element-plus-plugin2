@@ -492,6 +492,12 @@
   <data name="PaginationCellType_value" xml:space="preserve">
     <value>Value</value>
   </data>
+	<data name="PaginationCellType_SelectElementTable" xml:space="preserve">
+    <value>Select Element Table</value>
+  </data>
+	<data name="PaginationCellType_ElementTable" xml:space="preserve">
+    <value>Element Table</value>
+  </data>
   <data name="ProgressCellType_type" xml:space="preserve">
     <value>Type</value>
   </data>
@@ -2081,5 +2087,218 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
 	<data name="AtLeastSelectOneItem" xml:space="preserve">
     <value>At least select on item</value>
+  </data>
+	<data name="TableCellType_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+	<data name="TableCellType_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+	<data name="TableCellType_RowClickCommand" xml:space="preserve">
+    <value>Row Click Command</value>
+  </data>
+	<data name="TableCellType_RowDoubleClickCommand" xml:space="preserve">
+    <value>Row Double-click Command</value>
+  </data>
+	<data name="TableCellType_CurrentRowChangedCommand" xml:space="preserve">
+    <value>Current Row Changed Command</value>
+  </data>
+	<data name="TableCellType_DataSource" xml:space="preserve">
+    <value>Data Source</value>
+  </data>
+	<data name="TableCellType_AutoGenerateColumnByDataSource" xml:space="preserve">
+    <value>Generate Columns By Data Source Automatically</value>
+  </data>
+	<data name="TableCellType_GenerateColumnManually" xml:space="preserve">
+    <value>Config Columns Manually</value>
+  </data>
+	<data name="TableCellType_TableColumn" xml:space="preserve">
+    <value>Table Column</value>
+  </data>
+	<data name="TableCellType_DateTimeFormat" xml:space="preserve">
+    <value>yyyy/mm/dd</value>
+  </data>
+	<data name="TableCellType_RowData" xml:space="preserve">
+    <value>Row Data</value>
+  </data>
+	<data name="TableCellType_tableSize" xml:space="preserve">
+    <value>Table Size</value>
+  </data>
+	<data name="TableCellType_tableSizeDisplayList" xml:space="preserve">
+    <value>large|medium|small</value>
+  </data>
+	<data name="TableCellType_EmptyText" xml:space="preserve">
+    <value>Empty Text</value>
+  </data>
+	<data name="TableCellType_NoData" xml:space="preserve">
+    <value>No Data</value>
+  </data>
+	<data name="TableCellType_ColumnAutoSize" xml:space="preserve">
+    <value>Fit Column Width Automatically</value>
+  </data>
+	<data name="TableCellType_ShowHeader" xml:space="preserve">
+    <value>Show Table Header</value>
+  </data>
+	<data name="TableCellType_HighlightCurrentRow" xml:space="preserve">
+    <value>Highlight Current Row</value>
+  </data>
+	<data name="TableCellType_Stripe" xml:space="preserve">
+    <value>Stripe</value>
+  </data>
+	<data name="TableCellType_Border" xml:space="preserve">
+    <value>Vertical Border</value>
+  </data>
+	<data name="TableCellType_ShowIndexColumn" xml:space="preserve">
+    <value>Show Index Column</value>
+  </data>
+	<data name="TableCellType_ShowSelectColumn" xml:space="preserve">
+    <value>Show Select Column</value>
+  </data>
+	<data name="TableCellType_ShowActionButtons" xml:space="preserve">
+    <value>Show Operation Buttons</value>
+  </data>
+	<data name="TableCellType_Button" xml:space="preserve">
+    <value>Button</value>
+  </data>
+	<data name="TableCellType_ConfigActionButtons" xml:space="preserve">
+    <value>Config Operation Buttons</value>
+  </data>
+	<data name="TableCellType_ShowSummary" xml:space="preserve">
+    <value>Show Summary At Footer</value>
+  </data>
+	<data name="TableCellType_SummaryText" xml:space="preserve">
+    <value>Summary Text</value>
+  </data>
+	<data name="TableCellType_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+	<data name="TableCellType_DisplayName" xml:space="preserve">
+    <value>Table</value>
+  </data>
+	<data name="TableCellType_ColumnName" xml:space="preserve">
+    <value>Column Name</value>
+  </data>
+	<data name="TableCellType_ColumnNameFromDataSource" xml:space="preserve">
+    <value>Column Name From Data Source</value>
+  </data>
+	<data name="TableCellType_ColumnWidth" xml:space="preserve">
+    <value>Column Width</value>
+  </data>
+	<data name="TableCellType_ColumnMinWidth" xml:space="preserve">
+    <value>Column Min Width</value>
+  </data>
+	<data name="TableCellType_ColumnFormatString" xml:space="preserve">
+    <value>Format String</value>
+  </data>
+	<data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
+    <value>yyyy/mm/dd|HH:mm</value>
+  </data>
+	<data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
+    <value>left|center|right</value>
+  </data>
+	<data name="TableCellType_ColumnAlign" xml:space="preserve">
+    <value>Column Align</value>
+  </data>
+	<data name="TableCellType_ColumnHeaderAlign" xml:space="preserve">
+    <value>Column Header Align</value>
+  </data>
+	<data name="TableCellType_ColumnResizable" xml:space="preserve">
+    <value>Column Resizable</value>
+  </data>
+	<data name="TableCellType_ShowColumnOverflowTooltip" xml:space="preserve">
+    <value>Show Overflow Tooltip</value>
+  </data>
+	<data name="TableCellType_HorizontalMode" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+	<data name="TableCellType_VerticalMode" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+	<data name="TableCellType_ActionButtonType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+	<data name="TableCellType_ActionButtonTypeDisplayList" xml:space="preserve">
+    <value>Button|Link|Icon</value>
+  </data>
+	<data name="TableCellType_ActionButtonText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+	<data name="TableCellType_ActionButtonIcon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+	<data name="TableCellType_ActionButtonIconWidth" xml:space="preserve">
+    <value>Icon Width</value>
+  </data>
+	<data name="TableCellType_ActionButtonIconHeight" xml:space="preserve">
+    <value>Icon Height</value>
+  </data>
+	<data name="TableCellType_ActionButtonStyle" xml:space="preserve">
+    <value>Style</value>
+  </data>
+	<data name="TableCellType_ActionButtonStyleDisplayList" xml:space="preserve">
+    <value>default|primary|success|warning|danger|information</value>
+  </data>
+	<data name="TableCellType_ActionButtonShape" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+	<data name="TableCellType_ActionButtonShapeDisplayList" xml:space="preserve">
+    <value>default|round|circle</value>
+  </data>
+	<data name="TableCellType_ActionButtonCommand" xml:space="preserve">
+    <value>Edit Command</value>
+  </data>
+	<data name="TableCellType_Operations" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+	<data name="TableCellType_TableName" xml:space="preserve">
+    <value>Element Table Name</value>
+  </data>
+	<data name="TableCellType_TableNameDuplicateError" xml:space="preserve">
+    <value>Element table name '{0}' is repeated</value>
+  </data>
+	<data name="TableCellType_OperationColumnWidth" xml:space="preserve">
+    <value>Operation Column Width</value>
+  </data>
+	<data name="ElementCellType_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+	<data name="TableCellType_ClearSelection" xml:space="preserve">
+    <value>Clear Selection</value>
+  </data>
+	<data name="TableCellType_SetCurrentRow" xml:space="preserve">
+    <value>Set Current Row</value>
+  </data>
+	<data name="TableCellType_GetSelectedRow" xml:space="preserve">
+    <value>Get Selected Row</value>
+  </data>
+	<data name="TableCellType_ResetTable" xml:space="preserve">
+    <value>Reset Table</value>
+  </data>
+	<data name="TableCellType_ClearSort" xml:space="preserve">
+    <value>Clear Sort</value>
+  </data>
+	<data name="TableCellType_ClearFilter" xml:space="preserve">
+    <value>Clear Filter</value>
+  </data>
+	<data name="TableCellType_SelectedRow" xml:space="preserve">
+    <value>Selected Row</value>
+  </data>
+	<data name="TableCellType_RowIndex" xml:space="preserve">
+    <value>Row Index</value>
+  </data>
+	<data name="TableCellType_SetJsonDataSource" xml:space="preserve">
+    <value>Set JSON Data Source</value>
+  </data>
+	<data name="TableCellType_SetJsonDataSource_Description" xml:space="preserve">
+    <value>Using a dynamic JSON string array as the data source for cells, json format example is as follows
+[
+    { "ID": 1, "Column": "Column content" },
+    { "ID": 2, "Column": "Column content" },
+    { "ID": 3, "Column": "Column content" }
+]
+Usually, the data source can be obtained from a web service through an HTTP request command, or it can be obtained through a server-side command</value>
+  </data>
+	<data name="TableCellType_JsonData" xml:space="preserve">
+    <value>JSON Data</value>
   </data>
 </root>

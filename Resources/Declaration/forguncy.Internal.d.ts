@@ -23,7 +23,20 @@
     }
 
     class ForguncyData {
+        static pageInfo: PageInfo;
         static initListviewPaginationInfo(runTimePageName: string, listviewName: string, pageSize: number);
+    }
+
+    class PageInfo {
+        pageElementManager: PageElementManager;
+    }
+
+    class PageElementManager {
+        public cells: NormalCellCollection;
+    }
+
+    class NormalCellCollection {
+        public getAllCells(runTimePageNames?: string[]): any[]
     }
 
     class ColorHelper {

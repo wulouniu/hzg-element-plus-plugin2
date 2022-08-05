@@ -9,22 +9,59 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Windows.Input;
 using ElementUI.Properties;
+using System.Windows;
+using ElementUI.WpfControls;
 
 namespace ElementUI
 {
-    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize
+    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
-            this.CellType.actionButtons.Add(new actionButton()
+            this.CellType.actionButtons.Add(new ActionButton()
             {
-                Name = "编辑",
+                Name = Resources.TableCellType_Edit,
+                type = "button",
+                styleType = "default",
+                shape = "default",
+                iconWidth = 18,
+                iconHeight = 18
             });
-            this.CellType.actionButtons.Add(new actionButton()
+            this.CellType.actionButtons.Add(new ActionButton()
             {
-                Name = "删除",
+                Name = Resources.TableCellType_Delete,
                 styleType = "danger",
+                type = "button",
+                shape = "default",
+                iconWidth = 18,
+                iconHeight = 18
             });
+            CellType.autoGenerateColumnsByDataSource = true;
+        }
+
+        public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
+        {
+            var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
+            var control = new TableDrawingControl(cellStyle, CellType, drawingHelper);
+            return control;
+        }
+
+        public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
+        {
+            if (string.IsNullOrEmpty(CellType.ElTableName))
+            {
+                yield break;
+            }
+            var allElTableCellTypes = context.EnumAllCellTypes(context.PageName).Where(x => x is TableCellType && x != CellType);
+            var allElTableNames = allElTableCellTypes.Where(x => !string.IsNullOrEmpty((x as TableCellType).ElTableName)).Select(x => (x as TableCellType).ElTableName);
+            if (allElTableNames.Contains(CellType.ElTableName))
+            {
+                yield return new ForguncyErrorInfo()
+                {
+                    Message = String.Format(Resources.TableCellType_TableNameDuplicateError, CellType.ElTableName),
+                    ErrorType = ForguncyErrorType.Error
+                };
+            }
         }
     }
 
@@ -33,20 +70,29 @@ namespace ElementUI
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
     public class TableCellType : ElementCellTypeBase, IPostGenerate
     {
-        [DisplayName("行点击命令...")]
-        [CustomCommandObject(InitParamProperties = "dataRow", InitParamValues = "行数据")]
+        [SRDisplayName(nameof(Resources.TableCellType_TableName))]
+        [DefaultValue(null)]
+        public string ElTableName { get; set; }
+
+        [SRDisplayName(nameof(Resources.TableCellType_RowClickCommand))]
+        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object RowClickCommand { get; set; }
 
-        [DisplayName("行双击命令...")]
-        [CustomCommandObject(InitParamProperties = "dataRow", InitParamValues = "行数据")]
+        [SRDisplayName(nameof(Resources.TableCellType_RowDoubleClickCommand))]
+        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object RowDoubleClickCommand { get; set; }
 
+        [SRDisplayName(nameof(Resources.TableCellType_CurrentRowChangedCommand))]
+        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
+        public object CurrentRowChangedCommand { get; set; }
+
         [BindingDataSourceProperty]
-        [DisplayName("数据源...")]
+        [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
         public IBindingDataSource bindingOptions { get; set; }
 
-        bool _autoGenerateColumnsByDataSource = true;
-        [DisplayName("自动根据数据源生成列")]
+        bool _autoGenerateColumnsByDataSource;
+        [DefaultValue(true)]
+        [SRDisplayName(nameof(Resources.TableCellType_AutoGenerateColumnByDataSource))]
         public bool autoGenerateColumnsByDataSource
         {
             get
@@ -61,23 +107,24 @@ namespace ElementUI
                     if (!value && bindingOptions != null)
                     {
                         columns = bindingOptions.Columns.Select(i =>
-                        new columnSetting()
+                        new ColumnSetting()
                         {
                             dataColumnName = i.ColumnName,
-                            label = i.ColumnName
+                            label = i.ColumnName,
+                            Owner = bindingOptions.Columns
                         }).OfType<INamedObject>().ToList();
                     }
                 }
             }
         }
 
-        [DisplayName("手动配置表格列...")]
-        [ObjectListProperty(DefaultName = "表格列", ItemType = typeof(columnSetting), IndentLevel = 1)]
+        [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
 
         [Browsable(false)]
         [SaveJsonIgnore]
-        public IEnumerable<columnSetting> bindingColumns { get; set; }
+        public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
         private string GetDefaultFormat(ForguncyTableColumnType columnType)
         {
@@ -86,47 +133,76 @@ namespace ElementUI
                 case ForguncyTableColumnType.Time:
                     return "HH:mm";
                 case ForguncyTableColumnType.DateTime:
-                    return "yyyy\"年\"m\"月\"d\"日\"";
+                    return Resources.TableCellType_DateTimeFormat;
                 default:
                     return null;
             }
         }
 
-        [DisplayName("表格的尺寸")]
+        [SRDisplayName(nameof(Resources.TableCellType_ShowActionButtons))]
+        [BoolProperty]
+        [DefaultValue(false)]
+        public bool showActionButtons { get; set; } = false;
 
-        [ComboProperty(ValueList = "big|medium|small|mini", DisplayList = "大|中|小|迷你")]
-        public string size { get; set; } = "big";
-
-        [DisplayName("空数据时显示的文本内容")]
-        public string emptyText { get; set; } = "暂无数据";
-
-        [CategoryHeader("控制选项")]
-        [DisplayName("列的宽度是否自撑开")]
-        public bool fit { get; set; } = true;
-        [DisplayName("显示表头")]
-        public bool showHeader { get; set; } = true;
-        [DisplayName("高亮当前行")]
-        public bool highlightCurrentRow { get; set; }
-        [DisplayName("在表尾显示合计行")]
-        public bool showSummary { get; set; }
-        [DisplayName("合计行第一列的文本")]
-        public string sumText { get; set; } = "合计";
-        [DisplayName("斑马纹")]
-        public bool stripe { get; set; } = true;
-        [DisplayName("带有纵向边框")]
-        public bool border { get; set; } = true;
-        [DisplayName("显示行号")]
-        public bool showIndexColumn { get; set; }
-        [DisplayName("显示选择列")]
-        public bool showSelectColumn { get; set; }
-        [DisplayName("显示操作按钮")]
-        public bool showActionButtons { get; set; }
-        [ObjectListProperty(DefaultName = "按钮", ItemType = typeof(actionButton), IndentLevel = 1)]
-        [DisplayName("配置操作按钮...")]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_Button), ItemType = typeof(ActionButton), IndentLevel = 1)]
+        [SRDisplayName(nameof(Resources.TableCellType_ConfigActionButtons))]
         public List<INamedObject> actionButtons { get; set; } = new List<INamedObject>();
+
+        [IntProperty(Min = 0, AllowNull = true)]
+        [DefaultValue(null)]
+        [SRDisplayName(nameof(Resources.TableCellType_OperationColumnWidth))]
+        public int? operationColumnWidth { get; set; }
+
+        [SRDisplayName(nameof(Resources.TableCellType_ShowSummary))]
+        [BoolProperty]
+        [DefaultValue(false)]
+        public bool showSummary { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_SummaryText))]
+        public string sumText { get; set; } = Resources.TableCellType_Summary;
+
+        [SRDisplayName(nameof(Resources.TableCellType_tableSize))]
+        [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
+        public string size { get; set; } = "default";
+
+        [Browsable(false)]
+        public string emptyText { get; set; } = Resources.TableCellType_NoData;
+
+        [SRCategoryHeader(nameof(Resources.Category_Options))]
+        [SRDisplayName(nameof(Resources.TableCellType_ShowHeader))]
+        [DefaultValue(true)]
+        public bool showHeader { get; set; } = true;
+
+        [SRDisplayName(nameof(Resources.TableCellType_ShowIndexColumn))]
+        [DefaultValue(false)]
+        public bool showIndexColumn { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_ShowSelectColumn))]
+        [DefaultValue(false)]
+        public bool showSelectColumn { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnAutoSize))]
+        [DefaultValue(true)]
+        public bool fit { get; set; } = true;
+
+        [SRDisplayName(nameof(Resources.TableCellType_Border))]
+        [DefaultValue(true)]
+        public bool border { get; set; } = true;
+
+        [SRDisplayName(nameof(Resources.TableCellType_Stripe))]
+        [DefaultValue(true)]
+        public bool stripe { get; set; } = true;
+
+        [SRDisplayName(nameof(Resources.TableCellType_HighlightCurrentRow))]
+        [DefaultValue(false)]
+        public bool highlightCurrentRow { get; set; } = false;
+
+        [Browsable(false)]
+        [SaveJsonIgnore]
+        public string operationColumnName { get; set; } = Resources.TableCellType_Operations;
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
-            if (propertyName == nameof(actionButtons))
+            if (propertyName == nameof(actionButtons) || propertyName == nameof(operationColumnWidth))
             {
                 return showActionButtons;
             }
@@ -141,9 +217,26 @@ namespace ElementUI
             return base.GetDesignerPropertyVisible(propertyName);
         }
 
+        public override bool GetRunTimeMethodVisible(string name)
+        {
+            if (name == nameof(SetCurrentRow))
+            {
+                return highlightCurrentRow;
+            }
+            if (name == nameof(ClearSelection) || name == nameof(GetSelectedRow))
+            {
+                return showSelectColumn;
+            }
+            if (name == nameof(SetJsonDataSource))
+            {
+                return bindingOptions == null;
+            }
+            return base.GetRunTimeMethodVisible(name);
+        }
+
         public override string ToString()
         {
-            return "表格";
+            return Resources.TableCellType_DisplayName;
         }
 
         public void PostGenerate(IBuilderContextBase builderContext)
@@ -153,7 +246,7 @@ namespace ElementUI
                 return;
             }
 
-            var columns = new List<columnSetting>();
+            var columnSettings = new List<ColumnSetting>();
             if (this.bindingOptions?.TableName != null)
             {
                 var tables = new Dictionary<string, ITableInfo>();
@@ -164,57 +257,137 @@ namespace ElementUI
                 }
                 foreach (var item in this.bindingOptions.Columns)
                 {
-                    var columnSetting = new columnSetting();
+                    var columnSetting = new ColumnSetting();
                     columnSetting.label = item.ColumnName;
                     columnSetting.dataColumnName = item.ColumnName;
-                    if (item.BindingInfo != null)
+                    if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
                     {
-                        if (tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
+                        var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
+                        if (column != null)
                         {
-                            var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                            if (column != null)
-                            {
-                                columnSetting.formatStr = GetDefaultFormat(column.ColumnType);
-                            }
+                            columnSetting.formatStr = GetDefaultFormat(column.ColumnType);
                         }
                     }
-                    columns.Add(columnSetting);
+                    columnSettings.Add(columnSetting);
                 }
             }
-            this.bindingColumns = columns;
+            this.bindingColumns = columnSettings;
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
+        [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
+        public void SetJsonDataSource([SRItemDisplayName(nameof(Resources.TableCellType_JsonData))] string dataSource)
+        {
+            //
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_ClearSelection))]
+        public void ClearSelection()
+        {
+            //
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_SetCurrentRow))]
+        public void SetCurrentRow([SRItemDisplayName(nameof(Resources.TableCellType_RowIndex))] int rowIndex)
+        {
+            //
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_GetSelectedRow))]
+        public GetSelectedRowResult GetSelectedRow()
+        {
+            return null;
+        }
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_ResetTable))]
+        public void ResetTable(
+            [BoolProperty][SRItemDisplayName(nameof(Resources.TableCellType_ClearSort))] bool clearSort = true,
+            [BoolProperty][SRItemDisplayName(nameof(Resources.TableCellType_ClearFilter))] bool clearFilter = true
+        )
+        {
+            //
         }
     }
 
-    sealed public class columnSetting : INamedObject
+    public class GetSelectedRowResult
     {
-        public columnSetting()
+        [SRDisplayName(nameof(Resources.TableCellType_SelectedRow))]
+        public string SelectedRow { get; set; }
+    }
+
+    public class ColumnSettingDesigner : ObjectDesigner
+    {
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+        {
+            if (property.Name == nameof(ColumnSetting.dataColumnName))
+            {
+                var columnSetting = Obj as ColumnSetting;
+                List<string> source = new List<string>();
+                if (columnSetting.Owner != null)
+                {
+                    source.AddRange(columnSetting.Owner.Select(x => x.ColumnName));
+                }
+                return new ComboEditorSetting(source) { IsReadOnly = false };
+            }
+            return base.GetEditorSetting(property, contextBase);
+        }
+    }
+
+    [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
+    sealed public class ColumnSetting : INamedObject, ICloneable
+    {
+        public ColumnSetting()
         {
             key = Guid.NewGuid().ToString();
         }
-        [DisplayName("列名")]
+
+        [Browsable(false)]
+        [SaveJsonIgnore]
+        public IEnumerable<IBindingColumnDataSource> Owner { get; set; }
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         public string label { get; set; }
-        [DisplayName("绑定数据源的列名")]
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
-        [DisplayName("列的宽度")]
-        public string width { get; set; }
-        [DisplayName("列的最小宽度")]
-        public string minWidth { get; set; }
-        [Description("需要在表格上设置‘带有纵向边框’属性为真时起作用")]
-        [DisplayName("格式字符串")]
-        [ComboProperty(ValueList = "yyyy\"年\"m\"月\"d\"日\"|yyyy/m/d|HH:mm", IsSelectOnly = false)]
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
+        [SRComboProperty(ValueList = nameof(Resources.TableCellType_ColumnFormatStringValueList), IsSelectOnly = false)]
         public string formatStr { get; set; }
-        [ComboProperty(ValueList = "left|center|right", DisplayList = "左|中|右")]
-        [DisplayName("对齐方式")]
+
+        [DefaultValue(null)]
+        [IntProperty(Min = 0, AllowNull = true)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnWidth))]
+        public int? width { get; set; }
+
+        [DefaultValue(null)]
+        [IntProperty(Min = 0, AllowNull = true)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
+        public int? minWidth { get; set; }
+
+        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
         public string align { get; set; } = "left";
-        [DisplayName("表头对齐方式")]
-        [ComboProperty(ValueList = "left|center|right", DisplayList = "左|中|右")]
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
+        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
-        [DisplayName("可以通过拖动改变宽度")]
+
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
+        [DefaultValue(true)]
         public bool resizable { get; set; } = true;
-        [DisplayName("当内容过长被隐藏时显示 tooltip")]
+
+        [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
+        [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
+
         [Browsable(false)]
         public string key { get; set; }
+
         string INamedObject.Name
         {
             get
@@ -226,48 +399,98 @@ namespace ElementUI
                 label = value;
             }
         }
+        public object Clone()
+        {
+            return new ColumnSetting()
+            {
+                Owner = Owner,
+                label = label,
+                resizable = resizable,
+                key = key,
+                align = align,
+                headerAlign = headerAlign,
+                minWidth = minWidth,
+                formatStr = formatStr,
+                showOverflowTooltip = showOverflowTooltip,
+                dataColumnName = dataColumnName,
+                width = width
+            };
+        }
     }
 
     public enum TableMode
     {
-        [Description("水平")]
+        [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]
         horizontal,
-        [Description("垂直")]
+        [SRDescription(nameof(Resources.TableCellType_VerticalMode))]
         vertical
     }
 
-    public class actionButton : ObjectPropertyBase, INamedObject
+    public class ActionButton : ObjectPropertyBase, INamedObject
     {
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
+        [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]
+        public string type { get; set; }
+
         [Required]
-        [DisplayName("按钮文字")]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonText))]
         public string Name { get; set; }
 
-        [DisplayName("图标")]
-        public string icon { get; set; }
+        private object _icon;
+        [IconProperty]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonIcon))]
+        public object icon
+        {
+            get
+            {
+                return _icon;
+            }
+            set
+            {
+                if (value is ImageValue || value is null)
+                {
+                    _icon = value;
+                }
+            }
+        }
 
-        [ComboProperty(ValueList = "default|primary|success|warning|danger|info|text", DisplayList = "默认|主要|成功|警告|危险|提示|链接")]
-        [DisplayName("按钮样式")]
+        [IntProperty(Min = 1)]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonIconWidth))]
+        public int iconWidth { get; set; }
+
+        [IntProperty(Min = 1)]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonIconHeight))]
+        public int iconHeight { get; set; }
+
+        [SRComboProperty(ValueList = "default|primary|success|warning|danger|info", DisplayList = nameof(Resources.TableCellType_ActionButtonStyleDisplayList))]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonStyle))]
         public string styleType { get; set; }
 
-        [ComboProperty(ValueList = "default|round|circle", DisplayList = "默认|圆角|圆形")]
-        [DisplayName("按钮形状")]
-        public string shape { get; set; } = "default";
+        [SRComboProperty(ValueList = "default|round|circle", DisplayList = nameof(Resources.TableCellType_ActionButtonShapeDisplayList))]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonShape))]
+        public string shape { get; set; }
 
-        [DisplayName("命令...")]
-        [CustomCommandObject(InitParamProperties = "dataRow", InitParamValues = "行数据")]
+        [SRDisplayName(nameof(Resources.TableCellType_ActionButtonCommand))]
+        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object Commands { get; set; }
-
-        [DisplayName("浅色背景")]
-        public bool plain { get; set; }
-
-        [DisplayName("只显示图标")]
-        public bool iconOnly { get; set; } = false;
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
-            if (propertyName == nameof(iconOnly))
+            if (propertyName == nameof(icon))
             {
-                return !string.IsNullOrEmpty(this.icon);
+                return type != "link";
+            }
+            if (propertyName == nameof(styleType))
+            {
+                return type != "icon";
+            }
+            if (propertyName == nameof(shape))
+            {
+                return type == "button";
+            }
+            if (propertyName == nameof(iconWidth) || propertyName == nameof(iconHeight))
+            {
+                return type == "icon";
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }
