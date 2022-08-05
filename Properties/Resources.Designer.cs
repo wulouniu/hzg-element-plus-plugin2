@@ -4707,6 +4707,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable Sort.
+        /// </summary>
+        public static string TableCellType_Sortable {
+            get {
+                return ResourceManager.GetString("TableCellType_Sortable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Stripe.
         /// </summary>
         public static string TableCellType_Stripe {

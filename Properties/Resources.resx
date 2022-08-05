@@ -2301,4 +2301,7 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_JsonData" xml:space="preserve">
     <value>JSON Data</value>
   </data>
+	<data name="TableCellType_Sortable" xml:space="preserve">
+    <value>Enable Sort</value>
+  </data>
 </root>

@@ -48,9 +48,15 @@ namespace ElementCellTypes {
         showOverflowTooltip: boolean;
         align: string;
         headerAlign: string;
+        sortable: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
+
+        public pager: any;
+
+        private _orderParam: Forguncy.Plugin.IOrderBySqlParam;
+
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
@@ -81,6 +87,7 @@ height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
 @current-change="handleCurrentRowChange"
+@sort-change="handleSortChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
        <el-table-column type="index"></el-table-column>
@@ -90,6 +97,7 @@ height="100%"
   </template>
   <template v-for="(item,index) in columns">
       <el-table-column
+        :sortable="item.sortable ? 'custom' : false"
         :column-key="item.key"
         :prop="item.dataColumnName"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
@@ -208,6 +216,18 @@ height="100%"
                             width: button.iconWidth + 'px',
                             height: button.iconHeight + 'px'
                         };
+                    },
+                    handleSortChange(data) {
+                        const { column, order } = data;
+                        if (column === null || order === null) {
+                            self._orderParam = null;
+                        } else {
+                            self._orderParam = {
+                                ColumnName: column.property,
+                                Order: order === "ascending" ? Forguncy.Plugin.SqlOrder.ASC : Forguncy.Plugin.SqlOrder.DESC
+                            };
+                        }
+                        self.queryElTableData();
                     }
                 },
                 created() {
@@ -235,6 +255,31 @@ height="100%"
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
             const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
             return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === tableCellType.ElTableName);
+        }
+
+        public queryElTableTotalRecords(): Promise<any> {
+            const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
+            return new Promise(resolve => {
+                const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
+                SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, total => {
+                    resolve(total);
+                }, option);
+            });
+        }
+
+        public queryElTableData() {
+            const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
+            const query = <Forguncy.Plugin.queryDataOption>{};
+            if (this._orderParam) {
+                query.sort = true;
+                query.orderBySqlParams = [{ ColumnName: this._orderParam.ColumnName, Order: this._orderParam.Order }];
+            }
+            if (this.pager) {
+                query.top = this.pager.pageSize;
+                query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                query.pagerMode = true;
+            }
+            SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, dataSource => this.setDataSource(dataSource), query);
         }
 
         // RunTimeMethods

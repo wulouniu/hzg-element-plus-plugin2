@@ -380,6 +380,10 @@ namespace ElementUI
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
 
+        [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
+        [DefaultValue(false)]
+        public bool sortable { get; set; } = false;
+
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
@@ -416,7 +420,8 @@ namespace ElementUI
                 formatStr = formatStr,
                 showOverflowTooltip = showOverflowTooltip,
                 dataColumnName = dataColumnName,
-                width = width
+                width = width,
+                sortable = sortable
             };
         }
     }

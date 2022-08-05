@@ -157,6 +157,7 @@ namespace ElementCellTypes {
             this.createVueApp(option);
 
             if (elementTable) {
+                elementTable.pager = this.vue;
                 this.queryElTable();
             } else if (listview) {
                 const currentInfo = listview.getPaginationInfo();
@@ -191,29 +192,9 @@ namespace ElementCellTypes {
         }
 
         public queryElTable() {
-            this.queryElTableTotalRecords().then(total => {
+            this._elementTable.queryElTableTotalRecords().then(total => {
                 this.vue.total = total;
-                this.queryElTableByPager();
-            });
-        }
-
-        public queryElTableByPager() {
-            const tableCellType = this._elementTable.CellElement.CellType as any;
-            const option = <Forguncy.Plugin.queryDataOption>{
-                top: this.vue.pageSize,
-                offset: this.vue.pageSize * (this.vue.currentPage - 1),
-                pagerMode: true
-            };
-            SupportDataSourceCellType.refreshDataWithOption(this._elementTable, tableCellType.bindingOptions, dataSource => this._elementTable.setDataSource(dataSource), option);
-        }
-
-        public queryElTableTotalRecords(): Promise<any> {
-            const tableCellType = this._elementTable.CellElement.CellType as any;
-            return new Promise(resolve => {
-                const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
-                SupportDataSourceCellType.refreshDataWithOption(this._elementTable, tableCellType.bindingOptions, total => {
-                    resolve(total);
-                }, option);
+                this._elementTable.queryElTableData();
             });
         }
 
