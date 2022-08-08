@@ -1,19 +1,10 @@
 ﻿using GrapeCity.Forguncy.CellTypes;
-using System;
+using GrapeCity.Forguncy.Plugin;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using GrapeCity.Forguncy.Plugin;
 
 namespace ElementUI.WpfControls
 {
@@ -43,10 +34,10 @@ namespace ElementUI.WpfControls
                 this.InitSelectColumnView();
             }
             this.InitTableView();
-            //if (viewModel.ShowOperationColumn)
-            //{
-            //    this.InitOperationColumnView();
-            //}
+            if (viewModel.ShowOperationColumn)
+            {
+                this.InitOperationColumnView(drawingHelper);
+            }
         }
 
         private List<List<string>> CreateTableData()
@@ -102,7 +93,7 @@ namespace ElementUI.WpfControls
 
                     if (_viewModel.Stripe && row != 0 && row % 2 == 0)
                     {
-                        tableCell.Background = new BrushConverter().ConvertFromString(_viewModel.StripeColor) as Brush;
+                        tableCell.Background = _viewModel.StripeColor;
                     }
                 });
             }
@@ -114,7 +105,7 @@ namespace ElementUI.WpfControls
             {
                 var rowDefination = new RowDefinition();
                 rowDefination.Height = new GridLength(
-                    (_viewModel.ShowHeader && row == 0) ? _viewModel.CellSize - 10 : _viewModel.CellSize,
+                    (_viewModel.ShowHeader && row == 0) ? _viewModel.SmallerCellSize : _viewModel.CellSize,
                     GridUnitType.Pixel
                 );
                 grid.RowDefinitions.Add(rowDefination);
@@ -144,7 +135,7 @@ namespace ElementUI.WpfControls
 
             var border = new Border()
             {
-                BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(_viewModel.VerticalBorderColor)),
+                BorderBrush = _viewModel.VerticalBorderColor,
                 BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
             };
             var headerAlign = TextAlignment.Center;
@@ -166,7 +157,7 @@ namespace ElementUI.WpfControls
             if (isHeader)
             {
                 textBlock.FontWeight = FontWeights.Bold;
-                textBlock.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(_viewModel.HeaderColor));
+                textBlock.Foreground = _viewModel.HeaderColor;
             }
             border.Child = textBlock;
 
@@ -181,13 +172,13 @@ namespace ElementUI.WpfControls
             for (int row = _viewModel.ShowHeader ? 0 : 1; row < _viewModel.RowCount; row++)
             {
                 var rowDefination = new RowDefinition();
-                rowDefination.Height = new GridLength(row == 0 ? _viewModel.CellSize - 10 : _viewModel.CellSize, GridUnitType.Pixel);
+                rowDefination.Height = new GridLength(row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize, GridUnitType.Pixel);
                 grid.RowDefinitions.Add(rowDefination);
                 var cell = CreateCellView(new ColumnSetting { label = row == 0 ? string.Empty : row.ToString() }, false);
 
                 if (_viewModel.Stripe && row != 0 && row % 2 == 0)
                 {
-                    cell.Background = new BrushConverter().ConvertFromString(_viewModel.StripeColor) as Brush;
+                    cell.Background = _viewModel.StripeColor;
                 }
 
                 grid.Children.Add(cell);
@@ -202,12 +193,12 @@ namespace ElementUI.WpfControls
             for (int row = _viewModel.ShowHeader ? 0 : 1; row < _viewModel.RowCount; row++)
             {
                 var rowDefination = new RowDefinition();
-                rowDefination.Height = new GridLength(row == 0 ? _viewModel.CellSize - 10 : _viewModel.CellSize, GridUnitType.Pixel);
+                rowDefination.Height = new GridLength(row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize, GridUnitType.Pixel);
                 grid.RowDefinitions.Add(rowDefination);
 
                 var cell = new Border()
                 {
-                    BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(_viewModel.VerticalBorderColor)),
+                    BorderBrush = _viewModel.VerticalBorderColor,
                     BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
                 };
 
@@ -216,13 +207,13 @@ namespace ElementUI.WpfControls
                     Width = 14,
                     Height = 14,
                     VerticalAlignment = VerticalAlignment.Center,
-                    BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#dcdfe6")),
+                    BorderBrush = _viewModel.DefaultBorderColor,
                     BorderThickness = new Thickness(1)
                 };
 
                 if (_viewModel.Stripe && row != 0 && row % 2 == 0)
                 {
-                    cell.Background = new BrushConverter().ConvertFromString(_viewModel.StripeColor) as Brush;
+                    cell.Background = _viewModel.StripeColor;
                 }
 
                 grid.Children.Add(cell);
@@ -230,55 +221,124 @@ namespace ElementUI.WpfControls
             }
         }
 
-        //private void InitOperationColumnView()
-        //{
-        //    var grid = this.OperationColumnView;
-        //    for (int row = _viewModel.ShowHeader ? 0 : 1; row < _viewModel.RowCount; row++)
-        //    {
-        //        var rowDefination = new RowDefinition();
-        //        rowDefination.Height = new GridLength(row == 0 ? _viewModel.CellSize - 10 : _viewModel.CellSize, GridUnitType.Pixel);
-        //        grid.RowDefinitions.Add(rowDefination);
+        private void InitOperationColumnView(IDrawingHelper drawingHelper)
+        {
+            var grid = this.OperationColumnView;
+            for (int row = _viewModel.ShowHeader ? 0 : 1; row < _viewModel.RowCount; row++)
+            {
+                var rowDefination = new RowDefinition();
+                rowDefination.Height = new GridLength(row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize, GridUnitType.Pixel);
+                grid.RowDefinitions.Add(rowDefination);
 
-        //        Border cell;
-        //        if (row == 0)
-        //        {
-        //            cell = CreateCellView(new ColumnSetting() { label = "操作" }, true);
-        //        }
-        //        else
-        //        {
-        //            cell = new Border()
-        //            {
-        //                BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(_viewModel.VerticalBorderColor)),
-        //                BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
-        //            };
+                Border cell;
+                if (row == 0)
+                {
+                    cell = CreateCellView(new ColumnSetting() { label = "操作" }, true);
+                }
+                else
+                {
+                    cell = new Border()
+                    {
+                        BorderBrush = _viewModel.VerticalBorderColor,
+                        BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
+                    };
 
-        //            var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
-        //            _viewModel.ActionButtons.ForEach(button =>
-        //            {
-        //                var btn = new Button() { Content = button.Name, Padding = new Thickness(10, 15, 10, 15) };
-        //                stackPanel.Children.Add(btn);
-        //            });
-        //            cell.Child = stackPanel;
-        //        }
+                    var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
+                    _viewModel.ActionButtons.ForEach(button =>
+                    {
+                        var bg = _viewModel.ColorMapper[button.styleType];
+                        var deafltBorderColor = _viewModel.DefaultBorderColor;
+                        if (button.type == "button")
+                        {
+                            var border = new Border()
+                            {
+                                CornerRadius = new CornerRadius(4),
+                                BorderBrush = button.styleType == "default" ? deafltBorderColor : bg,
+                                Margin = new Thickness(5, 0, 5, 0),
+                                BorderThickness = new Thickness(1),
+                                VerticalAlignment = VerticalAlignment.Center
+                            };
+                            var buttonContent = new StackPanel();
+                            var imageControl = GetButtonIcon(button, drawingHelper);
+                            if (imageControl != null)
+                            {
+                                buttonContent.Children.Add(imageControl);
+                            }
+                            buttonContent.Children.Add(new TextBlock() { Text = button.Name });
 
-        //        grid.Children.Add(cell);
-        //        Grid.SetRow(cell, _viewModel.ShowHeader ? row : row - 1);
-        //    }
-        //}
+                            var btn = new Button()
+                            {
+                                Content = buttonContent,
+                                Padding = new Thickness(10, 5, 10, 5),
+                                Background = button.styleType == "default" ? Brushes.Transparent : bg,
+                                BorderThickness = new Thickness(0),
+                                Foreground = button.styleType == "default" ? _viewModel.DefaultTextColor : Brushes.White,
+                            };
+                            border.Child = btn;
+                            stackPanel.Children.Add(border);
+                        }
+                        else if (button.type == "link")
+                        {
+                            var textBlock = new TextBlock()
+                            {
+                                Text = button.Name,
+                                Margin = new Thickness(5, 0, 5, 0),
+                                Foreground = button.styleType == "default" ? _viewModel.DefaultTextColor : bg,
+                                VerticalAlignment = VerticalAlignment.Center
+                            };
+                            stackPanel.Children.Add(textBlock);
+                        }
+                        else
+                        {
+                            var imageControl = GetButtonIcon(button, drawingHelper);
+                            if (imageControl != null)
+                            {
+                                imageControl.Margin = new Thickness(5, 0, 5, 0);
+                                imageControl.Width = button.iconWidth;
+                                imageControl.Height = button.iconHeight;
+                                imageControl.VerticalAlignment = VerticalAlignment.Center;
+                                stackPanel.Children.Add(imageControl);
+                            }
+                        }
+                    });
+                    cell.Child = stackPanel;
+                }
+
+                grid.Children.Add(cell);
+                Grid.SetRow(cell, _viewModel.ShowHeader ? row : row - 1);
+            }
+        }
+
+        private FrameworkElement GetButtonIcon(ActionButton button, IDrawingHelper drawingHelper)
+        {
+            var imageValue = button.icon as ImageValue;
+            FrameworkElement imageControl = null;
+            if (imageValue != null)
+            {
+                imageControl = IconHelper.GetIcon(imageValue, drawingHelper) as FrameworkElement;
+            }
+            return imageControl;
+        }
     }
 
-    public class TableDrawingControlViewModel { 
-        
+    public class TableDrawingControlViewModel {
+
+        public Dictionary<string, Brush> ColorMapper { get; set; } = new Dictionary<string, Brush>();
+
         public TableDrawingControlViewModel(TableCellType cellType) {
             ElementTableName = cellType.ElTableName;
             AutoGenerateColumnsByDataSource = cellType.autoGenerateColumnsByDataSource;
             if (AutoGenerateColumnsByDataSource)
             {
-                ColumnSettings = cellType.bindingOptions.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
+                ColumnSettings = cellType.bindingOptions?.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
             }
             else
             {
-                ColumnSettings = cellType.columns.Select(x => x as ColumnSetting).ToList();
+                ColumnSettings = cellType.columns?.Select(x => x as ColumnSetting).ToList();
+            }
+            if (ColumnSettings == null)
+            {
+                ColumnSettings = new List<ColumnSetting>();
             }
             TableSize = cellType.size;
             ShowHeader = cellType.showHeader;
@@ -288,8 +348,24 @@ namespace ElementUI.WpfControls
             ShowSelectColumn = cellType.showSelectColumn;
             Stripe = cellType.stripe;
             ActionButtons = cellType.actionButtons.Select(x => x as ActionButton).ToList();
-            OperationColumnWidth = cellType.operationColumnWidth;
+            OperationColumnWidth = cellType.showActionButtons ? cellType.operationColumnWidth : 0;
             ShowOperationColumn = cellType.showActionButtons;
+            InitColorMapper(ColorMapper);
+        }
+
+        private void InitColorMapper(Dictionary<string, Brush> colorMapper)
+        {
+            colorMapper.Add("default", ConvertStringToBrush("#ffffff"));
+            colorMapper.Add("primary", ConvertStringToBrush("#0087cd"));
+            colorMapper.Add("success", ConvertStringToBrush("#67c23a"));
+            colorMapper.Add("warning", ConvertStringToBrush("#e6a23c"));
+            colorMapper.Add("danger", ConvertStringToBrush("#f56c6c"));
+            colorMapper.Add("info", ConvertStringToBrush("#e6a23c"));
+        }
+
+        private static Brush ConvertStringToBrush(string color)
+        {
+            return new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
         }
 
         public bool AutoGenerateColumnsByDataSource { get; set; }
@@ -323,6 +399,14 @@ namespace ElementUI.WpfControls
             }
         }
 
+        public int SmallerCellSize
+        {
+            get
+            {
+                return CellSize - 10;
+            }
+        }
+
         public int RowCount { get; set; } = 10;
 
         public bool ShowIndexColumn { get; set; }
@@ -331,11 +415,11 @@ namespace ElementUI.WpfControls
 
         public bool Stripe { get; set; }
 
-        public string StripeColor { get; set; } = "#fafafa";
+        public Brush StripeColor { get; set; } = ConvertStringToBrush("#fafafa");
 
-        public string VerticalBorderColor { get; set; } = "#ebeef5";
+        public Brush VerticalBorderColor { get; set; } = ConvertStringToBrush("#ebeef5");
 
-        public string HeaderColor { get; set; } = "#909399";
+        public Brush HeaderColor { get; set; } = ConvertStringToBrush("#909399");
 
         public List<ActionButton> ActionButtons { get; set; }
 
@@ -350,5 +434,9 @@ namespace ElementUI.WpfControls
                 return new GridLength(OperationColumnWidth ?? 200, GridUnitType.Pixel);
             }
         }
+
+        public Brush DefaultBorderColor { get; set; } = ConvertStringToBrush("#dcdfe6");
+
+        public Brush DefaultTextColor { get; set; } = ConvertStringToBrush("#606266");
     }
 }
