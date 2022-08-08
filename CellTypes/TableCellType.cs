@@ -107,18 +107,21 @@ namespace ElementUI
                     _autoGenerateColumnsByDataSource = value;
                     if (!value && bindingOptions != null)
                     {
+                        var bindableFields = new List<string>();
+                        bindableFields.AddRange(bindingOptions.Columns.Select(x => x.ColumnName));
                         columns = bindingOptions.Columns.Select(i =>
                         new ColumnSetting()
                         {
                             dataColumnName = i.ColumnName,
                             label = i.ColumnName,
-                            Owner = bindingOptions.Columns
+                            bindableFields = bindableFields
                         }).OfType<INamedObject>().ToList();
                     }
                 }
             }
         }
 
+        [SaveJsonIgnore]
         [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
@@ -330,9 +333,9 @@ namespace ElementUI
             {
                 var columnSetting = Obj as ColumnSetting;
                 List<string> source = new List<string>();
-                if (columnSetting.Owner != null)
+                if (columnSetting.bindableFields != null)
                 {
-                    source.AddRange(columnSetting.Owner.Select(x => x.ColumnName));
+                    source.AddRange(columnSetting.bindableFields);
                 }
                 return new ComboEditorSetting(source) { IsReadOnly = false };
             }
@@ -350,7 +353,7 @@ namespace ElementUI
 
         [Browsable(false)]
         [SaveJsonIgnore]
-        public IEnumerable<IBindingColumnDataSource> Owner { get; set; }
+        public List<string> bindableFields { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         public string label { get; set; }
@@ -406,11 +409,11 @@ namespace ElementUI
                 label = value;
             }
         }
-        public object Clone()
+        public override object Clone()
         {
             return new ColumnSetting()
             {
-                Owner = Owner,
+                bindableFields = bindableFields,
                 label = label,
                 resizable = resizable,
                 key = key,
