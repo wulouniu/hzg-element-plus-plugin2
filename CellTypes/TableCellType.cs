@@ -409,7 +409,7 @@ namespace ElementUI
                 label = value;
             }
         }
-        public override object Clone()
+        public object Clone()
         {
             return new ColumnSetting()
             {
