@@ -490,6 +490,28 @@ declare namespace Forguncy.Plugin {
          * <cn>查询类型</cn>
          */
         queryValueType?: TableValueType
+        /**
+         * <cn>开启排序</cn>
+         */
+        sort?: boolean,
+        /**
+         * <cn>排序参数</cn>
+         */
+        orderBySqlParams?: IOrderBySqlParam[]
+    }
+    /**
+    * <cn>排序参数</cn>
+    */
+    interface IOrderBySqlParam {
+        ColumnName: string,
+        Order: SqlOrder
+    }
+    /**
+    * <cn>SqlOrder</cn>
+    */
+    const enum SqlOrder {
+        ASC,
+        DESC
     }
     /**
     * <cn>查询类型</cn>

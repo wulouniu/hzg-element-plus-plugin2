@@ -4494,6 +4494,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable Data Filter.
+        /// </summary>
+        public static string TableCellType_Filter {
+            get {
+                return ResourceManager.GetString("TableCellType_Filter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Front-end filtering, only supports filtering of current page data..
+        /// </summary>
+        public static string TableCellType_FilterDescription {
+            get {
+                return ResourceManager.GetString("TableCellType_FilterDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Config Columns Manually.
         /// </summary>
         public static string TableCellType_GenerateColumnManually {
@@ -4535,6 +4553,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_JsonData {
             get {
                 return ResourceManager.GetString("TableCellType_JsonData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mutiple Filter.
+        /// </summary>
+        public static string TableCellType_MultipleFilter {
+            get {
+                return ResourceManager.GetString("TableCellType_MultipleFilter", resourceCulture);
             }
         }
         
@@ -4703,6 +4730,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_ShowSummary {
             get {
                 return ResourceManager.GetString("TableCellType_ShowSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable Sort.
+        /// </summary>
+        public static string TableCellType_Sortable {
+            get {
+                return ResourceManager.GetString("TableCellType_Sortable", resourceCulture);
             }
         }
         

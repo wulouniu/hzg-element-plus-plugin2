@@ -36,7 +36,8 @@ namespace ElementUI
                 iconWidth = 18,
                 iconHeight = 18
             });
-            CellType.autoGenerateColumnsByDataSource = true;
+            CellType.sumText = Resources.TableCellType_Summary;
+            CellType.emptyText = Resources.TableCellType_NoData;
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -90,7 +91,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
         public IBindingDataSource bindingOptions { get; set; }
 
-        bool _autoGenerateColumnsByDataSource;
+        bool _autoGenerateColumnsByDataSource = true;
         [DefaultValue(true)]
         [SRDisplayName(nameof(Resources.TableCellType_AutoGenerateColumnByDataSource))]
         public bool autoGenerateColumnsByDataSource
@@ -106,18 +107,21 @@ namespace ElementUI
                     _autoGenerateColumnsByDataSource = value;
                     if (!value && bindingOptions != null)
                     {
+                        var bindableFields = new List<string>();
+                        bindableFields.AddRange(bindingOptions.Columns.Select(x => x.ColumnName));
                         columns = bindingOptions.Columns.Select(i =>
                         new ColumnSetting()
                         {
                             dataColumnName = i.ColumnName,
                             label = i.ColumnName,
-                            Owner = bindingOptions.Columns
+                            bindableFields = bindableFields
                         }).OfType<INamedObject>().ToList();
                     }
                 }
             }
         }
 
+        [SaveJsonIgnore]
         [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
@@ -159,14 +163,16 @@ namespace ElementUI
         public bool showSummary { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.TableCellType_SummaryText))]
-        public string sumText { get; set; } = Resources.TableCellType_Summary;
+        [DefaultValue(null)]
+        public string sumText { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_tableSize))]
         [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
         public string size { get; set; } = "default";
 
         [Browsable(false)]
-        public string emptyText { get; set; } = Resources.TableCellType_NoData;
+        [DefaultValue(null)]
+        public string emptyText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Category_Options))]
         [SRDisplayName(nameof(Resources.TableCellType_ShowHeader))]
@@ -327,9 +333,9 @@ namespace ElementUI
             {
                 var columnSetting = Obj as ColumnSetting;
                 List<string> source = new List<string>();
-                if (columnSetting.Owner != null)
+                if (columnSetting.bindableFields != null)
                 {
-                    source.AddRange(columnSetting.Owner.Select(x => x.ColumnName));
+                    source.AddRange(columnSetting.bindableFields);
                 }
                 return new ComboEditorSetting(source) { IsReadOnly = false };
             }
@@ -338,7 +344,7 @@ namespace ElementUI
     }
 
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
-    sealed public class ColumnSetting : INamedObject, ICloneable
+    sealed public class ColumnSetting : ObjectPropertyBase, INamedObject, ICloneable
     {
         public ColumnSetting()
         {
@@ -347,7 +353,7 @@ namespace ElementUI
 
         [Browsable(false)]
         [SaveJsonIgnore]
-        public IEnumerable<IBindingColumnDataSource> Owner { get; set; }
+        public List<string> bindableFields { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         public string label { get; set; }
@@ -377,6 +383,19 @@ namespace ElementUI
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
 
+        [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
+        [DefaultValue(false)]
+        public bool sortable { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_Filter))]
+        [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
+        [DefaultValue(false)]
+        public bool filter { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
+        [DefaultValue(false)]
+        public bool multipleFilter { get; set; } = false;
+
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
@@ -399,11 +418,11 @@ namespace ElementUI
                 label = value;
             }
         }
-        public object Clone()
+        public override object Clone()
         {
             return new ColumnSetting()
             {
-                Owner = Owner,
+                bindableFields = bindableFields,
                 label = label,
                 resizable = resizable,
                 key = key,
@@ -413,11 +432,23 @@ namespace ElementUI
                 formatStr = formatStr,
                 showOverflowTooltip = showOverflowTooltip,
                 dataColumnName = dataColumnName,
-                width = width
+                width = width,
+                sortable = sortable,
+                filter = filter,
+                multipleFilter = multipleFilter
             };
         }
-    }
 
+        public override bool GetDesignerPropertyVisible(string propertyName)
+        {
+            if (propertyName == nameof(multipleFilter))
+            {
+                return filter;
+            }
+            return base.GetDesignerPropertyVisible(propertyName);
+        }
+    }
+    
     public enum TableMode
     {
         [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]

@@ -48,9 +48,17 @@ namespace ElementCellTypes {
         showOverflowTooltip: boolean;
         align: string;
         headerAlign: string;
+        sortable: boolean;
+        filter: boolean;
+        multipleFilter: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
+
+        public pager: any;
+
+        private _orderParam: Forguncy.Plugin.IOrderBySqlParam;
+
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
@@ -81,6 +89,7 @@ height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
 @current-change="handleCurrentRowChange"
+@sort-change="handleSortChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
        <el-table-column type="index"></el-table-column>
@@ -90,6 +99,7 @@ height="100%"
   </template>
   <template v-for="(item,index) in columns">
       <el-table-column
+        :sortable="item.sortable ? 'custom' : false"
         :column-key="item.key"
         :prop="item.dataColumnName"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
@@ -99,6 +109,9 @@ height="100%"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
+        :filters="!!item.filter && filters[item.dataColumnName]"
+        :filter-method="!!item.filter && columnFilter"
+        :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
         :label="item.label">
       </el-table-column>
@@ -107,7 +120,7 @@ height="100%"
        <el-table-column :label="operationColumnName" :width="operationColumnWidth">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <template v-if="item.type === 'icon'">
+                    <template v-if="item.type === 'icon' && item.icon">
                         <el-icon
                             v-if="item.isIconSvg"
                             v-html="item.icon.props.icon"
@@ -155,7 +168,8 @@ height="100%"
                         stripe: !!cellType.stripe,
                         sumText: cellType.sumText,
                         operationColumnName: cellType.operationColumnName,
-                        operationColumnWidth: cellType.operationColumnWidth ?? 200
+                        operationColumnWidth: cellType.operationColumnWidth ?? 200,
+                        filters: {}
                     };
                 },
                 methods: {
@@ -208,6 +222,22 @@ height="100%"
                             width: button.iconWidth + 'px',
                             height: button.iconHeight + 'px'
                         };
+                    },
+                    handleSortChange(data) {
+                        const { column, order } = data;
+                        if (column === null || order === null) {
+                            self._orderParam = null;
+                        } else {
+                            self._orderParam = {
+                                ColumnName: column.property,
+                                Order: order === "ascending" ? Forguncy.Plugin.SqlOrder.ASC : Forguncy.Plugin.SqlOrder.DESC
+                            };
+                        }
+                        self.queryElTableData();
+                    },
+                    columnFilter(value, row, column) {
+                        const property = column['property'];
+                        return row[property] === value;
                     }
                 },
                 created() {
@@ -221,7 +251,10 @@ height="100%"
             };
             this.createVueApp(option);
             if (!this.IsElTablePaging()) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
+                    this.setDataSource(dataSource);
+                    this.SetColumnFilters(dataSource);
+                });
             }
 
             super.onPageLoaded(info);
@@ -235,6 +268,50 @@ height="100%"
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
             const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
             return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === tableCellType.ElTableName);
+        }
+
+        public queryElTableTotalRecords(): Promise<any> {
+            const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
+            return new Promise(resolve => {
+                const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
+                SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, total => {
+                    resolve(total);
+                }, option);
+            });
+        }
+
+        public queryElTableData() {
+            const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
+            const query = <Forguncy.Plugin.queryDataOption>{};
+            if (this._orderParam) {
+                query.sort = true;
+                query.orderBySqlParams = [{ ColumnName: this._orderParam.ColumnName, Order: this._orderParam.Order }];
+            }
+            if (this.pager) {
+                query.top = this.pager.pageSize;
+                query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                query.pagerMode = true;
+            }
+            SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, dataSource => {
+                this.setDataSource(dataSource);
+                this.SetColumnFilters(dataSource);
+            }, query);
+        }
+
+        public SetColumnFilters(dataSource: any[]) {
+            this.vue.filters = {};
+            this.vue.columns.forEach((column: IColumn) => {
+                const columnName = column.dataColumnName;
+                const categories = dataSource.map(row => row[columnName]);
+
+                this.vue.filters[columnName] = categories
+                    .filter((ca, index) => {
+                        return categories.indexOf(ca) === index;
+                    })
+                    .map(ca => {
+                        return { text: ca, value: ca };
+                    });
+            });
         }
 
         // RunTimeMethods
