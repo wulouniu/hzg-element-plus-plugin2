@@ -344,7 +344,7 @@ namespace ElementUI
     }
 
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
-    sealed public class ColumnSetting : INamedObject, ICloneable
+    sealed public class ColumnSetting : ObjectPropertyBase, INamedObject, ICloneable
     {
         public ColumnSetting()
         {
@@ -387,6 +387,15 @@ namespace ElementUI
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
 
+        [SRDisplayName(nameof(Resources.TableCellType_Filter))]
+        [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
+        [DefaultValue(false)]
+        public bool filter { get; set; } = false;
+
+        [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
+        [DefaultValue(false)]
+        public bool multipleFilter { get; set; } = false;
+
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
@@ -409,7 +418,7 @@ namespace ElementUI
                 label = value;
             }
         }
-        public object Clone()
+        public override object Clone()
         {
             return new ColumnSetting()
             {
@@ -424,11 +433,22 @@ namespace ElementUI
                 showOverflowTooltip = showOverflowTooltip,
                 dataColumnName = dataColumnName,
                 width = width,
-                sortable = sortable
+                sortable = sortable,
+                filter = filter,
+                multipleFilter = multipleFilter
             };
         }
-    }
 
+        public override bool GetDesignerPropertyVisible(string propertyName)
+        {
+            if (propertyName == nameof(multipleFilter))
+            {
+                return filter;
+            }
+            return base.GetDesignerPropertyVisible(propertyName);
+        }
+    }
+    
     public enum TableMode
     {
         [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]

@@ -2304,4 +2304,13 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_Sortable" xml:space="preserve">
     <value>Enable Sort</value>
   </data>
+	<data name="TableCellType_Filter" xml:space="preserve">
+    <value>Enable Data Filter</value>
+  </data>
+	<data name="TableCellType_FilterDescription" xml:space="preserve">
+    <value>Front-end filtering, only supports filtering of current page data.</value>
+  </data>
+	<data name="TableCellType_MultipleFilter" xml:space="preserve">
+    <value>Mutiple Filter</value>
+  </data>
 </root>

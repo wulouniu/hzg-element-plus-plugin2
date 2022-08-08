@@ -49,6 +49,8 @@ namespace ElementCellTypes {
         align: string;
         headerAlign: string;
         sortable: boolean;
+        filter: boolean;
+        multipleFilter: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -107,6 +109,9 @@ height="100%"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
+        :filters="!!item.filter && filters[item.dataColumnName]"
+        :filter-method="!!item.filter && columnFilter"
+        :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
         :label="item.label">
       </el-table-column>
@@ -163,7 +168,8 @@ height="100%"
                         stripe: !!cellType.stripe,
                         sumText: cellType.sumText,
                         operationColumnName: cellType.operationColumnName,
-                        operationColumnWidth: cellType.operationColumnWidth ?? 200
+                        operationColumnWidth: cellType.operationColumnWidth ?? 200,
+                        filters: {}
                     };
                 },
                 methods: {
@@ -228,6 +234,10 @@ height="100%"
                             };
                         }
                         self.queryElTableData();
+                    },
+                    columnFilter(value, row, column) {
+                        const property = column['property'];
+                        return row[property] === value;
                     }
                 },
                 created() {
@@ -241,7 +251,10 @@ height="100%"
             };
             this.createVueApp(option);
             if (!this.IsElTablePaging()) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
+                    this.setDataSource(dataSource);
+                    this.SetColumnFilters(dataSource);
+                });
             }
 
             super.onPageLoaded(info);
@@ -279,7 +292,26 @@ height="100%"
                 query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
                 query.pagerMode = true;
             }
-            SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, dataSource => this.setDataSource(dataSource), query);
+            SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, dataSource => {
+                this.setDataSource(dataSource);
+                this.SetColumnFilters(dataSource);
+            }, query);
+        }
+
+        public SetColumnFilters(dataSource: any[]) {
+            this.vue.filters = {};
+            this.vue.columns.forEach((column: IColumn) => {
+                const columnName = column.dataColumnName;
+                const categories = dataSource.map(row => row[columnName]);
+
+                this.vue.filters[columnName] = categories
+                    .filter((ca, index) => {
+                        return categories.indexOf(ca) === index;
+                    })
+                    .map(ca => {
+                        return { text: ca, value: ca };
+                    });
+            });
         }
 
         // RunTimeMethods

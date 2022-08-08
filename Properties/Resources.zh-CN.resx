@@ -2383,4 +2383,13 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_Sortable" xml:space="preserve">
     <value>开启排序</value>
   </data>
+	<data name="TableCellType_Filter" xml:space="preserve">
+    <value>开启数据过滤</value>
+  </data>
+	<data name="TableCellType_FilterDescription" xml:space="preserve">
+    <value>前端过滤，仅支持当前页数据的过滤。</value>
+  </data>
+	<data name="TableCellType_MultipleFilter" xml:space="preserve">
+    <value>数据过滤是否多选</value>
+  </data>
 </root>
