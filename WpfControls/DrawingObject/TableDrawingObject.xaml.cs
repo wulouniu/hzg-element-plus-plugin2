@@ -49,7 +49,7 @@ namespace ElementUI.WpfControls
                 var rowData = new List<string>();
                 _viewModel.ColumnSettings.ForEach(x =>
                 {
-                    rowData.Add("data");
+                    rowData.Add(Properties.Resources.TableCellType_SampleData);
                 });
                 result.Add(rowData);
             }
@@ -233,7 +233,7 @@ namespace ElementUI.WpfControls
                 Border cell;
                 if (row == 0)
                 {
-                    cell = CreateCellView(new ColumnSetting() { label = "操作" }, true);
+                    cell = CreateCellView(new ColumnSetting() { label = Properties.Resources.TableCellType_OperationColumnName }, true);
                 }
                 else
                 {

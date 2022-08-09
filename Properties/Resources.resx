@@ -2313,4 +2313,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_MultipleFilter" xml:space="preserve">
     <value>Mutiple Filter</value>
   </data>
+	<data name="TableCellType_OperationColumnName" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+	<data name="TableCellType_SampleData" xml:space="preserve">
+    <value>data</value>
+  </data>
 </root>

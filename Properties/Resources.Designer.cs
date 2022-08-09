@@ -4575,6 +4575,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Operation.
+        /// </summary>
+        public static string TableCellType_OperationColumnName {
+            get {
+                return ResourceManager.GetString("TableCellType_OperationColumnName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Operation Column Width.
         /// </summary>
         public static string TableCellType_OperationColumnWidth {
@@ -4634,6 +4643,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_RowIndex {
             get {
                 return ResourceManager.GetString("TableCellType_RowIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to data.
+        /// </summary>
+        public static string TableCellType_SampleData {
+            get {
+                return ResourceManager.GetString("TableCellType_SampleData", resourceCulture);
             }
         }
         
