@@ -152,7 +152,7 @@ namespace ElementCellTypes {
                 template: `
 <el-scrollbar>
     <el-menu
-        v-if="options?.length"
+        v-if="options.length"
         ref="menu"
         :mode="mode"
         :background-color="backgroundColor"
@@ -170,7 +170,7 @@ namespace ElementCellTypes {
         @close="handleClose"
     >
         <template v-for="item in options">
-            <sub-menu v-if="item?.children?.length" :item="item" @handleClick="handleClick"/>
+            <sub-menu v-if="item && item.children && item.children.length" :item="item" @handleClick="handleClick"/>
             <menu-item v-else :item="item" />
         </template>
     </el-menu>
