@@ -37,6 +37,8 @@ namespace ElementCellTypes {
 
     export class NavMenuCellType extends ElementCellTypeBase<INavMenuCellTypeParam> {
 
+        private _badgeDic = {};
+
         private _pageName = this.IsInMasterPage ? Page.getMasterPageName() : Page.getPageName();
 
         private _scrollBarDataKey = `${this._pageName}_${this.ID}`;
@@ -451,7 +453,12 @@ namespace ElementCellTypes {
         public ReloadBindingItems() {
             const cellType = this.cellType;
             if (cellType.useBinding) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
+                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
+                    this.setDataSource(dataSource);
+                    Object.keys(this._badgeDic).forEach(key => {
+                        this.SetBadge(key, this._badgeDic[key]);
+                    });
+                });
             }
         }
         static recalcNotice(option: IMenuNode[], cellType: NavMenuCellType) {
@@ -590,6 +597,7 @@ namespace ElementCellTypes {
         }
         // RunTimeMethod
         public SetBadge(itemValue, badgeValue) {
+            this._badgeDic[itemValue] = badgeValue;
             this.SetBadgeInternal(this.vue.options, itemValue, badgeValue);
         }
 
