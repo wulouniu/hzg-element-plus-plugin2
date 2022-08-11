@@ -355,7 +355,11 @@ height="100%"
         }
         ResetTable(clearSort: boolean, clearFilter: boolean) {
             if (clearSort) {
-                this.vue.$refs["elTable"].clearSort();
+                if (this._orderParam !== null) {
+                    this.vue.$refs["elTable"].clearSort();
+                    this._orderParam = null;
+                    this.queryElTableData();
+                }
             }
             if (clearFilter) {
                 this.vue.$refs["elTable"].clearFilter();
