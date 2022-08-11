@@ -260,6 +260,10 @@ height="100%"
             super.onPageLoaded(info);
         }
 
+        reload() {
+            this.queryElTableData();
+        }
+
         public IsElTablePaging(): boolean {
             const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
             if (this.isEmpty(tableCellType.ElTableName)) {
