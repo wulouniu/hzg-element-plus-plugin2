@@ -54,7 +54,7 @@ namespace ElementCellTypes {
             const elementTable = this._elementTable;
             const option = {
                 template: `
-<div class="fgc-pagination" style="height: 100%;display: flex;align-items: center;">
+<div class="fgc-pagination" style="height: 100%;">
 <el-pagination
     :small="small"
     :background="background"
@@ -71,6 +71,7 @@ namespace ElementCellTypes {
 
     @size-change="onSizeChanged"
     @current-change="onCurrentChanged"
+    style="height: 100%;width: 100%;"
   >
   </el-pagination>
 </div>`,
