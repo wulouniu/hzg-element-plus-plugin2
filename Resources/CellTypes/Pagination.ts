@@ -71,7 +71,7 @@ namespace ElementCellTypes {
 
     @size-change="onSizeChanged"
     @current-change="onCurrentChanged"
-    style="height: 100%;width: 100%;"
+    style="height: 100%;"
   >
   </el-pagination>
 </div>`,
