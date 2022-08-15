@@ -327,6 +327,14 @@ namespace ElementCellTypes {
             });
         }
 
+        public preReload() {
+            const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
+
+            this.clearBindingDataSourceValueCache(cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
+                distinct: true
+            });
+        }
+
         public reload() {
             if (this.cellType.useBinding) {
                 this.ReloadBindingItems();
