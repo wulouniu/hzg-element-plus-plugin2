@@ -441,6 +441,15 @@ declare namespace Forguncy.Plugin {
          * <cn>查询结果回调</cn>
          */
         getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
+
+        /**
+         * <cn>清除“获取数据库数据”构建的缓存。</cn>
+         * @param bindingDataSourceModel
+         * <cn>数据源查询模型，从设计器的BindingDataSourceProperty生成。</cn>
+         * @param options
+         * <cn>查询配置。</cn>
+         */
+        clearBindingDataSourceValueCache(bindingDataSourceModel: any, options: queryDataOption): void;
     }
 
     /**
