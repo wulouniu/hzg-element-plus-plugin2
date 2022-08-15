@@ -410,7 +410,8 @@
         calendarCell = "CalendarSlots.Cell",
         calendarHeader = "CalendarSlots.Header",
         menuItemContent = "MenuItemSlots.Content",
-        backTopContent = "BackTopSlots.Content"
+        backTopContent = "BackTopSlots.Content",
+        tableColumnContent = "TableColumnSlots.Content"
     }
 
     export interface IconResult {

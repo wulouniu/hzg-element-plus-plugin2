@@ -65,6 +65,7 @@ namespace ElementCellTypes {
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
+            const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
             const columnCache = {};
             if (cellType.autoGenerateColumnsByDataSource) {
@@ -114,6 +115,7 @@ height="100%"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
         :label="item.label">
+        <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
   <template v-if="showActionButtons" >
