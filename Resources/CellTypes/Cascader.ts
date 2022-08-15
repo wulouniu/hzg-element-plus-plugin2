@@ -62,7 +62,6 @@ v-model="value"
 popper-class="${popperClass}"
 ref="elInput"
 @change="handleChange"
-style="height:100%;width:100%"
 >
     ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
 </el-cascader>
