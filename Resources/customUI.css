@@ -23,7 +23,7 @@
     height: 100%;
 }
 
-.el-input-custom .el-input__count-inner, 
+.el-input-custom .el-input__count-inner,
 .el-input-custom .el-input__count {
     background-color: transparent !important;
 }
@@ -63,8 +63,14 @@
     width: 100%;
     height: 100%;
 }
-/* -------------------------Cascader End-------------------------*/
 
+.el-cascader-custom .el-cascader {
+    height: 100%;
+    width: 100%;
+    line-height: normal;
+    padding: 1px 0;
+}
+/* -------------------------Cascader End-------------------------*/
 /* -------------------------TimePicker Start-------------------------*/
 .el-time-select-custom > div,
 .el-time-select-custom .el-select,
@@ -101,9 +107,9 @@
     padding: 0px 12px;
 }
 
-.fgc-slider .el-slider__marks-text{
-    word-break: keep-all;
-}
+    .fgc-slider .el-slider__marks-text {
+        word-break: keep-all;
+    }
 
     .fgc-slider.is-vertical {
         padding: 12px 0;
@@ -331,10 +337,10 @@
     line-height: normal;
 }
 
-.fgc-menu-badge-item{
-    display:flex;
-    right:1%;
-    top:-14%;
+.fgc-menu-badge-item {
+    display: flex;
+    right: 1%;
+    top: -14%;
 }
 
 .el-menu-item .el-icon {
@@ -350,9 +356,11 @@
 .el-pagination-custom .el-pager li {
     background-color: transparent;
 }
+
 .el-pagination-custom .el-pagination button:disabled {
     background-color: transparent;
 }
+
 .el-pagination-custom .el-pagination button {
     background-color: transparent;
 }
