@@ -18,7 +18,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"></ColumnDefinition>
                 <ColumnDefinition Width="Auto"></ColumnDefinition>
-                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="{Binding BindingColumnsWidth}"></ColumnDefinition>
                 <ColumnDefinition Width="{Binding OprColumnWidth}"></ColumnDefinition>
             </Grid.ColumnDefinitions>
             <Grid x:Name="IndexColumnView" Grid.Column="0"></Grid>

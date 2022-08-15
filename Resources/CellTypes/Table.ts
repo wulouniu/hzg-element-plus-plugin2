@@ -118,8 +118,8 @@ height="100%"
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
-  <template v-if="showActionButtons" >
-       <el-table-column :label="operationColumnName" :width="operationColumnWidth">
+  <template v-if="showActionButtons">
+       <el-table-column :label="operationColumnName" :width="operationColumnWidth" headerAlign="center">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
                     <template v-if="item.type === 'icon' && item.icon">

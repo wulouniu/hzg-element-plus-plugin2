@@ -17,7 +17,7 @@ namespace ElementUI.WpfControls
 
         public TableDrawingControl(CellTypeViewModelStyle cellStyle, TableCellType cellType, IDrawingHelper drawingHelper)
         {
-            var viewModel = new TableDrawingControlViewModel(cellType);
+            var viewModel = new TableDrawingControlViewModel(cellType, drawingHelper);
             if (cellStyle.Foreground == null)
             {
                 cellStyle.Foreground = ColorHelper.Text;
@@ -234,13 +234,14 @@ namespace ElementUI.WpfControls
                 if (row == 0)
                 {
                     cell = CreateCellView(new ColumnSetting() { label = Properties.Resources.TableCellType_OperationColumnName }, true);
+                    cell.BorderThickness = new Thickness(1, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1);
                 }
                 else
                 {
                     cell = new Border()
                     {
                         BorderBrush = _viewModel.VerticalBorderColor,
-                        BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
+                        BorderThickness = new Thickness(1, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
                     };
 
                     var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
@@ -325,7 +326,7 @@ namespace ElementUI.WpfControls
 
         public Dictionary<string, Brush> ColorMapper { get; set; } = new Dictionary<string, Brush>();
 
-        public TableDrawingControlViewModel(TableCellType cellType) {
+        public TableDrawingControlViewModel(TableCellType cellType, IDrawingHelper drawingHelper) {
             ElementTableName = cellType.ElTableName;
             AutoGenerateColumnsByDataSource = cellType.autoGenerateColumnsByDataSource;
             if (AutoGenerateColumnsByDataSource)
@@ -339,6 +340,14 @@ namespace ElementUI.WpfControls
             if (ColumnSettings == null)
             {
                 ColumnSettings = new List<ColumnSetting>();
+            }
+            else
+            {
+                var maxColumnCount = (int)drawingHelper.GetImageCellSize().Width / 60 + 1;
+                if (ColumnSettings.Count > maxColumnCount)
+                {
+                    ColumnSettings = ColumnSettings.Take(maxColumnCount).Append(new ColumnSetting() { label = ". . ." }).ToList();
+                }
             }
             TableSize = cellType.size;
             ShowHeader = cellType.showHeader;
@@ -432,6 +441,14 @@ namespace ElementUI.WpfControls
             get
             {
                 return new GridLength(OperationColumnWidth ?? 200, GridUnitType.Pixel);
+            }
+        }
+
+        public GridLength BindingColumnsWidth
+        {
+            get
+            {
+                return FitColumnWidth ? new GridLength(1, GridUnitType.Star) : new GridLength(1, GridUnitType.Auto);
             }
         }
 
