@@ -79,7 +79,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(o => ({ ...o, value: o.value ?? ""}));
+                options = cellType.options.map(o => self.convertOption(o));
             }
             let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
@@ -264,7 +264,7 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         if (options) {
-                            this.options = options.map(o => ({ ...o, value: o.value ?? "" }));
+                            this.options = options.map(o => self.convertOption(o));
                         } else {
                             this.options = [];
                         }
@@ -304,6 +304,13 @@ namespace ElementCellTypes {
                 }
             }
             super.onPageLoaded(info);
+        }
+
+        private convertOption(item: INormalItem) {
+            return <INormalItem>{
+                value: item.value ?? "",
+                label: this.format(item.label)
+            };
         }
 
         private getSelectedItem() {

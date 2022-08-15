@@ -30,7 +30,9 @@
     class PageInfo {
         pageElementManager: PageElementManager;
     }
-
+    class FormatHelper {
+        static format(formatString: string, value: any): any;
+    }
     class PageElementManager {
         public cells: NormalCellCollection;
     }
