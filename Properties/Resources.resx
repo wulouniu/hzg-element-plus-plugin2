@@ -2095,22 +2095,22 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Delete</value>
   </data>
 	<data name="TableCellType_RowClickCommand" xml:space="preserve">
-    <value>Row Click Command</value>
+    <value>Edit Row Click Command</value>
   </data>
 	<data name="TableCellType_RowDoubleClickCommand" xml:space="preserve">
-    <value>Row Double-click Command</value>
+    <value>Edit Row Double-click Command</value>
   </data>
 	<data name="TableCellType_CurrentRowChangedCommand" xml:space="preserve">
-    <value>Current Row Changed Command</value>
+    <value>Edit Current Row Changed Command</value>
   </data>
 	<data name="TableCellType_DataSource" xml:space="preserve">
-    <value>Data Source</value>
+    <value>Set Data Source</value>
   </data>
 	<data name="TableCellType_AutoGenerateColumnByDataSource" xml:space="preserve">
     <value>Generate Columns By Data Source Automatically</value>
   </data>
 	<data name="TableCellType_GenerateColumnManually" xml:space="preserve">
-    <value>Config Columns Manually</value>
+    <value>Config Columns</value>
   </data>
 	<data name="TableCellType_TableColumn" xml:space="preserve">
     <value>Table Column</value>

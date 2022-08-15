@@ -4431,7 +4431,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current Row Changed Command.
+        ///   Looks up a localized string similar to Edit Current Row Changed Command.
         /// </summary>
         public static string TableCellType_CurrentRowChangedCommand {
             get {
@@ -4440,7 +4440,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Data Source.
+        ///   Looks up a localized string similar to Set Data Source.
         /// </summary>
         public static string TableCellType_DataSource {
             get {
@@ -4512,7 +4512,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Config Columns Manually.
+        ///   Looks up a localized string similar to Config Columns.
         /// </summary>
         public static string TableCellType_GenerateColumnManually {
             get {
@@ -4611,7 +4611,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Row Click Command.
+        ///   Looks up a localized string similar to Edit Row Click Command.
         /// </summary>
         public static string TableCellType_RowClickCommand {
             get {
@@ -4629,7 +4629,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Row Double-click Command.
+        ///   Looks up a localized string similar to Edit Row Double-click Command.
         /// </summary>
         public static string TableCellType_RowDoubleClickCommand {
             get {
