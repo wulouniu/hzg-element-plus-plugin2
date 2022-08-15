@@ -4467,6 +4467,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sample data are only for display..
+        /// </summary>
+        public static string TableCellType_Description_OnlyForDisplay {
+            get {
+                return ResourceManager.GetString("TableCellType_Description_OnlyForDisplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table can work with element pagination..
+        /// </summary>
+        public static string TableCellType_Description_WorkWithPagination {
+            get {
+                return ResourceManager.GetString("TableCellType_Description_WorkWithPagination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Table.
         /// </summary>
         public static string TableCellType_DisplayName {

@@ -2319,4 +2319,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_SampleData" xml:space="preserve">
     <value>data</value>
   </data>
+	<data name="TableCellType_Description_WorkWithPagination" xml:space="preserve">
+    <value>Table can work with element pagination.</value>
+  </data>
+    <data name="TableCellType_Description_OnlyForDisplay" xml:space="preserve">
+    <value>Sample data are only for display.</value>
+  </data>
 </root>

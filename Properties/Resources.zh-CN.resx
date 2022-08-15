@@ -2398,4 +2398,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_SampleData" xml:space="preserve">
     <value>数据</value>
   </data>
+	<data name="TableCellType_Description_WorkWithPagination" xml:space="preserve">
+    <value>可以与element分页组件绑定。</value>
+  </data>
+	<data name="TableCellType_Description_OnlyForDisplay" xml:space="preserve">
+    <value>样例数据仅作展示。</value>
+  </data>
 </root>
