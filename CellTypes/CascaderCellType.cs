@@ -207,6 +207,8 @@ namespace ElementUI
             [SRDisplayName(nameof(Resources.CascaderCellType_CheckedItems))]
             public object CheckedItems { get; set; }
         }
+
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
     }
 
     public enum ExpendTrigger

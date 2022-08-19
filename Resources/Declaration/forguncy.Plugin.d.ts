@@ -92,6 +92,11 @@ declare namespace Forguncy.Plugin {
          * <cn>单元格是否设置折行。</cn>
          */
         WordWrap?: boolean;
+
+        /**
+         * <cn>单元格格式字符串。</cn>
+         */
+        Formatter?: string;
     }
 
     /**

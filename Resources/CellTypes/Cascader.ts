@@ -147,6 +147,11 @@ ref="elInput"
                     },
                     setOptions(options) {
                         if (options) {
+                            TreeHelper.flat(options).forEach(i => {
+                                if ((<any>i)?.label) {
+                                    (<any>i).label = self.format((<any>i).label);
+                                }
+                            });
                             this.options = options;
                         } else {
                             this.options = [];

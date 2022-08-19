@@ -32,7 +32,7 @@ namespace ElementCellTypes {
             const self = this;
 
             const formatData = (data = []) => data.map(({ key, label, disabled = false }) => ({
-                label: label?.toString(),
+                label: this.format(label)?.toString(),
                 key: key?.toString(),
                 disabled: !!disabled
             }));

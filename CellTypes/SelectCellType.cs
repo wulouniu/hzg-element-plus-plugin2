@@ -239,6 +239,8 @@ namespace ElementUI
             }
             return base.GetRunTimeMethodVisible(name);
         }
+
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
     }
 
     public class FilterInServerOptions : ObjectPropertyBase

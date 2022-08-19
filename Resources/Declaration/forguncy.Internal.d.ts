@@ -30,7 +30,6 @@
     class PageInfo {
         pageElementManager: PageElementManager;
     }
-
     class PageElementManager {
         public cells: NormalCellCollection;
     }
