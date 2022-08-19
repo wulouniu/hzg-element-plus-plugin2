@@ -127,6 +127,9 @@ namespace ElementUI
         {
             return Resources.Transfer;
         }
+
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
+
     }
 
     public enum TargetOrder

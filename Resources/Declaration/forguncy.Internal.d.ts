@@ -26,6 +26,10 @@
         static initListviewPaginationInfo(runTimePageName: string, listviewName: string, pageSize: number);
     }
 
+    class FormatHelper {
+        static format(formatString: string, value: any): any;
+    }
+
     class ColorHelper {
         public static UpdateTint(baseColor: string, tint: number, alpha: number): string
     }

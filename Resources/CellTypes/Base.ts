@@ -375,6 +375,14 @@
             }
             return result;
         }
+
+        public format(value: any) {
+            if (this.CellElement?.StyleInfo?.Formatter) {
+                const formatedResult = Forguncy.FormatHelper.format(this.CellElement.StyleInfo.Formatter, value);
+                return formatedResult.text;
+            }
+            return value?.toString();
+        }
     }
 
     export enum SlotPath {
