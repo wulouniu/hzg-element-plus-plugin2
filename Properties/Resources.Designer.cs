@@ -4359,7 +4359,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to yyyy/mm/dd|HH:mm.
+        ///   Looks up a localized string similar to yyyy/MM/dd|HH:mm.
         /// </summary>
         public static string TableCellType_ColumnFormatStringValueList {
             get {
@@ -4449,7 +4449,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to yyyy/mm/dd.
+        ///   Looks up a localized string similar to yyyy/MM/dd.
         /// </summary>
         public static string TableCellType_DateTimeFormat {
             get {

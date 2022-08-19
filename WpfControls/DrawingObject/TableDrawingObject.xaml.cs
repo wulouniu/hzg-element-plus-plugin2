@@ -448,7 +448,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                return FitColumnWidth ? new GridLength(1, GridUnitType.Star) : new GridLength(1, GridUnitType.Auto);
+                return (FitColumnWidth && ColumnSettings.Count != 0) ? new GridLength(1, GridUnitType.Star) : new GridLength(1, GridUnitType.Auto);
             }
         }
 

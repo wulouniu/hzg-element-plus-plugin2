@@ -2195,7 +2195,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>表格列</value>
   </data>
 	<data name="TableCellType_DateTimeFormat" xml:space="preserve">
-    <value>yyyy年m月d日</value>
+    <value>yyyy年M月d日</value>
   </data>
 	<data name="TableCellType_RowData" xml:space="preserve">
     <value>行数据</value>
@@ -2270,7 +2270,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>格式字符串</value>
   </data>
 	<data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
-    <value>yyyy年m月d日|yyyy/mm/dd|HH:mm</value>
+    <value>yyyy年M月d日|yyyy/MM/dd|HH:mm</value>
   </data>
 	<data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
     <value>左|中|右</value>

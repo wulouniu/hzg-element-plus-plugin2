@@ -105,17 +105,24 @@ namespace ElementUI
                 if (_autoGenerateColumnsByDataSource != value)
                 {
                     _autoGenerateColumnsByDataSource = value;
-                    if (!value && bindingOptions != null)
+                    if (!value)
                     {
-                        var bindableFields = new List<string>();
-                        bindableFields.AddRange(bindingOptions.Columns.Select(x => x.ColumnName));
-                        columns = bindingOptions.Columns.Select(i =>
-                        new ColumnSetting()
+                        if (bindingOptions == null)
                         {
-                            dataColumnName = i.ColumnName,
-                            label = i.ColumnName,
-                            bindableFields = bindableFields
-                        }).OfType<INamedObject>().ToList();
+                            columns = new List<INamedObject>();
+                        }
+                        else
+                        {
+                            var bindableFields = new List<string>();
+                            bindableFields.AddRange(bindingOptions.Columns.Select(x => x.ColumnName));
+                            columns = bindingOptions.Columns.Select(i =>
+                            new ColumnSetting()
+                            {
+                                dataColumnName = i.ColumnName,
+                                label = i.ColumnName,
+                                bindableFields = bindableFields
+                            }).OfType<INamedObject>().ToList();
+                        }
                     }
                 }
             }

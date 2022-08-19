@@ -2116,7 +2116,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Table Column</value>
   </data>
 	<data name="TableCellType_DateTimeFormat" xml:space="preserve">
-    <value>yyyy/mm/dd</value>
+    <value>yyyy/MM/dd</value>
   </data>
 	<data name="TableCellType_RowData" xml:space="preserve">
     <value>Row Data</value>
@@ -2191,7 +2191,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Format String</value>
   </data>
 	<data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
-    <value>yyyy/mm/dd|HH:mm</value>
+    <value>yyyy/MM/dd|HH:mm</value>
   </data>
 	<data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
     <value>left|center|right</value>
