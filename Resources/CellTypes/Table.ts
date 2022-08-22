@@ -321,7 +321,7 @@ height="100%"
         }
 
         // RunTimeMethods
-        SetJsonDataSource(json: string) {
+        SetJsonDataSource(json) {
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
             let data = this.evaluateFormula(json);
             if (typeof data === "string") {
