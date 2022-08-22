@@ -367,13 +367,13 @@ namespace ElementUI.WpfControls
             ActionButtons = cellType.actionButtons.Select(x => x as ActionButton).ToList();
             OperationColumnWidth = cellType.showActionButtons ? cellType.operationColumnWidth : 0;
             ShowOperationColumn = cellType.showActionButtons;
-            InitColorMapper(ColorMapper);
+            InitColorMapper(drawingHelper, ColorMapper);
         }
 
-        private void InitColorMapper(Dictionary<string, Brush> colorMapper)
+        private void InitColorMapper(IDrawingHelper drawingHelper, Dictionary<string, Brush> colorMapper)
         {
             colorMapper.Add("default", ConvertStringToBrush("#ffffff"));
-            colorMapper.Add("primary", ConvertStringToBrush("#0087cd"));
+            colorMapper.Add("primary", drawingHelper.GetBrush("Accent 1"));
             colorMapper.Add("success", ConvertStringToBrush("#67c23a"));
             colorMapper.Add("warning", ConvertStringToBrush("#e6a23c"));
             colorMapper.Add("danger", ConvertStringToBrush("#f56c6c"));
