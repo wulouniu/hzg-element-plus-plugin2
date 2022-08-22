@@ -231,17 +231,18 @@ namespace ElementUI.WpfControls
                 grid.RowDefinitions.Add(rowDefination);
 
                 Border cell;
+                var verticalBorder = _viewModel.ShowVerticalBorder ? 1 : 0;
                 if (row == 0)
                 {
                     cell = CreateCellView(new ColumnSetting() { label = Properties.Resources.TableCellType_OperationColumnName }, true);
-                    cell.BorderThickness = new Thickness(1, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1);
+                    cell.BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1);
                 }
                 else
                 {
                     cell = new Border()
                     {
                         BorderBrush = _viewModel.VerticalBorderColor,
-                        BorderThickness = new Thickness(1, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
+                        BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1)
                     };
 
                     var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
@@ -260,9 +261,11 @@ namespace ElementUI.WpfControls
                                 VerticalAlignment = VerticalAlignment.Center
                             };
                             var buttonContent = new StackPanel();
+                            buttonContent.Orientation = Orientation.Horizontal;
                             var imageControl = GetButtonIcon(button, drawingHelper);
                             if (imageControl != null)
                             {
+                                imageControl.Margin = new Thickness(0, 0, 5, 0);
                                 buttonContent.Children.Add(imageControl);
                             }
                             buttonContent.Children.Add(new TextBlock() { Text = button.Name });
@@ -317,6 +320,11 @@ namespace ElementUI.WpfControls
             if (imageValue != null)
             {
                 imageControl = IconHelper.GetIcon(imageValue, drawingHelper) as FrameworkElement;
+            }
+            if (imageControl != null)
+            {
+                imageControl.Height = 16;
+                imageControl.Width = 16;
             }
             return imageControl;
         }

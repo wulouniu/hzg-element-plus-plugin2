@@ -232,10 +232,6 @@ namespace ElementUI
 
         public override bool GetRunTimeMethodVisible(string name)
         {
-            if (name == nameof(SetCurrentRow))
-            {
-                return highlightCurrentRow;
-            }
             if (name == nameof(ClearSelection) || name == nameof(GetSelectedRow))
             {
                 return showSelectColumn;
@@ -467,7 +463,7 @@ namespace ElementUI
     {
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
         [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]
-        public string type { get; set; }
+        public string type { get; set; } = "button";
 
         [Required]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonText))]
@@ -492,20 +488,22 @@ namespace ElementUI
         }
 
         [IntProperty(Min = 1)]
+        [DefaultValue(18)]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonIconWidth))]
-        public int iconWidth { get; set; }
+        public int iconWidth { get; set; } = 18;
 
         [IntProperty(Min = 1)]
+        [DefaultValue(18)]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonIconHeight))]
-        public int iconHeight { get; set; }
+        public int iconHeight { get; set; } = 18;
 
         [SRComboProperty(ValueList = "default|primary|success|warning|danger|info", DisplayList = nameof(Resources.TableCellType_ActionButtonStyleDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonStyle))]
-        public string styleType { get; set; }
+        public string styleType { get; set; } = "default";
 
         [SRComboProperty(ValueList = "default|round|circle", DisplayList = nameof(Resources.TableCellType_ActionButtonShapeDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonShape))]
-        public string shape { get; set; }
+        public string shape { get; set; } = "default";
 
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonCommand))]
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
