@@ -323,7 +323,10 @@ height="100%"
         // RunTimeMethods
         SetJsonDataSource(json: string) {
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
-            const data = JSON.parse(this.evaluateFormula(json));
+            let data = this.evaluateFormula(json);
+            if (typeof data === "string") {
+                data = JSON.parse(data);
+            }
             if (Array.isArray(data) && data.length > 0 && cellType.autoGenerateColumnsByDataSource) {
                 const sample = data[0];
                 if (this.isPlainObject(sample)) {
