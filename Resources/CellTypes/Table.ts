@@ -110,8 +110,8 @@ height="100%"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
-        :filters="!!item.filter && filters[item.dataColumnName]"
-        :filter-method="!!item.filter && columnFilter"
+        :filters="filters[item.dataColumnName]"
+        :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
         :label="item.label">
@@ -307,16 +307,18 @@ height="100%"
         public SetColumnFilters(dataSource: any[]) {
             this.vue.filters = {};
             this.vue.columns.forEach((column: IColumn) => {
-                const columnName = column.dataColumnName;
-                const categories = dataSource.map(row => row[columnName]);
+                if (column.filter) {
+                    const columnName = column.dataColumnName;
+                    const categories = dataSource.map(row => row[columnName]);
 
-                this.vue.filters[columnName] = categories
-                    .filter((ca, index) => {
-                        return categories.indexOf(ca) === index;
-                    })
-                    .map(ca => {
-                        return { text: ca, value: ca };
-                    });
+                    this.vue.filters[columnName] = categories
+                        .filter((ca, index) => {
+                            return categories.indexOf(ca) === index;
+                        })
+                        .map(ca => {
+                            return { text: ca, value: ca };
+                        });
+                }
             });
         }
 
