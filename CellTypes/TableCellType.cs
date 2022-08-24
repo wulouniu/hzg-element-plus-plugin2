@@ -38,6 +38,7 @@ namespace ElementUI
             });
             CellType.sumText = Resources.TableCellType_Summary;
             CellType.emptyText = Resources.TableCellType_NoData;
+            CellType.operationColumnWidth = 200;
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -160,9 +161,9 @@ namespace ElementUI
         public List<INamedObject> actionButtons { get; set; } = new List<INamedObject>();
 
         [IntProperty(Min = 0, AllowNull = true)]
-        [DefaultValue(null)]
+        [DefaultValue(200)]
         [SRDisplayName(nameof(Resources.TableCellType_OperationColumnWidth))]
-        public int? operationColumnWidth { get; set; }
+        public int? operationColumnWidth { get; set; } = 200;
 
         [SRDisplayName(nameof(Resources.TableCellType_ShowSummary))]
         [BoolProperty]
