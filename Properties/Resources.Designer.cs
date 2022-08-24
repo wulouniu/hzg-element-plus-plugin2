@@ -4233,15 +4233,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to default|primary|success|warning|danger|information.
-        /// </summary>
-        public static string TableCellType_ActionButtonStyleDisplayList {
-            get {
-                return ResourceManager.GetString("TableCellType_ActionButtonStyleDisplayList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string TableCellType_ActionButtonText {

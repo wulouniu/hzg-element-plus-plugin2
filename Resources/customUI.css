@@ -379,4 +379,11 @@
 .el-steps-custom .custom-icon .el-icon.el-step__icon-inner {
     font-size: 24px;
 }
-/* -------------------------Steps Start-------------------------*/
+/* -------------------------Steps End-------------------------*/
+
+/* -------------------------Table Start-------------------------*/
+.fgc-el-table-opr-button:hover,
+.fgc-el-table-opr-link:hover {
+    opacity: 0.7;
+}
+/* -------------------------Table End-------------------------*/

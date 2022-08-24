@@ -2235,9 +2235,6 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_ActionButtonStyle" xml:space="preserve">
     <value>Style</value>
   </data>
-	<data name="TableCellType_ActionButtonStyleDisplayList" xml:space="preserve">
-    <value>default|primary|success|warning|danger|information</value>
-  </data>
 	<data name="TableCellType_ActionButtonShape" xml:space="preserve">
     <value>Shape</value>
   </data>

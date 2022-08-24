@@ -138,15 +138,21 @@ height="100%"
                             @click="handleActionClick(scope.row, item)" />
                     </template>
                     <el-button v-else-if="item.type === 'button'"
+                        class="fgc-el-table-opr-button"
                         :round="item.shape === 'round'"
                         :circle="item.shape === 'circle'"
                         @click="handleActionClick(scope.row, item)"
-                        :icon="item.icon" style="margin: 0 10px;"
-                        :type="item.styleType"
+                        :icon="item.icon" bg text
+                        :style="{ backgroundColor: item.styleType, color: item.styleType == null ? '#606266' : '#fff', margin: '0 10px' }"
                     >
                         {{ item.Name }}
                     </el-button>
-                    <el-link v-else :type="item.styleType" @click="handleActionClick(scope.row, item)" style="margin: 0 10px;">{{ item.Name }}</el-link>
+                    <el-link v-else
+                        :underline="false"
+                        class="fgc-el-table-opr-link"
+                        :style="{ color: item.styleType, margin: '0 10px', userSelect: 'none' }"
+                        @click="handleActionClick(scope.row, item)"
+                    >{{ item.Name }}</el-link>
                 </template>
              </template>
        </el-table-column>
@@ -248,6 +254,7 @@ height="100%"
                             button.icon = icon;
                             button.isIconSvg = result.isSvg;
                         });
+                        button.styleType = Forguncy.ConvertToCssColor(button.styleType);
                     });
                 }
             };

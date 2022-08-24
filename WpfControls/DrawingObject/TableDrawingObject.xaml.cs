@@ -252,14 +252,13 @@ namespace ElementUI.WpfControls
                     var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
                     _viewModel.ActionButtons.ForEach(button =>
                     {
-                        var bg = _viewModel.ColorMapper[button.styleType];
-                        var deafltBorderColor = _viewModel.DefaultBorderColor;
+                        var bg = drawingHelper.GetBrush(button.styleType);
                         if (button.type == "button")
                         {
                             var border = new Border()
                             {
                                 CornerRadius = new CornerRadius(4),
-                                BorderBrush = button.styleType == "default" ? deafltBorderColor : bg,
+                                BorderBrush = bg ?? _viewModel.DefaultBorderColor,
                                 Margin = new Thickness(5, 0, 5, 0),
                                 BorderThickness = new Thickness(1),
                                 VerticalAlignment = VerticalAlignment.Center
@@ -278,9 +277,9 @@ namespace ElementUI.WpfControls
                             {
                                 Content = buttonContent,
                                 Padding = new Thickness(10, 5, 10, 5),
-                                Background = button.styleType == "default" ? Brushes.Transparent : bg,
+                                Background = bg,
                                 BorderThickness = new Thickness(0),
-                                Foreground = button.styleType == "default" ? _viewModel.DefaultTextColor : Brushes.White,
+                                Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White,
                             };
                             border.Child = btn;
                             stackPanel.Children.Add(border);
@@ -291,7 +290,7 @@ namespace ElementUI.WpfControls
                             {
                                 Text = button.Name,
                                 Margin = new Thickness(5, 0, 5, 0),
-                                Foreground = button.styleType == "default" ? _viewModel.DefaultTextColor : bg,
+                                Foreground = bg,
                                 VerticalAlignment = VerticalAlignment.Center
                             };
                             stackPanel.Children.Add(textBlock);
@@ -371,17 +370,6 @@ namespace ElementUI.WpfControls
             ActionButtons = cellType.actionButtons.Select(x => x as ActionButton).ToList();
             OperationColumnWidth = cellType.showActionButtons ? cellType.operationColumnWidth : 0;
             ShowOperationColumn = cellType.showActionButtons;
-            InitColorMapper(drawingHelper, ColorMapper);
-        }
-
-        private void InitColorMapper(IDrawingHelper drawingHelper, Dictionary<string, Brush> colorMapper)
-        {
-            colorMapper.Add("default", ConvertStringToBrush("#ffffff"));
-            colorMapper.Add("primary", drawingHelper.GetBrush("Accent 1"));
-            colorMapper.Add("success", ConvertStringToBrush("#67c23a"));
-            colorMapper.Add("warning", ConvertStringToBrush("#e6a23c"));
-            colorMapper.Add("danger", ConvertStringToBrush("#f56c6c"));
-            colorMapper.Add("info", ConvertStringToBrush("#e6a23c"));
         }
 
         private static Brush ConvertStringToBrush(string color)
