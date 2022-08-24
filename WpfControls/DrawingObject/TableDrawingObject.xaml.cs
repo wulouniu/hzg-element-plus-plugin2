@@ -126,6 +126,10 @@ namespace ElementUI.WpfControls
                 {
                     columnDefination.Width = new GridLength(1, GridUnitType.Auto);
                 }
+                if (columnSetting.minWidth != null)
+                {
+                    columnDefination.MinWidth = (int)columnSetting.minWidth;
+                }
                 grid.ColumnDefinitions.Add(columnDefination);
             });
         }
