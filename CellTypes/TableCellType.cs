@@ -65,6 +65,32 @@ namespace ElementUI
                 };
             }
         }
+
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
+        {
+            if (property.Name == nameof(CellType.RowClickCommand) ||
+                property.Name == nameof(CellType.RowDoubleClickCommand) ||
+                property.Name == nameof(CellType.CurrentRowChangedCommand))
+            {
+                var initParams = new Dictionary<string, string>();
+                var pointer = Resources.TableCellType_RowData + ".";
+                initParams.Add("dataRow", Resources.TableCellType_RowData);
+                if (CellType.bindingOptions != null)
+                {
+                    var columnNames = CellType.autoGenerateColumnsByDataSource
+                        ? CellType.bindingOptions.Columns.Select(x => x.ColumnName)
+                        : CellType.columns.Select(x => x.Name);
+                    int index = 0;
+                    foreach (var columnName in columnNames)
+                    {
+                        initParams.Add(columnName + index, pointer + columnName);
+                        index++;
+                    }
+                }
+                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+            }
+            return base.GetEditorSetting(property, builderContext);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]

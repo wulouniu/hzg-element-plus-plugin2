@@ -196,7 +196,7 @@ height="100%"
                         return cellValue;
                     },
                     handleRowClick(row) {
-                        this.handleClick(row, cellType.RowClickCommand);
+                        this.handleRowCommand(row, cellType.RowClickCommand);
                     },
                     handleActionClick(row, actionButton: IActionButton) {
                         const commands = actionButton.Commands;
@@ -207,21 +207,21 @@ height="100%"
                         }
                     },
                     handleDoubleRowClick(row) {
-                        this.handleClick(row, cellType.RowDoubleClickCommand, "doubleClick");
+                        this.handleRowCommand(row, cellType.RowDoubleClickCommand, "doubleClick");
                     },
-                    handleClick(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
+                    handleCurrentRowChange(currentRow) {
+                        this.handleRowCommand(currentRow, cellType.CurrentRowChangedCommand);
+                    },
+                    handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
                         if (commands) {
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
+                            if (!self.isEmpty(cellType.bindingOptions)) {
+                                this.columns.forEach((x: IColumn, index: number) => {
+                                    initParam[x.dataColumnName + index] = row[x.dataColumnName];
+                                });
+                            }
                             self.executeCustomCommandObject(commands, initParam, eventType);
-                        }
-                    },
-                    handleCurrentRowChange(currentRow) {
-                        if (cellType.CurrentRowChangedCommand) {
-                            const commands = cellType.CurrentRowChangedCommand;
-                            const initParam = {};
-                            initParam[commands.ParamProperties["dataRow"]] = currentRow;
-                            self.executeCustomCommandObject(commands, initParam);
                         }
                     },
                     handleSelectionChange(selection) {
