@@ -143,14 +143,14 @@ height="100%"
                         :circle="item.shape === 'circle'"
                         @click="handleActionClick(scope.row, item)"
                         :icon="item.icon" bg text
-                        :style="{ backgroundColor: item.styleType, color: item.styleType == null ? '#606266' : '#fff', margin: '0 10px' }"
+                        :style="getOperationButtonStyle(item)"
                     >
                         {{ item.Name }}
                     </el-button>
                     <el-link v-else
                         :underline="false"
                         class="fgc-el-table-opr-link"
-                        :style="{ color: item.styleType, margin: '0 10px', userSelect: 'none' }"
+                        :style="getOperationLinkStyle(item)"
                         @click="handleActionClick(scope.row, item)"
                     >{{ item.Name }}</el-link>
                 </template>
@@ -229,6 +229,23 @@ height="100%"
                             verticalAlign: "middle",
                             width: button.iconWidth + 'px',
                             height: button.iconHeight + 'px'
+                        };
+                    },
+                    getOperationButtonStyle(button: IActionButton) {
+                        const noFill = self.isEmpty(button.styleType);
+                        return {
+                            margin: '0 10px',
+                            backgroundColor: button.styleType,
+                            color: noFill ? '#606266' : '#fff',
+                            border: noFill ? '1px solid #dcdfe6' : `1px solid ${button.styleType}`
+                        };
+                    },
+                    getOperationLinkStyle(button: IActionButton) {
+                        const noFill = self.isEmpty(button.styleType);
+                        return {
+                            margin: '0 10px',
+                            userSelect: 'none',
+                            color: noFill ? "#606266" : button.styleType
                         };
                     },
                     handleSortChange(data) {

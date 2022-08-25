@@ -386,4 +386,8 @@
 .fgc-el-table-opr-link:hover {
     opacity: 0.7;
 }
+.fgc-el-table-opr-button:active,
+.fgc-el-table-opr-link:active {
+    opacity: 1;
+}
 /* -------------------------Table End-------------------------*/

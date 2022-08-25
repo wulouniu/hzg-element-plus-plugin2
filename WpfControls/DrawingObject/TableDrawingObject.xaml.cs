@@ -290,7 +290,7 @@ namespace ElementUI.WpfControls
                             {
                                 Text = button.Name,
                                 Margin = new Thickness(5, 0, 5, 0),
-                                Foreground = bg,
+                                Foreground = bg ?? _viewModel.DefaultTextColor,
                                 VerticalAlignment = VerticalAlignment.Center
                             };
                             stackPanel.Children.Add(textBlock);
