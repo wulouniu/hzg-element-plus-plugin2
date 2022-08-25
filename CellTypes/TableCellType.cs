@@ -103,15 +103,12 @@ namespace ElementUI
         public string ElTableName { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_RowClickCommand))]
-        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object RowClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_RowDoubleClickCommand))]
-        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object RowDoubleClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_CurrentRowChangedCommand))]
-        [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object CurrentRowChangedCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_SelectionChangedCommand))]
