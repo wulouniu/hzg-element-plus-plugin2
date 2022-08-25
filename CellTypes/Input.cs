@@ -97,7 +97,10 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.Input_clearable))]
         public bool clearable { get; set; }
-
+        
+        [SRDisplayName(nameof(Resources.SelectAllOnFocus))]
+        public bool IsSelectAllOnFocus { get; set; }
+        
         [SRDisplayName(nameof(Resources.Input_showPassword))]
         [Browsable(false)]
         public bool showPassword

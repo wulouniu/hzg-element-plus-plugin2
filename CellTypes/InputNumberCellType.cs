@@ -75,6 +75,9 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_IsDisabled))]
         public override bool IsDisabled { get; set; }
+        
+        [SRDisplayName(nameof(Resources.SelectAllOnFocus))]
+        public bool IsSelectAllOnFocus { get; set; }
 
         public override string ToString()
         {

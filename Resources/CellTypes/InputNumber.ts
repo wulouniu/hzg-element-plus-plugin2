@@ -11,6 +11,7 @@ namespace ElementCellTypes {
         controlsPosition: boolean;
         placeholder: string;
         controls: boolean;
+        IsSelectAllOnFocus:boolean;
     }
 
     export class InputNumberCellType extends InputCellTypeBase<IInputNumberCellTypeParam> {
@@ -56,6 +57,7 @@ namespace ElementCellTypes {
  :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :precision="precision" :disabled="disabled"
 :controls-position="controlsPosition" :placeholder="placeholder" :controls="controls"
 @blur="blurHandler"
+@focus="focusHandler"
 @change="changedHandler"
 ref="elInput"
 >
@@ -98,6 +100,11 @@ ref="elInput"
                     },
                     blurHandler() {
                         self.validate();
+                    },
+                    focusHandler(){
+                        if(self.cellType.IsSelectAllOnFocus){
+                            $("input",self.vueContainer).select();
+                        }
                     },
                     changedHandler() {
                         self.validate();

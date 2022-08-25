@@ -11,6 +11,7 @@ namespace ElementCellTypes {
         suffixIcon: Icon;
         ReadOnly: boolean;
         resize: string;
+        IsSelectAllOnFocus:boolean;
     }
 
     export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
@@ -27,6 +28,7 @@ namespace ElementCellTypes {
 ref="elInput"
 :disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon"
 @blur="handleBlur"
+@focus="handleFocus"
 @change="handleChange">
 </el-input>
 `,
@@ -50,6 +52,11 @@ ref="elInput"
                 methods: {
                     handleBlur() {
                         self.validate();
+                    },
+                    handleFocus() {
+                        if (self.cellType.IsSelectAllOnFocus) {
+                            self.Select();
+                        }
                     },
                     handleChange() {
                         self.commitValue();
