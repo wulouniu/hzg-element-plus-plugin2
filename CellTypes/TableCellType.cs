@@ -88,6 +88,10 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object CurrentRowChangedCommand { get; set; }
 
+        [SRDisplayName(nameof(Resources.TableCellType_SelectionChangedCommand))]
+        [SRCustomCommandObject(InitParamProperties = "selection", InitParamValues = nameof(Resources.TableCellType_Selection))]
+        public object SelectionChangedCommand { get; set; }
+
         [BindingDataSourceProperty]
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
         public IBindingDataSource bindingOptions { get; set; }

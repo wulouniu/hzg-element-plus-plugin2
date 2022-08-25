@@ -2103,6 +2103,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_CurrentRowChangedCommand" xml:space="preserve">
     <value>Edit Current Row Changed Command</value>
   </data>
+	<data name="TableCellType_SelectionChangedCommand" xml:space="preserve">
+    <value>Edit Selection Changed Command</value>
+  </data>
 	<data name="TableCellType_DataSource" xml:space="preserve">
     <value>Set Data Source</value>
   </data>
@@ -2120,6 +2123,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
 	<data name="TableCellType_RowData" xml:space="preserve">
     <value>Row Data</value>
+  </data>
+	<data name="TableCellType_Selection" xml:space="preserve">
+    <value>Selection</value>
   </data>
 	<data name="TableCellType_tableSize" xml:space="preserve">
     <value>Table Size</value>

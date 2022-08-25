@@ -5,6 +5,7 @@ namespace ElementCellTypes {
         RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
         CurrentRowChangedCommand: Forguncy.Plugin.ICustomCommandObject;
+        SelectionChangedCommand: Forguncy.Plugin.ICustomCommandObject;
         bindingOptions: any;
         bindingColumns: IColumn[];
         autoGenerateColumnsByDataSource: boolean;
@@ -91,6 +92,7 @@ height="100%"
 @row-dblclick="handleDoubleRowClick"
 @current-change="handleCurrentRowChange"
 @sort-change="handleSortChange"
+@selection-change="handleSelectionChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
        <el-table-column type="index"></el-table-column>
@@ -219,6 +221,14 @@ height="100%"
                             const commands = cellType.CurrentRowChangedCommand;
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = currentRow;
+                            self.executeCustomCommandObject(commands, initParam);
+                        }
+                    },
+                    handleSelectionChange(selection) {
+                        if (cellType.SelectionChangedCommand) {
+                            const commands = cellType.SelectionChangedCommand;
+                            const initParam = {};
+                            initParam[commands.ParamProperties["selection"]] = selection;
                             self.executeCustomCommandObject(commands, initParam);
                         }
                     },

@@ -4674,6 +4674,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selection.
+        /// </summary>
+        public static string TableCellType_Selection {
+            get {
+                return ResourceManager.GetString("TableCellType_Selection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Selection Changed Command.
+        /// </summary>
+        public static string TableCellType_SelectionChangedCommand {
+            get {
+                return ResourceManager.GetString("TableCellType_SelectionChangedCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set Current Row.
         /// </summary>
         public static string TableCellType_SetCurrentRow {
