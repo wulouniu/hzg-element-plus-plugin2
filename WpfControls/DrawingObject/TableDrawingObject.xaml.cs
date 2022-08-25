@@ -249,6 +249,11 @@ namespace ElementUI.WpfControls
                         BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1)
                     };
 
+                    if (_viewModel.Stripe && row != 0 && row % 2 == 0)
+                    {
+                        cell.Background = _viewModel.StripeColor;
+                    }
+
                     var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
                     _viewModel.ActionButtons.ForEach(button =>
                     {
