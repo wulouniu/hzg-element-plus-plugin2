@@ -327,7 +327,7 @@ namespace ElementUI
             string dataColumnName,
             [SRItemDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
             [ObjectProperty(ObjType = typeof(ColumnSettingBase))]
-            ColumnSettingBase columnSetting)
+            ColumnSettingBase columnSetting = null)
         {
             //
         }
