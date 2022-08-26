@@ -57,24 +57,19 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Forguncy.Commands">
-      <HintPath>C:\Program Files\Forguncy 8\Website\designerBin\Forguncy.Commands.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\Bitbacket\forguncy\Forguncy.Server2\designerBin\Forguncy.Commands.dll</HintPath>
     </Reference>
     <Reference Include="GrapeCity.Forguncy.CellTypes">
-      <HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.CellTypes.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\Bitbacket\forguncy\Forguncy.Server2\designerBin\GrapeCity.Forguncy.CellTypes.dll</HintPath>
     </Reference>
     <Reference Include="GrapeCity.Forguncy.CellTypes.Design">
-      <HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\Bitbacket\forguncy\Forguncy.Server2\designerBin\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
     </Reference>
     <Reference Include="GrapeCity.Forguncy.Plugin">
-      <HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.Plugin.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\Bitbacket\forguncy\Forguncy.Server2\designerBin\GrapeCity.Forguncy.Plugin.dll</HintPath>
     </Reference>
     <Reference Include="GrapeCity.Forguncy.Plugin.Design">
-      <HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\Bitbacket\forguncy\Forguncy.Server2\designerBin\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />

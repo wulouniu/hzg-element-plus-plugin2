@@ -148,7 +148,6 @@ namespace ElementUI
                             {
                                 dataColumnName = i.ColumnName,
                                 label = i.ColumnName,
-                                bindableFields = bindableFields
                             }).OfType<INamedObject>().ToList();
                         }
                     }
@@ -377,9 +376,15 @@ namespace ElementUI
             {
                 var columnSetting = Obj as ColumnSetting;
                 List<string> source = new List<string>();
-                if (columnSetting.bindableFields != null)
+
+                if (contextBase is IBuilderContext context)
                 {
-                    source.AddRange(columnSetting.bindableFields);
+                    if (context.Cell?.CellType is TableCellType table &&
+                        table.bindingOptions != null &&
+                        table.bindingOptions.Columns != null)
+                    {
+                        source.AddRange(table.bindingOptions.Columns.Select(i => i.ColumnName));
+                    }
                 }
                 return new ComboEditorSetting(source) { IsReadOnly = false };
             }
@@ -390,9 +395,6 @@ namespace ElementUI
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
-        [Browsable(false)]
-        public List<string> bindableFields { get; set; }
-
         [OrderWeight(1)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
@@ -418,7 +420,6 @@ namespace ElementUI
         {
             return new ColumnSetting()
             {
-                bindableFields = bindableFields,
                 label = label,
                 resizable = resizable,
                 key = key,
