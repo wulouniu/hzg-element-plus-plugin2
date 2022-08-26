@@ -119,17 +119,20 @@ namespace ElementCellTypes {
                         this.updatingFileList = null;
                         if (value) {
                             const values = value.split("|");
-                              this.fileList = values.filter(i => i).map(i => {
+                            const fileList = [];
+                             values.forEach(i => {
                                 if (i && i.length > 37 && i.charAt(36) === "_") {
                                     const fileName = i.substring(37);
-                                    return {
+                                    fileList.push({
                                         isBoundData:true,
                                         name: fileName,
                                         fgc_fileName: i,
                                         url: UploadCellType.getFileUrl(i)
-                                    };
+                                    });
                                 }
                             });
+
+                            this.fileList = fileList;
                         } else {
                             this.fileList = [];
                         }
