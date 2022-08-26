@@ -37,19 +37,20 @@ namespace ElementCellTypes {
         iconWidth: number;
         iconHeight: number;
     }
-    interface IColumn {
-        key: string;
+    interface IColumn extends IColumnBase {
+        sortable: boolean;
         dataColumnName: string;
+    }
+    interface IColumnBase {
+        key: string;
         label: string;
         width: string;
         minWidth: string;
-        freezeColumn: string;
         resizable: boolean;
         formatStr: string;
         showOverflowTooltip: boolean;
         align: string;
         headerAlign: string;
-        sortable: boolean;
         filter: boolean;
         multipleFilter: boolean;
     }
@@ -109,7 +110,6 @@ height="100%"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
         :width="item.width"
         :minWidth="item.minWidth"
-        :fix="item.freezeColumn"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
@@ -395,6 +395,13 @@ height="100%"
                 }
             }
             this.setDataSource(data);
+        }
+
+        SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
+            const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
+            if (index !== -1) {
+                this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
+            }
         }
 
         ClearSelection() {

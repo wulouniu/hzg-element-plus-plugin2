@@ -2115,6 +2115,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_GenerateColumnManually" xml:space="preserve">
     <value>Config Columns</value>
   </data>
+	<data name="TableCellType_ConfigColumnProperties" xml:space="preserve">
+    <value>Config Column Properties</value>
+  </data>
 	<data name="TableCellType_TableColumn" xml:space="preserve">
     <value>Table Column</value>
   </data>

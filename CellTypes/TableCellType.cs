@@ -320,6 +320,19 @@ namespace ElementUI
         }
 
         [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
+        public void SetTableColumnSetting(
+            [FormulaProperty]
+            [SRItemDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+            string dataColumnName,
+            [SRItemDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
+            [ObjectProperty(ObjType = typeof(ColumnSettingBase))]
+            ColumnSettingBase columnSetting)
+        {
+            //
+        }
+
+        [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_ClearSelection))]
         public void ClearSelection()
         {
@@ -375,67 +388,19 @@ namespace ElementUI
     }
 
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
-    sealed public class ColumnSetting : ObjectPropertyBase, INamedObject, ICloneable
+    sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
-        public ColumnSetting()
-        {
-            key = Guid.NewGuid().ToString();
-        }
-
         [Browsable(false)]
         public List<string> bindableFields { get; set; }
 
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
-        public string label { get; set; }
-
+        [OrderWeight(1)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
-        [SRComboProperty(ValueList = nameof(Resources.TableCellType_ColumnFormatStringValueList), IsSelectOnly = false)]
-        public string formatStr { get; set; }
-
-        [DefaultValue(null)]
-        [IntProperty(Min = 0, AllowNull = true)]
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnWidth))]
-        public int? width { get; set; }
-
-        [DefaultValue(null)]
-        [IntProperty(Min = 0, AllowNull = true)]
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
-        public int? minWidth { get; set; }
-
-        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
-        public string align { get; set; } = "left";
-
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
-        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
-        public string headerAlign { get; set; } = "center";
-
+        [OrderWeight(7)]
         [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
-
-        [SRDisplayName(nameof(Resources.TableCellType_Filter))]
-        [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
-        [DefaultValue(false)]
-        public bool filter { get; set; } = false;
-
-        [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
-        [DefaultValue(false)]
-        public bool multipleFilter { get; set; } = false;
-
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
-        [DefaultValue(true)]
-        public bool resizable { get; set; } = true;
-
-        [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
-        [DefaultValue(false)]
-        public bool showOverflowTooltip { get; set; } = false;
-
-        [Browsable(false)]
-        public string key { get; set; }
 
         string INamedObject.Name
         {
@@ -448,6 +413,7 @@ namespace ElementUI
                 label = value;
             }
         }
+
         public override object Clone()
         {
             return new ColumnSetting()
@@ -468,6 +434,69 @@ namespace ElementUI
                 multipleFilter = multipleFilter
             };
         }
+    }
+
+    public class ColumnSettingBase : ObjectPropertyBase
+    {
+        public ColumnSettingBase()
+        {
+            key = Guid.NewGuid().ToString();
+        }
+
+        [OrderWeight(0)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
+        public string label { get; set; }
+
+        [OrderWeight(2)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
+        [SRComboProperty(ValueList = nameof(Resources.TableCellType_ColumnFormatStringValueList), IsSelectOnly = false)]
+        public string formatStr { get; set; }
+
+        [OrderWeight(3)]
+        [DefaultValue(null)]
+        [IntProperty(Min = 0, AllowNull = true)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnWidth))]
+        public int? width { get; set; }
+
+        [OrderWeight(4)]
+        [DefaultValue(null)]
+        [IntProperty(Min = 0, AllowNull = true)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
+        public int? minWidth { get; set; }
+
+        [OrderWeight(5)]
+        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
+        public string align { get; set; } = "left";
+
+        [OrderWeight(6)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
+        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
+        public string headerAlign { get; set; } = "center";
+
+        [OrderWeight(8)]
+        [SRDisplayName(nameof(Resources.TableCellType_Filter))]
+        [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
+        [DefaultValue(false)]
+        public bool filter { get; set; } = false;
+
+        [OrderWeight(9)]
+        [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
+        [DefaultValue(false)]
+        public bool multipleFilter { get; set; } = false;
+
+        [OrderWeight(10)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
+        [DefaultValue(true)]
+        public bool resizable { get; set; } = true;
+
+        [OrderWeight(11)]
+        [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
+        [DefaultValue(false)]
+        public bool showOverflowTooltip { get; set; } = false;
+
+        [Browsable(false)]
+        public string key { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
