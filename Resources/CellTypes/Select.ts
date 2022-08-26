@@ -293,6 +293,7 @@ namespace ElementCellTypes {
 
         private convertOption(item: INormalItem) {
             return <INormalItem>{
+                ...item,
                 value: item.value ?? "",
                 label: this.format(item.label)
             };
