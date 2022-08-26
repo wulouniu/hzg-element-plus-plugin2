@@ -87,6 +87,7 @@ ref="elTable"
 :empty-text="emptyText"
 :show-summary="showSummary"
 :sum-text="sumText"
+:summary-method="formatSummary"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -273,6 +274,22 @@ height="100%"
                     columnFilter(value, row, column) {
                         const property = column['property'];
                         return row[property] === value;
+                    },
+                    formatSummary({ columns, data }) {
+                        const summary = [];
+                        columns.forEach((column, index: number) => {
+                            if (index === 0) {
+                                summary[index] = cellType.sumText;
+                            } else {
+                                const values: any[] = data.map(x => x[column.property]);
+                                const columnSetting = this.columns.find(x => x.dataColumnName === column.property);
+                                if (self.isEmpty(columnSetting?.formatStr) && values.every(x => typeof x === "number")) {
+                                    const total = values.reduce((x, y) => x + y, 0);
+                                    summary[index] = total;
+                                }
+                            }
+                        });
+                        return summary;
                     }
                 },
                 created() {
