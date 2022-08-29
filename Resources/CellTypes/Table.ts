@@ -102,7 +102,7 @@ height="100%"
   <template v-if="showSelectColumn">
        <el-table-column type="selection"></el-table-column>
   </template>
-  <template v-for="(item,index) in columns">
+  <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
         :sortable="item.sortable ? 'custom' : false"
         :column-key="item.key"
@@ -113,7 +113,7 @@ height="100%"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
-        :filters="filters[item.dataColumnName]"
+        :filters="!!item.filter ? filters[item.dataColumnName] : undefined"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
@@ -358,18 +358,16 @@ height="100%"
         public SetColumnFilters(dataSource: any[]) {
             this.vue.filters = {};
             this.vue.columns.forEach((column: IColumn) => {
-                if (column.filter) {
-                    const columnName = column.dataColumnName;
-                    const categories = dataSource.map(row => row[columnName]);
+                const columnName = column.dataColumnName;
+                const categories = dataSource.map(row => row[columnName]);
 
-                    this.vue.filters[columnName] = categories
-                        .filter((ca, index) => {
-                            return categories.indexOf(ca) === index;
-                        })
-                        .map(ca => {
-                            return { text: ca, value: ca };
-                        });
-                }
+                this.vue.filters[columnName] = categories
+                    .filter((ca, index) => {
+                        return categories.indexOf(ca) === index;
+                    })
+                    .map(ca => {
+                        return { text: ca, value: ca };
+                    });
             });
         }
 
@@ -395,6 +393,7 @@ height="100%"
                 }
             }
             this.setDataSource(data);
+            this.SetColumnFilters(data);
         }
 
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
