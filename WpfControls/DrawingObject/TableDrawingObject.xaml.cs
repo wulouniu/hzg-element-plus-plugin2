@@ -375,6 +375,7 @@ namespace ElementUI.WpfControls
             ActionButtons = cellType.actionButtons.Select(x => x as ActionButton).ToList();
             OperationColumnWidth = cellType.showActionButtons ? cellType.operationColumnWidth : 0;
             ShowOperationColumn = cellType.showActionButtons;
+            RowCount = (int)drawingHelper.GetImageCellSize().Height * 2 / 3 / CellSize + 1;
         }
 
         private static Brush ConvertStringToBrush(string color)
@@ -421,7 +422,7 @@ namespace ElementUI.WpfControls
             }
         }
 
-        public int RowCount { get; set; } = 10;
+        public int RowCount { get; set; }
 
         public bool ShowIndexColumn { get; set; }
 
