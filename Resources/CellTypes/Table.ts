@@ -37,19 +37,20 @@ namespace ElementCellTypes {
         iconWidth: number;
         iconHeight: number;
     }
-    interface IColumn {
-        key: string;
+    interface IColumn extends IColumnBase {
+        sortable: boolean;
         dataColumnName: string;
+    }
+    interface IColumnBase {
+        key: string;
         label: string;
         width: string;
         minWidth: string;
-        freezeColumn: string;
         resizable: boolean;
         formatStr: string;
         showOverflowTooltip: boolean;
         align: string;
         headerAlign: string;
-        sortable: boolean;
         filter: boolean;
         multipleFilter: boolean;
     }
@@ -87,6 +88,7 @@ ref="elTable"
 :empty-text="emptyText"
 :show-summary="showSummary"
 :sum-text="sumText"
+:summary-method="formatSummary"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -100,7 +102,7 @@ height="100%"
   <template v-if="showSelectColumn">
        <el-table-column type="selection"></el-table-column>
   </template>
-  <template v-for="(item,index) in columns">
+  <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
         :sortable="item.sortable ? 'custom' : false"
         :column-key="item.key"
@@ -108,11 +110,10 @@ height="100%"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
         :width="item.width"
         :minWidth="item.minWidth"
-        :fix="item.freezeColumn"
         :resizable="!!item.resizable"
         :align="item.align"
         :formatter="handleFormatter"
-        :filters="filters[item.dataColumnName]"
+        :filters="!!item.filter ? filters[item.dataColumnName] : undefined"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
@@ -273,6 +274,22 @@ height="100%"
                     columnFilter(value, row, column) {
                         const property = column['property'];
                         return row[property] === value;
+                    },
+                    formatSummary({ columns, data }) {
+                        const summary = [];
+                        columns.forEach((column, index: number) => {
+                            if (index === 0) {
+                                summary[index] = cellType.sumText;
+                            } else {
+                                const values: any[] = data.map(x => x[column.property]);
+                                const columnSetting = this.columns.find(x => x.dataColumnName === column.property);
+                                if (self.isEmpty(columnSetting?.formatStr) && values.every(x => typeof x === "number")) {
+                                    const total = values.reduce((x, y) => x + y, 0);
+                                    summary[index] = total;
+                                }
+                            }
+                        });
+                        return summary;
                     }
                 },
                 created() {
@@ -341,18 +358,16 @@ height="100%"
         public SetColumnFilters(dataSource: any[]) {
             this.vue.filters = {};
             this.vue.columns.forEach((column: IColumn) => {
-                if (column.filter) {
-                    const columnName = column.dataColumnName;
-                    const categories = dataSource.map(row => row[columnName]);
+                const columnName = column.dataColumnName;
+                const categories = dataSource.map(row => row[columnName]);
 
-                    this.vue.filters[columnName] = categories
-                        .filter((ca, index) => {
-                            return categories.indexOf(ca) === index;
-                        })
-                        .map(ca => {
-                            return { text: ca, value: ca };
-                        });
-                }
+                this.vue.filters[columnName] = categories
+                    .filter((ca, index) => {
+                        return categories.indexOf(ca) === index;
+                    })
+                    .map(ca => {
+                        return { text: ca, value: ca };
+                    });
             });
         }
 
@@ -378,6 +393,14 @@ height="100%"
                 }
             }
             this.setDataSource(data);
+            this.SetColumnFilters(data);
+        }
+
+        SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
+            const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
+            if (index !== -1) {
+                this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
+            }
         }
 
         ClearSelection() {
