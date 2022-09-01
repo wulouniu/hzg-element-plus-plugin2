@@ -2016,6 +2016,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="HideItems_Display" xml:space="preserve">
     <value>HideMenuItems</value>
   </data>
+  <data name="ShowItems_Display" xml:space="preserve">
+    <value>ShowMenuItems</value>
+  </data>
 	<data name="HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
   </data>
@@ -2024,6 +2027,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
     <value>HideItems</value>
+  </data>
+  <data name="TabHeader_ShowItems_Display" xml:space="preserve">
+    <value>ShowItems</value>
   </data>
 	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
