@@ -115,6 +115,7 @@
     <Compile Include="CellTypes\StepsCellType.cs" />
     <Compile Include="CellTypes\SliderCellType.cs" />
     <Compile Include="CellTypes\TimePickerCellType.cs" />
+    <Compile Include="CellTypes\TreeSelect.cs" />
     <Compile Include="CellTypes\UploadCellType.cs" />
     <Compile Include="CellTypes\Utils.cs" />
     <Compile Include="Commands\ELCommandBase.cs" />
@@ -202,6 +203,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\images\TreeSelect.png" />
     <Content Include="tsconfig.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -235,6 +237,7 @@
     <TypeScriptCompile Include="Resources\CellTypes\TimePicker.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Transfer.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\TreeHelper.ts" />
+    <TypeScriptCompile Include="Resources\CellTypes\TreeSelect.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Upload.ts" />
     <TypeScriptCompile Include="Resources\Commands\ELCommandBase.ts" />
     <TypeScriptCompile Include="Resources\Commands\ShowMessage.ts" />

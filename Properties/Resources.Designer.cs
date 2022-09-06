@@ -5770,6 +5770,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tree Select.
+        /// </summary>
+        public static string TreeSelect {
+            get {
+                return ResourceManager.GetString("TreeSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to success|warning|info|error.
         /// </summary>
         public static string Type_DisplayList {

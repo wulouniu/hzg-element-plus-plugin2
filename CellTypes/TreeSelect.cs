@@ -1,0 +1,207 @@
+﻿using System.Collections.Generic;
+using GrapeCity.Forguncy.Plugin;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Windows;
+using ElementUI.Properties;
+using ElementUI.WpfControls;
+using GrapeCity.Forguncy.CellTypes;
+using GrapeCity.Forguncy.Commands;
+using Newtonsoft.Json;
+
+namespace ElementUI
+{
+    public class TreeSelectCellTypeDesigner : CellTypeDesigner<TreeSelectCellType>, ISupportPropertyInitialize
+    {
+        public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
+        {
+            var control = new InputBoxDrawingControl(cellInfo, drawingHelper,
+                StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper), this.CellType);
+            return control;
+        }
+
+        public void InitDefaultPropertyValues(IBuilderContext context)
+        {
+            var list = JsonConvert.DeserializeObject<List<TreeNode>>(Resources.DefaultTreeSource);
+            CellType.options = list.OfType<ITreeNode>().ToList();
+            CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
+        }
+    }
+
+    [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]
+    [OrderWeight((int)Utils.OrderWeight.Select)]
+    [Designer("ElementUI.TreeSelectCellTypeDesigner, ElementUI")]
+    public class TreeSelectCellType : InputCellTypeBase
+    {
+        #region Override基类属性，仅仅是为了确保属性顺序
+
+        public override List<Command> CommandList
+        {
+            get => base.CommandList;
+            set => base.CommandList = value;
+        }
+
+        public override DataValidationLink DataValidationLink
+        {
+            get => base.DataValidationLink;
+            set => base.DataValidationLink = value;
+        }
+
+        public override List<UIPermission> UIPermissions
+        {
+            get => base.UIPermissions;
+            set => base.UIPermissions = value;
+        }
+
+        public override object DefaultValue
+        {
+            get => base.DefaultValue;
+            set => base.DefaultValue = value;
+        }
+
+        public override bool NeedFormatDefaultValue => false;
+
+        #endregion
+
+        [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
+        [BoolProperty]
+        [MergableProperty(false)]
+        public bool useBinding { get; set; } = false;
+
+        [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode),
+            DefaultNodeName = nameof(Resources.CascaderCellType_options_DefaultNodeName))]
+        [SRDisplayName(nameof(Resources.CascaderCellType_options))]
+        public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
+
+        [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns),
+            IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
+        [SRDisplayName(nameof(Resources.CascaderCellType_bindingOptions))]
+        public object bindingOptions { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
+        [SearchableProperty]
+        public string placeholder { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_multiple))]
+        [BoolProperty]
+        public bool multiple { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_collapseTags))]
+        [BoolProperty]
+        public bool collapseTags { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_multipleLimit))]
+        [SRIntProperty(AllowNull = true, Min = 1, Watermark = nameof(Resources.NoLimit))]
+        public int? multipleLimit { get; set; }
+
+        [SRCategoryHeader(nameof(Resources.Other))]
+        [SRDisplayName(nameof(Resources.SelectCellType_filterable))]
+        public bool filterable { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
+        public bool clearable { get; set; }
+
+        [SRDisplayName(nameof(Resources.SelectCellType_IsDisabled))]
+        public override bool IsDisabled { get; set; }
+
+        public override bool GetDesignerPropertyVisible(string propertyName)
+        {
+            if (propertyName == nameof(options))
+            {
+                return !useBinding;
+            }
+
+            if (propertyName == nameof(bindingOptions))
+            {
+                return useBinding;
+            }
+
+            if (propertyName == nameof(collapseTags) ||
+                propertyName == nameof(multipleLimit))
+            {
+                return multiple;
+            }
+
+            return base.GetDesignerPropertyVisible(propertyName);
+        }
+
+        public override string ToString()
+        {
+            return Resources.TreeSelect;
+        }
+
+        #region Run Time Method
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
+        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
+        public void SetDataSourceByObjTree(
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
+            string dataSource,
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
+            [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
+            [Required]
+            string valueProperty = "value",
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+            [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
+            string labelProperty = "label",
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
+            [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
+            [Required]
+            string childrenProperty = "children")
+        {
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
+        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
+        public void SetDataSourceByIdPidTable(
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
+            string dataSource,
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))] [Required]
+            string valueProperty = "value",
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+            [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
+            string labelProperty = "label",
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))] [Required]
+            string parentValue = "parentValue")
+        {
+        }
+
+        [SRDisplayName(nameof(Resources.CascaderCellType_GetCheckedNodes))]
+        [RunTimeMethod]
+        public CascaderCellType.GetCheckedNodesResult GetCheckedNodes(
+            [SRItemDisplayName(nameof(Resources.CascaderCellType_leafOnly))]
+            bool leafOnly = false)
+        {
+            return null;
+        }
+
+        [SRDisplayName(nameof(Resources.MethodName_ReloadBindingItems))]
+        [SRDescription(nameof(Resources.MethodName_ReloadBindingItems_Description))]
+        [RunTimeMethod]
+        public void ReloadBindingItems()
+        {
+        }
+
+        public override bool GetRunTimeMethodVisible(string name)
+        {
+            if (name == nameof(GetCheckedNodes))
+            {
+                return multiple;
+            }
+
+            if (name == nameof(ReloadBindingItems))
+            {
+                return useBinding;
+            }
+
+            return base.GetRunTimeMethodVisible(name);
+        }
+
+        #endregion
+
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
+    }
+}

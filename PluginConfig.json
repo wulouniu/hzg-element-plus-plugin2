@@ -14,7 +14,7 @@
     "Resources/element-plus@2.2.16.css",
     "Resources/customUI.css"
   ],
-  "image": "Resources/Images/ElementUI.png",
+  "image": "Resources/images/ElementUI.png",
   "description": "ElementUI Components",
   "description_ja": "",
   "description_cn": "ElementUI 组件。",

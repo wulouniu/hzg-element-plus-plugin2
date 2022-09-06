@@ -2339,5 +2339,8 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>Select text content on focus</value>
+  </data>  
+  <data name="TreeSelect" xml:space="preserve">
+    <value>Tree Select</value>
   </data>
 </root>
