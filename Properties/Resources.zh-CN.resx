@@ -2094,12 +2094,18 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
 	<data name="HideItems_Display" xml:space="preserve">
     <value>隐藏菜单项</value>
+  </data>	
+  <data name="ShowItems_Display" xml:space="preserve">
+    <value>显示菜单项</value>
   </data>
 	<data name="HideItemsParam_Items" xml:space="preserve">
     <value>菜单项</value>
   </data>
 	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
     <value>多个菜单项可以用英文逗号分隔，如：菜单1,菜单2。</value>
+  </data>
+  <data name="TabHeader_ShowItems_Display" xml:space="preserve">
+    <value>显示标签项</value>
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
     <value>隐藏标签项</value>
@@ -2412,5 +2418,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>获得焦点时全选文本内容</value>
+  </data>
+  <data name="TreeSelect" xml:space="preserve">
+    <value>EL-树形选择</value>
   </data>
 </root>

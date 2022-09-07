@@ -131,8 +131,10 @@ namespace ElementCellTypes {
                         </template>
                     
                         <template v-for="subItem in item.children">
-                            <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem"  @click.stop="handleClick(subItem.index)"/>
-                            <menu-item v-else :item="subItem" />
+                            <template v-if="subItem.display != false">
+                                <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem"  @click.stop="handleClick(subItem.index)"/>
+                                <menu-item v-else :item="subItem"/>
+                            </template>
                         </template>
                     
                     </el-sub-menu>
@@ -171,9 +173,11 @@ namespace ElementCellTypes {
         @open="handleOpen"
         @close="handleClose"
     >
-        <template v-for="item in options">
-            <sub-menu v-if="item && item.children && item.children.length" :item="item" @handleClick="handleClick"/>
-            <menu-item v-else :item="item" />
+        <template v-for="item in options" >
+            <template v-if="item.display != false">
+                <sub-menu v-if="item && item.children && item.children.length" :item="item" @handleClick="handleClick" />
+                <menu-item v-else :item="item"/>
+            </template>
         </template>
     </el-menu>
 </el-scrollbar>
@@ -188,6 +192,7 @@ namespace ElementCellTypes {
                         selectedValue: null,
                         selectedKey: null,
                         options,
+                        hideOptionValues: new Set(),
                         mode: cellType.mode,
                         collapse: isVertical && !!cellType.collapse,
                         uniqueOpened: cellType.uniqueOpened,
@@ -211,9 +216,32 @@ namespace ElementCellTypes {
                         handler: function () {
                             this.flatOptions = TreeHelper.flat(this.options);
                         }
+                    },
+                    hideOptionValues: {
+                        deep: true,
+                        handler: function () {
+                            this.updateShownOrHiddenItems(this.options);
+                        }
                     }
                 },
                 methods: {
+                    updateShownOrHiddenItems(options) {
+                        for (let i = 0; i < this.options.length; i++) {
+                            const option = options[i];
+
+                            if (!option) {
+                                continue;
+                            }
+
+                            if (this.hideOptionValues.has(option.value?.toString())) {
+                                option.display = false;
+                            } else {
+                                option.display = true;
+                                this.updateShownOrHiddenItems(option.children ?? []);
+                            }
+                        }
+                        return options;
+                    },
                     elMenuOnRendered() {
                         if (!this.$refs.menu) {
                             return;
@@ -327,6 +355,7 @@ namespace ElementCellTypes {
                     setOptions(options) {
 
                         const optionsTree = self.generateIndex(options ? TreeHelper.build(options) : []);
+                        this.updateShownOrHiddenItems(optionsTree)
 
                         const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand" && isVertical;
 
@@ -401,7 +430,7 @@ namespace ElementCellTypes {
                     },
                     refreshNotice() {
                         NavMenuCellType.recalcNotice(this.options, self);
-                    }
+                    },
                 },
                 beforeDestroy() {
                     clearTimers();
@@ -572,29 +601,17 @@ namespace ElementCellTypes {
                 return;
             }
 
-            const itemArray = items.split(',');
-
-            const options = <IMenuNode[]>this.vue.options;
-
-            this.HideItemsInternal(options, itemArray);
+            items.split(',').forEach(item => this.vue.hideOptionValues.add(item.toString()));
         }
-        // RunTimeMethod
-        public HideItemsInternal(options: IMenuNode[], hideArray: string[]) {
-            if (!options) {
+
+        public ShowItems(items) {
+            if (!items) {
                 return;
             }
-            for (let i = options.length - 1; i >= 0; i--) {
-                const option = options[i];
-                // 此处比较需要忽略类型，使用双等号
-                // eslint-disable-next-line
-                if (hideArray.find((value) => option.value == value)) {
-                    options.splice(i, 1);
-                }
-                else {
-                    this.HideItemsInternal(option.children, hideArray);
-                }
-            }
+
+            items.split(',').forEach(item => this.vue.hideOptionValues.delete(item.toString()));
         }
+        
         // RunTimeMethod
         public SetBadge(itemValue, badgeValue) {
             this._badgeDic[itemValue] = badgeValue;

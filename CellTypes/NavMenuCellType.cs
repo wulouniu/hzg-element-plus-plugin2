@@ -39,7 +39,7 @@ namespace ElementUI
         {
             if(property.Name == nameof(MenuNode.CanVisitRoleList))
             {
-                return new CanVisitRoleListEditorSetting(contextBase);
+                return new RolePermissionEditorSetting();
             }
             return base.GetEditorSetting(property, contextBase);
         }
@@ -311,6 +311,15 @@ namespace ElementUI
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
             object items)
         {
+        }    
+        
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.ShowItems_Display))]
+        public void ShowItems(
+            [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            object items)
+        {
         }
 
         [RunTimeMethod]
@@ -348,6 +357,14 @@ namespace ElementUI
     [Designer("ElementUI.MenuNodeDesigner, ElementUI")]
     public class MenuNode : TreeNodeBase<MenuNode>
     {
+        public MenuNode()
+        {
+            CanVisitRoleList = new List<string>()
+            {
+                DefaultRoleManager.FGC_Anonymous
+            };
+        }
+        
         public override string value { get => base.value; set => base.value = value; }
         public override string label { get => base.label; set => base.label = value; }
 
@@ -364,6 +381,7 @@ namespace ElementUI
 
         [PageMetadataJsonIgnore]
         [SRDisplayName(nameof(Resources.NavMenuCellType_Permission))]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> CanVisitRoleList
         {
             get
@@ -377,7 +395,17 @@ namespace ElementUI
             }
             set
             {
-                _canVisitRoleList = value;
+                if (value == null || !value.Any())
+                {
+                    _canVisitRoleList = new List<string>()
+                    {
+                        DefaultRoleManager.FGC_Anonymous
+                    };
+                }
+                else
+                {
+                    _canVisitRoleList = value;
+                }
             }
         }
 

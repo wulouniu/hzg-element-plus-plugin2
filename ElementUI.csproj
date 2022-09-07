@@ -115,6 +115,7 @@
     <Compile Include="CellTypes\StepsCellType.cs" />
     <Compile Include="CellTypes\SliderCellType.cs" />
     <Compile Include="CellTypes\TimePickerCellType.cs" />
+    <Compile Include="CellTypes\TreeSelect.cs" />
     <Compile Include="CellTypes\UploadCellType.cs" />
     <Compile Include="CellTypes\Utils.cs" />
     <Compile Include="Commands\ELCommandBase.cs" />
@@ -200,15 +201,9 @@
     <Compile Include="WpfControls\DrawingObject\TransferListControl.xaml.cs">
       <DependentUpon>TransferListControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="WpfControls\EditorSettings\CanVisitRoleListEditorSetting.cs" />
-    <Compile Include="WpfControls\EditorSettings\RoleListEditor.xaml.cs">
-      <DependentUpon>RoleListEditor.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="WpfControls\EditorSettings\RoleSelecotrDialog.xaml.cs">
-      <DependentUpon>RoleSelecotrDialog.xaml</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\images\TreeSelect.png" />
     <Content Include="tsconfig.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -242,6 +237,7 @@
     <TypeScriptCompile Include="Resources\CellTypes\TimePicker.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Transfer.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\TreeHelper.ts" />
+    <TypeScriptCompile Include="Resources\CellTypes\TreeSelect.ts" />
     <TypeScriptCompile Include="Resources\CellTypes\Upload.ts" />
     <TypeScriptCompile Include="Resources\Commands\ELCommandBase.ts" />
     <TypeScriptCompile Include="Resources\Commands\ShowMessage.ts" />
@@ -413,16 +409,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="WpfControls\EditorSettings\RoleListEditor.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="WpfControls\EditorSettings\RoleSelecotrDialog.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
   <PropertyGroup>
