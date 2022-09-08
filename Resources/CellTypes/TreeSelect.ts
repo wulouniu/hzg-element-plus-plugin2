@@ -17,6 +17,8 @@ namespace ElementCellTypes {
         filterable: boolean;
         multiple: boolean;
         multipleLimit: number;
+        showCheckbox: boolean;
+        checkStrictly: boolean;
     }
 
     export class TreeSelectCellType extends InputCellTypeBase<ITreeSelectCellTypeParam> {
@@ -51,12 +53,16 @@ namespace ElementCellTypes {
                         :disabled = "disabled"
                         :clearable= "clearable"
                         :collapse-tags = "collapseTags"
+                        collapse-tags-tooltip
                         :filterable = "filterable"
                         :multiple = "multiple"
+                        :multiple-limit = "multipleLimit"
+                        :check-strictly = "checkStrictly"
                         :loading="loading"
                         popper-class="${popperClass}"
+                        :show-checkbox="showCheckbox"
                         default-first-option
-                        show-checkbox
+                        ref="elTreeSelect"
                         @change="handleChange"
                     />`,
                 data() {
@@ -69,6 +75,9 @@ namespace ElementCellTypes {
                         collapseTags: cellType.collapseTags,
                         filterable: cellType.filterable,
                         multiple: cellType.multiple,
+                        showCheckbox: cellType.showCheckbox,
+                        multipleLimit: cellType.multipleLimit,
+                        checkStrictly: cellType.checkStrictly,
                         loading: false,
                     }
                 },

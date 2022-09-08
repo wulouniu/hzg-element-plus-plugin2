@@ -32,7 +32,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]
     [OrderWeight((int)Utils.OrderWeight.Select)]
     [Designer("ElementUI.TreeSelectCellTypeDesigner, ElementUI")]
-    public class TreeSelectCellType : InputCellTypeBase
+    public abstract class TreeSelectCellType : InputCellTypeBase
     {
         #region Override基类属性，仅仅是为了确保属性顺序
 
@@ -96,11 +96,19 @@ namespace ElementUI
         public int? multipleLimit { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
+        [SRDisplayName(nameof(Resources.CascaderCellType_checkStrictly))]
+        [SRDescription(nameof(Resources.CascaderCellType_checkStrictly_Description))]
+        [DefaultValue(false)]
+        public bool checkStrictly { get; set; } = false;
+        
         [SRDisplayName(nameof(Resources.SelectCellType_filterable))]
         public bool filterable { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
         public bool clearable { get; set; }
+
+        [DisplayName("显示复选框")]
+        public bool showCheckbox { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_IsDisabled))]
         public override bool IsDisabled { get; set; }
@@ -169,15 +177,6 @@ namespace ElementUI
         {
         }
 
-        [SRDisplayName(nameof(Resources.CascaderCellType_GetCheckedNodes))]
-        [RunTimeMethod]
-        public CascaderCellType.GetCheckedNodesResult GetCheckedNodes(
-            [SRItemDisplayName(nameof(Resources.CascaderCellType_leafOnly))]
-            bool leafOnly = false)
-        {
-            return null;
-        }
-
         [SRDisplayName(nameof(Resources.MethodName_ReloadBindingItems))]
         [SRDescription(nameof(Resources.MethodName_ReloadBindingItems_Description))]
         [RunTimeMethod]
@@ -187,11 +186,6 @@ namespace ElementUI
 
         public override bool GetRunTimeMethodVisible(string name)
         {
-            if (name == nameof(GetCheckedNodes))
-            {
-                return multiple;
-            }
-
             if (name == nameof(ReloadBindingItems))
             {
                 return useBinding;
