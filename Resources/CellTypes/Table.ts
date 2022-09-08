@@ -69,11 +69,9 @@ namespace ElementCellTypes {
             const self = this;
             const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
-            const columnCache = {};
             if (cellType.autoGenerateColumnsByDataSource) {
                 cellType.columns = cellType.bindingColumns;
             }
-            cellType.columns.forEach(c => columnCache[c.key] = c);
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -188,8 +186,8 @@ height="100%"
                         this.tableData = options;
                     },
                     handleFormatter(row, column, cellValue, index) {
-                        if (column.columnKey && columnCache[column.columnKey] && columnCache[column.columnKey]?.formatStr) {
-                            const result = Forguncy.FormatHelper.format(columnCache[column.columnKey]?.formatStr, cellValue);
+                        if (column.columnKey && this.columnCache[column.columnKey] && this.columnCache[column.columnKey]?.formatStr) {
+                            const result = Forguncy.FormatHelper.format(this.columnCache[column.columnKey]?.formatStr, cellValue);
                             if (result) {
                                 return result.text;
                             }
@@ -300,6 +298,15 @@ height="100%"
                         });
                         button.styleType = Forguncy.ConvertToCssColor(button.styleType);
                     });
+                },
+                computed: {
+                    columnCache({ columns }) {
+                        const result = {};
+                        columns.forEach((x: IColumnBase) => {
+                            result[x.key] = x;
+                        });
+                        return result;
+                    }
                 }
             };
             this.createVueApp(option);
