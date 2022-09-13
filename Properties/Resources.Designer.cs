@@ -5770,11 +5770,92 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tree Select.
+        ///   Looks up a localized string similar to TreeSelect.
         /// </summary>
         public static string TreeSelect {
             get {
                 return ResourceManager.GetString("TreeSelect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accordion.
+        /// </summary>
+        public static string TreeSelect_accordion {
+            get {
+                return ResourceManager.GetString("TreeSelect_accordion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AutoExpandParent.
+        /// </summary>
+        public static string TreeSelect_autoExpandParent {
+            get {
+                return ResourceManager.GetString("TreeSelect_autoExpandParent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DefaultExpandAll.
+        /// </summary>
+        public static string TreeSelect_defaultExpandAll {
+            get {
+                return ResourceManager.GetString("TreeSelect_defaultExpandAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ExpandOnClickNode.
+        /// </summary>
+        public static string TreeSelect_expandOnClickNode {
+            get {
+                return ResourceManager.GetString("TreeSelect_expandOnClickNode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If not checked, then expand or collapse node only when clicking on the arrow icon..
+        /// </summary>
+        public static string TreeSelect_expandOnClickNode_Desc {
+            get {
+                return ResourceManager.GetString("TreeSelect_expandOnClickNode_Desc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HighlightCurrent.
+        /// </summary>
+        public static string TreeSelect_highlightCurrent {
+            get {
+                return ResourceManager.GetString("TreeSelect_highlightCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indent(Unit: pixel).
+        /// </summary>
+        public static string TreeSelect_indent {
+            get {
+                return ResourceManager.GetString("TreeSelect_indent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ShowCheckBox.
+        /// </summary>
+        public static string TreeSelect_showCheckbox {
+            get {
+                return ResourceManager.GetString("TreeSelect_showCheckbox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tree Options.
+        /// </summary>
+        public static string TreeSelect_TreeSettings {
+            get {
+                return ResourceManager.GetString("TreeSelect_TreeSettings", resourceCulture);
             }
         }
         

@@ -6,6 +6,16 @@ namespace ElementCellTypes {
         children: ITreeNode[];
     }
 
+    interface TreeSettings {
+        indent:number;
+        highlightCurrent:number;
+        defaultExpandAll:number;
+        expandOnClickNode:number;
+        autoExpandParent:number;
+        accordion:number;
+        showCheckBox:number;
+    }
+
     interface ITreeSelectCellTypeParam {
         useBinding: boolean;
         options: ITreeNode[];
@@ -17,8 +27,8 @@ namespace ElementCellTypes {
         filterable: boolean;
         multiple: boolean;
         multipleLimit: number;
-        showCheckbox: boolean;
         checkStrictly: boolean;
+        TreeSettings: TreeSettings
     }
 
     export class TreeSelectCellType extends InputCellTypeBase<ITreeSelectCellTypeParam> {
@@ -60,6 +70,12 @@ namespace ElementCellTypes {
                         :check-strictly = "checkStrictly"
                         :loading="loading"
                         popper-class="${popperClass}"
+                        :indent="indent"
+                        :highlightCurrent="highlightCurrent"
+                        :defaultExpandAll="defaultExpandAll"
+                        :expandOnClickNode="expandOnClickNode"
+                        :autoExpandParent="autoExpandParent"
+                        :accordion="accordion"
                         :show-checkbox="showCheckbox"
                         default-first-option
                         ref="elTreeSelect"
@@ -75,7 +91,13 @@ namespace ElementCellTypes {
                         collapseTags: cellType.collapseTags,
                         filterable: cellType.filterable,
                         multiple: cellType.multiple,
-                        showCheckbox: cellType.showCheckbox,
+                        indent: cellType.TreeSettings.indent,
+                        highlightCurrent: cellType.TreeSettings.highlightCurrent,
+                        defaultExpandAll: cellType.TreeSettings.defaultExpandAll,
+                        expandOnClickNode: cellType.TreeSettings.expandOnClickNode,
+                        autoExpandParent: cellType.TreeSettings.autoExpandParent,
+                        accordion: cellType.TreeSettings.accordion,
+                        showCheckbox: cellType.TreeSettings.showCheckBox,
                         multipleLimit: cellType.multipleLimit,
                         checkStrictly: cellType.checkStrictly,
                         loading: false,

@@ -30,9 +30,9 @@ namespace ElementUI
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]
-    [OrderWeight((int)Utils.OrderWeight.Select)]
+    [OrderWeight((int)Utils.OrderWeight.TreeSelect)]
     [Designer("ElementUI.TreeSelectCellTypeDesigner, ElementUI")]
-    public abstract class TreeSelectCellType : InputCellTypeBase
+    public class TreeSelectCellType : InputCellTypeBase
     {
         #region Override基类属性，仅仅是为了确保属性顺序
 
@@ -95,20 +95,21 @@ namespace ElementUI
         [SRIntProperty(AllowNull = true, Min = 1, Watermark = nameof(Resources.NoLimit))]
         public int? multipleLimit { get; set; }
 
+        [SRDisplayName(nameof(Resources.TreeSelect_TreeSettings))]
+        [ObjectProperty(ObjType = typeof(TreeSettings))]
+        public TreeSettings TreeSettings { get; set; } = new TreeSettings();
+
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.CascaderCellType_checkStrictly))]
         [SRDescription(nameof(Resources.CascaderCellType_checkStrictly_Description))]
         [DefaultValue(false)]
         public bool checkStrictly { get; set; } = false;
-        
+
         [SRDisplayName(nameof(Resources.SelectCellType_filterable))]
         public bool filterable { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
         public bool clearable { get; set; }
-
-        [DisplayName("显示复选框")]
-        public bool showCheckbox { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_IsDisabled))]
         public override bool IsDisabled { get; set; }
@@ -197,5 +198,34 @@ namespace ElementUI
         #endregion
 
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
+    }
+
+    public class TreeSettings : ObjectPropertyBase
+    {
+        [SRDisplayName(nameof(Resources.TreeSelect_indent))]
+        [DefaultValue(16)]
+        public int indent { get; set; } = 16;
+
+        [SRDisplayName(nameof(Resources.TreeSelect_highlightCurrent))]
+        [DefaultValue(true)]
+        public bool highlightCurrent { get; set; } = true;
+        
+        [SRDisplayName(nameof(Resources.TreeSelect_defaultExpandAll))]
+        public bool defaultExpandAll { get; set; }
+
+        [SRDisplayName(nameof(Resources.TreeSelect_expandOnClickNode))]
+        [SRDescription(nameof(Resources.TreeSelect_expandOnClickNode_Desc))]
+        [DefaultValue(true)]
+        public bool expandOnClickNode { get; set; } = true;
+        
+        [SRDisplayName(nameof(Resources.TreeSelect_autoExpandParent))]
+        [DefaultValue(true)]
+        public bool autoExpandParent { get; set; } = true;
+        
+        [SRDisplayName(nameof(Resources.TreeSelect_accordion))]
+        public bool accordion { get; set; }
+        
+        [SRDisplayName(nameof(Resources.TreeSelect_showCheckbox))]
+        public bool showCheckBox { get; set; }
     }
 }

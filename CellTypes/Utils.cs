@@ -11,6 +11,7 @@ namespace ElementUI
             Input,
             InputNumber,
             Select,
+            TreeSelect,
             Cascader,
             DatePicker,
             TimePicker,

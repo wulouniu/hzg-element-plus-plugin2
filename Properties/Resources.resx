@@ -2341,6 +2341,33 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>Select text content on focus</value>
   </data>  
   <data name="TreeSelect" xml:space="preserve">
-    <value>Tree Select</value>
+    <value>TreeSelect</value>
+  </data>
+  <data name="TreeSelect_showCheckbox" xml:space="preserve">
+    <value>ShowCheckBox</value>
+  </data>
+  <data name="TreeSelect_indent" xml:space="preserve">
+    <value>Indent(Unit: pixel)</value>
+  </data>
+  <data name="TreeSelect_highlightCurrent" xml:space="preserve">
+    <value>HighlightCurrent</value>
+  </data>
+  <data name="TreeSelect_defaultExpandAll" xml:space="preserve">
+    <value>DefaultExpandAll</value>
+  </data>
+  <data name="TreeSelect_expandOnClickNode" xml:space="preserve">
+    <value>ExpandOnClickNode</value>
+  </data>
+  <data name="TreeSelect_expandOnClickNode_Desc" xml:space="preserve">
+    <value>If not checked, then expand or collapse node only when clicking on the arrow icon.</value>
+  </data>
+  <data name="TreeSelect_autoExpandParent" xml:space="preserve">
+    <value>AutoExpandParent</value>
+  </data>
+  <data name="TreeSelect_accordion" xml:space="preserve">
+    <value>Accordion</value>
+  </data>
+  <data name="TreeSelect_TreeSettings" xml:space="preserve">
+    <value>Tree Options</value>
   </data>
 </root>
