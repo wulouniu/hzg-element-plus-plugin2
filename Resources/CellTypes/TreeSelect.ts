@@ -63,13 +63,10 @@ namespace ElementCellTypes {
                         :disabled = "disabled"
                         :clearable= "clearable"
                         :collapse-tags = "collapseTags"
-                        collapse-tags-tooltip
                         :filterable = "filterable"
                         :multiple = "multiple"
                         :multiple-limit = "multipleLimit"
                         :check-strictly = "checkStrictly"
-                        :loading="loading"
-                        popper-class="${popperClass}"
                         :indent="indent"
                         :highlightCurrent="highlightCurrent"
                         :defaultExpandAll="defaultExpandAll"
@@ -77,6 +74,8 @@ namespace ElementCellTypes {
                         :autoExpandParent="autoExpandParent"
                         :accordion="accordion"
                         :show-checkbox="showCheckbox"
+                        collapse-tags-tooltip
+                        popper-class="${popperClass}"
                         default-first-option
                         ref="elTreeSelect"
                         @change="handleChange"
@@ -100,7 +99,6 @@ namespace ElementCellTypes {
                         showCheckbox: cellType.TreeSettings.showCheckBox,
                         multipleLimit: cellType.multipleLimit,
                         checkStrictly: cellType.checkStrictly,
-                        loading: false,
                     }
                 },
                 methods: {
