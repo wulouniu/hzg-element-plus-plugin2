@@ -39,6 +39,10 @@ namespace ElementUI.WpfControls
 
             switch (cellType)
             {
+                case TreeSelectCellType treeSelect:
+                    viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
+                    viewModel.PlaceHolder = treeSelect.placeholder;
+                    break;
                 case CascaderCellType cascader:
                     viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
                     viewModel.PlaceHolder = cascader.placeholder;

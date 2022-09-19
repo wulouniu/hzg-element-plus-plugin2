@@ -311,6 +311,15 @@ namespace ElementUI
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
             object items)
         {
+        }    
+        
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.ShowItems_Display))]
+        public void ShowItems(
+            [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            object items)
+        {
         }
 
         [RunTimeMethod]

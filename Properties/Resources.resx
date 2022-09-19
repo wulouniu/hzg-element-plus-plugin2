@@ -2016,6 +2016,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="HideItems_Display" xml:space="preserve">
     <value>HideMenuItems</value>
   </data>
+  <data name="ShowItems_Display" xml:space="preserve">
+    <value>ShowMenuItems</value>
+  </data>
 	<data name="HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
   </data>
@@ -2024,6 +2027,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
     <value>HideItems</value>
+  </data>
+  <data name="TabHeader_ShowItems_Display" xml:space="preserve">
+    <value>ShowItems</value>
   </data>
 	<data name="TabHeader_HideItemsParam_Items" xml:space="preserve">
     <value>Items</value>
@@ -2333,5 +2339,35 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>Select text content on focus</value>
+  </data>  
+  <data name="TreeSelect" xml:space="preserve">
+    <value>TreeSelect</value>
+  </data>
+  <data name="TreeSelect_showCheckbox" xml:space="preserve">
+    <value>ShowCheckBox</value>
+  </data>
+  <data name="TreeSelect_indent" xml:space="preserve">
+    <value>Indent(Unit: pixel)</value>
+  </data>
+  <data name="TreeSelect_highlightCurrent" xml:space="preserve">
+    <value>HighlightCurrent</value>
+  </data>
+  <data name="TreeSelect_defaultExpandAll" xml:space="preserve">
+    <value>DefaultExpandAll</value>
+  </data>
+  <data name="TreeSelect_expandOnClickNode" xml:space="preserve">
+    <value>ExpandOnClickNode</value>
+  </data>
+  <data name="TreeSelect_expandOnClickNode_Desc" xml:space="preserve">
+    <value>If not checked, then expand or collapse node only when clicking on the arrow icon.</value>
+  </data>
+  <data name="TreeSelect_autoExpandParent" xml:space="preserve">
+    <value>AutoExpandParent</value>
+  </data>
+  <data name="TreeSelect_accordion" xml:space="preserve">
+    <value>Accordion</value>
+  </data>
+  <data name="TreeSelect_TreeSettings" xml:space="preserve">
+    <value>Tree Options</value>
   </data>
 </root>
