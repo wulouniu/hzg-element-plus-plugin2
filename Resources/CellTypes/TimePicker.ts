@@ -178,7 +178,7 @@ popper-class="${popperClass}"
                     },
                     setValue(value) {
                         const convertValueToInput = () => {
-                            if (!value) {
+                            if (self.isEmpty(value)) {
                                 return null;
                             }
                             if (cellType.mode === "select") {
