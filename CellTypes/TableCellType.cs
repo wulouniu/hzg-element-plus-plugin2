@@ -22,7 +22,6 @@ namespace ElementUI
             {
                 Name = Resources.TableCellType_Edit,
                 type = "button",
-                styleType = "Accent 1",
                 shape = "default",
                 iconWidth = 18,
                 iconHeight = 18
@@ -30,7 +29,7 @@ namespace ElementUI
             this.CellType.actionButtons.Add(new ActionButton()
             {
                 Name = Resources.TableCellType_Delete,
-                styleType = "Accent 1",
+                styleType = "Accent 5",
                 type = "button",
                 shape = "default",
                 iconWidth = 18,
@@ -557,7 +556,7 @@ namespace ElementUI
 
         [ColorProperty(SupportNoFill = true)]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonStyle))]
-        public string styleType { get; set; } = "Accent 1";
+        public string styleType { get; set; }
 
         [SRComboProperty(ValueList = "default|round|circle", DisplayList = nameof(Resources.TableCellType_ActionButtonShapeDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonShape))]
