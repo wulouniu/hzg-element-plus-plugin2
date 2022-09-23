@@ -73,6 +73,7 @@ namespace ElementCellTypes {
                         :expandOnClickNode="expandOnClickNode"
                         :autoExpandParent="autoExpandParent"
                         :accordion="accordion"
+                        :render-after-expand="false"
                         :show-checkbox="showCheckbox"
                         collapse-tags-tooltip
                         popper-class="${popperClass}"
