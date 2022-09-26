@@ -165,7 +165,7 @@ FgcElement.BackTopSlots.Content["back-top-custom-render"] = function(){
 
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Re_oiUDLvE.png)
 
-*   项目附件：见Example project中的 EL-回到顶部.fgcc
+*   项目附件：见Example project中的 EL-回到顶部.fgcc  https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E5%9B%9E%E5%88%B0%E9%A1%B6%E9%83%A8.fgcc
 
 ***
 
