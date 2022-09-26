@@ -24,20 +24,6 @@
 
 *   [说明](#说明)
 
-*   [Element UI自定义](#element-ui自定义)
-
-    *   *   [自定义EL-回到顶部](#自定义el-回到顶部)
-
-        *   [自定义EL-日历](#自定义el-日历)
-
-        *   [自定义EL-级联选择器](#自定义el-级联选择器)
-
-        *   [自定义EL-日期选择器](#自定义el-日期选择器)
-
-        *   [自定义EL-导航菜单](#自定义el-导航菜单)
-
-        *   [自定义EL-选择器](#自定义el-选择器)
-
 *   [Element UI 单元格类型](#element-ui-单元格类型)
 
     *   *   [EL-日历](#el-日历)
@@ -88,427 +74,26 @@
 
         *   [EL-弹框](#el-弹框)
 
+*   [Element UI自定义](#element-ui自定义)
+
+    *   *   [自定义EL-回到顶部](#自定义el-回到顶部)
+
+        *   [自定义EL-日历](#自定义el-日历)
+
+        *   [自定义EL-级联选择器](#自定义el-级联选择器)
+
+        *   [自定义EL-日期选择器](#自定义el-日期选择器)
+
+        *   [自定义EL-导航菜单](#自定义el-导航菜单)
+
+        *   [自定义EL-选择器](#自定义el-选择器)
+
+
 # Element UI插件说明
 
 ## 说明
 
 Element UI是一个基于vue的一个ui框架,该框架基于vue提供了很多美观易用的组件供我们开发页面使用。
-
-***
-
-***
-
-## Element UI自定义
-
-允许开发人员使用代码自定义组件UI
-
-**策略**
-
-*   支持使用html
-
-*   支持使用vue模板
-
-*   支持使用Element组件
-
-**限制**
-
-*   不支持使用虚拟节点
-
-*   不支持使用自定义组件
-
-***
-
-#### 自定义EL-回到顶部
-
-**说明**
-
-*   允许开发者自定义回到顶部的UI
-
-*   支持自定义回到顶部的内容
-
-**使用指南**
-
-*   在页面中设置一个【EL-回到顶部】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_qNxueOp4oD.png)
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_SWQL6tT78D.png)
-
-*   代码演示
-
-*   "back-top-custom-render" 表示回到顶部的 css 名称
-
-*   请设置变量“FgcElement”、“BackTopSlots”、“Content”的名称与演示代码相同，否则将不起作用
-
-```纯文本
-var FgcElement = FgcElement || {};
-
-FgcElement.BackTopSlots = FgcElement.BackTopSlots || {};
-
-FgcElement.BackTopSlots.Content = FgcElement.BackTopSlots.Content || {};
-
-
-FgcElement.BackTopSlots.Content["back-top-custom-render"] = function(){
-    return "<div style='color: red;'>UP</div>";
-}
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_pHQcqit6YX.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Re_oiUDLvE.png)
-
-*   项目附件：[见Example project中的 EL-回到顶部.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E5%9B%9E%E5%88%B0%E9%A1%B6%E9%83%A8.fgcc)
-
-***
-
-#### 自定义EL-日历
-
-**说明**
-
-*   允许用户自定义日历标头与单元内容
-
-**使用指南**
-
-*   在页面中设置一个【EL-日历】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_EL4FsjrmDI.png)
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_BtBU4Ryhqh.png)
-
-*   代码演示
-
-*   “calendar-custom-render”是您为【EL-日历】指定的 CSS 名称。
-
-*   请设置变量“FgcElement”、“CalendarSlots”、“Header”、“Cell”的名称与演示代码相同，否则将不起作用
-
-*   定义日历标头的示例代码中的关键字“data”是 【EL-日历】中的内置数据
-
-*   定义单元格内容的示例代码中的关键字“data”是 【EL-日历】中的内置数据
-
-```纯文本
-// data of header
-interface data {
-  date: String // current month
-}
-// data of cell
-interface data {
-  type: String,
-   isSelected: Boolean,
-   day: Number,
-    date: String
-}
-```
-
-```纯文本
-var FgcElement = FgcElement || {};
- 
-FgcElement.CalendarSlots = FgcElement.CalendarSlots || {};
- 
-FgcElement.CalendarSlots.Header = FgcElement.CalendarSlots.Header || {};
- 
-FgcElement.CalendarSlots.Cell = FgcElement.CalendarSlots.Cell || {};
- 
- 
-FgcElement.CalendarSlots.Header["calendar-custom-render"] = function(){
-    return `
-    <span>Custom header content</span>
-      <span>{{ data.date }}</span>
-      <el-button-group>
-        <el-button size="small">Previous Year</el-button>
-        <el-button size="small">Previous Month</el-button>
-        <el-button size="small">Today</el-button>
-        <el-button size="small">Next Month</el-button>
-        <el-button size="small">Next Year</el-button>
-      </el-button-group>
-    `;
-}
- 
-FgcElement.CalendarSlots.Cell["calendar-custom-render"] = function(){
-    return `
-    <p>
-        {{ data.day.split('-').slice(1).join('-') }}
-        {{ data.isSelected ? '✔️' : '' }}
-      </p>
-    `
-}
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_diIkbG_g5_.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_T8pmhv6bU5.png)
-
-*   项目附件：[见Example project中的 EL-日历.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E6%97%A5%E5%8E%86.fgcc)
-
-***
-
-#### 自定义EL-级联选择器
-
-**说明**
-
-*   允许用户自定义级联节点UI
-
-**使用指南**
-
-*   在页面中设置一个【EL-级联选择器】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_dN0dTFZJ14.png)
-
-*   代码演示
-
-*   “cascader-custom-render”是您为【EL-级联选择器】指定的 CSS 名称。
-
-*   请设置变量“FgcElement”、“CascaderSlots”、“Node”的名称与演示代码相同，否则将不起作用
-
-*   示例代码中的关键字“data”和“node”是【EL-级联选择器】中的内置数据
-
-```纯文本
-interface data {
-  node: Node,
-  data: Data
-}
-// node and data are current Node object and node data respectively.
-
-interface Data {
-  value: String,
-  label: String,
-  children: Array<Data>
-}
-```
-
-```纯文本
-var FgcElement = FgcElement || {};
- 
-FgcElement.CascaderSlots = FgcElement.CascaderSlots || {};
- 
-FgcElement.CascaderSlots.Node = FgcElement.CascaderSlots.Node || {};
- 
-FgcElement.CascaderSlots.Node["cascader-custom-render"] = function(){
-    return `
-      <span>{{ data.label }}</span>
-      <span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
-      `
-}
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_V4Qchekpaw.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Oaj6Csn5W3.png)
-
-*   项目附件：[见Example project中的 EL-级联选择器.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E7%BA%A7%E8%81%94%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
-
-***
-
-#### 自定义EL-日期选择器
-
-**说明**
-
-*   允许用户自定义范围分隔符和单元格内容UI
-
-**使用指南**
-
-*   在页面中设置一个【EL-日期选择器】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_PfgXB_khyi.png)
-
-*   代码演示
-
-*   “**date-picker-custom-render**”是您为【EL-日期选择器】指定的 CSS 名称。
-
-*   请设置变量“FgcElement”、“DatePickerSlots”、“RangeSeparater”、“Cell”的名称与演示代码相同，否则将不起作用
-
-*   示例代码中的关键字“cell”是【EL-日期选择器】中每个日期单元格内的内置数据
-
-```纯文本
-interface cell {
-  column: number
-  customClass: string
-  disabled: boolean
-  end: boolean
-  inRange: boolean
-  row: number
-  selected: Dayjs
-  isCurrent: boolean
-  isSelected: boolean
-  start: boolean
-  text: number
-  timestamp: number
-  date: Date
-  dayjs: Dayjs
-  type: 'normal' | 'today' | 'week' | 'next-month' | 'prev-month'
-}
-```
-
-```纯文本
-var FgcElement = FgcElement || {};
-
-FgcElement.DatePickerSlots = FgcElement.DatePickerSlots || {};
-
-FgcElement.DatePickerSlots.RangeSeparater = FgcElement.DatePickerSlots.RangeSeparater || {};
-
-FgcElement.DatePickerSlots.Cell = FgcElement.DatePickerSlots.Cell || {};
-
-
-FgcElement.DatePickerSlots.RangeSeparater["date-picker-custom-render"] = function(){
-    return "<span>XXX</span>";
-}
-
-FgcElement.DatePickerSlots.Cell["date-picker-custom-render"] = function(){
-    return "<div style='color: red;'>{{ cell.text }}</div>"
-} 
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_304ais40Ou.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Rvp6igZimp.png)
-
-*   项目附件：[见Example project中的 EL-日期选择器-.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E6%97%A5%E6%9C%9F%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
-
-***
-
-#### 自定义EL-导航菜单
-
-**说明**
-
-*   允许用户自定义数据源树下叶子节点的UI
-
-**使用指南**
-
-*   在页面中设置一个【EL-导航菜单】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_pK9V3tEJNr.png)
-
-*   代码演示
-
-*   “nav-menu-custom-render”是您为【EL-导航菜单】指定的 CSS 名称。
-
-*   请设置变量“FgcElement”、“MenuItemSlots”、“Content”的名称与演示代码相同，否则将不起作用
-
-*   示例代码中的关键字“item”是用户定义的每个叶子节点
-
-```纯文本
-var FgcElement = FgcElement || {};
- 
-FgcElement.MenuItemSlots = FgcElement.MenuItemSlots || {};
- 
-FgcElement.MenuItemSlots.Content = FgcElement.MenuItemSlots.Content || {};
- 
-FgcElement.MenuItemSlots.Content["nav-menu-custom-render"] = function(){
-    return "<div style='color: red;'>{{ item.label}}</div>"
-}
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_4JmIwNdtFo.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_nJt9X5rP5I.png)
-
-*   项目附件：[见Example project中的 EL-导航菜单.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E5%AF%BC%E8%88%AA%E8%8F%9C%E5%8D%95.fgcc)
-
-***
-
-#### 自定义EL-选择器
-
-**说明**
-
-*   允许用户使用【EL-选择器】的代码以自定义UI
-
-*   支持自定义选择前缀和选项内容
-
-**使用指南**
-
-*   在页面中设置一个【EL-选择器】类型的单元格
-
-*   为该单元格赋一个CSS类名
-
-*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_oPNEHz7Lyo.png)
-
-*   代码演示
-
-*   “select-custom-render”是您为【EL-选择器】指定的 CSS 名称。
-
-*   请设置变量“FgcElement”、“SelectSlots”、“Prefix”、“Option”的名称与演示代码相同，否则将不起作用
-
-*   示例代码中的关键字“Option”是数据源中的每一项
-
-```纯文本
-interface option
-{
-
-  value: number | string
-
-  label: string
-
-}
-```
-
-```纯文本
-var FgcElement = FgcElement || {};
-
-FgcElement.SelectSlots = FgcElement.SelectSlots || {};
-
-FgcElement.SelectSlots.Prefix = FgcElement.SelectSlots.Prefix || {};
-
-FgcElement.SelectSlots.Option = FgcElement.SelectSlots.Option || {};
-
-FgcElement.SelectSlots.Prefix["select-custom-render"] = function(){
-    return "<span>X</span>";
-}
-
-FgcElement.SelectSlots.Option["select-custom-render"] = function(){
-    return "<div style='color: red;'>{{ option.label }}</div>";
-}
-```
-
-*   设置前
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_RNs9uLhjCs.png)
-
-*   设置后
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_CPRCEisfEH.png)
-
-*   项目附件：[见Example project中的 EL-选择器.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
 
 ***
 
@@ -1754,3 +1339,418 @@ FgcElement.SelectSlots.Option["select-custom-render"] = function(){
 
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_3PF7VUciMO.png)
  
+***
+
+***
+
+## Element UI自定义
+
+允许开发人员使用代码自定义组件UI
+
+**策略**
+
+*   支持使用html
+
+*   支持使用vue模板
+
+*   支持使用Element组件
+
+**限制**
+
+*   不支持使用虚拟节点
+
+*   不支持使用自定义组件
+
+***
+
+#### 自定义EL-回到顶部
+
+**说明**
+
+*   允许开发者自定义回到顶部的UI
+
+*   支持自定义回到顶部的内容
+
+**使用指南**
+
+*   在页面中设置一个【EL-回到顶部】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_qNxueOp4oD.png)
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_SWQL6tT78D.png)
+
+*   代码演示
+
+*   "back-top-custom-render" 表示回到顶部的 css 名称
+
+*   请设置变量“FgcElement”、“BackTopSlots”、“Content”的名称与演示代码相同，否则将不起作用
+
+```纯文本
+var FgcElement = FgcElement || {};
+
+FgcElement.BackTopSlots = FgcElement.BackTopSlots || {};
+
+FgcElement.BackTopSlots.Content = FgcElement.BackTopSlots.Content || {};
+
+
+FgcElement.BackTopSlots.Content["back-top-custom-render"] = function(){
+    return "<div style='color: red;'>UP</div>";
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_pHQcqit6YX.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Re_oiUDLvE.png)
+
+*   项目附件：[见Example project中的 EL-回到顶部.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E5%9B%9E%E5%88%B0%E9%A1%B6%E9%83%A8.fgcc)
+
+***
+
+#### 自定义EL-日历
+
+**说明**
+
+*   允许用户自定义日历标头与单元内容
+
+**使用指南**
+
+*   在页面中设置一个【EL-日历】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_EL4FsjrmDI.png)
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_BtBU4Ryhqh.png)
+
+*   代码演示
+
+*   “calendar-custom-render”是您为【EL-日历】指定的 CSS 名称。
+
+*   请设置变量“FgcElement”、“CalendarSlots”、“Header”、“Cell”的名称与演示代码相同，否则将不起作用
+
+*   定义日历标头的示例代码中的关键字“data”是 【EL-日历】中的内置数据
+
+*   定义单元格内容的示例代码中的关键字“data”是 【EL-日历】中的内置数据
+
+```纯文本
+// data of header
+interface data {
+  date: String // current month
+}
+// data of cell
+interface data {
+  type: String,
+   isSelected: Boolean,
+   day: Number,
+    date: String
+}
+```
+
+```纯文本
+var FgcElement = FgcElement || {};
+ 
+FgcElement.CalendarSlots = FgcElement.CalendarSlots || {};
+ 
+FgcElement.CalendarSlots.Header = FgcElement.CalendarSlots.Header || {};
+ 
+FgcElement.CalendarSlots.Cell = FgcElement.CalendarSlots.Cell || {};
+ 
+ 
+FgcElement.CalendarSlots.Header["calendar-custom-render"] = function(){
+    return `
+    <span>Custom header content</span>
+      <span>{{ data.date }}</span>
+      <el-button-group>
+        <el-button size="small">Previous Year</el-button>
+        <el-button size="small">Previous Month</el-button>
+        <el-button size="small">Today</el-button>
+        <el-button size="small">Next Month</el-button>
+        <el-button size="small">Next Year</el-button>
+      </el-button-group>
+    `;
+}
+ 
+FgcElement.CalendarSlots.Cell["calendar-custom-render"] = function(){
+    return `
+    <p>
+        {{ data.day.split('-').slice(1).join('-') }}
+        {{ data.isSelected ? '✔️' : '' }}
+      </p>
+    `
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_diIkbG_g5_.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_T8pmhv6bU5.png)
+
+*   项目附件：[见Example project中的 EL-日历.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E6%97%A5%E5%8E%86.fgcc)
+
+***
+
+#### 自定义EL-级联选择器
+
+**说明**
+
+*   允许用户自定义级联节点UI
+
+**使用指南**
+
+*   在页面中设置一个【EL-级联选择器】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_dN0dTFZJ14.png)
+
+*   代码演示
+
+*   “cascader-custom-render”是您为【EL-级联选择器】指定的 CSS 名称。
+
+*   请设置变量“FgcElement”、“CascaderSlots”、“Node”的名称与演示代码相同，否则将不起作用
+
+*   示例代码中的关键字“data”和“node”是【EL-级联选择器】中的内置数据
+
+```纯文本
+interface data {
+  node: Node,
+  data: Data
+}
+// node and data are current Node object and node data respectively.
+
+interface Data {
+  value: String,
+  label: String,
+  children: Array<Data>
+}
+```
+
+```纯文本
+var FgcElement = FgcElement || {};
+ 
+FgcElement.CascaderSlots = FgcElement.CascaderSlots || {};
+ 
+FgcElement.CascaderSlots.Node = FgcElement.CascaderSlots.Node || {};
+ 
+FgcElement.CascaderSlots.Node["cascader-custom-render"] = function(){
+    return `
+      <span>{{ data.label }}</span>
+      <span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
+      `
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_V4Qchekpaw.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Oaj6Csn5W3.png)
+
+*   项目附件：[见Example project中的 EL-级联选择器.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E7%BA%A7%E8%81%94%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
+
+***
+
+#### 自定义EL-日期选择器
+
+**说明**
+
+*   允许用户自定义范围分隔符和单元格内容UI
+
+**使用指南**
+
+*   在页面中设置一个【EL-日期选择器】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_PfgXB_khyi.png)
+
+*   代码演示
+
+*   “**date-picker-custom-render**”是您为【EL-日期选择器】指定的 CSS 名称。
+
+*   请设置变量“FgcElement”、“DatePickerSlots”、“RangeSeparater”、“Cell”的名称与演示代码相同，否则将不起作用
+
+*   示例代码中的关键字“cell”是【EL-日期选择器】中每个日期单元格内的内置数据
+
+```纯文本
+interface cell {
+  column: number
+  customClass: string
+  disabled: boolean
+  end: boolean
+  inRange: boolean
+  row: number
+  selected: Dayjs
+  isCurrent: boolean
+  isSelected: boolean
+  start: boolean
+  text: number
+  timestamp: number
+  date: Date
+  dayjs: Dayjs
+  type: 'normal' | 'today' | 'week' | 'next-month' | 'prev-month'
+}
+```
+
+```纯文本
+var FgcElement = FgcElement || {};
+
+FgcElement.DatePickerSlots = FgcElement.DatePickerSlots || {};
+
+FgcElement.DatePickerSlots.RangeSeparater = FgcElement.DatePickerSlots.RangeSeparater || {};
+
+FgcElement.DatePickerSlots.Cell = FgcElement.DatePickerSlots.Cell || {};
+
+
+FgcElement.DatePickerSlots.RangeSeparater["date-picker-custom-render"] = function(){
+    return "<span>XXX</span>";
+}
+
+FgcElement.DatePickerSlots.Cell["date-picker-custom-render"] = function(){
+    return "<div style='color: red;'>{{ cell.text }}</div>"
+} 
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_304ais40Ou.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Rvp6igZimp.png)
+
+*   项目附件：[见Example project中的 EL-日期选择器-.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E6%97%A5%E6%9C%9F%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
+
+***
+
+#### 自定义EL-导航菜单
+
+**说明**
+
+*   允许用户自定义数据源树下叶子节点的UI
+
+**使用指南**
+
+*   在页面中设置一个【EL-导航菜单】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_pK9V3tEJNr.png)
+
+*   代码演示
+
+*   “nav-menu-custom-render”是您为【EL-导航菜单】指定的 CSS 名称。
+
+*   请设置变量“FgcElement”、“MenuItemSlots”、“Content”的名称与演示代码相同，否则将不起作用
+
+*   示例代码中的关键字“item”是用户定义的每个叶子节点
+
+```纯文本
+var FgcElement = FgcElement || {};
+ 
+FgcElement.MenuItemSlots = FgcElement.MenuItemSlots || {};
+ 
+FgcElement.MenuItemSlots.Content = FgcElement.MenuItemSlots.Content || {};
+ 
+FgcElement.MenuItemSlots.Content["nav-menu-custom-render"] = function(){
+    return "<div style='color: red;'>{{ item.label}}</div>"
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_4JmIwNdtFo.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_nJt9X5rP5I.png)
+
+*   项目附件：[见Example project中的 EL-导航菜单.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E5%AF%BC%E8%88%AA%E8%8F%9C%E5%8D%95.fgcc)
+
+***
+
+#### 自定义EL-选择器
+
+**说明**
+
+*   允许用户使用【EL-选择器】的代码以自定义UI
+
+*   支持自定义选择前缀和选项内容
+
+**使用指南**
+
+*   在页面中设置一个【EL-选择器】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_oPNEHz7Lyo.png)
+
+*   代码演示
+
+*   “select-custom-render”是您为【EL-选择器】指定的 CSS 名称。
+
+*   请设置变量“FgcElement”、“SelectSlots”、“Prefix”、“Option”的名称与演示代码相同，否则将不起作用
+
+*   示例代码中的关键字“Option”是数据源中的每一项
+
+```纯文本
+interface option
+{
+
+  value: number | string
+
+  label: string
+
+}
+```
+
+```纯文本
+var FgcElement = FgcElement || {};
+
+FgcElement.SelectSlots = FgcElement.SelectSlots || {};
+
+FgcElement.SelectSlots.Prefix = FgcElement.SelectSlots.Prefix || {};
+
+FgcElement.SelectSlots.Option = FgcElement.SelectSlots.Option || {};
+
+FgcElement.SelectSlots.Prefix["select-custom-render"] = function(){
+    return "<span>X</span>";
+}
+
+FgcElement.SelectSlots.Option["select-custom-render"] = function(){
+    return "<div style='color: red;'>{{ option.label }}</div>";
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_RNs9uLhjCs.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_CPRCEisfEH.png)
+
+*   项目附件：[见Example project中的 EL-选择器.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
