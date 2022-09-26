@@ -2361,9 +2361,6 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="TreeSelect_expandOnClickNode_Desc" xml:space="preserve">
     <value>If not checked, then expand or collapse node only when clicking on the arrow icon.</value>
   </data>
-  <data name="TreeSelect_autoExpandParent" xml:space="preserve">
-    <value>AutoExpandParent</value>
-  </data>
   <data name="TreeSelect_accordion" xml:space="preserve">
     <value>Accordion</value>
   </data>

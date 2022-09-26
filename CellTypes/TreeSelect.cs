@@ -218,10 +218,6 @@ namespace ElementUI
         [DefaultValue(true)]
         public bool expandOnClickNode { get; set; } = true;
         
-        [SRDisplayName(nameof(Resources.TreeSelect_autoExpandParent))]
-        [DefaultValue(true)]
-        public bool autoExpandParent { get; set; } = true;
-        
         [SRDisplayName(nameof(Resources.TreeSelect_accordion))]
         public bool accordion { get; set; }
         

@@ -5788,15 +5788,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to AutoExpandParent.
-        /// </summary>
-        public static string TreeSelect_autoExpandParent {
-            get {
-                return ResourceManager.GetString("TreeSelect_autoExpandParent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to DefaultExpandAll.
         /// </summary>
         public static string TreeSelect_defaultExpandAll {

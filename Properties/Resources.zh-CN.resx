@@ -2440,9 +2440,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="TreeSelect_expandOnClickNode_Desc" xml:space="preserve">
     <value>如果为不勾选，则只有点箭头图标的时候才会展开或者收缩节点。</value>
   </data>
-  <data name="TreeSelect_autoExpandParent" xml:space="preserve">
-    <value>展开子节点的时候是否自动展开父节点</value>
-  </data>
   <data name="TreeSelect_accordion" xml:space="preserve">
     <value>每次只打开一个同级树节点展开</value>
   </data>

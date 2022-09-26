@@ -11,7 +11,6 @@ namespace ElementCellTypes {
         highlightCurrent:number;
         defaultExpandAll:number;
         expandOnClickNode:number;
-        autoExpandParent:number;
         accordion:number;
         showCheckBox:number;
     }
@@ -71,7 +70,6 @@ namespace ElementCellTypes {
                         :highlightCurrent="highlightCurrent"
                         :defaultExpandAll="defaultExpandAll"
                         :expandOnClickNode="expandOnClickNode"
-                        :autoExpandParent="autoExpandParent"
                         :accordion="accordion"
                         :render-after-expand="false"
                         :show-checkbox="showCheckbox"
@@ -95,7 +93,6 @@ namespace ElementCellTypes {
                         highlightCurrent: cellType.TreeSettings.highlightCurrent,
                         defaultExpandAll: cellType.TreeSettings.defaultExpandAll,
                         expandOnClickNode: cellType.TreeSettings.expandOnClickNode,
-                        autoExpandParent: cellType.TreeSettings.autoExpandParent,
                         accordion: cellType.TreeSettings.accordion,
                         showCheckbox: cellType.TreeSettings.showCheckBox,
                         multipleLimit: cellType.multipleLimit,
