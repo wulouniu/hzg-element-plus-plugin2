@@ -35,10 +35,6 @@ namespace ElementCellTypes {
             return this.vue.setOptions(dataSource);
         }
 
-        public onLoad() {
-            this.addCustomClass("el-select-custom");
-        }
-
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
 
@@ -47,6 +43,8 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.options) {
                 options = cellType.options;
             }
+
+            this.addCustomClass("el-select-custom");
 
             const self = this;
 
