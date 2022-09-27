@@ -94,6 +94,7 @@ namespace ElementCellTypes {
                 methods: {
                     onSizeChanged(size) {
                         this.pageSize = size;
+                        this.currentPage = 1;
                         this.updateSize();
                         this.executeCommand();
                     },
