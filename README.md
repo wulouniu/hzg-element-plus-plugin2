@@ -1192,6 +1192,55 @@ Element UI是一个基于vue的一个ui框架,该框架基于vue提供了很多�
 
 ***
 
+#### EL-表格
+
+**使用场景**
+
+*   使用element的表格类型
+
+**使用方式**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_kO_yxKEbFq.png)
+
+**设计时**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_A4CIA1I7as.png)
+
+**运行时**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image__jr4DULINH.png)
+
+**单元格设置**
+
+| 名称         | 说明                                               |
+| ---------- | ------------------------------------------------ |
+| 表格名        | EL-表格的唯一识别符，可以用于EL-分页中绑定表                        |
+| 行点击命令      | 当行被单击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
+| 行双击命令      | 当行被双击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
+| 编辑当前行变更命令  | 当当前行变动时触发，行单击命令和行双击命令都可能触发&#xA;自有参数：行数据。即被点击的行数据 |
+| 数据源        | 设定绑定的数据表                                         |
+| 自动根据数据源生成列 |                                                  |
+| 手动配置表格列    | 必须取消勾选自动根据数据源生成列。手动设置每列配置。                       |
+| 显示操作按钮     | 是否于表格末尾显示操作按钮                                    |
+| 配置操作按钮     | 配置操作按钮的行为和样式。                                    |
+| 操作列宽度      |                                                  |
+| 在表尾显示合计行   |                                                  |
+| 合计行第一列的文本  |                                                  |
+| 表格的尺寸      | 大\|中\|小                                          |
+| 显示表头       |                                                  |
+| 显示行号       |                                                  |
+| 显示选择列      |                                                  |
+| 列的宽度是否自撑开  |                                                  |
+| 带有纵向边框     |                                                  |
+| 斑马纹        |                                                  |
+| 高亮当前行      |                                                  |
+| 可用操作       | 直接拖拽可用操作到页面上，自动生成操作单元格命令                         |
+| 可用操作-设置当前行 |                                                  |
+| 可用操作-重载表格  |                                                  |
+
+
+***
+
 ***
 
 ## Element UI 命令
@@ -1342,56 +1391,6 @@ Element UI是一个基于vue的一个ui框架,该框架基于vue提供了很多�
 *   失败
 
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_3PF7VUciMO.png)
- 
-
-***
-
-#### EL-表格
-
-**使用场景**
-
-*   使用element的表格类型
-
-**使用方式**
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_kO_yxKEbFq.png)
-
-**设计时**
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_A4CIA1I7as.png)
-
-**运行时**
-
-![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image__jr4DULINH.png)
-
-**单元格设置**
-
-| 名称         | 说明                                               |
-| ---------- | ------------------------------------------------ |
-| 表格名        | EL-表格的唯一识别符，可以用于EL-分页中绑定表                        |
-| 行点击命令      | 当行被单击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
-| 行双击命令      | 当行被双击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
-| 编辑当前行变更命令  | 当当前行变动时触发，行单击命令和行双击命令都可能触发&#xA;自有参数：行数据。即被点击的行数据 |
-| 数据源        | 设定绑定的数据表                                         |
-| 自动根据数据源生成列 |                                                  |
-| 手动配置表格列    | 必须取消勾选自动根据数据源生成列。手动设置每列配置。                       |
-| 显示操作按钮     | 是否于表格末尾显示操作按钮                                    |
-| 配置操作按钮     | 配置操作按钮的行为和样式。                                    |
-| 操作列宽度      |                                                  |
-| 在表尾显示合计行   |                                                  |
-| 合计行第一列的文本  |                                                  |
-| 表格的尺寸      | 大\|中\|小                                          |
-| 显示表头       |                                                  |
-| 显示行号       |                                                  |
-| 显示选择列      |                                                  |
-| 列的宽度是否自撑开  |                                                  |
-| 带有纵向边框     |                                                  |
-| 斑马纹        |                                                  |
-| 高亮当前行      |                                                  |
-| 可用操作       | 直接拖拽可用操作到页面上，自动生成操作单元格命令                         |
-| 可用操作-设置当前行 |                                                  |
-| 可用操作-重载表格  |                                                  |
-
 
 ***
 
