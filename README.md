@@ -1339,6 +1339,56 @@ Element UI是一个基于vue的一个ui框架,该框架基于vue提供了很多�
 
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_3PF7VUciMO.png)
  
+
+***
+
+#### EL-表格
+
+**使用场景**
+
+*   使用element的表格类型
+
+**使用方式**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_kO_yxKEbFq.png)
+
+**设计时**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_A4CIA1I7as.png)
+
+**运行时**
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image__jr4DULINH.png)
+
+**单元格设置**
+
+| 名称         | 说明                                               |
+| ---------- | ------------------------------------------------ |
+| 表格名        | EL-表格的唯一识别符，可以用于EL-分页中绑定表                        |
+| 行点击命令      | 当行被单击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
+| 行双击命令      | 当行被双击时触发&#xA;自有参数：行数据。即被点击的行数据                   |
+| 编辑当前行变更命令  | 当当前行变动时触发，行单击命令和行双击命令都可能触发&#xA;自有参数：行数据。即被点击的行数据 |
+| 数据源        | 设定绑定的数据表                                         |
+| 自动根据数据源生成列 |                                                  |
+| 手动配置表格列    | 必须取消勾选自动根据数据源生成列。手动设置每列配置。                       |
+| 显示操作按钮     | 是否于表格末尾显示操作按钮                                    |
+| 配置操作按钮     | 配置操作按钮的行为和样式。                                    |
+| 操作列宽度      |                                                  |
+| 在表尾显示合计行   |                                                  |
+| 合计行第一列的文本  |                                                  |
+| 表格的尺寸      | 大\|中\|小                                          |
+| 显示表头       |                                                  |
+| 显示行号       |                                                  |
+| 显示选择列      |                                                  |
+| 列的宽度是否自撑开  |                                                  |
+| 带有纵向边框     |                                                  |
+| 斑马纹        |                                                  |
+| 高亮当前行      |                                                  |
+| 可用操作       | 直接拖拽可用操作到页面上，自动生成操作单元格命令                         |
+| 可用操作-设置当前行 |                                                  |
+| 可用操作-重载表格  |                                                  |
+
+
 ***
 
 ***
@@ -1754,3 +1804,55 @@ FgcElement.SelectSlots.Option["select-custom-render"] = function(){
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_CPRCEisfEH.png)
 
 *   项目附件：[见Example project中的 EL-选择器.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E9%80%89%E6%8B%A9%E5%99%A8.fgcc)
+
+***
+
+#### 自定义EL-表格
+
+**说明**
+
+*   允许开发者自定义回到顶部的UI
+
+*   支持自定义回到顶部的内容
+
+**使用指南**
+
+*   在页面中设置一个【EL-表格】类型的单元格
+
+*   为该单元格赋一个CSS类名
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_TmheawOaGx.png)
+
+*   将你的javascript上传进设计器的“设置→自定义JavaScript/CSS”中
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_W3vzW9BuO3.png)
+
+*   代码演示
+
+*   "column-custom-render" 表示回到顶部的 css 名称
+
+*   设置 javascript 代码自定义表格单元格的外观，将表格单元格文本颜色变为红色。
+
+```纯文本
+var FgcElement = FgcElement || {};
+
+FgcElement.TableColumnSlots = FgcElement.TableColumnSlots || {};
+
+FgcElement.TableColumnSlots.Content = FgcElement.TableColumnSlots.Content || {};
+
+FgcElement.TableColumnSlots.Content["column-custom-render"] = function (scope) {
+    return `<div style="color: red;">{{ scope.row[scope.column.property] }}<div>`
+}
+```
+
+*   设置前
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_CYLgsF6iJj.png)
+
+*   设置后
+
+![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_Zde2E6DJvD.png)
+
+*   项目附件：见[Example project中的 EL-表格.fgcc](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/blob/master/README_DEMO/EL-%E8%A1%A8%E6%A0%BC.fgcc)
+
+*   如果您对代码中的参数有任何疑惑，请参阅element-plus官方文档
