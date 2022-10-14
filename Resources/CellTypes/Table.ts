@@ -280,7 +280,7 @@ height="100%"
                                 summary[index] = cellType.sumText;
                             } else {
                                 const values: any[] = data.map(x => x[column.property]);
-                                const columnSetting = this.columns.find(x => x.dataColumnName === column.property);
+                                const columnSetting = this.columns.find(x => x.label === column.label);
                                 if (self.isEmpty(columnSetting?.formatStr) && values.every(x => typeof x === "number")) {
                                     const total = values.reduce((x, y) => x + y, 0);
                                     summary[index] = total;
