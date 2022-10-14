@@ -457,13 +457,13 @@ namespace ElementUI
 
         [OrderWeight(3)]
         [DefaultValue(null)]
-        [IntProperty(Min = 0, AllowNull = true)]
+        [IntProperty(Min = 1, AllowNull = true)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnWidth))]
         public int? width { get; set; }
 
         [OrderWeight(4)]
         [DefaultValue(null)]
-        [IntProperty(Min = 0, AllowNull = true)]
+        [IntProperty(Min = 1, AllowNull = true)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
         public int? minWidth { get; set; }
 
