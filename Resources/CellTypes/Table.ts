@@ -234,7 +234,7 @@ height="100%"
                     getOperateIconStyle(button: IActionButton) {
                         return {
                             cursor: "pointer",
-                            margin: "0 10px",
+                            margin: "3px 10px",
                             verticalAlign: "middle",
                             width: button.iconWidth + 'px',
                             height: button.iconHeight + 'px'
@@ -243,7 +243,7 @@ height="100%"
                     getOperationButtonStyle(button: IActionButton) {
                         const noFill = self.isEmpty(button.styleType);
                         return {
-                            margin: '0 10px',
+                            margin: '3px 10px',
                             backgroundColor: button.styleType,
                             color: noFill ? '#606266' : '#fff',
                             border: noFill ? '1px solid #dcdfe6' : `1px solid ${button.styleType}`
@@ -252,7 +252,7 @@ height="100%"
                     getOperationLinkStyle(button: IActionButton) {
                         const noFill = self.isEmpty(button.styleType);
                         return {
-                            margin: '0 10px',
+                            margin: '3px 10px',
                             userSelect: 'none',
                             color: noFill ? "#606266" : button.styleType
                         };
