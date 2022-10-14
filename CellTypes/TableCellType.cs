@@ -102,12 +102,15 @@ namespace ElementUI
         public string ElTableName { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_RowClickCommand))]
+        [CustomCommandObject]
         public object RowClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_RowDoubleClickCommand))]
+        [CustomCommandObject]
         public object RowDoubleClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_CurrentRowChangedCommand))]
+        [CustomCommandObject]
         public object CurrentRowChangedCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_SelectionChangedCommand))]
