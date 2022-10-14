@@ -2197,10 +2197,10 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Column Name From Data Source</value>
   </data>
 	<data name="TableCellType_ColumnWidth" xml:space="preserve">
-    <value>Column Width</value>
+    <value>Column Width(Pixel)</value>
   </data>
 	<data name="TableCellType_ColumnMinWidth" xml:space="preserve">
-    <value>Column Min Width</value>
+    <value>Column Min Width(Pixel)</value>
   </data>
 	<data name="TableCellType_ColumnFormatString" xml:space="preserve">
     <value>Format String</value>

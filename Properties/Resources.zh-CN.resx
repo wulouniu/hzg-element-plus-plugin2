@@ -2276,10 +2276,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>绑定字段</value>
   </data>
 	<data name="TableCellType_ColumnWidth" xml:space="preserve">
-    <value>列的宽度</value>
+    <value>列的宽度(单位:像素)</value>
   </data>
 	<data name="TableCellType_ColumnMinWidth" xml:space="preserve">
-    <value>列的最小宽度</value>
+    <value>列的最小宽度(单位:像素)</value>
   </data>
 	<data name="TableCellType_ColumnFormatString" xml:space="preserve">
     <value>格式字符串</value>
