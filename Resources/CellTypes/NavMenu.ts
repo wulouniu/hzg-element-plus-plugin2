@@ -97,7 +97,7 @@ namespace ElementCellTypes {
             let intervalTimer = null;
 
             let timeoutTimer = null;
-
+            
             const clearTimers = () => {
                 clearInterval(intervalTimer);
                 clearInterval(timeoutTimer);
@@ -202,7 +202,6 @@ namespace ElementCellTypes {
                         textColor: Forguncy.ConvertToCssColor(cellType.textColor),
                         activeTextColor: Forguncy.ConvertToCssColor(cellType.activeTextColor),
                         defaultOpeneds: defaultOpeneds,
-                        ellipsis: true,
                         openeds,
                         flatOptions
                     };
@@ -225,6 +224,12 @@ namespace ElementCellTypes {
                     }
                 },
                 methods: {
+                    enableAnimation(){
+                        document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
+                    },    
+                    disableAnimation(){
+                        document.documentElement.style.setProperty('--el-transition-duration', "0s");
+                    },
                     updateShownOrHiddenItems(options) {
                         for (let i = 0; i < this.options.length; i++) {
                             const option = options[i];
@@ -363,51 +368,48 @@ namespace ElementCellTypes {
 
                         const { _firstRender } = self;
 
-                        if (_firstRender && isExpand) {
+                        if (_firstRender) {
                             self._firstRender = false;
 
-                            const defaultOpeneds = [];
+                            if (isExpand) {
+                                const defaultOpeneds = [];
 
-                            flatOptions.forEach((option) => {
-                                if (option?.children?.length) {
-                                    defaultOpeneds.push(option.index);
-                                }
-                            });
-                            this.defaultOpeneds = defaultOpeneds;
-                            defaultOpeneds.forEach((index) => this.openeds.add(index));
+                                flatOptions.forEach((option) => {
+                                    if (option?.children?.length) {
+                                        defaultOpeneds.push(option.index);
+                                    }
+                                });
+                                this.defaultOpeneds = defaultOpeneds;
+                                defaultOpeneds.forEach((index) => this.openeds.add(index));
+                            }
                         }
 
-                        if (!isVertical) {
-                            this.ellipsis = false;
-                        } else if (!_firstRender) {
-                            document.documentElement.style.setProperty('--el-transition-duration', "0s");
+                        if(isVertical) {
+                            this.disableAnimation();
                         }
 
                         this.options = optionsTree;
                         this.flatOptions = flatOptions;
-
-                        /**
-                         * 这是Element的bug
-                         * bug表现： 不管容器宽度有多宽，只会显示两个menu，其余都会被隐藏
-                         */
-                        if (!isVertical) {
-                            this.$nextTick(() => this.ellipsis = true);
-                        } else {
-                            if(_firstRender){
+                        
+                        
+                        if(isVertical) {
+                            this.$nextTick(() => {
                                 this.elMenuOnRendered();
-                            }else if (isExpand) {
-                                this.$nextTick(() => {
-                                    flatOptions.forEach((option) => option?.children?.length && this.$refs?.menu.open(option.index));
-                                    this.$nextTick(() => {
-                                        document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
-                                    });
-                                });
-                            }
-                        }
 
+                                $(".el-sub-menu__icon-arrow,.el-sub-menu__title", self.vueContainer)
+                                    .unbind("click", this.enableAnimation)
+                                    .bind("click", this.enableAnimation);
+
+                                // 不是首次渲染,并且是全部展开，比如 “重新加载绑定数据”，需要手动将每一项展开
+                                if (!_firstRender && isExpand) {
+                                    flatOptions.forEach((option) => option?.children?.length && this.$refs?.menu.open(option.index));
+                                }
+                            });
+                        }
                         NavMenuCellType.recalcIcon(this.options, self);
                     },
                     setCollapse(collapse) {
+                        this.enableAnimation();
                         if (collapse) {
                             if (cellType.collapseTransition) {
                                 const openeds = this.options.filter(option=>this.openeds.has(option.index));
