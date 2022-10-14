@@ -298,19 +298,15 @@ namespace ElementCellTypes {
                 label: this.format(item.label)
             };
         }
-
-        private getSelectedItem() {
-            const { value, options } = this.vue;
-
-            let filterHandler;
-
-            if (value instanceof Array) {
-                filterHandler = (option) => value.includes(option.value);
+        private getSelectedText() {
+            const {value, options} = this.vue;
+            if (Array.isArray(value)) {
+                const optionsMap = new Map(options.map(option => ([option.value, option.label])));
+                return value.map(v => optionsMap.has(v) ? optionsMap.get(v) : v).join(",");
             } else {
-                filterHandler = (option) => value === option.value;
+                const option = options.find(option => option.value === value);
+                return option ? option?.label : value;
             }
-
-            return options.filter(filterHandler);
         }
 
         public ReloadBindingItems() {
@@ -381,7 +377,7 @@ namespace ElementCellTypes {
         
         public GetSelectedText() {
             return {
-                SelectedText: this.getSelectedItem().map(item => item.label).join(",")
+                SelectedText: this.getSelectedText()
             };
         }
     }

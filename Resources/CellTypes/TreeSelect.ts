@@ -48,7 +48,7 @@ namespace ElementCellTypes {
 
             const self = this;
 
-            const {CssClassName} = this.CellElement;
+            const {CssClassName} = this.CellElement; 
             const popperClass = CssClassName ? `${CssClassName}-popper` : "";
 
             const option = {
@@ -90,7 +90,7 @@ namespace ElementCellTypes {
                         indent: cellType.TreeSettings.indent,
                         highlightCurrent: cellType.TreeSettings.highlightCurrent,
                         defaultExpandAll: cellType.TreeSettings.defaultExpandAll,
-                        expandOnClickNode: cellType.TreeSettings.expandOnClickNode,
+                        expandOnClickNode: !!cellType.TreeSettings.expandOnClickNode,
                         accordion: cellType.TreeSettings.accordion,
                         showCheckbox: cellType.TreeSettings.showCheckBox,
                         multipleLimit: cellType.multipleLimit,
