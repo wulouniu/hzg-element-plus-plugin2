@@ -373,7 +373,14 @@ height="100%"
                         return categories.indexOf(ca) === index;
                     })
                     .map(ca => {
-                        return { text: ca, value: ca };
+                        let text = ca;
+                        if (!this.isEmpty(column.formatStr)) {
+                            const result = Forguncy.FormatHelper.format(column.formatStr, ca);
+                            if (result) {
+                                text = result.text;
+                            }
+                        }
+                        return { text, value: ca };
                     });
             });
         }
