@@ -4485,6 +4485,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to EL Table {0}.
+        /// </summary>
+        public static string TableCellType_DefaultTableName {
+            get {
+                return ResourceManager.GetString("TableCellType_DefaultTableName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Delete.
         /// </summary>
         public static string TableCellType_Delete {

@@ -2337,6 +2337,9 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <data name="TableCellType_Description_OnlyForDisplay" xml:space="preserve">
     <value>Sample data are only for display.</value>
   </data>
+	<data name="TableCellType_DefaultTableName" xml:space="preserve">
+    <value>EL Table {0}</value>
+  </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>Select text content on focus</value>
   </data>  

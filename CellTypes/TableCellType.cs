@@ -11,6 +11,7 @@ using System.Windows.Input;
 using ElementUI.Properties;
 using System.Windows;
 using ElementUI.WpfControls;
+using System.Runtime.Remoting.Contexts;
 
 namespace ElementUI
 {
@@ -38,6 +39,28 @@ namespace ElementUI
             CellType.sumText = Resources.TableCellType_Summary;
             CellType.emptyText = Resources.TableCellType_NoData;
             CellType.operationColumnWidth = 200;
+
+            CellType.ElTableName = GetUniqueDefaultTableName(context);
+        }
+
+        private string GetUniqueDefaultTableName(IBuilderContext context)
+        {
+            var allElTableCellTypes = context.EnumAllCellTypes(context.PageName).Where(x => x is TableCellType && x != CellType);
+            var allElTableNames = allElTableCellTypes.Where(x => !string.IsNullOrEmpty((x as TableCellType).ElTableName)).Select(x => (x as TableCellType).ElTableName);
+            int order = 1;
+            while (true)
+            {
+                string name = string.Format(Resources.TableCellType_DefaultTableName, order);
+                if (allElTableNames.Contains(name))
+                {
+                    order++;
+                }
+                else
+                {
+                    return name;
+                }
+            }
+            
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
