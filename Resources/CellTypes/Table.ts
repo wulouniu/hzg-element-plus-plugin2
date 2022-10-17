@@ -282,8 +282,8 @@ height="100%"
                                 const values: any[] = data.map(x => x[column.property]);
                                 const columnSetting = this.columns.find(x => x.label === column.label);
                                 if (self.isEmpty(columnSetting?.formatStr) && values.every(x => typeof x === "number" || self.isEmpty(x))) {
-                                    const total = values.reduce((x, y) => x + y, 0);
-                                    summary[index] = isNaN(total) ? null : total;
+                                    const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + y, 0);
+                                    summary[index] = (isNaN(total) || total === 0) ? null : total;
                                 }
                             }
                         });
