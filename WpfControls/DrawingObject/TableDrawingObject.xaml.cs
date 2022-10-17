@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace ElementUI.WpfControls
 {
@@ -260,15 +261,11 @@ namespace ElementUI.WpfControls
                         var bg = drawingHelper.GetBrush(button.styleType);
                         if (button.type == "button")
                         {
-                            var border = new Border()
+                            var buttonContent = new StackPanel()
                             {
-                                CornerRadius = new CornerRadius(4),
-                                BorderBrush = bg ?? _viewModel.DefaultBorderColor,
-                                Margin = new Thickness(5, 0, 5, 0),
-                                BorderThickness = new Thickness(1),
+                                HorizontalAlignment = HorizontalAlignment.Center,
                                 VerticalAlignment = VerticalAlignment.Center
                             };
-                            var buttonContent = new StackPanel();
                             buttonContent.Orientation = Orientation.Horizontal;
                             var imageControl = GetButtonIcon(button, drawingHelper);
                             if (imageControl != null)
@@ -276,17 +273,32 @@ namespace ElementUI.WpfControls
                                 imageControl.Margin = new Thickness(0, 0, 5, 0);
                                 buttonContent.Children.Add(imageControl);
                             }
-                            buttonContent.Children.Add(new TextBlock() { Text = button.Name });
-
-                            var btn = new Button()
+                            buttonContent.Children.Add(new TextBlock()
                             {
-                                Content = buttonContent,
-                                Padding = new Thickness(10, 5, 10, 5),
-                                Background = bg,
-                                BorderThickness = new Thickness(0),
-                                Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White,
+                                Text = button.Name,
+                                Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
+                            });
+
+                            var border = new Border()
+                            {
+                                CornerRadius = new CornerRadius(4),
+                                BorderBrush = bg ?? _viewModel.DefaultBorderColor,
+                                BorderThickness = new Thickness(1),
+                                Margin = new Thickness(5, 0, 5, 0),
+                                Height = 30,
+                                Width = 60,
+                                Background = bg
                             };
-                            border.Child = btn;
+
+                            if (button.shape == "round")
+                            {
+                                border.CornerRadius = new CornerRadius(15);
+                            }
+                            else if (button.shape == "circle")
+                            {
+                                border.CornerRadius = new CornerRadius(30, 30, 30, 30);
+                            }
+                            border.Child = buttonContent;
                             stackPanel.Children.Add(border);
                         }
                         else if (button.type == "link")
