@@ -252,9 +252,22 @@ namespace ElementUI.WpfControls
 
         public static object GetBuiltInIcon(string name, IDrawingHelper drawingHelper, string color = "#c0c4cc")
         {
-            var assemblyLocation = System.Reflection.Assembly.GetExecutingAssembly().Location;
-            var folder = System.IO.Path.GetDirectoryName(assemblyLocation);
-            var iconFile = System.IO.Path.Combine(folder, "Resources", "images", name + ".svg");
+            var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+            var assemblyDir = string.Empty;
+            if (!string.IsNullOrEmpty(assembly.Location))
+            {
+                assemblyDir = System.IO.Path.GetDirectoryName(assembly.Location);
+            }
+            else if (PluginUtilities.AssemblyLocationDictionary.ContainsKey(assembly))
+            {
+                assemblyDir = PluginUtilities.AssemblyLocationDictionary[assembly];
+            }
+
+            if (assemblyDir == null)
+            {
+                return null;
+            };
+            var iconFile = System.IO.Path.Combine(assemblyDir, "Resources", "images", name + ".svg");
 
             return drawingHelper.GetSvgControl(iconFile, color);
         }
