@@ -80,7 +80,7 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.options) {
 
                 const permission = this.getUIPermission(Forguncy.Plugin.UIPermissionScope.Visible);
-                options = this.filterOptionsByPermission(cellType.options, permission.Children);
+                options = this.filterOptionsByPermission(cellType.options, permission?.Children);
                 options = this.generateIndex(options);
                 flatOptions = TreeHelper.flat(options);
 
