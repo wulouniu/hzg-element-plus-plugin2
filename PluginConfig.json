@@ -3,7 +3,7 @@
     "ElementUI.dll"
   ],
   "javascript": [
-    "Resources/element-plus@2.2.16.js",
+    "Resources/element-plus@2.2.161.js",
     "Resources/locales/zhCN.js",
     "Resources/locales/en.js",
     "Resources/locales/ja.js",
