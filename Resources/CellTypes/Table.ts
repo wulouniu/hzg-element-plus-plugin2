@@ -321,7 +321,11 @@ height="100%"
         }
 
         reload() {
-            this.queryElTableData();
+            if (this.isEmpty(this.pager)) {
+                this.queryElTableData();
+            } else {
+                this.pager.updatePage();
+            }
         }
 
         public IsElTablePaging(): boolean {
