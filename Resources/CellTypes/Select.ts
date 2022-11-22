@@ -325,6 +325,10 @@ namespace ElementCellTypes {
         }
 
         public reload() {
+            if (this.cellType.filterable && this.cellType.filterInServer) {
+                SupportDataSourceCellType.refreshDataWithOption(this, this.cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), this.defaultQueryDataOption, false, false);
+                return;
+            }
             if (this.cellType.useBinding) {
                 this.ReloadBindingItems();
             }
