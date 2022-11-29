@@ -3,7 +3,7 @@ namespace ElementCellTypes {
 
     type TMarks = { Value: number, Label: any }[];
     
-    interface ISliderCellTypeParam {
+    interface ISliderCellTypeParam extends IInputCellTypeBaseParam {
         min: any;
         max: any;
         step: any;

@@ -13,7 +13,7 @@ namespace ElementCellTypes {
         loadingText: string;
     }
 
-    interface ISelectCellTypeParam {
+    interface ISelectCellTypeParam extends IInputCellTypeBaseParam {
         useBinding: boolean;
         options: INormalItem[];
         bindingOptions: any;

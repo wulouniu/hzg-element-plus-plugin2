@@ -1,6 +1,6 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
-    interface IInputCellTypeParam {
+    interface IInputCellTypeParam extends IInputCellTypeBaseParam {
         type: "text" | "password" | "textarea";
         maxlength?: object;
         showWordLimit: boolean;

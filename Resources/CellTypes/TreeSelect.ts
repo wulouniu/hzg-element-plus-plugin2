@@ -15,7 +15,7 @@ namespace ElementCellTypes {
         showCheckBox:number;
     }
 
-    interface ITreeSelectCellTypeParam {
+    interface ITreeSelectCellTypeParam extends IInputCellTypeBaseParam {
         useBinding: boolean;
         options: ITreeNode[];
         bindingOptions: any;

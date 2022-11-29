@@ -1,7 +1,7 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
-    interface IUploadCellTypeParam {
+    interface IUploadCellTypeParam extends IInputCellTypeBaseParam {
         multiple: boolean;
         limit?: number;
         accept: string;

@@ -5,7 +5,7 @@ namespace ElementCellTypes {
         Hover
     }
 
-    interface ICascaderCellTypeParam {
+    interface ICascaderCellTypeParam extends IInputCellTypeBaseParam {
         useBinding: boolean;
         options: any;
         bindingOptions: any;

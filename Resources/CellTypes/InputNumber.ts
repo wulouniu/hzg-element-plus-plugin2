@@ -1,7 +1,7 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
-    interface IInputNumberCellTypeParam {
+    interface IInputNumberCellTypeParam extends IInputCellTypeBaseParam {
         min?: any;
         max?: any;
         step: any;

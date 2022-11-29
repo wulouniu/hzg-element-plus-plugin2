@@ -1,7 +1,7 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
 
-    interface ITimePickerCellTypeParam {
+    interface ITimePickerCellTypeParam extends IInputCellTypeBaseParam {
         placeholder: string;
         prefixIcon: Icon;
         ReadOnly: boolean;

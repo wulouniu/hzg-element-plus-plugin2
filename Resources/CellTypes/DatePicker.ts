@@ -3,7 +3,7 @@
 namespace ElementCellTypes {
 
 
-    interface IDatePickerCellTypeParam {
+    interface IDatePickerCellTypeParam extends IInputCellTypeBaseParam {
         ReadOnly: boolean;
         IsDisabled: boolean;
         editable: boolean;
