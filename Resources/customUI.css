@@ -96,6 +96,13 @@
     width: 100%;
     height: 100%;
 }
+
+.el-date-picker-custom .el-date-editor--daterange,
+.el-date-picker-custom .el-date-editor--monthrange,
+.el-date-picker-custom .el-date-editor--datetimerange{
+    width: 100%;
+    height: 100%;
+}
 /* -------------------------DatePicker End-------------------------*/
 
 /* -------------------------Slider Start-------------------------*/
