@@ -53,6 +53,7 @@ namespace ElementUI
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override bool NeedFormatDefaultValue => false;
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
         #endregion
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
@@ -239,8 +240,6 @@ namespace ElementUI
             }
             return base.GetRunTimeMethodVisible(name);
         }
-
-        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
     }
 
     public class FilterInServerOptions : ObjectPropertyBase

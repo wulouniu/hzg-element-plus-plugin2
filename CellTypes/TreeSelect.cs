@@ -62,6 +62,7 @@ namespace ElementUI
 
         public override bool NeedFormatDefaultValue => false;
 
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
         #endregion
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]
@@ -196,8 +197,6 @@ namespace ElementUI
         }
 
         #endregion
-
-        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat;
     }
 
     public class TreeSettings : ObjectPropertyBase

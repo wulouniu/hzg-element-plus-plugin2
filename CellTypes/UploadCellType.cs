@@ -60,6 +60,7 @@ namespace ElementUI
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
         [Browsable(false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetTabOrder;
         #endregion
 
         [SRDisplayName(nameof(Resources.UploadCellType_limit))]

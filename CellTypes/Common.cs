@@ -108,7 +108,7 @@ namespace ElementUI
         {
             get
             {
-                return SupportFeatures.ShouldCheckDirtyWhenLeavePage | SupportFeatures.AllowSetTabOrder;
+                return SupportFeatures.ShouldCheckDirtyWhenLeavePage;
             }
         }
 
