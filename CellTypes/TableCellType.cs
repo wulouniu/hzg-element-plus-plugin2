@@ -15,7 +15,7 @@ using System.Runtime.Remoting.Contexts;
 
 namespace ElementUI
 {
-    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker
+    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -113,12 +113,47 @@ namespace ElementUI
             }
             return base.GetEditorSetting(property, builderContext);
         }
+
+        public void PostGenerate(IBuilderContextBase builderContext)
+        {
+            if (!CellType.autoGenerateColumnsByDataSource)
+            {
+                return;
+            }
+
+            var columnSettings = new List<ColumnSetting>();
+            if (CellType.bindingOptions?.TableName != null)
+            {
+                var tables = new Dictionary<string, ITableInfo>();
+
+                foreach (var item in builderContext.EnumAllTableInfos())
+                {
+                    tables[item.TableName] = item;
+                }
+                foreach (var item in CellType.bindingOptions.Columns)
+                {
+                    var columnSetting = new ColumnSetting();
+                    columnSetting.label = item.ColumnName;
+                    columnSetting.dataColumnName = item.ColumnName;
+                    if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
+                    {
+                        var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
+                        if (column != null)
+                        {
+                            columnSetting.formatStr = CellType.GetDefaultFormat(column.ColumnType);
+                        }
+                    }
+                    columnSettings.Add(columnSetting);
+                }
+            }
+            CellType.bindingColumns = columnSettings;
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]
     [OrderWeight((int)Utils.OrderWeight.Table)]
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
-    public class TableCellType : ElementCellTypeBase, IPostGenerate
+    public class TableCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
         [DefaultValue(null)]
@@ -189,7 +224,7 @@ namespace ElementUI
         [SaveJsonIgnore]
         public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
-        private string GetDefaultFormat(ForguncyTableColumnType columnType)
+        internal string GetDefaultFormat(ForguncyTableColumnType columnType)
         {
             switch (columnType)
             {
@@ -300,41 +335,6 @@ namespace ElementUI
             return Resources.TableCellType_DisplayName;
         }
 
-        public void PostGenerate(IBuilderContextBase builderContext)
-        {
-            if (!autoGenerateColumnsByDataSource)
-            {
-                return;
-            }
-
-            var columnSettings = new List<ColumnSetting>();
-            if (this.bindingOptions?.TableName != null)
-            {
-                var tables = new Dictionary<string, ITableInfo>();
-
-                foreach (var item in builderContext.EnumAllTableInfos())
-                {
-                    tables[item.TableName] = item;
-                }
-                foreach (var item in this.bindingOptions.Columns)
-                {
-                    var columnSetting = new ColumnSetting();
-                    columnSetting.label = item.ColumnName;
-                    columnSetting.dataColumnName = item.ColumnName;
-                    if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
-                    {
-                        var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                        if (column != null)
-                        {
-                            columnSetting.formatStr = GetDefaultFormat(column.ColumnType);
-                        }
-                    }
-                    columnSettings.Add(columnSetting);
-                }
-            }
-            this.bindingColumns = columnSettings;
-        }
-
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
         [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
@@ -399,7 +399,6 @@ namespace ElementUI
         {
             if (property.Name == nameof(ColumnSetting.dataColumnName))
             {
-                var columnSetting = Obj as ColumnSetting;
                 List<string> source = new List<string>();
 
                 if (contextBase is IBuilderContext context)
