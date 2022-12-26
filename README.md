@@ -1239,7 +1239,9 @@ Element UI是一个基于vue的一个ui框架,该框架基于vue提供了很多�
 | 可用操作-重载表格  |                                                  |
 
 **补充说明**
+
 对于基础的筛选和查询功能，在EL-表格中和原生的表格不太一样，具体解释如下：
+
 *   表头筛选：取消勾选自动根据数据源生成列，在配置表格列中，勾选开启数据过滤，需要多选时勾选数据过滤是否多选。
 *   表格查询：对于数据源绑定表的，直接将期望的查询语句设置在 设置数据源 界面中的查询条件中，并将空值查询策略设置为全部记录，这样就可以直接通过文本框进行查询。
 ![](https://gitee.com/GrapeCity/hzg-element-plus-plugin-source-code/raw/master/README_image/image_eltablequery.png)
