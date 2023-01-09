@@ -20,6 +20,7 @@
 
     class ImageHelper {
         public static preHandleSvg(svg: JQuery, color: string);
+        public static requestSvg(src: string, callback: (svg: Node) => void)
     }
 
     class ForguncyData {
