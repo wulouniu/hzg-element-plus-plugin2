@@ -890,6 +890,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Children.
+        /// </summary>
+        public static string Children_Diff {
+            get {
+                return ResourceManager.GetString("Children_Diff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Commands.
         /// </summary>
         public static string Common_CommandList {
