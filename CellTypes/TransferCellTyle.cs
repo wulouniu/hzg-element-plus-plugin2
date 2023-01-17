@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Windows;
 using ElementUI.Properties;
 using System.Linq;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -65,6 +66,7 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.TransferCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.TransferCellTyle_bindingOptions))]
+        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_leftTitle))]
@@ -74,6 +76,7 @@ namespace ElementUI
         public string rightTitle { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_targetOrder))]
+        [DiffDefaultValueInclude]
         public TargetOrder targetOrder { get; set; } = TargetOrder.original;
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_filterable))]

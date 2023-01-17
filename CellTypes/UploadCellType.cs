@@ -12,6 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -50,7 +51,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Upload.png")]
     [OrderWeight((int)Utils.OrderWeight.Upload)]
     [Designer("ElementUI.UploadCellTypeDesigner, ElementUI")]
-    public class UploadCellType : InputCellTypeBase,ISupportReadOnly
+    public class UploadCellType : InputCellTypeBase, ISupportReadOnly
     {
         #region Override基类属性，仅仅是为了确保属性顺序
         [Browsable(false)]
@@ -80,7 +81,7 @@ namespace ElementUI
             }
             set
             {
-                if(value == 0)
+                if (value == 0)
                 {
                     value = null;
                 }
@@ -89,6 +90,7 @@ namespace ElementUI
         }
 
         [SRDisplayName(nameof(Resources.UploadCellType_listType))]
+        [DiffDefaultValueInclude]
         public UploadListType listType { get; set; } = UploadListType.upload;
 
         [SRDisplayName(nameof(Resources.UploadCellType_buttonText))]

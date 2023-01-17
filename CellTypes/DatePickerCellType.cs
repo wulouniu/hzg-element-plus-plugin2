@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -53,6 +54,7 @@ namespace ElementUI
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         #endregion
 
+        private const string _valueList = "1|2|3|4|5|6|7";
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_type))]
         [SRComboProperty(ValueList = "year|month|date|week|datetime|monthrange|daterange|datetimerange", DisplayList = nameof(Resources.DatePickerCellType_type_DisplayList))]
@@ -74,8 +76,9 @@ namespace ElementUI
         [SRComboProperty(ValueList = nameof(Resources.DatePickerCellType_format_ValueList), IsSelectOnly = false)]
         public string format { get; set; }
 
-        [SRComboProperty(ValueList = "1|2|3|4|5|6|7", DisplayList = nameof(Resources.DatePickerCellType_firstDayWeek_DisplayList))]
+        [SRComboProperty(ValueList = _valueList, DisplayList = nameof(Resources.DatePickerCellType_firstDayWeek_DisplayList))]
         [SRDisplayName(nameof(Resources.DatePickerCellType_firstDayOfWeek))]
+        [DiffJsonIgnore]
         public int firstDayOfWeek { get; set; } = 1;
 
         private object _prefixIcon;
@@ -158,6 +161,23 @@ namespace ElementUI
                 return type.Contains("range");
             }
             return base.GetRunTimeMethodVisible(name);
+        }
+
+        public override DiffUpdateInfo GetDiffUpdateInfo()
+        {
+            var result = base.GetDiffUpdateInfo();
+
+            if (type.Contains("date") || type == "week")
+            {
+                result.Properties = result.Properties.Append(
+                    new DiffAddPropertyInfo()
+                    {
+                        PropertyName = Resources.DatePickerCellType_firstDayOfWeek,
+                        PropertyValue = GetSelectorDisplay(firstDayOfWeek.ToString(), _valueList, Resources.DatePickerCellType_firstDayWeek_DisplayList)
+                    });
+            }
+
+            return result;
         }
     }
 }

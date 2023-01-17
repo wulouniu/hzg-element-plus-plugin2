@@ -881,6 +881,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Children.
+        /// </summary>
+        public static string Children_Diff {
+            get {
+                return ResourceManager.GetString("Children_Diff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Commands.
         /// </summary>
         public static string Common_CommandList {
@@ -944,7 +953,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Week WW.
+        ///   Looks up a localized string similar to [Week] WW.
         /// </summary>
         public static string Data_DefautWeekFormat {
             get {
