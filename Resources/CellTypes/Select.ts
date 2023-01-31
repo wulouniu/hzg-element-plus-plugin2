@@ -222,13 +222,37 @@ namespace ElementCellTypes {
                                     continue;
                                 }
                                 let match = false;
+
+                                const setValue = (value) => {
+                                    arrayValue[i] = value;
+                                    match = true;
+                                }
+
                                 for (const option of this.options) {
-                                    if (option.value == value) {
-                                        arrayValue[i] = option.value;
-                                        match = true;
+                                    if (option.value === value) {
+                                        setValue(option.value);
                                         break;
                                     }
                                 }
+
+                                if (!match) {
+                                    for (const option of this.options) {
+                                        if (option.value?.toString() === value?.toString()) {
+                                            setValue(option.value);
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                if (!match) {
+                                    for (const option of this.options) {
+                                        if (option.value == value) {
+                                            setValue(option.value);
+                                            break;
+                                        }
+                                    }
+                                }
+
                                 if (!match) {
                                     notMatchItems.push(value);
                                 }
