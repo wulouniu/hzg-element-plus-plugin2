@@ -27,6 +27,10 @@ namespace ElementCellTypes {
     }
 
     export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
+        onWindowResized() {
+            this.vue.calculateHeight();
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
@@ -61,21 +65,23 @@ namespace ElementCellTypes {
                     };
                 },
                 mounted() {
-                    const container: HTMLElement = document.getElementById(containerId);
-
-                    if (!container) {
-                        return;
-                    }
-
-                    const { offsetHeight: height, offsetWidth: width } = container;
-
-                    if (this.type !== ProgressType[ProgressType.line]) {
-                        this.width = Math.min(width, height);
-                    }
-
+                    this.calculateHeight();
                     self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
                 },
                 methods: {
+                    calculateHeight() {
+                        const container: HTMLElement = document.getElementById(containerId);
+
+                        if (!container) {
+                            return;
+                        }
+
+                        const { offsetHeight: height, offsetWidth: width } = container;
+
+                        if (this.type !== ProgressType[ProgressType.line]) {
+                            this.width = Math.min(width, height);
+                        }
+                    },
                     getValue() {
                         return this.percentage;
                     },
