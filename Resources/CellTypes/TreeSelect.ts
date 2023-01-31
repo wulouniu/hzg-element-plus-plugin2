@@ -145,7 +145,7 @@ namespace ElementCellTypes {
                             // 这里认为字符串数字与数字等价，双等号不能去掉
                             // eslint-disable-next-line
                             const option = flatOptions.find(o => o.value == value);
-                            this.value = option?.value ?? null;
+                            this.value = option?.value ?? value ?? null;
                         }
                     },
                     disable() {
