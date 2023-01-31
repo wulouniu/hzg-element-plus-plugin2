@@ -132,19 +132,24 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Reference Include="Forguncy.Commands">
-			<HintPath>..\..\ForguncyMaster\master\Plugin\Forguncy.CellTypes\bin\Debug\Forguncy.Commands.dll</HintPath>
+			<HintPath>C:\Program Files\Forguncy 8\Website\designerBin\Forguncy.Commands.dll</HintPath>
+			<Private>False</Private>
 		</Reference>
 		<Reference Include="GrapeCity.Forguncy.CellTypes">
-			<HintPath>..\..\ForguncyMaster\master\Plugin\Forguncy.CellTypes\bin\Debug\GrapeCity.Forguncy.CellTypes.dll</HintPath>
+			<HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.CellTypes.dll</HintPath>
+			<Private>False</Private>
 		</Reference>
 		<Reference Include="GrapeCity.Forguncy.CellTypes.Design">
-			<HintPath>..\..\ForguncyMaster\master\Plugin\Forguncy.CellTypes.Design\bin\Debug\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
+			<HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
+			<Private>False</Private>
 		</Reference>
 		<Reference Include="GrapeCity.Forguncy.Plugin">
-			<HintPath>..\..\ForguncyMaster\master\Plugin\Forguncy.PluginCommon.Design\bin\Debug\GrapeCity.Forguncy.Plugin.dll</HintPath>
+			<HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.Plugin.dll</HintPath>
+			<Private>False</Private>
 		</Reference>
 		<Reference Include="GrapeCity.Forguncy.Plugin.Design">
-			<HintPath>..\..\ForguncyMaster\master\Plugin\Forguncy.PluginCommon.Design\bin\Debug\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
+			<HintPath>C:\Program Files\Forguncy 8\Website\designerBin\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
+			<Private>False</Private>
 		</Reference>
 	</ItemGroup>
 	<ItemGroup>
