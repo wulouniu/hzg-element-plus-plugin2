@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
 using System.ComponentModel.DataAnnotations;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -60,7 +59,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.TabHeader_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TabHeader_type))]

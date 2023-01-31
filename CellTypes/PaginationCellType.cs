@@ -110,7 +110,7 @@ namespace ElementUI.CellTypes
 
         [SRDisplayName(nameof(Resources.PaginationCellType_hideOnSinglePage))]
         public bool hideOnSinglePage { get; set; }
-
+        
         [SRDisplayName(nameof(Resources.PaginationCellType_IsDisabled))]
         public bool IsDisabled { get; set; }
 
@@ -130,7 +130,7 @@ namespace ElementUI.CellTypes
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.PaginationCellType_SetTotal))]
-        public void SetTotal([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))] int total)
+        public void SetTotal([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))]int total)
         {
 
         }

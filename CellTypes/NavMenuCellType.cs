@@ -9,7 +9,6 @@ using System.Linq;
 using System.Windows;
 using ElementUI.Properties;
 using ElementUI.WpfControls;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -42,7 +41,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object SelectCommand { get; set; }
-
+        
         [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object ClickCommand { get; set; }
@@ -54,17 +53,14 @@ namespace ElementUI
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(MenuNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.NavMenuCellType_options))]
-        [DiffTypeNameIgnore]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.NavMenuCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true)]
         [SRDisplayName(nameof(Resources.NavMenuCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_mode))]
         [SRRadioGroupProperty(ValueList = "vertical|horizontal", DisplayList = nameof(Resources.NavMenuCellType_mode_DisplayList))]
-        [DiffDefaultValueInclude]
         public string mode { get; set; } = "vertical";
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_collapse))]
@@ -139,7 +135,7 @@ namespace ElementUI
         public string lastCustomActiveTextColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_backgroundColor))]
-        [ColorProperty(SupportNoFill = true)]
+        [ColorProperty(SupportNoFill=true)]
         public string backgroundColor { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_textColor))]
@@ -165,7 +161,7 @@ namespace ElementUI
             if (propertyName == nameof(menuTrigger))
             {
                 return mode == "horizontal";
-            }
+            } 
             if (propertyName == nameof(collapseTransition))
             {
                 return mode == "vertical";
@@ -179,8 +175,7 @@ namespace ElementUI
             {
                 return mode == "vertical";
             }
-            if (propertyName == nameof(DefaultExpansion))
-            {
+            if (propertyName == nameof(DefaultExpansion)) {
                 return mode == "vertical" && !uniqueOpened && useBinding;
             }
             return base.GetDesignerPropertyVisible(propertyName);

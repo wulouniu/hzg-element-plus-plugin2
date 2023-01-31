@@ -7,7 +7,6 @@ using System.ComponentModel;
 using System.Windows;
 using ElementUI.Properties;
 using System.ComponentModel.DataAnnotations;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -65,9 +64,8 @@ namespace ElementUI
         [ListProperty(IndentLevel = 1)]
         public List<TimelineOptionItem> options { get; set; } = new List<TimelineOptionItem>();
 
-        [SRBindingDataSourceProperty(Columns = nameof(Resources.Timeline_bindingOptions_Columns), ColumnsDescription = nameof(Resources.Timeline_bindingOptions_Columns_Description), IndentLevel = 1)]
+        [SRBindingDataSourceProperty(Columns = nameof(Resources.Timeline_bindingOptions_Columns), ColumnsDescription= nameof(Resources.Timeline_bindingOptions_Columns_Description), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.TimelineCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TimelineCellType_Sort))]
@@ -84,7 +82,6 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.TimelineCellType_placement))]
         [DefaultValue(Placement.bottom)]
-        [DiffDefaultValueInclude]
         public Placement placement { get; set; } = Placement.bottom;
 
         [SRDisplayName(nameof(Resources.TimelineCellType_format))]

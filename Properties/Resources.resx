@@ -2058,7 +2058,4 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
     <value>Edit Click Command</value>
   </data>
-	<data name="Children_Diff" xml:space="preserve">
-    <value>Children</value>
-  </data>
 </root>

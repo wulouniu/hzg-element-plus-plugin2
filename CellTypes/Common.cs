@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.Remoting;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -17,7 +16,7 @@ namespace ElementUI
     [DependenceRuntimModule("vue3")]
     [SRCategory(nameof(Resources.ElementUI_DisplayName))]
     [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
-    public abstract class ElementCellTypeBase : CellType, IDisablePropertySettings, ISupportDiff
+    public abstract class ElementCellTypeBase : CellType, IDisablePropertySettings
     {
         public virtual ForguncyDisabledSettings GetDisabledPropertySettings(ForguncyPageKind pageType)
         {
@@ -30,34 +29,6 @@ namespace ElementUI
                 ForguncyDisabledSettings.RightAlignment |
                 ForguncyDisabledSettings.CenterAlignment |
                 ForguncyDisabledSettings.LeftAlignment;
-        }
-        public virtual DiffUpdateInfo GetDiffUpdateInfo()
-        {
-            return new DiffUpdateInfo()
-            {
-                Properties = new List<DiffPropertyInfoBase>()
-            };
-        }
-
-        public string GetSelectorDisplay(string value, string valueList, string displayList)
-        {
-            if (string.IsNullOrWhiteSpace(value)
-                || string.IsNullOrWhiteSpace(valueList)
-                || string.IsNullOrWhiteSpace(displayList))
-            {
-                return string.Empty;
-            }
-
-            var displayIndex = valueList.Split('|')?.ToList()?.IndexOf(value) ?? -1;
-
-            var displays = displayList.Split('|')?.ToList();
-
-            if (displayIndex != -1 && displays.Count > displayIndex)
-            {
-                return displays[displayIndex];
-            }
-
-            return string.Empty;
         }
     }
 
@@ -87,7 +58,7 @@ namespace ElementUI
                 if (_uIPermissions == null)
                 {
                     List<UIPermissionScope> permissions = new List<UIPermissionScope>() { UIPermissionScope.Enable, UIPermissionScope.Visible };
-                    if (this is ISupportReadOnly)
+                    if(this is ISupportReadOnly)
                     {
                         permissions.Add(UIPermissionScope.Editable);
                     }
@@ -162,9 +133,9 @@ namespace ElementUI
         public SRFormulaPropertyAttribute()
         {
         }
-        public override string ContextVariables
-        {
-            get => ResourceHelper.GetString(base.ContextVariables);
+        public override string ContextVariables 
+        { 
+            get => ResourceHelper.GetString(base.ContextVariables); 
             set => base.ContextVariables = value;
         }
     }
@@ -205,7 +176,7 @@ namespace ElementUI
         {
             get => ResourceHelper.GetString(base.Columns);
             set => base.Columns = value;
-        }
+        }   
         public override string ColumnsDescription
         {
             get => ResourceHelper.GetString(base.ColumnsDescription);
@@ -219,7 +190,7 @@ namespace ElementUI
             get => ResourceHelper.GetString(base.DefaultNodeName);
             set => base.DefaultNodeName = value;
         }
-    }
+    }  
     internal class SRComboPropertyAttribute : ComboPropertyAttribute
     {
         public override string DisplayList
@@ -232,7 +203,7 @@ namespace ElementUI
             get => ResourceHelper.GetString(base.ValueList);
             set => base.ValueList = value;
         }
-    }
+    }   
     internal class SRRadioGroupPropertyAttribute : RadioGroupPropertyAttribute
     {
         public override string DisplayList
@@ -245,7 +216,7 @@ namespace ElementUI
             get => ResourceHelper.GetString(base.ValueList);
             set => base.ValueList = value;
         }
-    }
+    }      
     internal class SRCategoryHeaderAttribute : CategoryHeaderAttribute
     {
         public SRCategoryHeaderAttribute(string name)
@@ -255,18 +226,18 @@ namespace ElementUI
     }
     internal class SRIntPropertyAttribute : IntPropertyAttribute
     {
-        public override string Watermark
+        public override string Watermark 
         {
-            get => ResourceHelper.GetString(base.Watermark);
-            set => base.Watermark = value;
+            get => ResourceHelper.GetString(base.Watermark); 
+            set => base.Watermark = value; 
         }
     }
     internal class SRDoublePropertyAttribute : DoublePropertyAttribute
     {
-        public override string Watermark
+        public override string Watermark 
         {
-            get => ResourceHelper.GetString(base.Watermark);
-            set => base.Watermark = value;
+            get => ResourceHelper.GetString(base.Watermark); 
+            set => base.Watermark = value; 
         }
     }
     internal class IconPropertyAttribute : ImageValuePropertyAttribute
@@ -287,7 +258,7 @@ namespace ElementUI
                 return name;
             }
             var srStr = Resources.ResourceManager.GetString(name);
-            if (srStr == null)
+            if(srStr == null)
             {
                 return name;
             }

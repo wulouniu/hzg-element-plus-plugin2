@@ -12,7 +12,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -54,15 +53,12 @@ namespace ElementUI
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.CascaderCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.CascaderCellType_options))]
-        [DiffTypeNameIgnore]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true)]
         [SRDisplayName(nameof(Resources.CascaderCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_expandTrigger))]
-        [DiffDefaultValueInclude]
         public ExpendTrigger expandTrigger { get; set; } = ExpendTrigger.Click;
 
         [SRDisplayName(nameof(Resources.CascaderCellType_placeholder))]
@@ -123,7 +119,7 @@ namespace ElementUI
             if (propertyName == nameof(tagType))
             {
                 return multiple;
-            }
+            }          
             if (propertyName == nameof(emitPath))
             {
                 return !multiple;
@@ -211,7 +207,6 @@ namespace ElementUI
             [SRDisplayName(nameof(Resources.CascaderCellType_CheckedItems))]
             public object CheckedItems { get; set; }
         }
-
     }
 
     public enum ExpendTrigger
@@ -251,7 +246,6 @@ namespace ElementUI
         [Required]
         public string label { get; set; }
 
-        [SRDisplayName(nameof(Resources.Children_Diff))]
         public List<T> children { get; set; } = new List<T>();
 
         public bool ShouldSerializechildren()

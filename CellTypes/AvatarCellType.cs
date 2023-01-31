@@ -7,7 +7,6 @@ using System.ComponentModel;
 using System.Windows;
 using ElementUI.Properties;
 using ElementUI.WpfControls;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -50,12 +49,10 @@ namespace ElementUI
         }
 
         [SRDisplayName(nameof(Resources.AvatarCellType_shape))]
-        [DiffDefaultValueInclude]
         public AvatarShape shape { get; set; } = AvatarShape.circle;
 
         [SRDisplayName(nameof(Resources.AvatarCellType_fit))]
         [DefaultValue(AvatarFit.cover)]
-        [DiffDefaultValueInclude]
         public AvatarFit fit { get; set; } = AvatarFit.cover;
 
         [FormulaProperty]

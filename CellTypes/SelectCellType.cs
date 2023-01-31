@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
 using System.ComponentModel.DataAnnotations;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -67,7 +66,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.SelectCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.Select_AllowAddEmptyItem))]
@@ -166,8 +164,7 @@ namespace ElementUI
             {
                 return useBinding && AllowAddEmptyItem;
             }
-            if (propertyName == nameof(noDataText))
-            {
+            if (propertyName == nameof(noDataText)) {
                 return !AllowAddEmptyItem || !useBinding;
             }
             return base.GetDesignerPropertyVisible(propertyName);
