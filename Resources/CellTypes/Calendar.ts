@@ -39,7 +39,7 @@ namespace ElementCellTypes {
         }
         
         onWindowResized() {
-            this.vue.calculateHeight();
+            this.vue?.calculateHeight();
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {

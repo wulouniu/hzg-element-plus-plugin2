@@ -28,7 +28,7 @@ namespace ElementCellTypes {
 
     export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
         onWindowResized() {
-            this.vue.calculateHeight();
+            this.vue?.calculateHeight();
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
