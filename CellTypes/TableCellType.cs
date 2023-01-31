@@ -11,7 +11,6 @@ using System.Windows.Input;
 using ElementUI.Properties;
 using System.Windows;
 using ElementUI.WpfControls;
-using System.Runtime.Remoting.Contexts;
 
 namespace ElementUI
 {
