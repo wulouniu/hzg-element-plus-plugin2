@@ -66,6 +66,7 @@ declare namespace Forguncy.Plugin {
     interface CellTypeBase {
         runTimePageName: string;
         onPageLoaded(info: CellTypeInfo): void;
+        onWindowResized(): void;
         getValueFromDataModel(): any;
         shouldEnableTabIndex(): boolean;
     }

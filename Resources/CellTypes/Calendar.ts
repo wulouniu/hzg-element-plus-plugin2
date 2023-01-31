@@ -37,6 +37,10 @@ namespace ElementCellTypes {
             clearTimeout(this._timer);
             this._timer = setTimeout(fn, 300);
         }
+        
+        onWindowResized() {
+            this.vue.calculateHeight();
+        }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const dateCellStr = this.getCustomSlotByPath(SlotPath.calendarCell);
@@ -65,16 +69,22 @@ namespace ElementCellTypes {
                     };
                 },
                 mounted() {
-                    const height = Math.floor($(".el-calendar-day", this.$el).height());
-                    if (height <= 30) {
-                        this.insufficientHeight = true;
-                    }
-                    this.calendarContainerStyle = `height:${height}px;`;
+                    this.calculateHeight();
                 },
                 created() {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
                 },
                 methods: {
+                    calculateHeight() {
+                        const height = Math.floor($(".el-calendar-day", this.$el).height());
+                        if (height <= 0) {
+                            return;
+                        }
+                        if (height <= 30) {
+                            this.insufficientHeight = true;
+                        }
+                        this.calendarContainerStyle = `height:${height}px;`;
+                    },
                     getValue() {
                         if (this.value !== null) {
                             const newDate = new Date(this.value.getTime());
