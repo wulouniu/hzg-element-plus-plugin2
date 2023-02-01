@@ -417,6 +417,7 @@ height="100%"
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
+                columnSetting.key = this.vue.columns[index].key;
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
