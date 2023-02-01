@@ -283,9 +283,9 @@
                         src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
                     }
                     if (src.endsWith(".svg")) {
-                        $.get(src, (data) => {
-                            if (data.documentElement) {
-                                const svg = $(data.documentElement);
+                        Forguncy.ImageHelper.requestSvg(src, (svgNode) => {
+                            if (svgNode) {
+                                const svg = $(svgNode);
                                 Forguncy.ImageHelper.preHandleSvg(svg, null);
                                 callback({
                                     "icon": svg[0].outerHTML,
@@ -319,8 +319,8 @@
                 src = Forguncy.Helper.SpecialPath.getImageEditorUploadImageFolderPath() + encodeURIComponent(icon.Name);
             }
             if (Forguncy.ImageDataHelper.IsSvg(src)) {
-                $.get(src, (data) => {
-                    const svg = $(data.documentElement);
+                Forguncy.ImageHelper.requestSvg(src, (svgNode) => {
+                    const svg = $(svgNode);
                     Forguncy.ImageHelper.preHandleSvg(svg, icon.UseCellTypeForeColor ? "currentColor" : icon.Color);
                     callback({
                         "icon": svg[0].outerHTML,

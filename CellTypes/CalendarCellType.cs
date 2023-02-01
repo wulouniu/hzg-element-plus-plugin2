@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -28,7 +29,10 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Calendar)]
     public class CalendarCellType : ElementCellTypeBase, ICommandCellType, ISupportDefaultValue
     {
+        private const string _valueList = "1|2|3|4|5|6|7";
+
         [Browsable(false)]
+        [DiffJsonIgnore]
         public List<Command> CommandList
         {
             get
@@ -64,10 +68,12 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.CalendarCellType_bindingOptions_Columns))]
         [SRDisplayName(nameof(Resources.CalendarCellType_bindingOptions))]
+        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.CalendarCellType_firstDayOfWeek))]
-        [SRComboProperty(ValueList = "1|2|3|4|5|6|7", DisplayList = nameof(Resources.DatePickerCellType_firstDayWeek_DisplayList))]
+        [SRComboProperty(ValueList = _valueList, DisplayList = nameof(Resources.DatePickerCellType_firstDayWeek_DisplayList))]
+        [DiffJsonIgnore]
         public int firstDayOfWeek { get; set; } = 1;
 
         public bool NeedFormatDefaultValue => true;
@@ -75,6 +81,19 @@ namespace ElementUI
         public override string ToString()
         {
             return Resources.Calendar;
+        }
+        public override DiffUpdateInfo GetDiffUpdateInfo()
+        {
+            var result = base.GetDiffUpdateInfo();
+
+            result.Properties = result.Properties.Append(
+                new DiffAddPropertyInfo()
+                {
+                    PropertyName = Resources.DatePickerCellType_firstDayOfWeek,
+                    PropertyValue = GetSelectorDisplay(firstDayOfWeek.ToString(), _valueList, Resources.DatePickerCellType_firstDayWeek_DisplayList)
+                });
+
+            return result;
         }
     }
 

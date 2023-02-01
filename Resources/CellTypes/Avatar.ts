@@ -75,8 +75,13 @@ namespace ElementCellTypes {
                     }
 
                     self.fontDom = $(".el-avatar", self.getContainer());
+                    
+                    this.calculateSize();
                 },
                 methods: {
+                    calculateSize(){
+                        this.size = Math.min(self.vueContainer.width(), self.vueContainer.height());
+                    },
                     getValue() {
                         return this.src;
                     },
@@ -127,7 +132,7 @@ namespace ElementCellTypes {
         }
         private _defaultSrc: string;
         public onWindowResized() {
-            this.vue.size = Math.min(this.vueContainer.width(), this.vueContainer.height());
+            this.vue?.calculateSize();
         }
         protected clickable(): boolean {
             const cellType = <IAvatarCellTypeParam>this.CellElement.CellType;

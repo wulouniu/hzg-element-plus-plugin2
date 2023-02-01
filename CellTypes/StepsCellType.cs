@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -64,18 +65,21 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.StepsCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.StepsCellType_bindingOptions))]
+        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.StepsCellType_processStatus))]
         [DefaultValue(Status.process)]
+        [DiffDefaultValueInclude]
         public Status processStatus { get; set; } = Status.process;
 
         [SRDisplayName(nameof(Resources.StepsCellType_finishStatus))]
         [DefaultValue(Status.finish)]
+        [DiffDefaultValueInclude]
         public Status finishStatus { get; set; } = Status.finish;
 
         [SRDisplayName(nameof(Resources.layout))]
-        [SRRadioGroupProperty( ValueList ="horizontal|vertical", DisplayList = nameof(Resources.layout_DisplayList))]
+        [SRRadioGroupProperty(ValueList = "horizontal|vertical", DisplayList = nameof(Resources.layout_DisplayList))]
         public string layout { get; set; } = "horizontal";
 
         [SRDisplayName(nameof(Resources.StepsCellType_simple))]
@@ -97,7 +101,8 @@ namespace ElementUI
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
-            if (propertyName == nameof(options)) {
+            if (propertyName == nameof(options))
+            {
                 return !useBinding;
             }
             if (propertyName == nameof(bindingOptions))

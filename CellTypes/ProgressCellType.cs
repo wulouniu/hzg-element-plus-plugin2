@@ -8,6 +8,7 @@ using ElementUI.Properties;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using GrapeCity.Forguncy.Commands;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -59,6 +60,7 @@ namespace ElementUI
         public CommandExcuteKind CommandExcuteKind => CommandExcuteKind.OnValueChanged;
 
         [SRDisplayName(nameof(Resources.ProgressCellType_type))]
+        [DiffDefaultValueInclude]
         public ProgressType type { get; set; } = ProgressType.line;
 
         [SRDisplayName(nameof(Resources.ProgressCellType_strokeWidth))]
@@ -66,6 +68,7 @@ namespace ElementUI
         public double strokeWidth { get; set; } = 6;
 
         [SRDisplayName(nameof(Resources.ProgressCellType_status))]
+        [DiffDefaultValueInclude]
         public ProgressStatus status { get; set; } = ProgressStatus.none;
 
         [SRDisplayName(nameof(Resources.ProgressCellType_color))]

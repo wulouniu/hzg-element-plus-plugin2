@@ -20,6 +20,7 @@
 
     class ImageHelper {
         public static preHandleSvg(svg: JQuery, color: string);
+        public static requestSvg(src: string, callback: (svg: Node) => void)
     }
 
     class ForguncyData {
@@ -65,6 +66,7 @@ declare namespace Forguncy.Plugin {
     interface CellTypeBase {
         runTimePageName: string;
         onPageLoaded(info: CellTypeInfo): void;
+        onWindowResized(): void;
         getValueFromDataModel(): any;
         shouldEnableTabIndex(): boolean;
     }

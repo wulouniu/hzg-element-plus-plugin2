@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Windows;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -64,6 +65,7 @@ namespace ElementUI
         public int highThreshold { get; set; } = 4;
 
         [SRDisplayName(nameof(Resources.RateCellType_DisplayContentType))]
+        [DiffDefaultValueInclude]
         public DisplayContentType DisplayContentType { get; set; } = DisplayContentType.None;
 
         [SRDisplayName(nameof(Resources.RateCellType_texts))]
