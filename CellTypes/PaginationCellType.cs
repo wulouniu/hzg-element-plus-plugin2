@@ -73,7 +73,7 @@ namespace ElementUI.CellTypes
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Pagination.png")]
     [OrderWeight((int)Utils.OrderWeight.Pagination)]
     [Designer("ElementUI.CellTypes.PaginationCellTypeDesigner, ElementUI")]
-    public class PaginationCellType : ElementCellTypeBase, ISupportDisable, IPagingCellType
+    public class PaginationCellType : ElementCellTypeBase, ISupportDisable, IPagingCellType, IReferenceListView
     {
         [SRCustomCommandObject(InitParamProperties = "currentPage|pageSize|total", InitParamValues = nameof(Resources.PaginationCellType_PagingChangeCommands_InitParamValues))]
         [SRDisplayName(nameof(Resources.PaginationCellType_PagingChangeCommands))]
@@ -222,6 +222,22 @@ namespace ElementUI.CellTypes
                 return AttachElementTable;
             }
             return base.GetDesignerPropertyVisible(propertyName);
+        }
+
+        public IEnumerable<string> GetListViewNames()
+        {
+            if (!AttachElementTable && !string.IsNullOrEmpty(ListviewName))
+            {
+                yield return ListviewName;
+            }
+        }
+
+        public void RenameListviewName(string oldName, string newName)
+        {
+            if (!AttachElementTable && oldName == ListviewName)
+            {
+                ListviewName = newName;
+            }
         }
     }
 
