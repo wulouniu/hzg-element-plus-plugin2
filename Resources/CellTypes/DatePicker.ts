@@ -92,7 +92,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             return null;
                         }
                         if (isRange) {
-                            return this.input.map(Forguncy.ConvertDateToOADate).join(",");
+                            return this.input.map((item) => Forguncy.ConvertDateToOADate(new Date(item.valueOf()))).join(",");
                         }
                         return Forguncy.ConvertDateToOADate(this.input);
                     },
