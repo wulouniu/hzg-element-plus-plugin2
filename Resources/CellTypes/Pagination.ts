@@ -145,6 +145,14 @@ namespace ElementCellTypes {
                     },
                     enable() {
                         this.disabled = false;
+                    },
+                    calcJumpInputWidth(){
+                        const pageCount = Math.ceil(this.total / this.pageSize);
+
+                        $(".el-pagination__jump .el-input__wrapper", self.vueContainer)
+                            .add(".el-pagination__jump input", self.vueContainer)
+                            .add(".el-pagination__jump .el-input", self.vueContainer)
+                            .css("width", `${pageCount.toString().length * 10}px`);
                     }
                 },
                 watch: {
@@ -153,6 +161,11 @@ namespace ElementCellTypes {
                             const numerValue = Number(value);
                             this.value = isNaN(numerValue) ? null : numerValue;
                         }
+                        
+                        this.calcJumpInputWidth();
+                    },
+                    total() {
+                        this.calcJumpInputWidth();
                     }
                 }
             };
@@ -212,6 +225,7 @@ namespace ElementCellTypes {
             this.vue.updatePage();
         }
         SetTotal(total) {
+            console.log(total);
             total = Number(total);
             this.vue.total = total;
             this.vue.updateSize();
