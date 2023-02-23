@@ -225,7 +225,6 @@ namespace ElementCellTypes {
             this.vue.updatePage();
         }
         SetTotal(total) {
-            console.log(total);
             total = Number(total);
             this.vue.total = total;
             this.vue.updateSize();
