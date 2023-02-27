@@ -152,7 +152,7 @@ namespace ElementCellTypes {
                         $(".el-pagination__jump .el-input__wrapper", self.vueContainer)
                             .add(".el-pagination__jump input", self.vueContainer)
                             .add(".el-pagination__jump .el-input", self.vueContainer)
-                            .css("width", `${pageCount.toString().length * 10}px`);
+                            .css("width", `${(Math.max(pageCount.toString().length, 5.6)) * 10}px`);
                     }
                 },
                 watch: {
