@@ -182,6 +182,12 @@ height="100%"
                     };
                 },
                 methods: {
+                    GetUniqueKey(key: string): string {
+                        if (this.columns.some(x => x.key === key)) {
+                            return this.GetUniqueKey(key + "0");
+                        }
+                        return key;
+                    },
                     setOptions(options) {
                         this.tableData = options;
                     },
@@ -417,7 +423,7 @@ height="100%"
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
-                columnSetting.key = this.vue.columns[index].key;
+                columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
