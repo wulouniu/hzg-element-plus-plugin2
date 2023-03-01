@@ -111,7 +111,9 @@ ref="elInput"
                             self.commitValue();
                             return;
                         }
-                        if (this.input % this.step === 0) {
+
+                        // 这只能用双等，不要用三等
+                        if (window.BigNumber(this.input).mod(window.BigNumber(this.step)) == 0) {
                             self.commitValue();
                         }
                     }
