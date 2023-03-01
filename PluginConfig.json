@@ -8,7 +8,8 @@
     "Resources/locales/en.js",
     "Resources/locales/ja.js",
     "Resources/locales/ko.js",
-    "Resources/dist.js"
+    "Resources/dist.js",
+    "Resources/bignumber.min.js"
   ],
   "css": [
     "Resources/element-plus@2.2.28.css",
