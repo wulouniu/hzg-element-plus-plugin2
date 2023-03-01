@@ -107,7 +107,13 @@ ref="elInput"
                         }
                     },
                     changedHandler() {
-                        self.validate();
+                        if (!this.stepStrictly) {
+                            self.commitValue();
+                            return;
+                        }
+                        if (this.input % this.step === 0) {
+                            self.commitValue();
+                        }
                     }
                 },
                 mounted() {
@@ -126,17 +132,6 @@ ref="elInput"
 
                     Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                 },
-                watch: {
-                    input(value) {
-                        if (!this.stepStrictly) {
-                            self.commitValue();
-                            return;
-                        }
-                        if (value % this.step === 0) {
-                            self.commitValue();
-                        }
-                    }
-                }
             };
 
             this.createVueApp(option);
