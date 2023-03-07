@@ -1087,7 +1087,7 @@
     <value>Dialog Result</value>
   </data>
   <data name="ShowMessageBox_DialogResultDescription" xml:space="preserve">
-    <value>Click OK to return the result as confirm, click Cancel to return the result as cancel, click Close button to return the result as close</value>
+    <value>Clicking on OK returns confirm, clicking on cancel and close returns cancel by default, if the "Distinguish Cancel And Close" box is checked, then clicking on cancel returns cancel and close returns close.</value>
   </data>
   <data name="ShowMessageBox_InputBoxResult" xml:space="preserve">
     <value>Input Box Result</value>

@@ -1087,7 +1087,7 @@
     <value>弹框结果至变量</value>
   </data>
 	<data name="ShowMessageBox_DialogResultDescription" xml:space="preserve">
-    <value>点击确定返回结果为confirm, 点击取消返回结果为cancel, 点击关闭按钮返回结果为close</value>
+    <value>点击确定返回结果为confirm, 点击取消和关闭按钮默认情况下返回的都是cancel, 如果勾选了"将取消与关闭进行区分", 那么点击取消按钮返回cancel, 关闭按钮为close。</value>
   </data>
 	<data name="ShowMessageBox_InputBoxResult" xml:space="preserve">
     <value>输入框结果至变量</value>
