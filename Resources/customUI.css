@@ -13,6 +13,15 @@
 .fgc-flex-justify-content-right {
     justify-content: right;
 }
+
+.el-input-custom .el-input:first-child,
+.el-date-picker-custom .el-input:first-child,
+.el-time-picker-custom .el-input:first-child,
+.el-select-custom .el-select:first-child,
+.el-cascader-custom .el-cascader:first-child {
+    vertical-align: top;
+}
+
 /* -------------------------Input Start-------------------------*/
 .el-input-custom > div,
 .el-input-custom .el-input,
