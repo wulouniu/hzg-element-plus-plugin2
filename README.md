@@ -1822,9 +1822,7 @@ FgcElement.SelectSlots.Option["select-custom-render"] = function(){
 
 **说明**
 
-*   允许开发者自定义回到顶部的UI
-
-*   支持自定义回到顶部的内容
+*   允许开发者自定义表格单元格的UI
 
 **使用指南**
 
