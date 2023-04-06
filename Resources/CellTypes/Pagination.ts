@@ -207,10 +207,7 @@ namespace ElementCellTypes {
         }
 
         public queryElTable() {
-            this._elementTable.queryElTableTotalRecords().then(total => {
-                this.vue.total = total;
-                this._elementTable.queryElTableData();
-            });
+            this._elementTable.queryElTable();
         }
 
         // RunTimeMethods
