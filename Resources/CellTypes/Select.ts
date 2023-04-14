@@ -133,7 +133,7 @@ namespace ElementCellTypes {
                         filterable: cellType.filterable,
                         multiple: cellType.multiple,
                         allowCreate: cellType.allowCreate,
-                        reserveKeyword: cellType.reserveKeyword,
+                        reserveKeyword: !!cellType.reserveKeyword,
                         multipleLimit: cellType.multipleLimit,
                         noMatchText: cellType.noMatchText,
                         noDataText: cellType.noDataText,
