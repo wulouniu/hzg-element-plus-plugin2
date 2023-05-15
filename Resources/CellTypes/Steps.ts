@@ -87,6 +87,8 @@ namespace ElementCellTypes {
                         this.options = options;
                         this.updateActive();
                         self.recalcIcon();
+                        // element bug, 暂时使用key重新刷新组件，重置step内部错误状态。
+                        // bug report [Component] [steps] el-steps: 数据源改变之后，步骤条的顺序出错 #12811
                         this.refreshKey = (this.refreshKey + 1) % 2;
                     },
                     updateActive() {
