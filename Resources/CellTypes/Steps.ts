@@ -43,6 +43,7 @@ namespace ElementCellTypes {
                 el: "#" + this.uId,
                 template: `<div id="${containerId}" style="width: 100%;height: 100%;">
                                  <el-steps 
+                                     :key="refreshKey"
                                      :active="active" 
                                      :direction="direction" 
                                      :simple="simple" 
@@ -71,6 +72,7 @@ namespace ElementCellTypes {
                         direction: cellType.layout,
                         processStatus: StepsStatus[cellType.processStatus],
                         finishStatus: StepsStatus[cellType.finishStatus],
+                        refreshKey: 0
                     };
                 },
                 methods: {
@@ -85,6 +87,7 @@ namespace ElementCellTypes {
                         this.options = options;
                         this.updateActive();
                         self.recalcIcon();
+                        this.refreshKey = (this.refreshKey + 1) % 2;
                     },
                     updateActive() {
 
