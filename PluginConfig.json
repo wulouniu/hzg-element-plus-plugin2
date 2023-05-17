@@ -3,15 +3,16 @@
     "ElementUI.dll"
   ],
   "javascript": [
-    "Resources/element-plus@2.2.16.js",
+    "Resources/element-plus@2.2.28.js",
     "Resources/locales/zhCN.js",
     "Resources/locales/en.js",
     "Resources/locales/ja.js",
     "Resources/locales/ko.js",
-    "Resources/dist.js"
+    "Resources/dist.js",
+    "Resources/bignumber.min.js"
   ],
   "css": [
-    "Resources/element-plus@2.2.16.css",
+    "Resources/element-plus@2.2.28.css",
     "Resources/customUI.css"
   ],
   "image": "Resources/images/ElementUI.png",
@@ -25,8 +26,8 @@
   "name_kr": "엘리멘트UI",
   "pluginType": "cellType,command",
   "guid": "2CCB2F02-D923-491E-94E4-72C9BD8C5ABE",
-  "version": "9.0.0.0",
-  "dependenceVersion": "9.0.0.0",
+  "version": "9.0.1.0",
+  "dependenceVersion": "9.0.1.0",
   "bundleJavaScript": false,
   "bundleCSS": true
 }

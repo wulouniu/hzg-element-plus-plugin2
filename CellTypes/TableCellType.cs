@@ -11,7 +11,7 @@ using System.Windows.Input;
 using ElementUI.Properties;
 using System.Windows;
 using ElementUI.WpfControls;
-using System.Runtime.Remoting.Contexts;
+using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -177,6 +177,7 @@ namespace ElementUI
 
         [BindingDataSourceProperty]
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
+        [DiffTypeNameIgnore]
         public IBindingDataSource bindingOptions { get; set; }
 
         bool _autoGenerateColumnsByDataSource = true;
@@ -218,6 +219,7 @@ namespace ElementUI
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
+        [DiffTypeNameIgnore]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
 
         [Browsable(false)]
@@ -244,6 +246,7 @@ namespace ElementUI
 
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_Button), ItemType = typeof(ActionButton), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.TableCellType_ConfigActionButtons))]
+        [DiffTypeNameIgnore]
         public List<INamedObject> actionButtons { get; set; } = new List<INamedObject>();
 
         [IntProperty(Min = 0, AllowNull = true)]
@@ -266,6 +269,7 @@ namespace ElementUI
 
         [Browsable(false)]
         [DefaultValue(null)]
+        [DiffJsonIgnore]
         public string emptyText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Category_Options))]
@@ -521,6 +525,7 @@ namespace ElementUI
         public bool showOverflowTooltip { get; set; } = false;
 
         [Browsable(false)]
+        [DiffJsonIgnore]
         public string key { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)

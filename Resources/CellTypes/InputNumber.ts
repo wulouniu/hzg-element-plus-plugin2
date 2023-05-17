@@ -107,7 +107,15 @@ ref="elInput"
                         }
                     },
                     changedHandler() {
-                        self.validate();
+                        if (!this.stepStrictly) {
+                            self.commitValue();
+                            return;
+                        }
+
+                        // 这只能用双等，不要用三等
+                        if (window.BigNumber(this.input).mod(window.BigNumber(this.step)) == 0) {
+                            self.commitValue();
+                        }
                     }
                 },
                 mounted() {
@@ -126,17 +134,6 @@ ref="elInput"
 
                     Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
                 },
-                watch: {
-                    input(value) {
-                        if (!this.stepStrictly) {
-                            self.commitValue();
-                            return;
-                        }
-                        if (value % this.step === 0) {
-                            self.commitValue();
-                        }
-                    }
-                }
             };
 
             this.createVueApp(option);

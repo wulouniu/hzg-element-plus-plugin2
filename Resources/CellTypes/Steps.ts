@@ -43,6 +43,7 @@ namespace ElementCellTypes {
                 el: "#" + this.uId,
                 template: `<div id="${containerId}" style="width: 100%;height: 100%;">
                                  <el-steps 
+                                     :key="refreshKey"
                                      :active="active" 
                                      :direction="direction" 
                                      :simple="simple" 
@@ -71,6 +72,7 @@ namespace ElementCellTypes {
                         direction: cellType.layout,
                         processStatus: StepsStatus[cellType.processStatus],
                         finishStatus: StepsStatus[cellType.finishStatus],
+                        refreshKey: 0
                     };
                 },
                 methods: {
@@ -85,6 +87,10 @@ namespace ElementCellTypes {
                         this.options = options;
                         this.updateActive();
                         self.recalcIcon();
+                        // element bug, 暂时使用key重新刷新组件，重置step内部错误状态。
+                        // bug report [Component] [steps] el-steps: 数据源改变之后，步骤条的顺序出错 #12811
+                        // bug link: https://github.com/element-plus/element-plus/issues/12811
+                        this.refreshKey = (this.refreshKey + 1) % 2;
                     },
                     updateActive() {
 

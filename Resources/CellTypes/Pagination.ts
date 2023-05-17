@@ -145,6 +145,14 @@ namespace ElementCellTypes {
                     },
                     enable() {
                         this.disabled = false;
+                    },
+                    calcJumpInputWidth(){
+                        const pageCount = Math.ceil(this.total / this.pageSize);
+
+                        $(".el-pagination__jump .el-input__wrapper", self.vueContainer)
+                            .add(".el-pagination__jump input", self.vueContainer)
+                            .add(".el-pagination__jump .el-input", self.vueContainer)
+                            .css("width", `${(Math.max(pageCount.toString().length, 5.6)) * 10}px`);
                     }
                 },
                 watch: {
@@ -153,6 +161,11 @@ namespace ElementCellTypes {
                             const numerValue = Number(value);
                             this.value = isNaN(numerValue) ? null : numerValue;
                         }
+                        
+                        this.calcJumpInputWidth();
+                    },
+                    total() {
+                        this.calcJumpInputWidth();
                     }
                 }
             };
@@ -194,10 +207,7 @@ namespace ElementCellTypes {
         }
 
         public queryElTable() {
-            this._elementTable.queryElTableTotalRecords().then(total => {
-                this.vue.total = total;
-                this._elementTable.queryElTableData();
-            });
+            this._elementTable.queryElTable();
         }
 
         // RunTimeMethods

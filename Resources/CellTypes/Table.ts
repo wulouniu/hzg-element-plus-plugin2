@@ -182,6 +182,12 @@ height="100%"
                     };
                 },
                 methods: {
+                    GetUniqueKey(key: string): string {
+                        if (this.columns.some(x => x.key === key)) {
+                            return this.GetUniqueKey(key + "0");
+                        }
+                        return key;
+                    },
                     setOptions(options) {
                         this.tableData = options;
                     },
@@ -267,7 +273,7 @@ height="100%"
                                 Order: order === "ascending" ? Forguncy.Plugin.SqlOrder.ASC : Forguncy.Plugin.SqlOrder.DESC
                             };
                         }
-                        self.queryElTableData();
+                        self.queryElTable();
                     },
                     columnFilter(value, row, column) {
                         const property = column['property'];
@@ -310,22 +316,20 @@ height="100%"
                 }
             };
             this.createVueApp(option);
+
+            this.onDependenceCellValueChanged(() => {
+                this.queryElTable();
+            });
+
             if (!this.IsElTablePaging()) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
-                    this.setDataSource(dataSource);
-                    this.SetColumnFilters(dataSource);
-                });
+                this.queryElTable();
             }
 
             super.onPageLoaded(info);
         }
 
         reload() {
-            if (this.isEmpty(this.pager)) {
-                this.queryElTableData();
-            } else {
-                this.pager.updatePage();
-            }
+            this.queryElTable();
         }
 
         public IsElTablePaging(): boolean {
@@ -338,17 +342,17 @@ height="100%"
             return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === tableCellType.ElTableName);
         }
 
-        public queryElTableTotalRecords(): Promise<any> {
+        private queryElTableTotalRecords(): Promise<any> {
             const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
             return new Promise(resolve => {
                 const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
-                SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, total => {
+                this.getBindingDataSourceValue(tableCellType.bindingOptions, option, total => {
                     resolve(total);
-                }, option);
+                });
             });
         }
 
-        public queryElTableData() {
+        public async queryElTable() {
             const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
             const query = <Forguncy.Plugin.queryDataOption>{};
             if (this._orderParam) {
@@ -359,11 +363,15 @@ height="100%"
                 query.top = this.pager.pageSize;
                 query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
                 query.pagerMode = true;
+
+                const total = await this.queryElTableTotalRecords();
+                this.pager.total = total;
             }
-            SupportDataSourceCellType.refreshDataWithOption(this, tableCellType.bindingOptions, dataSource => {
+
+            this.getBindingDataSourceValue(tableCellType.bindingOptions, query, dataSource => {
                 this.setDataSource(dataSource);
                 this.SetColumnFilters(dataSource);
-            }, query);
+            });
         }
 
         public SetColumnFilters(dataSource: any[]) {
@@ -417,6 +425,7 @@ height="100%"
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
+                columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
@@ -444,7 +453,7 @@ height="100%"
                 if (this._orderParam !== null) {
                     this.vue.$refs["elTable"].clearSort();
                     this._orderParam = null;
-                    this.queryElTableData();
+                    this.queryElTable();
                 }
             }
             if (clearFilter) {
