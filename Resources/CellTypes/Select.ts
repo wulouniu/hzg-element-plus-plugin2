@@ -81,7 +81,7 @@ namespace ElementCellTypes {
             if (cellType.options && !cellType.useBinding) {
                 options = cellType.options.map(o => self.convertOption(o));
             }
-            let remoteFilterBinding = '';
+            let remoteFilterBinding = ''; 
             if (cellType.useBinding && cellType.filterInServer) {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
@@ -261,7 +261,7 @@ namespace ElementCellTypes {
                         return notMatchItems;
                     },
                     remoteMethod(query: any) {
-                        let queryDataOption = this.defaultQueryDataOption;
+                        let queryDataOption = self.defaultQueryDataOption;
                         if (query) {
                             queryDataOption = <Forguncy.Plugin.queryDataOption>{
                                 queryConditions: [{
