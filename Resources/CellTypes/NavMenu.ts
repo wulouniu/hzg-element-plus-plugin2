@@ -481,6 +481,46 @@ namespace ElementCellTypes {
             </template>`;
         }
 
+        public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+       
+            labelProperty = labelProperty ? labelProperty.split('|') : valueProperty;
+
+            const flatItems = [];
+
+            const flat = (data, parentValue) => {
+                data.forEach(item => {
+                    const newItem = {
+                        label: item[labelProperty],
+                        value: item[valueProperty],
+                        parentValue: parentValue,
+                    };
+                    flatItems.push(newItem);
+                    if (item[childrenProperty]) {
+                        flat(item[childrenProperty], newItem.value);
+                    }
+                });
+            }
+
+            flat(dataSource, null);
+            this.setDataSource(flatItems);
+        }
+
+        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+            const items = dataSource.map(i => <IItem>{
+                ...i,
+                value: i[valueProperty],
+                label: i[labelProperty],
+                parentValue: i[parentValue],
+            });
+            this.setDataSource(items);
+        }
+        
         public ReloadBindingItems() {
             const cellType = this.cellType;
             if (cellType.useBinding) {

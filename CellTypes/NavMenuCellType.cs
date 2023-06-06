@@ -5,6 +5,7 @@ using GrapeCity.Forguncy.Plugin;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Windows;
 using ElementUI.Properties;
@@ -283,6 +284,48 @@ namespace ElementUI
         public override string ToString()
         {
             return Resources.NavMenu;
+        }
+        
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
+        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
+        public void SetDataSourceByObjTree(
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
+                [Required]
+                string dataSource,
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
+                [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
+                [Required]
+                string valueProperty = "value",
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+                [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
+                string labelProperty = "label",
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
+                [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
+                [Required]
+                string childrenProperty = "children")
+        {
+
+        }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
+        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
+        public void SetDataSourceByIdPidTable(
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
+                [Required]
+                string dataSource,
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
+                [Required]
+                string valueProperty = "value",
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+                [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
+                string labelProperty = "label",
+                [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
+                [Required]
+                string parentValue = "parentValue")
+        {
+
         }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_GetSelectPath))]
