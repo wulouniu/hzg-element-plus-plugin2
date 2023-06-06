@@ -275,12 +275,18 @@
             });
         }
 
+        private _cellTypeBuiltInImagePrefix = "CellTypeBuiltInImage";
+        
         public getIcon(icon: Icon, callback: (result: IconResult) => void): void {
             if (icon) {
                 if (typeof (icon) === "string") {
                     let src = <string>icon;
                     if (ElementCellTypeBase.isAttachment(src)) {
-                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
+                        if (src.startsWith(this._cellTypeBuiltInImagePrefix)) {
+                            src = (new Forguncy.SpecialPath()).getBuiltInImageFolderPath() + src.replace(this._cellTypeBuiltInImagePrefix, "");
+                        } else {
+                            src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
+                        }
                     }
                     if (src.endsWith(".svg")) {
                         Forguncy.ImageHelper.requestSvg(src, (svgNode) => {
