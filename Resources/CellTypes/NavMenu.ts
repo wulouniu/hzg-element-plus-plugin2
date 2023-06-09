@@ -262,6 +262,8 @@ namespace ElementCellTypes {
                         if (!isVertical) {
                             $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
                         }
+                        
+                        clearTimers();
 
                         timeoutTimer = setTimeout(clearTimers, 2000);
 
