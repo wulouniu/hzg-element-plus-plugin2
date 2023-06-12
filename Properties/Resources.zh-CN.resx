@@ -1125,6 +1125,9 @@
 	<data name="NavMenu" xml:space="preserve">
     <value>EL-导航菜单</value>
   </data>
+    <data name="Tree" xml:space="preserve">
+    <value>EL-树形控件</value>
+  </data>
 	<data name="Pagination" xml:space="preserve">
     <value>EL-分页</value>
   </data>
@@ -1317,10 +1320,16 @@
 	<data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
     <value>值|显示文本|父节点值</value>
   </data>
+    <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
+    <value>拖拽结点值|目标结点值|拖拽类型</value>
+  </data>
 	<data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>结点</value>
   </data>
 	<data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
+    <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
+  </data>
+    <data name="TreeCellType_BindingDataSource_Columns" xml:space="preserve">
     <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
   </data>
 	<data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
@@ -1902,6 +1911,70 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   }
 ]</value>
   </data>
+    <data name="TreeCellType_DefaultDataSource" xml:space="preserve">
+    <value>[
+    {
+        "value": "1",
+        "label": "结点1",
+            "icon": {
+            "Name": "Navigation/165_home_3.svg",
+            "BuiltIn": true,
+            "UseCellTypeForeColor": true,
+            "Color": "Background 1 -25"
+        },
+        "children": [
+            {
+                "value": "2",
+                "label": "结点1_1",
+                "children": [
+                    {
+                        "value": "3",
+                        "label": "结点1_1_1"
+                    }, 
+                    {
+                        "value": "4",
+                        "label": "结点1_1_2"
+                    }
+                ]
+            },
+            {
+                "value": "5",
+                "label": "结点1_2"
+            }
+        ]
+    },
+    {
+        "value": "6",
+        "label": "结点2",
+            "icon": {
+            "Name": "Navigation/169_user_2.svg",
+            "BuiltIn": true,
+            "UseCellTypeForeColor": true,
+            "Color": "Background 1 -25"
+        },
+        "children": [
+            {
+                "value": "7",
+                "label": "结点2_1",
+                "children": [
+                    {
+                        "value": "8",
+                        "label": "结点2_1_1"
+                    }, 
+                    {
+                        "value": "9",
+                        "label": "结点2_1_2"
+                    }
+                ]
+            },
+            {
+                "value": "10",
+                "label": "结点2_2"
+            }
+        ]
+    },
+]</value>
+  </data>
 	<data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
     <value>yyyy"年"MM"月"</value>
   </data>
@@ -2154,6 +2227,9 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
 	<data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
     <value>编辑点击命令</value>
+  </data>
+    <data name="TreeCellType_DragCommand" xml:space="preserve">
+    <value>编辑拖拽命令</value>
   </data>
 	<data name="Children_Diff" xml:space="preserve">
     <value>子项</value>
@@ -2424,6 +2500,93 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>获得焦点时全选文本内容</value>
+  </data>
+  <data name="TreeCellType_IsTreeNodeGeneratedFromDb" xml:space="preserve">
+    <value>从数据库生成树结点</value>
+  </data>
+    <data name="TreeCellType_ConfigTreeNodeOptions" xml:space="preserve">
+    <value>配置树结点选项...</value>
+  </data>
+    <data name="TreeCellType_BindingDataSource" xml:space="preserve">
+    <value>绑定数据源</value>
+  </data>
+    <data name="TreeCellType_EmptyText" xml:space="preserve">
+    <value>内容为空时展示的文本</value>
+  </data>
+    <data name="TreeCellType_IsMultiSelection" xml:space="preserve">
+    <value>结点支持多选</value>
+  </data>
+    <data name="TreeCellType_IsNodeCheckedOnlyByCheckbox" xml:space="preserve">
+    <value>点击结点的时候选中结点</value>
+  </data>
+    <data name="TreeCellType_IsExpandAllNodes" xml:space="preserve">
+    <value>默认展开所有结点</value>
+  </data>
+    <data name="TreeCellType_IsClickCanExpandNode" xml:space="preserve">
+    <value>点击结点时展开或收起结点</value>
+  </data>
+    <data name="TreeCellType_IsAutoExpandParent" xml:space="preserve">
+    <value>展开子结点时自动展开父结点</value>
+  </data>
+    <data name="TreeCellType_IsOnlyExpandOneLevel" xml:space="preserve">
+    <value>每次只打开一个同级树结点展开</value>
+  </data>
+    <data name="TreeCellType_IsHighlightCurrent" xml:space="preserve">
+    <value>高亮当前选中结点</value>
+  </data>
+    <data name="TreeCellType_IsDraggable" xml:space="preserve">
+    <value>开启拖拽结点功能</value>
+  </data>
+    <data name="TreeCellType_Icon" xml:space="preserve">
+    <value>结点图标</value>
+  </data>
+    <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
+    <value>获取选中结点</value>
+  </data>
+    <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
+    <value>设置选中结点</value>
+  </data>
+    <data name="TreeCellType_GetCurrentNodes" xml:space="preserve">
+    <value>获取当前选中结点</value>
+  </data>
+    <data name="TreeCellType_SetCurrentNodes" xml:space="preserve">
+    <value>设置当前选中结点</value>
+  </data>
+    <data name="TreeCellType_GetHalfSelectedNodes" xml:space="preserve">
+    <value>获取半选中结点</value>
+  </data>
+    <data name="TreeCellType_SetNodeSelections" xml:space="preserve">
+    <value>设置某个结点的勾选状态</value>
+  </data>
+    <data name="TreeCellType_SelectedResult_Descrption" xml:space="preserve">
+    <value>在多选情况下，返回目前选中结点的值组成的数组。</value>
+  </data>
+    <data name="TreeCellType_SelectedIndexes_Descrption" xml:space="preserve">
+    <value>通过结点的值设置树形图的选中结点，在多选情况下，可以输入多个值，多个值使用英文逗号隔开。</value>
+  </data>
+    <data name="TreeCellType_GetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
+    <value>只返回叶子结点</value>
+  </data>
+    <data name="TreeCellType_GetSelectedNodes_IsContainsHalf" xml:space="preserve">
+    <value>包含半选结点</value>
+  </data>
+    <data name="TreeCellType_GetSelectedNodes_IsReturnIndex" xml:space="preserve">
+    <value>返回选中结点的索引</value>
+  </data>
+    <data name="TreeCellType_SetSelectedNodes_SelectedIndexes" xml:space="preserve">
+    <value>设置选中结点的索引</value>
+  </data>
+    <data name="TreeCellType_SetNodeSelections_NodeValue" xml:space="preserve">
+    <value>结点的值</value>
+  </data>
+    <data name="TreeCellType_SetNodeSelections_IsNodeSelected" xml:space="preserve">
+    <value>结点被选中</value>
+  </data>
+    <data name="TreeCellType_SetNodeSelections_IsSubNodeSelected" xml:space="preserve">
+    <value>子结点被选中</value>
+  </data>
+    <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
+    <value>选中结点数组</value>
   </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>EL-树形选择</value>

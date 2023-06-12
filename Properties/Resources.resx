@@ -1122,6 +1122,9 @@
   <data name="NavMenu" xml:space="preserve">
     <value>NavMenu</value>
   </data>
+  <data name="Tree" xml:space="preserve">
+    <value>Tree</value>
+  </data>
   <data name="Pagination" xml:space="preserve">
     <value>Pagination</value>
   </data>
@@ -1314,10 +1317,16 @@ The table format is a common multi-level data preservation format in databases</
   <data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
     <value>Value|Label|ParentId</value>
   </data>
+  <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
+    <value>DraggingNode Value|DropNode Value|DragType</value>
+  </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>
   </data>
   <data name="NavMenuCellType_bindingOptions_Columns" xml:space="preserve">
+    <value>value:Value|label:Label|parentValue:ParentValue|icon:Icon</value>
+  </data>
+  <data name="TreeCellType_BindingDataSource_Columns" xml:space="preserve">
     <value>value:Value|label:Label|parentValue:ParentValue|icon:Icon</value>
   </data>
   <data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
@@ -1826,6 +1835,70 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
           }]
         }]</value>
   </data>
+  <data name="TreeCellType_DefaultDataSource" xml:space="preserve">
+    <value>[
+    {
+        "value": "1",
+        "label": "Node1",
+            "icon": {
+            "Name": "Navigation/165_home_3.svg",
+            "BuiltIn": true,
+            "UseCellTypeForeColor": true,
+            "Color": "Background 1 -25"
+        },
+        "children": [
+            {
+                "value": "2",
+                "label": "Node1_1",
+                "children": [
+                    {
+                        "value": "3",
+                        "label": "Node1_1_1"
+                    }, 
+                    {
+                        "value": "4",
+                        "label": "Node1_1_2"
+                    }
+                ]
+            },
+            {
+                "value": "5",
+                "label": "Node1_2"
+            }
+        ]
+    },
+    {
+        "value": "6",
+        "label": "Node2",
+            "icon": {
+            "Name": "Navigation/169_user_2.svg",
+            "BuiltIn": true,
+            "UseCellTypeForeColor": true,
+            "Color": "Background 1 -25"
+        },
+        "children": [
+            {
+                "value": "7",
+                "label": "Node2_1",
+                "children": [
+                    {
+                        "value": "8",
+                        "label": "Node2_1_1"
+                    }, 
+                    {
+                        "value": "9",
+                        "label": "Node2_1_2"
+                    }
+                ]
+            },
+            {
+                "value": "10",
+                "label": "Node2_2"
+            }
+        ]
+    },
+]</value>
+  </data>
   <data name="CalendarCellType_DefaultFormatString" xml:space="preserve">
     <value>yyyy MM</value>
   </data>
@@ -2075,6 +2148,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   </data>
   <data name="NavMenuCellType_ClicktCommand" xml:space="preserve">
     <value>Edit Click Command</value>
+  </data>
+  <data name="TreeCellType_DragCommand" xml:space="preserve">
+    <value>Edit Drag Command</value>
   </data>
 	<data name="Children_Diff" xml:space="preserve">
     <value>Children</value>
@@ -2345,7 +2421,94 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>Select text content on focus</value>
-  </data>  
+  </data>
+  <data name="TreeCellType_IsTreeNodeGeneratedFromDb" xml:space="preserve">
+    <value>Generate Tree Nodes From Database</value>
+  </data>
+  <data name="TreeCellType_ConfigTreeNodeOptions" xml:space="preserve">
+    <value>Config Tree Node Options</value>
+  </data>
+  <data name="TreeCellType_BindingDataSource" xml:space="preserve">
+    <value>Binding DataSource</value>
+  </data>
+  <data name="TreeCellType_EmptyText" xml:space="preserve">
+    <value>Empty Text</value>
+  </data>
+  <data name="TreeCellType_IsMultiSelection" xml:space="preserve">
+    <value>Tree Nodes Support Multi-Selection</value>
+  </data>
+  <data name="TreeCellType_IsNodeCheckedOnlyByCheckbox" xml:space="preserve">
+    <value>Select The Node When Click The Tree Node</value>
+  </data>
+  <data name="TreeCellType_IsExpandAllNodes" xml:space="preserve">
+    <value>Expand All Tree Nodes By Default</value>
+  </data>
+  <data name="TreeCellType_IsClickCanExpandNode" xml:space="preserve">
+    <value>Expand/Collapse Tree Node When Click The Tree Node</value>
+  </data>
+  <data name="TreeCellType_IsAutoExpandParent" xml:space="preserve">
+    <value>Auto Expand The Parent Node When Expand The Sub Node</value>
+  </data>
+  <data name="TreeCellType_IsOnlyExpandOneLevel" xml:space="preserve">
+    <value>Only Can Expand One Level Node</value>
+  </data>
+  <data name="TreeCellType_IsHighlightCurrent" xml:space="preserve">
+    <value>Highlight The Selected Node</value>
+  </data>
+  <data name="TreeCellType_IsDraggable" xml:space="preserve">
+    <value>Enable The Drag And Drop Function</value>
+  </data>
+  <data name="TreeCellType_Icon" xml:space="preserve">
+    <value>Node Icon</value>
+  </data>
+  <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
+    <value>Get Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
+    <value>Set Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_GetCurrentNodes" xml:space="preserve">
+    <value>Get Current Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_SetCurrentNodes" xml:space="preserve">
+    <value>Set Current Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_GetHalfSelectedNodes" xml:space="preserve">
+    <value>Get Half-Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_SetNodeSelections" xml:space="preserve">
+    <value>Set The Selection State For Any Nodes</value>
+  </data>
+  <data name="TreeCellType_SelectedResult_Descrption" xml:space="preserve">
+    <value>In the case of multi-selections, returns an array of the values of the currently selected nodes.</value>
+  </data>
+  <data name="TreeCellType_SelectedIndexes_Descrption" xml:space="preserve">
+    <value>Set the selected node based on the node value. If multiple values are selected, you can enter multiple values separated by commas (,).</value>
+  </data>
+  <data name="TreeCellType_GetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
+    <value>Only leaf nodes are returned</value>
+  </data>
+  <data name="TreeCellType_GetSelectedNodes_IsContainsHalf" xml:space="preserve">
+    <value>Contains half-selected nodes</value>
+  </data>
+  <data name="TreeCellType_GetSelectedNodes_IsReturnIndex" xml:space="preserve">
+    <value>Returns the index of the selected node</value>
+  </data>
+  <data name="TreeCellType_SetSelectedNodes_SelectedIndexes" xml:space="preserve">
+    <value>Sets the index of the selected node</value>
+  </data>
+  <data name="TreeCellType_SetNodeSelections_NodeValue" xml:space="preserve">
+    <value>The value of node</value>
+  </data>
+  <data name="TreeCellType_SetNodeSelections_IsNodeSelected" xml:space="preserve">
+    <value>Node selected</value>
+  </data>
+  <data name="TreeCellType_SetNodeSelections_IsSubNodeSelected" xml:space="preserve">
+    <value>Sub node selected</value>
+  </data>
+  <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
+    <value>SelectedNodeArray</value>
+  </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>TreeSelect</value>
   </data>

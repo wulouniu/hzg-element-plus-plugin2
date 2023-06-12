@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,7 +20,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
-        CellType.ConfigTreeNodeOptions = JsonConvert.DeserializeObject<List<TreeNode>>(Resources.DefaultTreeSource);
+        CellType.ConfigTreeNodeOptions = JsonConvert.DeserializeObject<List<TreeNode>>(Resources.TreeCellType_DefaultDataSource);
     }
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -27,7 +28,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         var items = CellType.ConfigTreeNodeOptions;
         if (items == null || !items.Any())
         {
-            items = JsonConvert.DeserializeObject<List<TreeNode>>(Resources.DefaultTreeSource);
+            items = JsonConvert.DeserializeObject<List<TreeNode>>(Resources.TreeCellType_DefaultDataSource);
         }
 
         var treeView = new TreeView()
@@ -42,7 +43,11 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         var itemControls = new List<IconTreeViewItem>();
         GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<TreeNode>(), itemControls);
         itemControls.ForEach(p => treeView.Items.Add(p));
-        
+
+        treeView.Background = !string.IsNullOrWhiteSpace(cellInfo.BackgroundStr)
+                ? drawingHelper.GetBrush(cellInfo.BackgroundStr)
+                : Brushes.Transparent;
+
         return treeView;
     }
 
@@ -59,11 +64,11 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
         foreach (var item in items)
         {
-            if (item.value == null || string.IsNullOrWhiteSpace(item.value))
+            if (item.value == null || string.IsNullOrWhiteSpace(item.value) || parentSet.Contains(item))
             {
                 continue;
             }
-
+            
             var textBlock = new TextBlock
             {
                 Text = item.label
@@ -73,18 +78,35 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             {
                 Header = textBlock,
                 IsExpanded = true,
+                Icons = new List<FrameworkElement>()
             };
+
+            if (item.children != null && item.children.Any())
+            {
+                // 展开箭头
+                var expandedArrowControl = GenerateIconControl(drawingHelper, new ImageValue()
+                {
+                    Name = "ExpandCollapse/475_expand_3.svg",
+                    BuiltIn = true,
+                    UseCellTypeForeColor = true,
+                    Color = "Background 1 -25"
+                });
+                SetTreeViewItemHeader(treeViewItem, expandedArrowControl, textBlock);
+            }
 
             if (item.Icon != null)
             {
+                // 节点图标
                 var iconControl = GenerateIconControl(drawingHelper, item.Icon);
                 SetTreeViewItemHeader(treeViewItem, iconControl, textBlock);
             }
-            
+
             if (item.children != null && item.children.Any())
             {
                 var newParent = new HashSet<TreeNode>(parentSet) { item };
-                GenerateTreeViewItemControlsRecursively(item.children, drawingHelper, newParent, result);
+                var childResult = new List<IconTreeViewItem>();
+                GenerateTreeViewItemControlsRecursively(item.children, drawingHelper, newParent, childResult);
+                childResult.ForEach(p => treeViewItem.Items.Add(p));
             }
 
             result.Add(treeViewItem);
@@ -130,7 +152,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             Grid.SetColumn(text, 0);
         }
 
-        treeViewItem.Icon = element;
+        treeViewItem.Icons.Add(element);
     }
 
     private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon)
@@ -154,20 +176,23 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
 public class IconTreeViewItem : TreeViewItem
 {
-    public FrameworkElement Icon { get; set; }
+    public List<FrameworkElement> Icons { get; set; }
     
     public override void OnApplyTemplate()
     {
-        if (Icon != null)
+        if (Icons != null && Icons.Any())
         {
-            var grid = FindVisualChildRecursively<Grid>(this);
-            if (grid != null)
+            foreach (var icon in Icons)
             {
-                var icon = FindVisualChildRecursively<ToggleButton>(grid);
-                if (icon != null)
+                var grid = FindVisualChildRecursively<Grid>(this);
+                if (grid != null)
                 {
-                    grid.Children.Remove(icon);
-                    grid.Children.Insert(0, Icon);
+                    var tmpIcon = FindVisualChildRecursively<ToggleButton>(grid);
+                    if (tmpIcon != null)
+                    {
+                        grid.Children.Remove(tmpIcon);
+                        grid.Children.Insert(0, icon);
+                    }
                 }
             }
         }
@@ -176,17 +201,15 @@ public class IconTreeViewItem : TreeViewItem
 
     private T FindVisualChildRecursively<T>(DependencyObject obj) where T : Visual
     {
-        if (obj == null)
+        switch (obj)
         {
-            return null;
+            case null:
+                return null;
+            case T visual:
+                return visual;
         }
 
-        if (obj is T)
-        {
-            return obj as T;
-        }
-
-        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(obj); i++)
         {
             var child = FindVisualChildRecursively<T>(VisualTreeHelper.GetChild(obj, i));
 
@@ -202,10 +225,13 @@ public class IconTreeViewItem : TreeViewItem
 
 public class TreeNode : TreeNodeBase<TreeNode>
 {
+    [JsonProperty(PropertyName = "icon")]
+    [IconProperty(SupportUseCellColor = true)]
+    [SRDisplayName(nameof(Resources.TreeCellType_Icon))]
     public ImageValue Icon { get; set; }
 }
 
-[Icon("pack://application:,,,/ElementUI;component/Resources/Images/XXX.png")]
+[Icon("pack://application:,,,/ElementUI;component/Resources/images/Tree.png")]
 [OrderWeight((int)Utils.OrderWeight.Tree)]
 [Designer("ElementUI.CellTypes.TreeCellTypeDesigner, ElementUI")]
 public class TreeCellType : ElementCellTypeBase
@@ -227,78 +253,94 @@ public class TreeCellType : ElementCellTypeBase
     /// <summary>
     /// 编辑拖拽命令
     /// </summary>
-    [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
-    [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+    [SRDisplayName(nameof(Resources.TreeCellType_DragCommand))]
+    [SRCustomCommandObject(InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues))]
     public object EditDragCommand { get; set; }
 
     /// <summary>
     /// 是否从数据库生成树节点
     /// </summary>
+    [BoolProperty]
+    [MergableProperty(false)]
+    [SRDisplayName(nameof(Resources.TreeCellType_IsTreeNodeGeneratedFromDb))]
     public bool IsTreeNodeGeneratedFromDb { get; set; }
     
     /// <summary>
     /// 配置树节点选项
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_ConfigTreeNodeOptions))]
+    [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources
+    .NavMenuCellType_options_DefaultNodeName))]
     public List<TreeNode> ConfigTreeNodeOptions { get; set; }
     
     /// <summary>
     /// 绑定数据源
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_BindingDataSource))]
+    [SRBindingDataSourceProperty(Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
     public object BindingDataSource { get; set; }
     
     /// <summary>
     /// 内容为空的时候展示的文本
     /// empty-text: string
     /// </summary>
-    /// 
+    [SRDisplayName(nameof(Resources.TreeCellType_EmptyText))]
     public string EmptyText { get; set; }
     
     /// <summary>
     /// 节点支持多选
     /// show-checkbox: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
     public bool IsMultiSelection { get; set; }
     
     /// <summary>
     /// 是否在只点击 checkbox 的时候才会选中节点 - 只在 IsMultiSelection 为 true 的啥情况下才会显示
     /// check-on-click-node: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsNodeCheckedOnlyByCheckbox))]
     public bool IsNodeCheckedOnlyByCheckbox { get; set; }
     
     /// <summary>
     /// 是否默认展开所有节点
     /// default-expand-all: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsExpandAllNodes))]
     public bool IsExpandAllNodes { get; set; }
 
     /// <summary>
     /// 是否点击节点可以展开/收起节点
     /// expand-on-click-node: boolean - default: true
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsClickCanExpandNode))]
     public bool IsClickCanExpandNode { get; set; } = true;
 
     /// <summary>
     /// 是否展开子节点时自动展开父节点
     /// auto-expand-parent: boolean - default: true
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsAutoExpandParent))]
     public bool IsAutoExpandParent { get; set; } = true;
 
     /// <summary>
     /// 是否同级节点只能展开一个（即：手风琴模式）
     /// accordion: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsOnlyExpandOneLevel))]
     public bool IsOnlyExpandOneLevel { get; set; }
     
     /// <summary>
     /// 是否高亮当前选中节点
     /// highlight-current: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsHighlightCurrent))]
     public bool IsHighlightCurrent { get; set; }
     
     /// <summary>
     /// 是否开启节点拖拽功能
     /// draggable: boolean - default: false
     /// </summary>
+    [SRDisplayName(nameof(Resources.TreeCellType_IsDraggable))]
     public bool IsDraggable { get; set; }
 
     public override bool GetDesignerPropertyVisible(string propertyName)
@@ -320,11 +362,102 @@ public class TreeCellType : ElementCellTypeBase
         
         return base.GetDesignerPropertyVisible(propertyName);
     }
-
-
+    
     public override string ToString()
     {
-        // 
-        return base.ToString();
+        return Resources.Tree;
     }
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
+    [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
+    public void SetDataSourceByObjTree(
+        [Required] 
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
+        string dataSource,
+        [Required]
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
+        [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
+        string valueProperty = "value",
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+        [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
+        string labelProperty = "label",
+        [Required]
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
+        [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
+        string childrenProperty = "children") { }
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
+    [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
+    public void SetDataSourceByIdPidTable(
+        [Required] 
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
+        string dataSource,
+        [Required]
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
+        string valueProperty = "value",
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
+        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
+        string labelProperty = "label",
+        [Required]
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
+        string parentValue = "parentValue") { }
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
+    public SelectedNodeResult GetSelectedNodes(
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
+        bool isLeafOnly,
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsContainsHalf))]
+        bool isContainsHalf,
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsReturnIndex))]
+        bool isReturnIndex) => null;
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
+    public void SetSelectedNodes(
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
+        bool isLeafOnly,
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
+        [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
+        string selectedIndexes) { }
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_GetCurrentNodes))]
+    public SelectedNodeResult GetCurrentNodes() => null;
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_SetCurrentNodes))]
+    public void SetCurrentNodes(
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
+        [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
+        string currentSelectedIndexes) { }
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_GetHalfSelectedNodes))]
+    public SelectedNodeResult GetHalfSelectedNodes() => null;
+
+    [RunTimeMethod]
+    [SRDisplayName(nameof(Resources.TreeCellType_SetNodeSelections))]
+    public void SetNodeSelections(
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_NodeValue))]
+        string nodeValue,
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsNodeSelected))]
+        bool isNodeSelected,
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsSubNodeSelected))]
+        bool isSubNodeSelected) { }
+}
+
+public class SelectedNodeResult
+{
+    [SRDisplayName(nameof(Resources.TreeCellType_SelectedNodeResult))]
+    [SRDescription(nameof(Resources.TreeCellType_SelectedResult_Descrption))]
+    public object ReturnArrayName { get; set; }
 }
