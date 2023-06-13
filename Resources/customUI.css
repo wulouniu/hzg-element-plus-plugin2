@@ -366,6 +366,11 @@
     text-align: center;
     font-size: 18px;
 }
+
+.fgc-el-menu-hide-border .el-menu{
+    border: none;
+}
+
 /* -------------------------Menu End-------------------------*/
 
 /* -------------------------Pagination Start-------------------------*/

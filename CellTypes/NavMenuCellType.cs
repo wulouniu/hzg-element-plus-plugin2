@@ -32,6 +32,7 @@ namespace ElementUI
             }
             this.CellType.options = list.OfType<ITreeNode>().ToList();
             this.CellType.backgroundColor = "#ffffff";
+            this.CellType.HideBorder = true;
         }
     }
 
@@ -55,6 +56,8 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
         public object SelectCommand { get; set; }
+        
+        public bool HideBorder { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
         [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
@@ -278,6 +281,12 @@ namespace ElementUI
             {
                 return mode == "vertical" && !uniqueOpened && useBinding;
             }
+
+            if (propertyName == nameof(HideBorder))
+            {
+                return false;
+            }
+
             return base.GetDesignerPropertyVisible(propertyName);
         }
 

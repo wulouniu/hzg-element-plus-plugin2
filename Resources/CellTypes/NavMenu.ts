@@ -15,6 +15,7 @@ namespace ElementCellTypes {
         collapseTransition: boolean;
         menuTrigger: "hover" | "click";
         DefaultExpansion: "expand" | "collapse";
+        HideBorder: boolean;
     }
 
     interface ITreeNode extends ITreeNodeBase {
@@ -93,6 +94,10 @@ namespace ElementCellTypes {
             }
 
             this.addCustomClass(cellType.mode + "-menu");
+            
+            if(cellType.HideBorder) {
+                this.addCustomClass("fgc-el-menu-hide-border")
+            }
 
             let intervalTimer = null;
 
