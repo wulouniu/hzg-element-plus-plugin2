@@ -1256,6 +1256,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>If you do not set a label property name, the value property is considered equal, 
 and when using different label properties at multiple levels, you can use the | Separation, e.g. 'provinceName|cityName'</value>
   </data>
+  <data name="NavMenuCellType_labelProperty_Description" xml:space="preserve">
+    <value>If you do not set a label property name, the value property is considered equal</value>
+  </data>
   <data name="CascaderCellType_childrenProperty_Description" xml:space="preserve">
     <value>If multiple children-attributes are different for example the children-attribute of a province is a city, you can use the "|" Separation, e.g. 'provinces|cities|streets'</value>
   </data>
@@ -2535,5 +2538,8 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="TreeSelect_TreeSettings" xml:space="preserve">
     <value>Tree Options</value>
+  </data>  
+  <data name="IconProperty" xml:space="preserve">
+    <value>IconProperty</value>
   </data>
 </root>

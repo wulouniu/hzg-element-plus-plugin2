@@ -1259,6 +1259,9 @@
 	<data name="CascaderCellType_labelProperty_Description" xml:space="preserve">
     <value>如果不设置标签属性名，则认为和值属性相等，多级使用不同标签属性时，可以使用“|”分隔，例如‘provinceName|cityName’</value>
   </data>
+    <data name="NavMenuCellType_labelProperty_Description" xml:space="preserve">
+    <value>如果不设置标签属性名，则认为和值属性相等</value>
+  </data>
 	<data name="CascaderCellType_childrenProperty_Description" xml:space="preserve">
     <value>如果都有多个下级属性不同例如省的下级属性为市，可以使用“|”分隔，例如 ‘provinces|cities|streets’</value>
   </data>
@@ -2614,5 +2617,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
   <data name="TreeSelect_TreeSettings" xml:space="preserve">
     <value>下拉树形配置</value>
+  </data>
+    <data name="IconProperty" xml:space="preserve">
+    <value>图标属性名</value>
   </data>
 </root>

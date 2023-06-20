@@ -1275,6 +1275,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to IconProperty.
+        /// </summary>
+        public static string IconProperty {
+            get {
+                return ResourceManager.GetString("IconProperty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Input.
         /// </summary>
         public static string Input {
@@ -1803,6 +1812,15 @@ namespace ElementUI.Properties {
         public static string NavMenuCellType_icon {
             get {
                 return ResourceManager.GetString("NavMenuCellType_icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If you do not set a label property name, the value property is considered equal.
+        /// </summary>
+        public static string NavMenuCellType_labelProperty_Description {
+            get {
+                return ResourceManager.GetString("NavMenuCellType_labelProperty_Description", resourceCulture);
             }
         }
         
