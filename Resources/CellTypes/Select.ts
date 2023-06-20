@@ -206,7 +206,13 @@ namespace ElementCellTypes {
                             self.getBindingDataSourceValue(cellType.bindingOptions, queryDataOption, newOptions => {
                                 if (newOptions && newOptions.length > 0) {
                                     for (const newOption of newOptions) {
+                                        const originalOptions = [...this.options]
+                                        // 在这里需要将newOption push到options里面去是为了正常显示label
                                         this.options.push(newOption);
+                                        // 等label渲染成功后，在还原options
+                                        this.$nextTick(_ => {
+                                           this.options = originalOptions;
+                                        });
                                     }
                                 }
                                 this.setValueInternal(this.value);

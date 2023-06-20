@@ -15,6 +15,7 @@ namespace ElementCellTypes {
         collapseTransition: boolean;
         menuTrigger: "hover" | "click";
         DefaultExpansion: "expand" | "collapse";
+        HideBorder: boolean;
     }
 
     interface ITreeNode extends ITreeNodeBase {
@@ -93,6 +94,10 @@ namespace ElementCellTypes {
             }
 
             this.addCustomClass(cellType.mode + "-menu");
+            
+            if(cellType.HideBorder) {
+                this.addCustomClass("fgc-el-menu-hide-border")
+            }
 
             let intervalTimer = null;
 
@@ -262,6 +267,8 @@ namespace ElementCellTypes {
                         if (!isVertical) {
                             $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
                         }
+                        
+                        clearTimers();
 
                         timeoutTimer = setTimeout(clearTimers, 2000);
 
