@@ -1917,10 +1917,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
         "value": "1",
         "label": "结点1",
             "icon": {
-            "Name": "Navigation/165_home_3.svg",
-            "BuiltIn": true,
-            "UseCellTypeForeColor": true,
-            "Color": "Background 1 -25"
+                "Name": "Navigation/165_home_3.svg",
+                "BuiltIn": true,
+                "UseCellTypeForeColor": true,
+                "Color": "Background 1 -25"
         },
         "children": [
             {
@@ -1947,10 +1947,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
         "value": "6",
         "label": "结点2",
             "icon": {
-            "Name": "Navigation/169_user_2.svg",
-            "BuiltIn": true,
-            "UseCellTypeForeColor": true,
-            "Color": "Background 1 -25"
+                "Name": "Navigation/169_user_2.svg",
+                "BuiltIn": true,
+                "UseCellTypeForeColor": true,
+                "Color": "Background 1 -25"
         },
         "children": [
             {

@@ -240,21 +240,24 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
     [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
-    public object EditSelectionCommand { get; set; }
+    [JsonProperty(PropertyName = "selectCommand")]
+    public object SelectCommand { get; set; }
 
     /// <summary>
     /// 编辑点击命令
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
     [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
-    public object EditClickCommand { get; set; }
+    [JsonProperty(PropertyName = "clickCommand")]
+    public object ClickCommand { get; set; }
     
     /// <summary>
     /// 编辑拖拽命令
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_DragCommand))]
     [SRCustomCommandObject(InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues))]
-    public object EditDragCommand { get; set; }
+    [JsonProperty(PropertyName = "dragCommand")]
+    public object DragCommand { get; set; }
 
     /// <summary>
     /// 是否从数据库生成树节点
@@ -262,14 +265,15 @@ public class TreeCellType : ElementCellTypeBase
     [BoolProperty]
     [MergableProperty(false)]
     [SRDisplayName(nameof(Resources.TreeCellType_IsTreeNodeGeneratedFromDb))]
+    [JsonProperty(PropertyName = "isTreeNodeGeneratedFromDb")]
     public bool IsTreeNodeGeneratedFromDb { get; set; }
     
     /// <summary>
     /// 配置树节点选项
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_ConfigTreeNodeOptions))]
-    [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources
-    .NavMenuCellType_options_DefaultNodeName))]
+    [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
+    [JsonProperty(PropertyName = "configTreeNodeOptions")]
     public List<TreeCellTypeNode> ConfigTreeNodeOptions { get; set; }
     
     /// <summary>
@@ -284,20 +288,23 @@ public class TreeCellType : ElementCellTypeBase
     /// empty-text: string
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_EmptyText))]
+    [JsonProperty(PropertyName = "emptyText")]
     public string EmptyText { get; set; }
-    
+
     /// <summary>
     /// 节点支持多选
     /// show-checkbox: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
-    public bool IsMultiSelection { get; set; }
+    [JsonProperty(PropertyName = "isMultiSelection")]
+    public bool IsMultiSelection { get; set; } = true;
     
     /// <summary>
     /// 是否在只点击 checkbox 的时候才会选中节点 - 只在 IsMultiSelection 为 true 的啥情况下才会显示
     /// check-on-click-node: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsNodeCheckedOnlyByCheckbox))]
+    [JsonProperty(PropertyName = "isNodeCheckedOnlyByCheckbox")]
     public bool IsNodeCheckedOnlyByCheckbox { get; set; }
     
     /// <summary>
@@ -305,6 +312,7 @@ public class TreeCellType : ElementCellTypeBase
     /// default-expand-all: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsExpandAllNodes))]
+    [JsonProperty(PropertyName = "isExpandAllNodes")]
     public bool IsExpandAllNodes { get; set; }
 
     /// <summary>
@@ -312,6 +320,7 @@ public class TreeCellType : ElementCellTypeBase
     /// expand-on-click-node: boolean - default: true
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsClickCanExpandNode))]
+    [JsonProperty(PropertyName = "isClickCanExpandNode")]
     public bool IsClickCanExpandNode { get; set; } = true;
 
     /// <summary>
@@ -319,6 +328,7 @@ public class TreeCellType : ElementCellTypeBase
     /// auto-expand-parent: boolean - default: true
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsAutoExpandParent))]
+    [JsonProperty(PropertyName = "isAutoExpandParent")]
     public bool IsAutoExpandParent { get; set; } = true;
 
     /// <summary>
@@ -326,6 +336,7 @@ public class TreeCellType : ElementCellTypeBase
     /// accordion: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsOnlyExpandOneLevel))]
+    [JsonProperty(PropertyName = "isOnlyExpandOneLevel")]
     public bool IsOnlyExpandOneLevel { get; set; }
     
     /// <summary>
@@ -333,14 +344,16 @@ public class TreeCellType : ElementCellTypeBase
     /// highlight-current: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsHighlightCurrent))]
+    [JsonProperty(PropertyName = "isHighlightCurrent")]
     public bool IsHighlightCurrent { get; set; }
-    
+
     /// <summary>
     /// 是否开启节点拖拽功能
     /// draggable: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsDraggable))]
-    public bool IsDraggable { get; set; }
+    [JsonProperty(PropertyName = "isDraggable")]
+    public bool IsDraggable { get; set; } = true;
 
     public override bool GetDesignerPropertyVisible(string propertyName)
     {
@@ -411,13 +424,10 @@ public class TreeCellType : ElementCellTypeBase
         bool isLeafOnly,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsContainsHalf))]
-        bool isContainsHalf,
-        [BoolProperty]
-        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsReturnIndex))]
-        bool isReturnIndex) => null;
+        bool isContainsHalf) => null;
 
     [RunTimeMethod]
-    [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
+    [SRDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes))]
     public void SetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]

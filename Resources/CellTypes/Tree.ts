@@ -11,20 +11,19 @@ namespace ElementCellTypes {
         isHighlightCurrent: boolean;
         isCheckStrictly: boolean;
         isDraggable: boolean;
-        SelectCommand: Forguncy.Plugin.ICustomCommandObject;
-        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
-        DragCommand: Forguncy.Plugin.ICustomCommandObject;
+        selectCommand: Forguncy.Plugin.ICustomCommandObject;
+        clickCommand: Forguncy.Plugin.ICustomCommandObject;
+        dragCommand: Forguncy.Plugin.ICustomCommandObject;
         isTreeNodeFromDb: boolean;
         configTreeNodeOptions: ITreeCellTypeNode[];
         bindingDataSource: any;
     }
     
     interface ITreeCellTypeNode extends ITreeNodeBase {
-        index: number;
         label: string;
-        icon: Icon;
-        svcIcon: string;
-        iconSrc: string;
+        icon?: Icon;
+        svgIcon?: string;
+        iconSrc?: string;
         children: ITreeCellTypeNode[];
     }
     
@@ -33,7 +32,7 @@ namespace ElementCellTypes {
         label: 'label',
         value: 'value',
         icon: 'icon',
-        svcIcon: 'svcIcon',
+        svgIcon: 'svgIcon',
         iconSrc: 'iconSrc',
         children: 'children',
     }
@@ -41,17 +40,17 @@ namespace ElementCellTypes {
     export class TreeCellType extends ElementCellTypeBase<ITreeCellTypeParam> {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
-            const cellType: ITreeCellTypeParam = this.cellType;
+            const cellTypeParam: ITreeCellTypeParam = this.cellType;
 
             let options: any[] = [];
-            if (!cellType.isTreeNodeFromDb && cellType.configTreeNodeOptions) {
-                // 非绑定模式，展平树，添加唯一标识确保后期可以顺利遍历
-                options = this.generateIndex(cellType.configTreeNodeOptions);
+            if (!cellTypeParam.isTreeNodeFromDb && cellTypeParam.configTreeNodeOptions) {
+                options = cellTypeParam.configTreeNodeOptions;
             }
             const vueOption = {
                 template: `
 <el-scrollbar>
     <el-tree
+        ref="treeRef"
         :data="options"
         :props="defaultProps"
         :empty-text="emptyText"
@@ -70,41 +69,44 @@ namespace ElementCellTypes {
         @node-drop="handleNodeDrop">
         <template #default="scope">
             <div class="custom-node">
-              <el-icon v-if="scope.node.svgIcon" v-html="scope.node.svgIcon"></el-icon>
-              <el-image v-if="scope.node.iconSrc" class="el-icon" fit="contain" :src="scope.node.iconSrc"></el-image>
-              <span>&nbsp; {{scope.node.label}}</span>
+              <el-icon v-if="scope.node.data.svgIcon" v-html="scope.node.data.svgIcon"></el-icon>
+              <el-image v-if="scope.node.data.iconSrc" class="el-icon" fit="contain" :src="scope.node.data.iconSrc"></el-image>
+              <span>&nbsp;{{scope.node.data.label}}</span>
             </div>
         </template>
     </el-tree>
 </el-scrollbar>`,
                 data() {
                     return {
-                        emptyText: cellType.emptyText,
-                        isMultiSelection: cellType.isMultiSelection,
-                        isCheckedByCheckbox: cellType.isCheckedByCheckbox,
-                        isDefaultExpandAll: cellType.isDefaultExpandAll,
-                        isClickCanExpandNode: cellType.isClickCanExpandNode,
-                        isAutoExpandParent: cellType.isAutoExpandParent,
-                        isOnlyExpandOneLevel: cellType.isOnlyExpandOneLevel,
-                        isHighlightCurrent: cellType.isHighlightCurrent,
-                        isCheckStrictly: cellType.isCheckStrictly,
-                        isDraggable: cellType.isDraggable,
+                        emptyText: cellTypeParam.emptyText,
+                        isMultiSelection: cellTypeParam.isMultiSelection,
+                        isCheckedByCheckbox: cellTypeParam.isCheckedByCheckbox,
+                        isDefaultExpandAll: cellTypeParam.isDefaultExpandAll,
+                        isClickCanExpandNode: cellTypeParam.isClickCanExpandNode,
+                        isAutoExpandParent: cellTypeParam.isAutoExpandParent,
+                        isOnlyExpandOneLevel: cellTypeParam.isOnlyExpandOneLevel,
+                        isHighlightCurrent: cellTypeParam.isHighlightCurrent,
+                        isCheckStrictly: cellTypeParam.isCheckStrictly,
+                        isDraggable: cellTypeParam.isDraggable,
                         options,
                         selectedValue: null,
                     }
                 },
                 methods: {
+                    testConsole(a){
+                        console.log(a);
+                    },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
-                        this.executeClickCommand(nodeData, nodeObj.parent);
+                        this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, nodeObj: any): void {
-                        this.executeSelectCommand(nodeData, nodeObj.parent, false);
+                        this.executeSelectCommand(nodeData, nodeObj.parent.data, false);
                     },
                     handleNodeDrop(draggingObj: any, dropObj: any, dropType: any) {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
                     },
                     executeClickCommand(node, pNode) {
-                        const commands = cellType.ClickCommand;
+                        const commands = cellTypeParam.clickCommand;
                         const initValue = {};
                         if (commands?.ParamProperties) {
                             initValue[commands.ParamProperties["value"]] = node?.value;
@@ -121,7 +123,7 @@ namespace ElementCellTypes {
                             return;
                         }
                         
-                        const commands = cellType.SelectCommand;
+                        const commands = cellTypeParam.selectCommand;
                         const initValue = {};
                         if (commands?.ParamProperties) {
                             initValue[commands.ParamProperties["value"]] = node?.value;
@@ -130,15 +132,15 @@ namespace ElementCellTypes {
                         }
 
                         self.executeCustomCommandObject(commands, initValue, "select");
-                        this.execClickCommand(node, pNode);
+                        this.executeClickCommand(node, pNode);
                     },
                     executeDragCommand(draggingNode, dropNode, type) {
-                        const commands = cellType.DragCommand;
+                        const commands = cellTypeParam.dragCommand;
                         const initValue = {};
                         if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["draggingValue"]] = draggingNode?.value;
-                            initValue[commands.ParamProperties["dropValue"]] = dropNode?.label;
-                            initValue[commands.ParamProperties["type"]] = type;
+                            initValue[commands.ParamProperties["draggingNodeValue"]] = draggingNode?.value;
+                            initValue[commands.ParamProperties["dropNodeValue"]] = dropNode?.value;
+                            initValue[commands.ParamProperties["dragType"]] = type;
                         }
 
                         self.executeCustomCommandObject(commands, initValue, "drag");
@@ -155,7 +157,8 @@ namespace ElementCellTypes {
                         this.executeSelectCommand(node, pNode, true);
                     },
                     setOptions(dataSource) {
-                        this.options = dataSource ? TreeHelper.build(dataSource) : [];
+                        this.options = dataSource;
+                        self.resolveIconRecursively(this.options, self);
                     },
                     findNodeByValueRecursively(treeNodes, value) {
                         if (!treeNodes) {
@@ -202,26 +205,94 @@ namespace ElementCellTypes {
 
             this.createVueApp(vueOption);
             
-            if (cellType.isTreeNodeFromDb) {
-                SupportDataSourceCellType.refreshData(this, cellType.bindingDataSource, dataSource => this.setDataSource(dataSource));
+            if (cellTypeParam.isTreeNodeFromDb) {
+                SupportDataSourceCellType.refreshData(this, cellTypeParam.bindingDataSource, dataSource => this.setDataSource(dataSource));
             }
             
             super.onPageLoaded(info);
+            
+            self.resolveIconRecursively(self.vue.options, self);
         }
 
         private setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
         
-        private generateIndex(options: any[], pId: any = null) {
-            return options.map((option, index) => {
-                const key = pId !== null ? `${pId}-${index}` : index.toString();
-
-                if (option?.children?.length) {
-                    option.children = this.generateIndex(option.children, key);
+        private resolveIconRecursively(options: ITreeCellTypeNode[], cellType: TreeCellType): void {
+            if (!options) {
+                return;
+            }
+            
+            for (const treeNode of options) {
+                if (!treeNode || !treeNode.icon) {
+                    continue;
                 }
-                return { ...option, index: key };
+                
+               cellType.getIcon(treeNode.icon, icon => {
+                    if (icon.isSvg) {
+                        treeNode.svgIcon = icon.icon;
+                    } else {
+                        treeNode.iconSrc = icon.icon;
+                    }
+                });
+                
+                if (treeNode.children) {
+                    this.resolveIconRecursively(treeNode.children, cellType);
+                }
+            }
+        }
+        
+        public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, childrenProperty: string): void {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+
+            const buildTreeNodesRecursively = (data): ITreeCellTypeNode[] => {
+                if (!data) {
+                    return [];
+                }
+                const result: ITreeCellTypeNode[] = [];
+                data.forEach(item => {
+                    const node: ITreeCellTypeNode = {
+                        label: item[labelProperty],
+                        value: item[valueProperty],
+                        children: buildTreeNodesRecursively(item[childrenProperty]),
+                    };
+                    result.push(node);
+                });
+                return result;
+            }
+            
+            this.setDataSource(buildTreeNodesRecursively(dataSource));
+        }
+
+        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty: string, labelProperty: string, parentValue: string): void {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+            
+            const arrayNodes = dataSource.map(item =>
+            {
+                return <IItem>{
+                    ...item,
+                    label: item[labelProperty],
+                    value: item[valueProperty],
+                    children: null,
+                    parentValue: item[parentValue],
+                };
             });
+            
+            const treeNodes = TreeHelper.build(arrayNodes) ?? [];
+            this.setDataSource(treeNodes);
+        }
+        
+        public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any[] {
+            if (!this.vue.$refs.treeRef || !this.vue.$refs.treeRef.value) {
+                return undefined;
+            }
+            
+            const selectedNodes: any[] = this.vue.$refs.treeRef.value.getCheckedNodes(isLeafOnly, isContainsHalf);
+            return selectedNodes.map(p => p.value);
         }
     }
 }
