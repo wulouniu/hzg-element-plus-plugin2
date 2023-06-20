@@ -303,16 +303,17 @@ namespace ElementUI
                 [Required]
                 string dataSource,
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
-                [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
                 [Required]
                 string valueProperty = "value",
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
-                [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
+                [SRDescription(nameof(Resources.NavMenuCellType_labelProperty_Description))]
                 string labelProperty = "label",
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
-                [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
                 [Required]
-                string childrenProperty = "children")
+                string childrenProperty = "children",
+                [SRItemDisplayName(nameof(Resources.IconProperty))]
+                string iconProperty = "icon"
+                )
         {
 
         }
@@ -328,11 +329,12 @@ namespace ElementUI
                 [Required]
                 string valueProperty = "value",
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
-                [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
                 string labelProperty = "label",
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
                 [Required]
-                string parentValue = "parentValue")
+                string parentValue = "parentValue",
+                [SRItemDisplayName(nameof(Resources.IconProperty))]
+                string iconProperty = "icon")
         {
 
         }

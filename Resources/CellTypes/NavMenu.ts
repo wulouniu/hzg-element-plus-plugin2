@@ -488,20 +488,19 @@ namespace ElementCellTypes {
             </template>`;
         }
 
-        public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
+        public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty, iconProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
        
-            labelProperty = labelProperty ? labelProperty.split('|') : valueProperty;
-
             const flatItems = [];
 
             const flat = (data, parentValue) => {
                 data.forEach(item => {
                     const newItem = {
-                        label: item[labelProperty],
+                        label: item[labelProperty ?? valueProperty],
                         value: item[valueProperty],
+                        icon: item[iconProperty],
                         parentValue: parentValue,
                     };
                     flatItems.push(newItem);
@@ -515,14 +514,15 @@ namespace ElementCellTypes {
             this.setDataSource(flatItems);
         }
 
-        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue) {
+        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue,iconProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
             const items = dataSource.map(i => <IItem>{
                 ...i,
                 value: i[valueProperty],
-                label: i[labelProperty],
+                label: i[labelProperty ?? valueProperty],
+                icon: i[iconProperty],
                 parentValue: i[parentValue],
             });
             this.setDataSource(items);
