@@ -5806,6 +5806,330 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tree.
+        /// </summary>
+        public static string Tree {
+            get {
+                return ResourceManager.GetString("Tree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Binding DataSource.
+        /// </summary>
+        public static string TreeCellType_BindingDataSource {
+            get {
+                return ResourceManager.GetString("TreeCellType_BindingDataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue|icon:Icon.
+        /// </summary>
+        public static string TreeCellType_BindingDataSource_Columns {
+            get {
+                return ResourceManager.GetString("TreeCellType_BindingDataSource_Columns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Config Tree Node Options.
+        /// </summary>
+        public static string TreeCellType_ConfigTreeNodeOptions {
+            get {
+                return ResourceManager.GetString("TreeCellType_ConfigTreeNodeOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [
+        ///    {
+        ///        &quot;value&quot;: &quot;1&quot;,
+        ///        &quot;label&quot;: &quot;Node1&quot;,
+        ///            &quot;icon&quot;: {
+        ///            &quot;Name&quot;: &quot;Navigation/165_home_3.svg&quot;,
+        ///            &quot;BuiltIn&quot;: true,
+        ///            &quot;UseCellTypeForeColor&quot;: true,
+        ///            &quot;Color&quot;: &quot;Background 1 -25&quot;
+        ///        },
+        ///        &quot;children&quot;: [
+        ///            {
+        ///                &quot;value&quot;: &quot;2&quot;,
+        ///                &quot;label&quot;: &quot;Node1_1&quot;,
+        ///                &quot;children&quot;: [
+        ///                    {
+        ///                        &quot;value&quot;: &quot;3&quot;,
+        ///                        &quot;label&quot;: &quot;Node1_1_1&quot;
+        ///         [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string TreeCellType_DefaultDataSource {
+            get {
+                return ResourceManager.GetString("TreeCellType_DefaultDataSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Drag Command.
+        /// </summary>
+        public static string TreeCellType_DragCommand {
+            get {
+                return ResourceManager.GetString("TreeCellType_DragCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DraggingNode Value|DropNode Value|DragType.
+        /// </summary>
+        public static string TreeCellType_DragCommand_InitParamValues {
+            get {
+                return ResourceManager.GetString("TreeCellType_DragCommand_InitParamValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empty Text.
+        /// </summary>
+        public static string TreeCellType_EmptyText {
+            get {
+                return ResourceManager.GetString("TreeCellType_EmptyText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Current Selected Nodes.
+        /// </summary>
+        public static string TreeCellType_GetCurrentNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetCurrentNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Half-Selected Nodes.
+        /// </summary>
+        public static string TreeCellType_GetHalfSelectedNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetHalfSelectedNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Selected Nodes.
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contains half-selected nodes.
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes_IsContainsHalf {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes_IsContainsHalf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only leaf nodes are returned.
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes_IsLeafNodeOnly {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes_IsLeafNodeOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Returns the index of the selected node.
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes_IsReturnIndex {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes_IsReturnIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Node Icon.
+        /// </summary>
+        public static string TreeCellType_Icon {
+            get {
+                return ResourceManager.GetString("TreeCellType_Icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto Expand The Parent Node When Expand The Sub Node.
+        /// </summary>
+        public static string TreeCellType_IsAutoExpandParent {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsAutoExpandParent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expand/Collapse Tree Node When Click The Tree Node.
+        /// </summary>
+        public static string TreeCellType_IsClickCanExpandNode {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsClickCanExpandNode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable The Drag And Drop Function.
+        /// </summary>
+        public static string TreeCellType_IsDraggable {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsDraggable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expand All Tree Nodes By Default.
+        /// </summary>
+        public static string TreeCellType_IsExpandAllNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsExpandAllNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight The Selected Node.
+        /// </summary>
+        public static string TreeCellType_IsHighlightCurrent {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsHighlightCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tree Nodes Support Multi-Selection.
+        /// </summary>
+        public static string TreeCellType_IsMultiSelection {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsMultiSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select The Node When Click The Tree Node.
+        /// </summary>
+        public static string TreeCellType_IsNodeCheckedOnlyByCheckbox {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsNodeCheckedOnlyByCheckbox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only Can Expand One Level Node.
+        /// </summary>
+        public static string TreeCellType_IsOnlyExpandOneLevel {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsOnlyExpandOneLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generate Tree Nodes From Database.
+        /// </summary>
+        public static string TreeCellType_IsTreeNodeGeneratedFromDb {
+            get {
+                return ResourceManager.GetString("TreeCellType_IsTreeNodeGeneratedFromDb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the selected node based on the node value. If multiple values are selected, you can enter multiple values separated by commas (,)..
+        /// </summary>
+        public static string TreeCellType_SelectedIndexes_Descrption {
+            get {
+                return ResourceManager.GetString("TreeCellType_SelectedIndexes_Descrption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SelectedNodeArray.
+        /// </summary>
+        public static string TreeCellType_SelectedNodeResult {
+            get {
+                return ResourceManager.GetString("TreeCellType_SelectedNodeResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In the case of multi-selections, returns an array of the values of the currently selected nodes..
+        /// </summary>
+        public static string TreeCellType_SelectedResult_Descrption {
+            get {
+                return ResourceManager.GetString("TreeCellType_SelectedResult_Descrption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Current Selected Nodes.
+        /// </summary>
+        public static string TreeCellType_SetCurrentNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetCurrentNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set The Selection State For Any Nodes.
+        /// </summary>
+        public static string TreeCellType_SetNodeSelections {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetNodeSelections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Node selected.
+        /// </summary>
+        public static string TreeCellType_SetNodeSelections_IsNodeSelected {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetNodeSelections_IsNodeSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sub node selected.
+        /// </summary>
+        public static string TreeCellType_SetNodeSelections_IsSubNodeSelected {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetNodeSelections_IsSubNodeSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value of node.
+        /// </summary>
+        public static string TreeCellType_SetNodeSelections_NodeValue {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetNodeSelections_NodeValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Selected Nodes.
+        /// </summary>
+        public static string TreeCellType_SetSelectedNodes {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetSelectedNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sets the index of the selected node.
+        /// </summary>
+        public static string TreeCellType_SetSelectedNodes_SelectedIndexes {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetSelectedNodes_SelectedIndexes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TreeSelect.
         /// </summary>
         public static string TreeSelect {
