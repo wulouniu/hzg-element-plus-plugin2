@@ -239,7 +239,10 @@ public class TreeCellType : ElementCellTypeBase
     /// 编辑选择命令
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
-    [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+    [SRCustomCommandObject(
+        InitParamProperties = "value|label|parentId", 
+        InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "selectCommand")]
     public object SelectCommand { get; set; }
 
@@ -247,7 +250,10 @@ public class TreeCellType : ElementCellTypeBase
     /// 编辑点击命令
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
-    [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
+    [SRCustomCommandObject(
+        InitParamProperties = "value|label|parentId", 
+        InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "clickCommand")]
     public object ClickCommand { get; set; }
     
@@ -255,7 +261,10 @@ public class TreeCellType : ElementCellTypeBase
     /// 编辑拖拽命令
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_DragCommand))]
-    [SRCustomCommandObject(InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues))]
+    [SRCustomCommandObject(
+        InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", 
+        InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues),
+        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "dragCommand")]
     public object DragCommand { get; set; }
 
@@ -272,7 +281,10 @@ public class TreeCellType : ElementCellTypeBase
     /// 配置树节点选项
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_ConfigTreeNodeOptions))]
-    [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
+    [SRTreeProperty(
+        IndentLevel = 1, 
+        NodeType = typeof(TreeNode), 
+        DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
     [JsonProperty(PropertyName = "configTreeNodeOptions")]
     public List<TreeCellTypeNode> ConfigTreeNodeOptions { get; set; }
     
@@ -280,7 +292,13 @@ public class TreeCellType : ElementCellTypeBase
     /// 绑定数据源
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_BindingDataSource))]
-    [SRBindingDataSourceProperty(Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
+    [SRBindingDataSourceProperty(
+        Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns), 
+        IndentLevel = 1, 
+        IsIdPidStructure = true, 
+        TreeIdColumnName = "value", 
+        TreePidColumnName = "parentValue",
+        AllowAddCustomColumns = true)]
     [JsonProperty(PropertyName = "bindingDataSource")]
     public object BindingDataSource { get; set; }
     
@@ -395,6 +413,8 @@ public class TreeCellType : ElementCellTypeBase
         [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
         string labelProperty = "label",
+        [SRItemDisplayName(nameof(Resources.IconProperty))]
+        string iconProperty = "icon",
         [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
@@ -413,6 +433,8 @@ public class TreeCellType : ElementCellTypeBase
         [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
         string labelProperty = "label",
+        [SRItemDisplayName(nameof(Resources.IconProperty))]
+        string iconProperty = "icon",
         [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
         string parentValue = "parentValue") { }

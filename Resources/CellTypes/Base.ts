@@ -281,7 +281,8 @@
             if (icon) {
                 if (typeof (icon) === "string") {
                     let src = <string>icon;
-                    if (ElementCellTypeBase.isAttachment(src)) {
+
+                    if (this.isAttachment(src)) {
                         if (src.startsWith(this._cellTypeBuiltInImagePrefix)) {
                             src = (new Forguncy.SpecialPath()).getBuiltInImageFolderPath() + src.replace(this._cellTypeBuiltInImagePrefix, "");
                         } else {
@@ -342,13 +343,16 @@
             }
         }
 
-        public static isAttachment(src: string): boolean {
+        public isAttachment(src: string): boolean {
             if (typeof src !== "string") {
                 return false;
             }
             src = src.toLowerCase();
             if (src.indexOf("http") === 0) {
                 return false;
+            }
+            if (src.startsWith(this._cellTypeBuiltInImagePrefix.toLowerCase())) {
+                return true;
             }
             if (src.length < 37 || src[36] !== "_") {
                 return false;

@@ -78,6 +78,7 @@ namespace ElementCellTypes {
                         isCheckStrictly: cellTypeParam.isCheckStrictly,
                         isDraggable: cellTypeParam.isDraggable,
                         options,
+                        selectedValue: null,
                     }
                 },
                 methods: {
@@ -94,15 +95,13 @@ namespace ElementCellTypes {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
                     },
                     executeClickCommand(node, pNode) {
-                        const commands = cellTypeParam.clickCommand;
-                        const initValue = {};
-                        if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["value"]] = node?.value;
-                            initValue[commands.ParamProperties["label"]] = node?.label;
-                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
+                        const command = cellTypeParam.clickCommand;
+                        if (!command) {
+                            return;
                         }
+                        const initValue = this.buildCommandParam(command, node, pNode);
 
-                        self.executeCustomCommandObject(commands, initValue, "click");
+                        self.executeCustomCommandObject(command, initValue, "click");
                     },
                     executeSelectCommand(node, pNode, preventCommandExecution = false) {
                         this.selectedValue = node?.value;
@@ -111,27 +110,46 @@ namespace ElementCellTypes {
                             return;
                         }
                         
-                        const commands = cellTypeParam.selectCommand;
-                        const initValue = {};
-                        if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["value"]] = node?.value;
-                            initValue[commands.ParamProperties["label"]] = node?.label;
-                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
+                        const command = cellTypeParam.selectCommand;
+                        if (!command) {
+                            return;
                         }
+                        const initValue = this.buildCommandParam(command, node, pNode);
 
-                        self.executeCustomCommandObject(commands, initValue, "select");
+                        self.executeCustomCommandObject(command, initValue, "select");
                         this.executeClickCommand(node, pNode);
                     },
                     executeDragCommand(draggingNode, dropNode, type) {
-                        const commands = cellTypeParam.dragCommand;
-                        const initValue = {};
-                        if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["draggingNodeValue"]] = draggingNode?.value;
-                            initValue[commands.ParamProperties["dropNodeValue"]] = dropNode?.value;
-                            initValue[commands.ParamProperties["dragType"]] = type;
+                        const command = cellTypeParam.dragCommand;
+                        if (!command) {
+                            return;
                         }
-
-                        self.executeCustomCommandObject(commands, initValue, "drag");
+                        const initValue = this.buildDragCommandParam(command, draggingNode, dropNode, type);
+                        self.executeCustomCommandObject(command, initValue, "drag");
+                    },
+                    buildCommandParam(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
+                        const { value, label, parentId, ...others} = command.ParamProperties;
+                        const initParam = {
+                            [value]: node?.value,
+                            [label]: node?.label,
+                            [parentId]: pNode?.value,
+                        };
+                        for (const othersKey in others) {
+                            initParam[othersKey] = node[othersKey];
+                        }
+                        return initParam;
+                    },
+                    buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
+                        const { draggingNodeValue, dropNodeValue, dragType, ...others} = command.ParamProperties;
+                        const initParam = {
+                            [draggingNodeValue]: draggingNode?.value,
+                            [dropNodeValue]: dropNode?.value,
+                            [dragType]: type,
+                        };
+                        for (const othersKey in others) {
+                            initParam[othersKey] = draggingNode[othersKey];
+                        }
+                        return initParam;
                     },
                     getValue() {
                         return this.selectedValue;
@@ -243,7 +261,7 @@ namespace ElementCellTypes {
             SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
         
-        public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, childrenProperty: string): void {
+        public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, iconProperty: string, childrenProperty: string): void {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -257,6 +275,7 @@ namespace ElementCellTypes {
                     const node: ITreeCellTypeNode = {
                         label: item[labelProperty],
                         value: item[valueProperty],
+                        icon: item[iconProperty],
                         children: buildTreeNodesRecursively(item[childrenProperty]),
                     };
                     result.push(node);
@@ -267,7 +286,7 @@ namespace ElementCellTypes {
             this.setDataSource(buildTreeNodesRecursively(dataSource));
         }
 
-        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty: string, labelProperty: string, parentValue: string): void {
+        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty: string, labelProperty: string, iconProperty: string, parentValue: string): void {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -278,6 +297,7 @@ namespace ElementCellTypes {
                     ...item,
                     label: item[labelProperty],
                     value: item[valueProperty],
+                    icon: item[iconProperty],
                     children: null,
                     parentValue: item[parentValue],
                 };
