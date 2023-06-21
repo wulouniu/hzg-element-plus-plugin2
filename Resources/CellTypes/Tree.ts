@@ -275,11 +275,12 @@ namespace ElementCellTypes {
             this.setDataSource(treeNodes);
         }
         
+        // RunTime Method
         public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any {
             const result = {
                 Result: null
             };
-            const selectedNodes: any[] = this.vue.$refs.treeRef.value!.getCheckedNodes(isLeafOnly, isContainsHalf);
+            const selectedNodes: any[] = this.vue.$refs.treeRef.getCheckedNodes(isLeafOnly, isContainsHalf);
             if (selectedNodes) {
                 result.Result = selectedNodes.map(p => p.value);
             }
@@ -294,14 +295,14 @@ namespace ElementCellTypes {
             if (!selectedIndexArr) {
                 return;
             }
-            this.vue.$refs.treeRef.value!.setCheckedKeys(selectedIndexArr, isLeafOnly);
+            this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
         }
         
         public GetCurrentNode(): any {
             const result = {
                 Result: null
             };
-            const currentNode = this.vue.$refs.treeRef.value!.getCurrentNode();
+            const currentNode = this.vue.$refs.treeRef.getCurrentNode();
             if (currentNode) {
                 result.Result = currentNode.value;
             }
@@ -312,14 +313,14 @@ namespace ElementCellTypes {
             if (!currentNodeValue) {
                 return;
             }
-            this.vue.$refs.treeRef.value!.setCurrentKey(currentNodeValue);
+            this.vue.$refs.treeRef.setCurrentKey(currentNodeValue);
         }
         
         public GetHalfSelectedNodes(): any {
             const result = {
                 Result: null
             };
-            const halfSelectedNodes: any[] = this.vue.$refs.treeRef.value!.getHalfCheckedNodes();
+            const halfSelectedNodes: any[] = this.vue.$refs.treeRef.getHalfCheckedNodes();
             if (halfSelectedNodes) {
                 result.Result = halfSelectedNodes.map(p => p.value);
             }
@@ -330,7 +331,7 @@ namespace ElementCellTypes {
             if (!nodeValue) {
                 return;
             }
-            this.vue.$refs.treeRef.value!.setChecked(nodeValue, isSelected, isRecurseSubNodes);
+            this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
         }
     }
 }

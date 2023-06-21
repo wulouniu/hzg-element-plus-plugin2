@@ -2491,6 +2491,9 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="TreeCellType_GetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
     <value>Only leaf nodes are returned</value>
   </data>
+  <data name="TreeCellType_SetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
+    <value>Only leaf nodes are checked</value>
+  </data>
   <data name="TreeCellType_GetSelectedNodes_IsContainsHalf" xml:space="preserve">
     <value>Contains half-selected nodes</value>
   </data>

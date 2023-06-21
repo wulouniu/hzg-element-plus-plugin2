@@ -6121,6 +6121,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only leaf nodes are checked.
+        /// </summary>
+        public static string TreeCellType_SetSelectedNodes_IsLeafNodeOnly {
+            get {
+                return ResourceManager.GetString("TreeCellType_SetSelectedNodes_IsLeafNodeOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set the value of the selected node.
         /// </summary>
         public static string TreeCellType_SetSelectedNodes_SelectedIndexes {

@@ -430,7 +430,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes))]
     public void SetSelectedNodes(
         [BoolProperty]
-        [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_IsLeafNodeOnly))]
         bool isLeafOnly,
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]

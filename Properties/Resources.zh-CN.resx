@@ -2570,6 +2570,9 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <data name="TreeCellType_GetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
     <value>只返回叶子结点</value>
   </data>
+    <data name="TreeCellType_SetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
+    <value>只选中叶子节点</value>
+  </data>
     <data name="TreeCellType_GetSelectedNodes_IsContainsHalf" xml:space="preserve">
     <value>包含半选结点</value>
   </data>
