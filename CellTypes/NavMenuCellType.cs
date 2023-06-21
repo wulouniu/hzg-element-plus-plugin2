@@ -54,14 +54,19 @@ namespace ElementUI
     public class NavMenuCellType : ElementCellTypeBase, ISupportUIPermission
     {
         [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
-        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
-        public object SelectCommand { get; set; }
+        [SRCustomCommandObject(
+            InitParamProperties = "value|label|parentId",
+            InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+            BindingDataSourceWithCustomColumnsPropertyName = nameof(bindingOptions))]
+        public CustomCommandObject SelectCommand { get; set; }
         
         public bool HideBorder { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
-        [SRCustomCommandObject(InitParamProperties = "value|label|parentId", InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues))]
-        public object ClickCommand { get; set; }
+        [SRCustomCommandObject(InitParamProperties = "value|label|parentId",
+            InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+            BindingDataSourceWithCustomColumnsPropertyName = nameof(bindingOptions))]
+        public CustomCommandObject ClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_useBinding))]
         [BoolProperty]
@@ -73,7 +78,13 @@ namespace ElementUI
         [DiffTypeNameIgnore]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
-        [SRBindingDataSourceProperty(Columns = nameof(Resources.NavMenuCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
+        [SRBindingDataSourceProperty(
+            Columns = nameof(Resources.NavMenuCellType_bindingOptions_Columns),
+            IndentLevel = 1,
+            IsIdPidStructure = true,
+            TreeIdColumnName = "value",
+            TreePidColumnName = "parentValue",
+            AllowAddCustomColumns = true)]
         [SRDisplayName(nameof(Resources.NavMenuCellType_bindingOptions))]
         [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
