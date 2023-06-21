@@ -350,7 +350,7 @@ public class TreeCellType : ElementCellTypeBase
     /// default-expand-all: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsExpandAllNodes))]
-    [JsonProperty(PropertyName = "isExpandAllNodes")]
+    [JsonProperty(PropertyName = "isDefaultExpandAll")]
     public bool IsExpandAllNodes { get; set; }
 
     /// <summary>
