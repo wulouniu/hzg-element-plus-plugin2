@@ -239,7 +239,7 @@ namespace ElementUI
 
     public class TreeNode : TreeNodeBase<TreeNode>
     {
-
+        
     }
 
     public class TreeNodeBase<T> : ITreeNode, ICloneable where T : ITreeNode

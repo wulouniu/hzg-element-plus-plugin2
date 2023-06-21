@@ -1843,7 +1843,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     {
         "value": "1",
         "label": "Node1",
-            "icon": {
+        "icon": {
             "Name": "Navigation/165_home_3.svg",
             "BuiltIn": true,
             "UseCellTypeForeColor": true,
@@ -1873,7 +1873,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     {
         "value": "6",
         "label": "Node2",
-            "icon": {
+        "icon": {
             "Name": "Navigation/169_user_2.svg",
             "BuiltIn": true,
             "UseCellTypeForeColor": true,

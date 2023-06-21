@@ -5846,7 +5846,7 @@ namespace ElementUI.Properties {
         ///    {
         ///        &quot;value&quot;: &quot;1&quot;,
         ///        &quot;label&quot;: &quot;Node1&quot;,
-        ///            &quot;icon&quot;: {
+        ///        &quot;icon&quot;: {
         ///            &quot;Name&quot;: &quot;Navigation/165_home_3.svg&quot;,
         ///            &quot;BuiltIn&quot;: true,
         ///            &quot;UseCellTypeForeColor&quot;: true,
@@ -5860,7 +5860,7 @@ namespace ElementUI.Properties {
         ///                    {
         ///                        &quot;value&quot;: &quot;3&quot;,
         ///                        &quot;label&quot;: &quot;Node1_1_1&quot;
-        ///         [rest of string was truncated]&quot;;.
+        ///             [rest of string was truncated]&quot;;.
         /// </summary>
         public static string TreeCellType_DefaultDataSource {
             get {

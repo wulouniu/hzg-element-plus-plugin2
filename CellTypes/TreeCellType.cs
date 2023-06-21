@@ -10,6 +10,7 @@ using System.Windows.Media;
 using ElementUI.Properties;
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Plugin;
+using GrapeCity.Forguncy.Plugin.Attributes;
 using Newtonsoft.Json;
 using static System.Double;
 
@@ -19,7 +20,8 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
-        CellType.ConfigTreeNodeOptions = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
+        var initDataList = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
+        CellType.ConfigTreeNodeOptions = initDataList?.OfType<ITreeNode>()?.ToList() ?? new List<ITreeNode>(0);
     }
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -27,7 +29,9 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         var items = CellType.ConfigTreeNodeOptions;
         if (items == null || !items.Any())
         {
-            items = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
+            items = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource)
+                ?.OfType<ITreeNode>()
+                ?.ToList() ?? new List<ITreeNode>(0);
         }
 
         var treeView = new TreeView()
@@ -40,7 +44,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         ScrollViewer.SetVerticalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
 
         var itemControls = new List<IconTreeViewItem>();
-        GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<TreeCellTypeNode>(), itemControls);
+        GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<ITreeNode>(), itemControls);
         itemControls.ForEach(p => treeView.Items.Add(p));
 
         treeView.Background = !string.IsNullOrWhiteSpace(cellInfo.BackgroundStr)
@@ -51,9 +55,9 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     }
 
     private void GenerateTreeViewItemControlsRecursively(
-        List<TreeCellTypeNode> items,
+        List<ITreeNode> items,
         IDrawingHelper drawingHelper,
-        HashSet<TreeCellTypeNode> parentSet,
+        HashSet<ITreeNode> parentSet,
         List<IconTreeViewItem> result)
     {
         if (items == null || !items.Any())
@@ -63,14 +67,18 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
         foreach (var item in items)
         {
-            if (item.value == null || string.IsNullOrWhiteSpace(item.value) || parentSet.Contains(item))
+            if (item is not TreeCellTypeNode treeNode)
+            {
+                continue;
+            }
+            if (treeNode.value == null || string.IsNullOrWhiteSpace(treeNode.value) || parentSet.Contains(item))
             {
                 continue;
             }
             
             var textBlock = new TextBlock
             {
-                Text = item.label
+                Text = treeNode.label
             };
             drawingHelper.SetFontInfoToControl(textBlock, CopyFontInfoToControlOption.FontInfo);
             var treeViewItem = new IconTreeViewItem()
@@ -80,7 +88,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 Icons = new List<FrameworkElement>()
             };
 
-            if (item.children != null && item.children.Any())
+            if (treeNode.children != null && treeNode.children.Any())
             {
                 // 展开箭头
                 var expandedArrowControl = GenerateIconControl(drawingHelper, new ImageValue()
@@ -93,18 +101,22 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 SetTreeViewItemHeader(treeViewItem, expandedArrowControl, textBlock);
             }
 
-            if (item.Icon != null)
+            if (treeNode.Icon != null)
             {
                 // 节点图标
-                var iconControl = GenerateIconControl(drawingHelper, item.Icon);
+                var iconControl = GenerateIconControl(drawingHelper, treeNode.Icon);
                 SetTreeViewItemHeader(treeViewItem, iconControl, textBlock);
             }
 
-            if (item.children != null && item.children.Any())
+            if (treeNode.children != null && treeNode.children.Any())
             {
-                var newParent = new HashSet<TreeCellTypeNode>(parentSet) { item };
+                var newParent = new HashSet<ITreeNode>(parentSet) { item };
                 var childResult = new List<IconTreeViewItem>();
-                GenerateTreeViewItemControlsRecursively(item.children, drawingHelper, newParent, childResult);
+                GenerateTreeViewItemControlsRecursively(
+                    treeNode.children.OfType<ITreeNode>().ToList(), 
+                    drawingHelper, 
+                    newParent, 
+                    childResult);
                 childResult.ForEach(p => treeViewItem.Items.Add(p));
             }
 
@@ -224,6 +236,11 @@ public class IconTreeViewItem : TreeViewItem
 
 public class TreeCellTypeNode : TreeNodeBase<TreeCellTypeNode>
 {
+    #region 必须要重载，不然属性位置会改变
+    public override string value { get => base.value; set => base.value = value; }
+    public override string label { get => base.label; set => base.label = value; }
+    #endregion
+    
     [JsonProperty(PropertyName = "icon")]
     [IconProperty(SupportUseCellColor = true)]
     [SRDisplayName(nameof(Resources.TreeCellType_Icon))]
@@ -283,10 +300,11 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_ConfigTreeNodeOptions))]
     [SRTreeProperty(
         IndentLevel = 1, 
-        NodeType = typeof(TreeNode), 
+        NodeType = typeof(TreeCellTypeNode), 
         DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
     [JsonProperty(PropertyName = "configTreeNodeOptions")]
-    public List<TreeCellTypeNode> ConfigTreeNodeOptions { get; set; }
+    [DiffTypeNameIgnore]
+    public List<ITreeNode> ConfigTreeNodeOptions { get; set; }
     
     /// <summary>
     /// 绑定数据源
@@ -300,6 +318,7 @@ public class TreeCellType : ElementCellTypeBase
         TreePidColumnName = "parentValue",
         AllowAddCustomColumns = true)]
     [JsonProperty(PropertyName = "bindingDataSource")]
+    [DiffTypeNameIgnore]
     public object BindingDataSource { get; set; }
     
     /// <summary>
