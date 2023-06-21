@@ -78,7 +78,6 @@ namespace ElementCellTypes {
                         isCheckStrictly: cellTypeParam.isCheckStrictly,
                         isDraggable: cellTypeParam.isDraggable,
                         options,
-                        selectedValue: null,
                     }
                 },
                 methods: {
@@ -195,7 +194,7 @@ namespace ElementCellTypes {
             this.createVueApp(vueOption);
             
             if (cellTypeParam.isTreeNodeFromDb) {
-                SupportDataSourceCellType.refreshData(this, cellTypeParam.bindingDataSource, dataSource => this.setDataSource(dataSource));
+                SupportDataSourceCellType.refreshData(this, cellTypeParam.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
             }
             
             super.onPageLoaded(info);
@@ -205,6 +204,11 @@ namespace ElementCellTypes {
 
         private setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
+        }
+        
+        private setArrayDataSource(dataSource) {
+            const treeNodes = TreeHelper.build(dataSource) ?? [];
+            this.setDataSource(treeNodes);
         }
         
         private resolveIconRecursively(options: ITreeCellTypeNode[], cellType: TreeCellType): void {
@@ -229,6 +233,14 @@ namespace ElementCellTypes {
                     this.resolveIconRecursively(treeNode.children, cellType);
                 }
             }
+        }
+
+        public reload() {
+            if (!this.cellType.isTreeNodeFromDb) {
+                return;
+            }
+
+            SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
         
         public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, childrenProperty: string): void {
@@ -271,11 +283,9 @@ namespace ElementCellTypes {
                 };
             });
             
-            const treeNodes = TreeHelper.build(arrayNodes) ?? [];
-            this.setDataSource(treeNodes);
+            this.setArrayDataSource(arrayNodes);
         }
         
-        // RunTime Method
         public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any {
             const result = {
                 Result: null

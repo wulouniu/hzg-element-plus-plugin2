@@ -265,7 +265,7 @@ public class TreeCellType : ElementCellTypeBase
     [BoolProperty]
     [MergableProperty(false)]
     [SRDisplayName(nameof(Resources.TreeCellType_IsTreeNodeGeneratedFromDb))]
-    [JsonProperty(PropertyName = "isTreeNodeGeneratedFromDb")]
+    [JsonProperty(PropertyName = "isTreeNodeFromDb")]
     public bool IsTreeNodeGeneratedFromDb { get; set; }
     
     /// <summary>
@@ -281,6 +281,7 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_BindingDataSource))]
     [SRBindingDataSourceProperty(Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
+    [JsonProperty(PropertyName = "bindingDataSource")]
     public object BindingDataSource { get; set; }
     
     /// <summary>
@@ -297,7 +298,7 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
     [JsonProperty(PropertyName = "isMultiSelection")]
-    public bool IsMultiSelection { get; set; } = true;
+    public bool IsMultiSelection { get; set; }
     
     /// <summary>
     /// 是否在只点击 checkbox 的时候才会选中节点 - 只在 IsMultiSelection 为 true 的啥情况下才会显示
@@ -353,7 +354,7 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsDraggable))]
     [JsonProperty(PropertyName = "isDraggable")]
-    public bool IsDraggable { get; set; } = true;
+    public bool IsDraggable { get; set; }
 
     public override bool GetDesignerPropertyVisible(string propertyName)
     {
@@ -421,20 +422,20 @@ public class TreeCellType : ElementCellTypeBase
     public NodeGettingResult GetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
-        bool isLeafOnly,
+        bool isLeafOnly = false,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsContainsHalf))]
-        bool isContainsHalf) => null;
+        bool isContainsHalf = false) => null;
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes))]
     public void SetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_IsLeafNodeOnly))]
-        bool isLeafOnly,
+        bool isLeafOnly = false,
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
-        string selectedIndexes) { }
+        string selectedIndexes = null) { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetCurrentNodes))]
@@ -458,10 +459,10 @@ public class TreeCellType : ElementCellTypeBase
         string nodeValue,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsNodeSelected))]
-        bool isSelected,
+        bool isSelected = false,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsSubNodeSelected))]
-        bool isRecurseSubNodes) { }
+        bool isRecurseSubNodes = false) { }
 }
 
 public class NodeGettingResult
