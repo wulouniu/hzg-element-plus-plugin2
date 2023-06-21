@@ -78,7 +78,10 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             
             var textBlock = new TextBlock
             {
-                Text = treeNode.label
+                Text = treeNode.label,
+                FontSize = 9,
+                Foreground = new SolidColorBrush(Color.FromRgb(96, 98, 102)),
+                FontFamily = new FontFamily("Microsoft YaHei"),
             };
             drawingHelper.SetFontInfoToControl(textBlock, CopyFontInfoToControlOption.FontInfo);
             var treeViewItem = new IconTreeViewItem()
@@ -151,8 +154,8 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         gridPanel.VerticalAlignment = VerticalAlignment.Center;
         gridPanel.Width = textBlock.Width + textBlock.ActualHeight;
 
-        element.Width = 16;
-        element.Height = 16;
+        element.Width = 8;
+        element.Height = 8;
 
         if (treeViewItem.Header is FrameworkElement text)
         {

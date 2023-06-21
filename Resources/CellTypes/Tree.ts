@@ -77,14 +77,10 @@ namespace ElementCellTypes {
                         isHighlightCurrent: cellTypeParam.isHighlightCurrent,
                         isCheckStrictly: cellTypeParam.isCheckStrictly,
                         isDraggable: cellTypeParam.isDraggable,
-                        options,
-                        selectedValue: null,
+                        options
                     }
                 },
                 methods: {
-                    testConsole(a){
-                        console.log(a);
-                    },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
@@ -152,7 +148,11 @@ namespace ElementCellTypes {
                         return initParam;
                     },
                     getValue() {
-                        return this.selectedValue;
+                        if (this.isMultiSelection) {
+                            // 多选模式，返回所有选中的值
+                            return this.treeRef.getCheckedNodes(false, false);
+                        }
+                        return this.treeRef.getCurrentNode();
                     },
                     setValue(value) {
                         const node = this.findNodeByValueRecursively(this.options, value);
