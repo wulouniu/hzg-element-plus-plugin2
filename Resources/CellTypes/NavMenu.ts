@@ -305,16 +305,16 @@ namespace ElementCellTypes {
                         this.execClickCommand(node, pNode)
                     },
                     getClickCommandAndSelectCommandInitParams(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                                const {value, label, parentId, ...others} = command.ParamProperties;
+                        const {value, label, parentId, ...others} = command.ParamProperties;
 
-                                const initParam = {
-                                    [value]: node?.value,
-                                    [label]: node?.label,
-                                    [parentId]: pNode?.value,
-                                };
+                        const initParam = {
+                            [value]: node?.value,
+                            [label]: node?.label,
+                            [parentId]: pNode?.value,
+                        };
 
-                                for (const othersKey in others) {
-                                    initParam[othersKey] = node[othersKey];
+                        for (const othersKey in others) {
+                            initParam[othersKey] = node[othersKey];
                         }
 
                         return initParam;
