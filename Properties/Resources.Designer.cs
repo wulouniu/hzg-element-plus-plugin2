@@ -5941,7 +5941,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Returns the index of the selected node.
+        ///   Looks up a localized string similar to Returns the value of the selected node.
         /// </summary>
         public static string TreeCellType_GetSelectedNodes_IsReturnIndex {
             get {
@@ -6049,7 +6049,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SelectedNodeArray.
+        ///   Looks up a localized string similar to Result.
         /// </summary>
         public static string TreeCellType_SelectedNodeResult {
             get {
@@ -6121,7 +6121,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sets the index of the selected node.
+        ///   Looks up a localized string similar to Set the value of the selected node.
         /// </summary>
         public static string TreeCellType_SetSelectedNodes_SelectedIndexes {
             get {

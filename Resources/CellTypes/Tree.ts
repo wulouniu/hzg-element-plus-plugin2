@@ -27,16 +27,6 @@ namespace ElementCellTypes {
         children: ITreeCellTypeNode[];
     }
     
-    const defaultProps = {
-        index: 'index',
-        label: 'label',
-        value: 'value',
-        icon: 'icon',
-        svgIcon: 'svgIcon',
-        iconSrc: 'iconSrc',
-        children: 'children',
-    }
-
     export class TreeCellType extends ElementCellTypeBase<ITreeCellTypeParam> {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
@@ -52,7 +42,6 @@ namespace ElementCellTypes {
     <el-tree
         ref="treeRef"
         :data="options"
-        :props="defaultProps"
         :empty-text="emptyText"
         :show-checkbox="isMultiSelection"
         :check-on-click-node="isCheckedByCheckbox"
@@ -286,13 +275,62 @@ namespace ElementCellTypes {
             this.setDataSource(treeNodes);
         }
         
-        public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any[] {
-            if (!this.vue.$refs.treeRef || !this.vue.$refs.treeRef.value) {
-                return undefined;
+        public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any {
+            const result = {
+                Result: null
+            };
+            const selectedNodes: any[] = this.vue.$refs.treeRef.value!.getCheckedNodes(isLeafOnly, isContainsHalf);
+            if (selectedNodes) {
+                result.Result = selectedNodes.map(p => p.value);
             }
-            
-            const selectedNodes: any[] = this.vue.$refs.treeRef.value.getCheckedNodes(isLeafOnly, isContainsHalf);
-            return selectedNodes.map(p => p.value);
+            return result;
+        }
+        
+        public SetSelectedNodes(isLeafOnly: boolean, selectedIndexes: string): void {
+            if (!selectedIndexes) {
+                return;
+            }
+            const selectedIndexArr = selectedIndexes.split(',');
+            if (!selectedIndexArr) {
+                return;
+            }
+            this.vue.$refs.treeRef.value!.setCheckedKeys(selectedIndexArr, isLeafOnly);
+        }
+        
+        public GetCurrentNode(): any {
+            const result = {
+                Result: null
+            };
+            const currentNode = this.vue.$refs.treeRef.value!.getCurrentNode();
+            if (currentNode) {
+                result.Result = currentNode.value;
+            }
+            return result;
+        }
+        
+        public SetCurrentNode(currentNodeValue: string): void {
+            if (!currentNodeValue) {
+                return;
+            }
+            this.vue.$refs.treeRef.value!.setCurrentKey(currentNodeValue);
+        }
+        
+        public GetHalfSelectedNodes(): any {
+            const result = {
+                Result: null
+            };
+            const halfSelectedNodes: any[] = this.vue.$refs.treeRef.value!.getHalfCheckedNodes();
+            if (halfSelectedNodes) {
+                result.Result = halfSelectedNodes.map(p => p.value);
+            }
+            return result;
+        }
+        
+        public SetNodeSelectedStatus(nodeValue: string, isSelected: boolean, isRecurseSubNodes: boolean): void {
+            if (!nodeValue) {
+                return;
+            }
+            this.vue.$refs.treeRef.value!.setChecked(nodeValue, isSelected, isRecurseSubNodes);
         }
     }
 }

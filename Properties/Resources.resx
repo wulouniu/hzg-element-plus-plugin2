@@ -2495,10 +2495,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>Contains half-selected nodes</value>
   </data>
   <data name="TreeCellType_GetSelectedNodes_IsReturnIndex" xml:space="preserve">
-    <value>Returns the index of the selected node</value>
+    <value>Returns the value of the selected node</value>
   </data>
   <data name="TreeCellType_SetSelectedNodes_SelectedIndexes" xml:space="preserve">
-    <value>Sets the index of the selected node</value>
+    <value>Set the value of the selected node</value>
   </data>
   <data name="TreeCellType_SetNodeSelections_NodeValue" xml:space="preserve">
     <value>The value of node</value>
@@ -2510,7 +2510,7 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>Sub node selected</value>
   </data>
   <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
-    <value>SelectedNodeArray</value>
+    <value>Result</value>
   </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>TreeSelect</value>

@@ -2574,10 +2574,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>包含半选结点</value>
   </data>
     <data name="TreeCellType_GetSelectedNodes_IsReturnIndex" xml:space="preserve">
-    <value>返回选中结点的索引</value>
+    <value>返回选中结点的值</value>
   </data>
     <data name="TreeCellType_SetSelectedNodes_SelectedIndexes" xml:space="preserve">
-    <value>设置选中结点的索引</value>
+    <value>设置选中结点的值</value>
   </data>
     <data name="TreeCellType_SetNodeSelections_NodeValue" xml:space="preserve">
     <value>结点的值</value>
@@ -2589,7 +2589,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>子结点被选中</value>
   </data>
     <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
-    <value>选中结点数组</value>
+    <value>获取结果</value>
   </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>EL-树形选择</value>

@@ -418,7 +418,7 @@ public class TreeCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
-    public SelectedNodeResult GetSelectedNodes(
+    public NodeGettingResult GetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
         bool isLeafOnly,
@@ -438,35 +438,35 @@ public class TreeCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetCurrentNodes))]
-    public SelectedNodeResult GetCurrentNodes() => null;
+    public NodeGettingResult GetCurrentNode() => null;
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetCurrentNodes))]
-    public void SetCurrentNodes(
+    public void SetCurrentNode(
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
-        string currentSelectedIndexes) { }
+        string currentNodeValue) { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetHalfSelectedNodes))]
-    public SelectedNodeResult GetHalfSelectedNodes() => null;
+    public NodeGettingResult GetHalfSelectedNodes() => null;
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetNodeSelections))]
-    public void SetNodeSelections(
+    public void SetNodeSelectedStatus(
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_NodeValue))]
         string nodeValue,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsNodeSelected))]
-        bool isNodeSelected,
+        bool isSelected,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsSubNodeSelected))]
-        bool isSubNodeSelected) { }
+        bool isRecurseSubNodes) { }
 }
 
-public class SelectedNodeResult
+public class NodeGettingResult
 {
     [SRDisplayName(nameof(Resources.TreeCellType_SelectedNodeResult))]
     [SRDescription(nameof(Resources.TreeCellType_SelectedResult_Descrption))]
-    public object ReturnArrayName { get; set; }
+    public object Result { get; set; }
 }
