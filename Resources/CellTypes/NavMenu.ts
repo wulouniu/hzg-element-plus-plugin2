@@ -304,16 +304,25 @@ namespace ElementCellTypes {
                         const { node, pNode } = this.getNodeAndParentNode(index);
                         this.execClickCommand(node, pNode)
                     },
-                    execClickCommand(node, pNode) {
-                        const commands = cellType.ClickCommand;
-                        const initValue = {};
-                        if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["value"]] = node?.value;
-                            initValue[commands.ParamProperties["label"]] = node?.label;
-                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
+                    getClickCommandAndSelectCommandInitParams(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
+                                const {value, label, parentId, ...others} = command.ParamProperties;
+
+                                const initParam = {
+                                    [value]: node?.value,
+                                    [label]: node?.label,
+                                    [parentId]: pNode?.value,
+                                };
+
+                                for (const othersKey in others) {
+                                    initParam[othersKey] = node[othersKey];
                         }
 
-                        self.executeCustomCommandObject(commands, initValue, "click");
+                        return initParam;
+                    },
+                    execClickCommand(node, pNode) {
+                        const command = cellType.ClickCommand;
+
+                        self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "click");
                     },
                     handleSelectInternal(key: string, preventCommandExecution = false) {
                         this.selectedKey = key;
@@ -325,15 +334,9 @@ namespace ElementCellTypes {
                         if (preventCommandExecution) {
                             return;
                         }
-                        const commands = cellType.SelectCommand;
-                        const initValue = {};
-                        if (commands?.ParamProperties) {
-                            initValue[commands.ParamProperties["value"]] = node?.value;
-                            initValue[commands.ParamProperties["label"]] = node?.label;
-                            initValue[commands.ParamProperties["parentId"]] = pNode?.value;
-                        }
+                        const command = cellType.SelectCommand;
 
-                        self.executeCustomCommandObject(commands, initValue, "select");
+                        self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "select");
                         this.execClickCommand(node, pNode);
                     },
                     handleOpen(index) {
