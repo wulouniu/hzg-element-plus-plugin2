@@ -29,11 +29,10 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
     {
         var items = CellType.ConfigTreeNodeOptions;
-        if (items == null || !items.Any())
+        if (CellType.IsTreeNodeGeneratedFromDb)
         {
-            items = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource)
-                ?.OfType<ITreeNode>()
-                ?.ToList() ?? new List<ITreeNode>(0);
+            // 绑定模式不展示
+            items = new List<ITreeNode>(0);
         }
 
         var treeView = new TreeView()
