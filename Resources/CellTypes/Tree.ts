@@ -150,9 +150,9 @@ namespace ElementCellTypes {
                     getValue() {
                         if (this.isMultiSelection) {
                             // 多选模式，返回所有选中的值
-                            return this.treeRef.getCheckedNodes(false, false);
+                            return this.$refs.treeRef.getCheckedNodes(false, false);
                         }
-                        return this.treeRef.getCurrentNode();
+                        return this.$refs.treeRef.getCurrentNode();
                     },
                     setValue(value) {
                         const node = this.findNodeByValueRecursively(this.options, value);
