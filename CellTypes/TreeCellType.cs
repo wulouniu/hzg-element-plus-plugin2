@@ -166,7 +166,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             {
                 BorderBrush = _styleColor,
                 BorderThickness = new Thickness(1),
-                Margin = new Thickness(3, 0, 3, 0)
+                Margin = new Thickness(3, 1, 3, 0)
             };
 
             gridPanel.Children.Add(checkbox);
@@ -175,8 +175,8 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
         if (icon != null)
         {
-            icon.Height = 16;
-            icon.Width = 16;
+            icon.Height = 14;
+            icon.Width = 14;
             icon.Margin = new Thickness(3, 0, 3, 0);
             gridPanel.Children.Add(icon);
             Grid.SetColumn(icon, 1);
@@ -283,8 +283,8 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "value|label|parentId", 
-        InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+        InitParamProperties = "value|label|parentValue", 
+        InitParamValues = nameof(Resources.TreeCellType_SelectCommand_InitParamValues),
         BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "selectCommand")]
     public object SelectCommand { get; set; }
@@ -294,8 +294,8 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "value|label|parentId", 
-        InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
+        InitParamProperties = "value|label|parentValue", 
+        InitParamValues = nameof(Resources.TreeCellType_SelectCommand_InitParamValues),
         BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "clickCommand")]
     public object ClickCommand { get; set; }

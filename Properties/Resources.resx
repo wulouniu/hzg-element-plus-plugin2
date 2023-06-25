@@ -1320,6 +1320,9 @@ The table format is a common multi-level data preservation format in databases</
   <data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
     <value>Value|Label|ParentId</value>
   </data>
+  <data name="TreeCellType_SelectCommand_InitParamValues" xml:space="preserve">
+    <value>Value|Label|ParentValue</value>
+  </data>
   <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
     <value>DraggingNode Value|DropNode Value|DragType</value>
   </data>

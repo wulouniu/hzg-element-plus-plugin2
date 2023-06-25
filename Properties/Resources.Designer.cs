@@ -6040,6 +6040,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Value|Label|ParentValue.
+        /// </summary>
+        public static string TreeCellType_SelectCommand_InitParamValues {
+            get {
+                return ResourceManager.GetString("TreeCellType_SelectCommand_InitParamValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set the selected node based on the node value. If multiple values are selected, you can enter multiple values separated by commas (,)..
         /// </summary>
         public static string TreeCellType_SelectedIndexes_Descrption {

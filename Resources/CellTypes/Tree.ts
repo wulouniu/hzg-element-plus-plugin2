@@ -124,11 +124,11 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(command, initValue, "drag");
                     },
                     buildCommandParam(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const { value, label, parentId, ...others} = command.ParamProperties;
+                        const { value, label, parentValue, ...others} = command.ParamProperties;
                         const initParam = {
                             [value]: node?.value,
                             [label]: node?.label,
-                            [parentId]: pNode?.value,
+                            [parentValue]: pNode?.value,
                         };
                         for (const othersKey in others) {
                             initParam[othersKey] = node[othersKey];

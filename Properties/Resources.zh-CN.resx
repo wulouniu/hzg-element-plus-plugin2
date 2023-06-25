@@ -1323,6 +1323,9 @@
 	<data name="NavMenuCellType_SelectCommand_InitParamValues" xml:space="preserve">
     <value>值|显示文本|父节点值</value>
   </data>
+    <data name="TreeCellType_SelectCommand_InitParamValues" xml:space="preserve">
+    <value>值|显示文本|父结点值</value>
+  </data>
     <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
     <value>拖拽结点值|目标结点值|拖拽类型</value>
   </data>
@@ -1333,7 +1336,7 @@
     <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
   </data>
     <data name="TreeCellType_BindingDataSource_Columns" xml:space="preserve">
-    <value>value:值|label:显示文本|parentValue:父节点值|icon:图标|</value>
+    <value>value:值|label:显示文本|parentValue:父结点值|icon:图标|</value>
   </data>
 	<data name="NavMenuCellType_mode_DisplayList" xml:space="preserve">
     <value>垂直|水平</value>
