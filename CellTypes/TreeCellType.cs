@@ -18,6 +18,8 @@ namespace ElementUI;
 
 public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize
 {
+    private readonly Brush _styleColor = new SolidColorBrush(Color.FromRgb(96, 98, 102)); 
+    
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
         var initDataList = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
@@ -43,7 +45,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         ScrollViewer.SetHorizontalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
 
-        var itemControls = new List<IconTreeViewItem>();
+        var itemControls = new List<ElTreeViewItem>();
         GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<ITreeNode>(), itemControls);
         itemControls.ForEach(p => treeView.Items.Add(p));
 
@@ -58,7 +60,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         List<ITreeNode> items,
         IDrawingHelper drawingHelper,
         HashSet<ITreeNode> parentSet,
-        List<IconTreeViewItem> result)
+        List<ElTreeViewItem> result)
     {
         if (items == null || !items.Any())
         {
@@ -79,42 +81,44 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             var textBlock = new TextBlock
             {
                 Text = treeNode.label,
-                FontSize = 9,
-                Foreground = new SolidColorBrush(Color.FromRgb(96, 98, 102)),
+                FontSize = 2,
+                Foreground = _styleColor,
                 FontFamily = new FontFamily("Microsoft YaHei"),
             };
             drawingHelper.SetFontInfoToControl(textBlock, CopyFontInfoToControlOption.FontInfo);
-            var treeViewItem = new IconTreeViewItem()
+            var treeViewItem = new ElTreeViewItem()
             {
                 Header = textBlock,
-                IsExpanded = true,
-                Icons = new List<FrameworkElement>()
+                IsExpanded = CellType.IsExpandAllNodes,
             };
+
+            FrameworkElement arrowIcon = null;
+            FrameworkElement icon = null;
 
             if (treeNode.children != null && treeNode.children.Any())
             {
                 // 展开箭头
-                var expandedArrowControl = GenerateIconControl(drawingHelper, new ImageValue()
+                arrowIcon = GenerateIconControl(drawingHelper, new ImageValue()
                 {
-                    Name = "ExpandCollapse/475_expand_3.svg",
+                    Name = CellType.IsExpandAllNodes ? "ExpandCollapse/475_expand_3.svg" : "ExpandCollapse/476_collapse_3.svg",
                     BuiltIn = true,
                     UseCellTypeForeColor = true,
                     Color = "Background 1 -25"
                 });
-                SetTreeViewItemHeader(treeViewItem, expandedArrowControl, textBlock);
             }
 
             if (treeNode.Icon != null)
             {
                 // 节点图标
-                var iconControl = GenerateIconControl(drawingHelper, treeNode.Icon);
-                SetTreeViewItemHeader(treeViewItem, iconControl, textBlock);
+                icon = GenerateIconControl(drawingHelper, treeNode.Icon);
             }
+
+            BuildElTreeViewItem(treeViewItem, textBlock, arrowIcon, icon);
 
             if (treeNode.children != null && treeNode.children.Any())
             {
                 var newParent = new HashSet<ITreeNode>(parentSet) { item };
-                var childResult = new List<IconTreeViewItem>();
+                var childResult = new List<ElTreeViewItem>();
                 GenerateTreeViewItemControlsRecursively(
                     treeNode.children.OfType<ITreeNode>().ToList(), 
                     drawingHelper, 
@@ -127,46 +131,69 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         }
     }
 
-    private void SetTreeViewItemHeader(IconTreeViewItem treeViewItem, FrameworkElement element, TextBlock textBlock)
+    private void BuildElTreeViewItem(
+        ElTreeViewItem treeViewItem, 
+        TextBlock textBlock,
+        FrameworkElement arrowIcon,
+        FrameworkElement icon)
     {
-        if (element == null)
-        {
-            return;
-        }
-        
         textBlock.Measure(new Size(PositiveInfinity, PositiveInfinity));
         textBlock.Arrange(new Rect(textBlock.DesiredSize));
 
-        Grid gridPanel = new Grid();
-        RowDefinition row1 = new RowDefinition();
+        var gridPanel = new Grid
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
 
-        GridLengthConverter gridLengthConverter = new GridLengthConverter();
+        var row1 = new RowDefinition();
+
+        var gridLengthConverter = new GridLengthConverter();
         row1.Height = (GridLength)gridLengthConverter.ConvertFrom(textBlock.ActualHeight * 1.5)!;
         gridPanel.RowDefinitions.Add(row1);
 
-        ColumnDefinition colDef1 = new ColumnDefinition();
-        ColumnDefinition colDef2 = new ColumnDefinition();
+        var column1 = new ColumnDefinition();
+        var column2 = new ColumnDefinition();
+        var column3 = new ColumnDefinition();
 
-        gridPanel.ColumnDefinitions.Add(colDef1);
-        gridPanel.ColumnDefinitions.Add(colDef2);
-
-        gridPanel.HorizontalAlignment = HorizontalAlignment.Center;
-        gridPanel.VerticalAlignment = VerticalAlignment.Center;
-        gridPanel.Width = textBlock.Width + textBlock.ActualHeight;
-
-        element.Width = 8;
-        element.Height = 8;
-
-        if (treeViewItem.Header is FrameworkElement text)
+        gridPanel.ColumnDefinitions.Add(column1);
+        gridPanel.ColumnDefinitions.Add(column2);
+        gridPanel.ColumnDefinitions.Add(column3);
+        
+        treeViewItem.Header = null;
+        if (CellType.IsMultiSelection)
         {
-            text.Margin = new Thickness(0, textBlock.ActualHeight / 6, 0, 0);
-            treeViewItem.Header = null;
-            gridPanel.Children.Add(text);
-            treeViewItem.Header = gridPanel;
-            Grid.SetColumn(text, 0);
+            var checkbox = new CheckBox
+            {
+                BorderBrush = _styleColor,
+                BorderThickness = new Thickness(1),
+                Margin = new Thickness(3, 0, 3, 0)
+            };
+
+            gridPanel.Children.Add(checkbox);
+            Grid.SetColumn(checkbox, 0);
         }
 
-        treeViewItem.Icons.Add(element);
+        if (icon != null)
+        {
+            icon.Height = 16;
+            icon.Width = 16;
+            icon.Margin = new Thickness(3, 0, 3, 0);
+            gridPanel.Children.Add(icon);
+            Grid.SetColumn(icon, 1);
+        }
+
+        textBlock.Margin = new Thickness(3, 4, 0, 0);
+        gridPanel.Children.Add(textBlock);
+        Grid.SetColumn(textBlock, 2);
+        treeViewItem.Header = gridPanel;
+
+        if (arrowIcon != null)
+        {
+            arrowIcon.Width = 8;
+            arrowIcon.Height = 8;
+            treeViewItem.ArrowIcon = arrowIcon;
+        }
     }
 
     private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon)
@@ -188,25 +215,22 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     }
 }
 
-public class IconTreeViewItem : TreeViewItem
+public class ElTreeViewItem : TreeViewItem
 {
-    public List<FrameworkElement> Icons { get; set; }
+    public FrameworkElement ArrowIcon { get; set; }
     
     public override void OnApplyTemplate()
     {
-        if (Icons != null && Icons.Any())
+        if (ArrowIcon != null)
         {
-            foreach (var icon in Icons)
+            var grid = FindVisualChildRecursively<Grid>(this);
+            if (grid != null)
             {
-                var grid = FindVisualChildRecursively<Grid>(this);
-                if (grid != null)
+                var tmpIcon = FindVisualChildRecursively<ToggleButton>(grid);
+                if (tmpIcon != null)
                 {
-                    var tmpIcon = FindVisualChildRecursively<ToggleButton>(grid);
-                    if (tmpIcon != null)
-                    {
-                        grid.Children.Remove(tmpIcon);
-                        grid.Children.Insert(0, icon);
-                    }
+                    grid.Children.Remove(tmpIcon);
+                    grid.Children.Insert(0, ArrowIcon);
                 }
             }
         }
