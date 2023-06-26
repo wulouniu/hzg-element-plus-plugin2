@@ -5878,7 +5878,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to DraggingNode Value|DropNode Value|DragType.
+        ///   Looks up a localized string similar to DraggingNodeValue|DropNodeValue|DragType.
         /// </summary>
         public static string TreeCellType_DragCommand_InitParamValues {
             get {
