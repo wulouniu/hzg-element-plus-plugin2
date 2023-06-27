@@ -2510,10 +2510,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>The value of node</value>
   </data>
   <data name="TreeCellType_SetNodeSelections_IsNodeSelected" xml:space="preserve">
-    <value>Node selected</value>
+    <value>Whether to set as selected</value>
   </data>
   <data name="TreeCellType_SetNodeSelections_IsSubNodeSelected" xml:space="preserve">
-    <value>Sub node selected</value>
+    <value>Should all child nodes be recursively configured</value>
   </data>
   <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
     <value>Result</value>
