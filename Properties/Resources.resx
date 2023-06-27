@@ -1324,7 +1324,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>Value|Label|ParentValue</value>
   </data>
   <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
-    <value>DraggingNode Value|DropNode Value|DragType</value>
+    <value>DraggingNodeValue|DropNodeValue|DragType</value>
   </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>

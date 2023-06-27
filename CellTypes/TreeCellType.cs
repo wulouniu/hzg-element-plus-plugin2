@@ -368,7 +368,7 @@ public class TreeCellType : ElementCellTypeBase
     /// check-on-click-node: boolean - default: false
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_IsNodeCheckedOnlyByCheckbox))]
-    [JsonProperty(PropertyName = "isNodeCheckedOnlyByCheckbox")]
+    [JsonProperty(PropertyName = "isCheckedByCheckbox")]
     public bool IsNodeCheckedOnlyByCheckbox { get; set; }
     
     /// <summary>
@@ -386,14 +386,6 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_IsClickCanExpandNode))]
     [JsonProperty(PropertyName = "isClickCanExpandNode")]
     public bool IsClickCanExpandNode { get; set; } = true;
-
-    /// <summary>
-    /// 是否展开子节点时自动展开父节点
-    /// auto-expand-parent: boolean - default: true
-    /// </summary>
-    [SRDisplayName(nameof(Resources.TreeCellType_IsAutoExpandParent))]
-    [JsonProperty(PropertyName = "isAutoExpandParent")]
-    public bool IsAutoExpandParent { get; set; } = true;
 
     /// <summary>
     /// 是否同级节点只能展开一个（即：手风琴模式）

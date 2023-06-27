@@ -6,7 +6,6 @@ namespace ElementCellTypes {
         isCheckedByCheckbox: boolean;
         isDefaultExpandAll: boolean;
         isClickCanExpandNode: boolean;
-        isAutoExpandParent: boolean;
         isOnlyExpandOneLevel: boolean;
         isHighlightCurrent: boolean;
         isCheckStrictly: boolean;
@@ -68,15 +67,14 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         emptyText: cellTypeParam.emptyText,
-                        isMultiSelection: cellTypeParam.isMultiSelection,
-                        isCheckedByCheckbox: cellTypeParam.isCheckedByCheckbox,
-                        isDefaultExpandAll: cellTypeParam.isDefaultExpandAll,
-                        isClickCanExpandNode: cellTypeParam.isClickCanExpandNode,
-                        isAutoExpandParent: cellTypeParam.isAutoExpandParent,
-                        isOnlyExpandOneLevel: cellTypeParam.isOnlyExpandOneLevel,
-                        isHighlightCurrent: cellTypeParam.isHighlightCurrent,
-                        isCheckStrictly: cellTypeParam.isCheckStrictly,
-                        isDraggable: cellTypeParam.isDraggable,
+                        isMultiSelection: cellTypeParam.isMultiSelection ?? false,
+                        isCheckedByCheckbox: cellTypeParam.isCheckedByCheckbox ?? false,
+                        isDefaultExpandAll: cellTypeParam.isDefaultExpandAll ?? false,
+                        isClickCanExpandNode: cellTypeParam.isClickCanExpandNode ?? false,
+                        isOnlyExpandOneLevel: cellTypeParam.isOnlyExpandOneLevel ?? false,
+                        isHighlightCurrent: cellTypeParam.isHighlightCurrent ?? false,
+                        isCheckStrictly: cellTypeParam.isCheckStrictly ?? false,
+                        isDraggable: cellTypeParam.isDraggable ?? false,
                         options
                     }
                 },
