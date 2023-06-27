@@ -275,19 +275,13 @@
             });
         }
 
-        private _cellTypeBuiltInImagePrefix = "CellTypeBuiltInImage";
-        
         public getIcon(icon: Icon, callback: (result: IconResult) => void): void {
             if (icon) {
                 if (typeof (icon) === "string") {
                     let src = <string>icon;
 
                     if (this.isAttachment(src)) {
-                        if (src.startsWith(this._cellTypeBuiltInImagePrefix)) {
-                            src = (new Forguncy.SpecialPath()).getBuiltInImageFolderPath() + src.replace(this._cellTypeBuiltInImagePrefix, "");
-                        } else {
-                            src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
-                        }
+                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
                     }
                     if (src.endsWith(".svg")) {
                         Forguncy.ImageHelper.requestSvg(src, (svgNode) => {
@@ -350,9 +344,6 @@
             src = src.toLowerCase();
             if (src.indexOf("http") === 0) {
                 return false;
-            }
-            if (src.startsWith(this._cellTypeBuiltInImagePrefix.toLowerCase())) {
-                return true;
             }
             if (src.length < 37 || src[36] !== "_") {
                 return false;
