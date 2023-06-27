@@ -2535,7 +2535,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>展开子结点时自动展开父结点</value>
   </data>
     <data name="TreeCellType_IsOnlyExpandOneLevel" xml:space="preserve">
-    <value>每次只打开一个同级树结点展开</value>
+    <value>展开一个树结点时，折叠其他树结点</value>
   </data>
     <data name="TreeCellType_IsHighlightCurrent" xml:space="preserve">
     <value>高亮当前选中结点</value>
