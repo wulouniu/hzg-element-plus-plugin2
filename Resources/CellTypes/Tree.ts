@@ -59,7 +59,7 @@ namespace ElementCellTypes {
             <div class="custom-node" style="display: flex; align-items: center;">
               <el-icon v-if="scope.node.data.svgIcon" v-html="scope.node.data.svgIcon"></el-icon>
               <el-image v-if="scope.node.data.iconSrc" class="el-icon" fit="contain" :src="scope.node.data.iconSrc"></el-image>
-              <span>&nbsp;{{scope.node.data.label}}</span>
+              <span class="el-tree-node__label">&nbsp;{{scope.node.data.label}}</span>
             </div>
         </template>
     </el-tree>
