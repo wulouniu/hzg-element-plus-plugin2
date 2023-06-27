@@ -321,12 +321,13 @@ namespace ElementCellTypes {
                     },
                     execClickCommand(node, pNode) {
                         const command = cellType.ClickCommand;
-
-                        self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "click");
+                        if (command) {
+                            self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "click");
+                        }
                     },
                     handleSelectInternal(key: string, preventCommandExecution = false) {
                         this.selectedKey = key;
-                        const { node, pNode } = this.getNodeAndParentNode(key);
+                        const {node, pNode} = this.getNodeAndParentNode(key);
 
                         this.selectedValue = node?.value;
                         self.commitValue();
@@ -336,7 +337,10 @@ namespace ElementCellTypes {
                         }
                         const command = cellType.SelectCommand;
 
-                        self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "select");
+                        if (command) {
+                            self.executeCustomCommandObject(command, this.getClickCommandAndSelectCommandInitParams(command, node, pNode), "select");
+                        }
+
                         this.execClickCommand(node, pNode);
                     },
                     handleOpen(index) {
