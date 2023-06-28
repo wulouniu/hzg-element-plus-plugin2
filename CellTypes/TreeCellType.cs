@@ -431,7 +431,16 @@ public class TreeCellType : ElementCellTypeBase
         
         return base.GetDesignerPropertyVisible(propertyName);
     }
-    
+
+    public override bool GetRunTimeMethodVisible(string name)
+    {
+        if (name is nameof(GetSelectedNodes) or nameof(SetSelectedNodes) or nameof(GetHalfSelectedNodes) or nameof(SetNodeSelectedStatus))
+        {
+            return IsMultiSelection;
+        }
+        return base.GetRunTimeMethodVisible(name);
+    }
+
     public override string ToString()
     {
         return Resources.Tree;
