@@ -2523,13 +2523,13 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>结点支持多选</value>
   </data>
     <data name="TreeCellType_IsNodeCheckedOnlyByCheckbox" xml:space="preserve">
-    <value>点击结点的时候选中结点</value>
+    <value>单击结点时选中结点</value>
   </data>
     <data name="TreeCellType_IsExpandAllNodes" xml:space="preserve">
     <value>默认展开所有结点</value>
   </data>
     <data name="TreeCellType_IsClickCanExpandNode" xml:space="preserve">
-    <value>点击结点时展开或收起结点</value>
+    <value>单击结点时展开或收起结点</value>
   </data>
     <data name="TreeCellType_IsAutoExpandParent" xml:space="preserve">
     <value>展开子结点时自动展开父结点</value>
@@ -2613,7 +2613,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>是否默认展开所有节点</value>
   </data>
   <data name="TreeSelect_expandOnClickNode" xml:space="preserve">
-    <value>点击节点的时候展开或者收缩节点</value>
+    <value>单击结点时展开或者收缩节点</value>
   </data>
   <data name="TreeSelect_expandOnClickNode_Desc" xml:space="preserve">
     <value>如果不勾选，则只有点箭头图标的时候才会展开或者收缩节点。</value>

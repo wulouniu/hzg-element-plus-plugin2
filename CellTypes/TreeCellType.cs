@@ -354,6 +354,7 @@ public class TreeCellType : ElementCellTypeBase
     /// 节点支持多选
     /// show-checkbox: boolean - default: false
     /// </summary>
+    [SRCategoryHeader(nameof(Resources.Other))]
     [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
     [JsonProperty(PropertyName = "isMultiSelection")]
     public bool IsMultiSelection { get; set; }
