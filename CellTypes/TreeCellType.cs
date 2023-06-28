@@ -38,14 +38,14 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         var treeView = new TreeView()
         {
             BorderBrush = Brushes.Silver,
-            BorderThickness = new Thickness(1),
+            BorderThickness = new Thickness(0),
             IsHitTestVisible = false,
         };
         ScrollViewer.SetHorizontalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
 
         var itemControls = new List<ElTreeViewItem>();
-        GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<ITreeNode>(), itemControls);
+        GenerateTreeViewItemControlsRecursively(items, drawingHelper, cellInfo, new HashSet<ITreeNode>(), itemControls);
         itemControls.ForEach(p => treeView.Items.Add(p));
 
         treeView.Background = !string.IsNullOrWhiteSpace(cellInfo.BackgroundStr)
@@ -58,6 +58,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     private void GenerateTreeViewItemControlsRecursively(
         List<ITreeNode> items,
         IDrawingHelper drawingHelper,
+        ICellInfo cellInfo,
         HashSet<ITreeNode> parentSet,
         List<ElTreeViewItem> result)
     {
@@ -103,13 +104,13 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                     BuiltIn = true,
                     UseCellTypeForeColor = true,
                     Color = "Background 1 -25"
-                });
+                }, cellInfo);
             }
 
             if (treeNode.Icon != null)
             {
                 // 节点图标
-                icon = GenerateIconControl(drawingHelper, treeNode.Icon);
+                icon = GenerateIconControl(drawingHelper, treeNode.Icon, cellInfo);
             }
 
             BuildElTreeViewItem(treeViewItem, textBlock, arrowIcon, icon);
@@ -121,6 +122,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 GenerateTreeViewItemControlsRecursively(
                     treeNode.children.OfType<ITreeNode>().ToList(), 
                     drawingHelper, 
+                    cellInfo,
                     newParent, 
                     childResult);
                 childResult.ForEach(p => treeViewItem.Items.Add(p));
@@ -195,7 +197,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         }
     }
 
-    private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon)
+    private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon, ICellInfo cellInfo)
     {
         if (icon == null || string.IsNullOrWhiteSpace(icon.Name))
         {
@@ -204,7 +206,8 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         
         try
         {
-            return drawingHelper.GetForguncyImageControl(drawingHelper.GetForguncyImageFullFileName(icon.Name, icon.BuiltIn), icon.Color);
+            var iconColor = icon.UseCellTypeForeColor ? cellInfo.ForegroundStr ?? "black" : icon.Color;
+            return drawingHelper.GetForguncyImageControl(drawingHelper.GetForguncyImageFullFileName(icon.Name, icon.BuiltIn), iconColor);
         }
         catch (Exception)
         {
