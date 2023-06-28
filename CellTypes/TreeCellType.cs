@@ -81,11 +81,9 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             var textBlock = new TextBlock
             {
                 Text = treeNode.label,
-                FontSize = 2,
+                FontSize = 14,
                 Foreground = _styleColor,
-                FontFamily = new FontFamily("Microsoft YaHei"),
             };
-            drawingHelper.SetFontInfoToControl(textBlock, CopyFontInfoToControlOption.FontInfo);
             var treeViewItem = new ElTreeViewItem()
             {
                 Header = textBlock,
@@ -386,6 +384,7 @@ public class TreeCellType : ElementCellTypeBase
     /// 是否点击节点可以展开/收起节点
     /// expand-on-click-node: boolean - default: true
     /// </summary>
+    [DefaultValue(true)]
     [SRDisplayName(nameof(Resources.TreeCellType_IsClickCanExpandNode))]
     [JsonProperty(PropertyName = "isClickCanExpandNode")]
     public bool IsClickCanExpandNode { get; set; } = true;
