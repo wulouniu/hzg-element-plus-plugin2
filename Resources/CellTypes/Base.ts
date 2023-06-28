@@ -420,7 +420,8 @@
         calendarHeader = "CalendarSlots.Header",
         menuItemContent = "MenuItemSlots.Content",
         backTopContent = "BackTopSlots.Content",
-        tableColumnContent = "TableColumnSlots.Content"
+        tableColumnContent = "TableColumnSlots.Content",
+        treeNode = "TreeNodeSlots.Node",
     }
 
     export interface IconResult {
