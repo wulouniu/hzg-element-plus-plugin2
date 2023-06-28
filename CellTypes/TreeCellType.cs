@@ -29,12 +29,6 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
     {
         var items = CellType.ConfigTreeNodeOptions;
-        if (CellType.IsTreeNodeGeneratedFromDb)
-        {
-            // 绑定模式不展示
-            items = new List<ITreeNode>(0);
-        }
-
         var treeView = new TreeView()
         {
             BorderBrush = Brushes.Silver,
