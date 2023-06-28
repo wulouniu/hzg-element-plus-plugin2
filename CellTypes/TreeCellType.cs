@@ -423,6 +423,11 @@ public class TreeCellType : ElementCellTypeBase
         {
             return IsMultiSelection;
         }
+
+        if (propertyName == nameof(DragCommand))
+        {
+            return IsDraggable;
+        }
         
         return base.GetDesignerPropertyVisible(propertyName);
     }
