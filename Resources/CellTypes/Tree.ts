@@ -66,7 +66,7 @@ namespace ElementCellTypes {
 </el-scrollbar>`,
                 data() {
                     return {
-                        emptyText: cellTypeParam.emptyText,
+                        emptyText: '', // 在绑定模式下，数据加载时异步的，如果直接复制 emptyText，则会导致在加载到数据前树会先展示暂无数据，因此先赋值空，等获取到数据再对其赋值
                         isMultiSelection: cellTypeParam.isMultiSelection ?? false,
                         isCheckedByCheckbox: cellTypeParam.isCheckedByCheckbox ?? false,
                         isDefaultExpandAll: cellTypeParam.isDefaultExpandAll ?? false,
@@ -75,7 +75,7 @@ namespace ElementCellTypes {
                         isHighlightCurrent: cellTypeParam.isHighlightCurrent ?? false,
                         isCheckStrictly: cellTypeParam.isCheckStrictly ?? false,
                         isDraggable: cellTypeParam.isDraggable ?? false,
-                        options
+                        options,
                     }
                 },
                 methods: {
@@ -161,6 +161,7 @@ namespace ElementCellTypes {
                         this.executeSelectCommand(node, pNode, true);
                     },
                     setOptions(dataSource) {
+                        this.emptyText = self.cellType.emptyText;
                         this.options = dataSource;
                         self.resolveIconRecursively(this.options, self);
                     },
