@@ -31,8 +31,6 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         var items = CellType.ConfigTreeNodeOptions;
         var treeView = new TreeView()
         {
-            BorderBrush = Brushes.Silver,
-            BorderThickness = new Thickness(0),
             IsHitTestVisible = false,
         };
         ScrollViewer.SetHorizontalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
