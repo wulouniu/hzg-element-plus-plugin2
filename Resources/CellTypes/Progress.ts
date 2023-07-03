@@ -97,17 +97,6 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
-            this.onDependenceCellValueChanged(() => {
-                if (this.isFormula(cellType.textFormula)) {
-                    const old = this.vue.percentage;
-                    this.vue.percentage = old + 1;
-                    // 强行触发一次percentage change，否则的话format方法不走
-                    setTimeout(() => {
-                        this.vue.percentage = old;
-                    });
-                }
-            });
-
             super.onPageLoaded(info);
         }
         protected clickable(): boolean {

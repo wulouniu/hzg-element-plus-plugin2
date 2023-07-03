@@ -31,6 +31,7 @@ namespace ElementUI
             Transfer,
             BackupTop,
             Table,
+            VirtualizedTable,
             Tree
         };
 
