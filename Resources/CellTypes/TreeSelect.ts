@@ -114,30 +114,11 @@ namespace ElementCellTypes {
                         }
 
                         if (cellType.multiple) {
-                            let values = [];
-
                             const stringValues: string[] = value.toString().split(",");
 
-                            if (cellType.multiple) {
-                                const flatOptions = TreeHelper.flat(this.options);
-                                const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
-                                values = options.map(o => o.value);
-                            } else {
-                                stringValues.reduce((options: ITreeNodeBase[], cur) => {
-                                    if (!Array.isArray(options) || !options.length) {
-                                        return [];
-                                    }
-                                    // 此处比较需要忽略类型，使用双等号
-                                    // eslint-disable-next-line
-                                    const item = options.find(item => item.value == cur);
-                                    if (!item) {
-                                        return [];
-                                    }
-                                    values.push(item.value);
-                                    return item.children;
-                                }, this.options);
-                            }
-                            this.value = values;
+                            const flatOptions = TreeHelper.flat(this.options);
+                            const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
+                            this.value = options.map(o => o.value);
                         } else {
                             const flatOptions = TreeHelper.flat(this.options);
 
