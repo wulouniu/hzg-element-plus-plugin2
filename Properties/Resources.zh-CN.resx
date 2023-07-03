@@ -1326,6 +1326,12 @@
     <data name="TreeCellType_SelectCommand_InitParamValues" xml:space="preserve">
     <value>值|显示文本|父节点值</value>
   </data>
+    <data name="TreeCellType_MultiSelectCommand_InitParamValues" xml:space="preserve">
+    <value>结果数组</value>
+  </data>
+    <data name="TreeCellType_MultiSelectCommand_InitParamValues_Description" xml:space="preserve">
+    <value>当前选中的所有树节点的结果数组，数组中的每一项，都有 “值”，“显示文本” 以及 “父节点值” 三个属性。</value>
+  </data>
     <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
     <value>拖拽节点值|目标节点值|拖拽类型</value>
   </data>

@@ -272,15 +272,44 @@ public class TreeCellTypeNode : TreeNodeBase<TreeCellTypeNode>
 public class TreeCellType : ElementCellTypeBase
 {
     /// <summary>
+    /// 值变更命令的最终字段
+    /// 由于显示的文本不同必须要对外暴露两个属性
+    /// 但是内容一模一样，因此提供此字段
+    /// </summary>
+    private object _selectCommand;
+
+    /// <summary>
     /// 编辑选择命令
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "value|label|parentValue", 
+        InitParamProperties = "value|label|parentValue",
         InitParamValues = nameof(Resources.TreeCellType_SelectCommand_InitParamValues),
         BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "selectCommand")]
-    public object SelectCommand { get; set; }
+    public object SelectCommand
+    {
+        get => _selectCommand;
+        set => _selectCommand = value;
+    }
+    
+    /// <summary>
+    /// 编辑多选选择命令
+    /// 由于单选模式和多选模式的值变更命令的返回值类型和描述完全不同
+    /// 因此不得不做两个属性
+    /// </summary>
+    [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
+    [SRCustomCommandObject(
+        InitParamProperties = "resultArray", 
+        InitParamValues = nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues),
+        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
+    [SRDescription(nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues_Description))]
+    [JsonProperty(PropertyName = "multiSelectCommand")]
+    public object MultiSelectCommand
+    {
+        get => _selectCommand;
+        set => _selectCommand = value;
+    }
 
     /// <summary>
     /// 编辑点击命令
@@ -365,6 +394,12 @@ public class TreeCellType : ElementCellTypeBase
     [JsonProperty(PropertyName = "isCheckedByCheckbox")]
     public bool IsNodeCheckedOnlyByCheckbox { get; set; }
     
+    [SRDisplayName(nameof(Resources.CascaderCellType_checkStrictly))]
+    [SRDescription(nameof(Resources.CascaderCellType_checkStrictly_Description))]
+    [DefaultValue(false)]
+    [JsonProperty(PropertyName = "isCheckStrictly")]
+    public bool IsCheckStrictly { get; set; } = false;
+    
     /// <summary>
     /// 是否默认展开所有节点
     /// default-expand-all: boolean - default: false
@@ -423,9 +458,24 @@ public class TreeCellType : ElementCellTypeBase
             return IsMultiSelection;
         }
 
+        if (propertyName == nameof(IsCheckStrictly))
+        {
+            return IsMultiSelection;
+        }
+
         if (propertyName == nameof(DragCommand))
         {
             return IsDraggable;
+        }
+
+        if (propertyName == nameof(SelectCommand))
+        {
+            return !IsMultiSelection;
+        }
+
+        if (propertyName == nameof(MultiSelectCommand))
+        {
+            return IsMultiSelection;
         }
         
         return base.GetDesignerPropertyVisible(propertyName);
