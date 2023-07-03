@@ -6139,7 +6139,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Node selected.
+        ///   Looks up a localized string similar to Whether to set as selected.
         /// </summary>
         public static string TreeCellType_SetNodeSelections_IsNodeSelected {
             get {
@@ -6148,7 +6148,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sub node selected.
+        ///   Looks up a localized string similar to Should all child nodes be recursively configured.
         /// </summary>
         public static string TreeCellType_SetNodeSelections_IsSubNodeSelected {
             get {

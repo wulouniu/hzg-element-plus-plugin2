@@ -35,6 +35,7 @@ namespace ElementCellTypes {
             if (!cellTypeParam.isTreeNodeFromDb && cellTypeParam.configTreeNodeOptions) {
                 options = cellTypeParam.configTreeNodeOptions;
             }
+            const nodeSlot = this.getCustomSlotByPath(SlotPath.treeNode);
             const vueOption = {
                 template: `
 <el-scrollbar>
@@ -56,17 +57,13 @@ namespace ElementCellTypes {
         @current-change="handleCurrentChange"
         @node-drop="handleNodeDrop">
         <template #default="scope">
-            <div class="custom-node" style="display: flex; align-items: center;">
-              <el-icon v-if="scope.node.data.svgIcon" v-html="scope.node.data.svgIcon"></el-icon>
-              <el-image v-if="scope.node.data.iconSrc" class="el-icon" fit="contain" :src="scope.node.data.iconSrc"></el-image>
-              <span>&nbsp;{{scope.node.data.label}}</span>
-            </div>
+            ${ nodeSlot || self.getDefaultTreeNodeSlot() }
         </template>
     </el-tree>
 </el-scrollbar>`,
                 data() {
                     return {
-                        emptyText: cellTypeParam.emptyText,
+                        emptyText: '', // 在绑定模式下，数据加载时异步的，如果直接复制 emptyText，则会导致在加载到数据前树会先展示暂无数据，因此先赋值空，等获取到数据再对其赋值
                         isMultiSelection: cellTypeParam.isMultiSelection ?? false,
                         isCheckedByCheckbox: cellTypeParam.isCheckedByCheckbox ?? false,
                         isDefaultExpandAll: cellTypeParam.isDefaultExpandAll ?? false,
@@ -75,7 +72,7 @@ namespace ElementCellTypes {
                         isHighlightCurrent: cellTypeParam.isHighlightCurrent ?? false,
                         isCheckStrictly: cellTypeParam.isCheckStrictly ?? false,
                         isDraggable: cellTypeParam.isDraggable ?? false,
-                        options
+                        options,
                     }
                 },
                 methods: {
@@ -161,6 +158,7 @@ namespace ElementCellTypes {
                         this.executeSelectCommand(node, pNode, true);
                     },
                     setOptions(dataSource) {
+                        this.emptyText = self.cellType.emptyText;
                         this.options = dataSource;
                         self.resolveIconRecursively(this.options, self);
                     },
@@ -218,6 +216,14 @@ namespace ElementCellTypes {
             self.resolveIconRecursively(self.vue.options, self);
         }
 
+        private getDefaultTreeNodeSlot(): string {
+            return `<div class="custom-node" style="display: flex; align-items: center;">
+              <el-icon v-if="scope.node.data.svgIcon" v-html="scope.node.data.svgIcon"></el-icon>
+              <el-image v-if="scope.node.data.iconSrc" class="el-icon" fit="contain" :src="scope.node.data.iconSrc"></el-image>
+              <span class="el-tree-node__label">&nbsp;{{scope.node.data.label}}</span>
+            </div>`;
+        }
+        
         private setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }

@@ -29,23 +29,15 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
     {
         var items = CellType.ConfigTreeNodeOptions;
-        if (CellType.IsTreeNodeGeneratedFromDb)
-        {
-            // 绑定模式不展示
-            items = new List<ITreeNode>(0);
-        }
-
         var treeView = new TreeView()
         {
-            BorderBrush = Brushes.Silver,
-            BorderThickness = new Thickness(1),
             IsHitTestVisible = false,
         };
         ScrollViewer.SetHorizontalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
 
         var itemControls = new List<ElTreeViewItem>();
-        GenerateTreeViewItemControlsRecursively(items, drawingHelper, new HashSet<ITreeNode>(), itemControls);
+        GenerateTreeViewItemControlsRecursively(items, drawingHelper, cellInfo, new HashSet<ITreeNode>(), itemControls);
         itemControls.ForEach(p => treeView.Items.Add(p));
 
         treeView.Background = !string.IsNullOrWhiteSpace(cellInfo.BackgroundStr)
@@ -58,6 +50,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     private void GenerateTreeViewItemControlsRecursively(
         List<ITreeNode> items,
         IDrawingHelper drawingHelper,
+        ICellInfo cellInfo,
         HashSet<ITreeNode> parentSet,
         List<ElTreeViewItem> result)
     {
@@ -80,11 +73,9 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             var textBlock = new TextBlock
             {
                 Text = treeNode.label,
-                FontSize = 2,
+                FontSize = 14,
                 Foreground = _styleColor,
-                FontFamily = new FontFamily("Microsoft YaHei"),
             };
-            drawingHelper.SetFontInfoToControl(textBlock, CopyFontInfoToControlOption.FontInfo);
             var treeViewItem = new ElTreeViewItem()
             {
                 Header = textBlock,
@@ -103,13 +94,13 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                     BuiltIn = true,
                     UseCellTypeForeColor = true,
                     Color = "Background 1 -25"
-                });
+                }, cellInfo);
             }
 
             if (treeNode.Icon != null)
             {
                 // 节点图标
-                icon = GenerateIconControl(drawingHelper, treeNode.Icon);
+                icon = GenerateIconControl(drawingHelper, treeNode.Icon, cellInfo);
             }
 
             BuildElTreeViewItem(treeViewItem, textBlock, arrowIcon, icon);
@@ -121,6 +112,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 GenerateTreeViewItemControlsRecursively(
                     treeNode.children.OfType<ITreeNode>().ToList(), 
                     drawingHelper, 
+                    cellInfo,
                     newParent, 
                     childResult);
                 childResult.ForEach(p => treeViewItem.Items.Add(p));
@@ -195,7 +187,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         }
     }
 
-    private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon)
+    private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon, ICellInfo cellInfo)
     {
         if (icon == null || string.IsNullOrWhiteSpace(icon.Name))
         {
@@ -204,7 +196,8 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         
         try
         {
-            return drawingHelper.GetForguncyImageControl(drawingHelper.GetForguncyImageFullFileName(icon.Name, icon.BuiltIn), icon.Color);
+            var iconColor = icon.UseCellTypeForeColor ? cellInfo.ForegroundStr ?? "black" : icon.Color;
+            return drawingHelper.GetForguncyImageControl(drawingHelper.GetForguncyImageFullFileName(icon.Name, icon.BuiltIn), iconColor);
         }
         catch (Exception)
         {
@@ -359,6 +352,7 @@ public class TreeCellType : ElementCellTypeBase
     /// 节点支持多选
     /// show-checkbox: boolean - default: false
     /// </summary>
+    [SRCategoryHeader(nameof(Resources.Other))]
     [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
     [JsonProperty(PropertyName = "isMultiSelection")]
     public bool IsMultiSelection { get; set; }
@@ -383,6 +377,7 @@ public class TreeCellType : ElementCellTypeBase
     /// 是否点击节点可以展开/收起节点
     /// expand-on-click-node: boolean - default: true
     /// </summary>
+    [DefaultValue(true)]
     [SRDisplayName(nameof(Resources.TreeCellType_IsClickCanExpandNode))]
     [JsonProperty(PropertyName = "isClickCanExpandNode")]
     public bool IsClickCanExpandNode { get; set; } = true;
@@ -427,10 +422,24 @@ public class TreeCellType : ElementCellTypeBase
         {
             return IsMultiSelection;
         }
+
+        if (propertyName == nameof(DragCommand))
+        {
+            return IsDraggable;
+        }
         
         return base.GetDesignerPropertyVisible(propertyName);
     }
-    
+
+    public override bool GetRunTimeMethodVisible(string name)
+    {
+        if (name is nameof(GetSelectedNodes) or nameof(SetSelectedNodes) or nameof(GetHalfSelectedNodes) or nameof(SetNodeSelectedStatus))
+        {
+            return IsMultiSelection;
+        }
+        return base.GetRunTimeMethodVisible(name);
+    }
+
     public override string ToString()
     {
         return Resources.Tree;
