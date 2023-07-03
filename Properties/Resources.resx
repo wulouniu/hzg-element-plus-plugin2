@@ -2266,49 +2266,67 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_ShowSummary" xml:space="preserve">
     <value>Show Summary At Footer</value>
   </data>
-	<data name="TableCellType_SummaryText" xml:space="preserve">
+  <data name="TableCellType_SummaryText" xml:space="preserve">
     <value>Summary Text</value>
   </data>
-	<data name="TableCellType_Summary" xml:space="preserve">
+  <data name="TableCellType_Summary" xml:space="preserve">
     <value>Summary</value>
   </data>
-	<data name="TableCellType_DisplayName" xml:space="preserve">
+  <data name="TableCellType_DisplayName" xml:space="preserve">
     <value>Table</value>
   </data>
-	<data name="TableCellType_ColumnName" xml:space="preserve">
+  <data name="TVirtualizedableCellType_DisplayName" xml:space="preserve">
+    <value>EL-VirtualizedTable</value>
+  </data>
+  <data name="TableCellType_ColumnName" xml:space="preserve">
     <value>Column Name</value>
   </data>
-	<data name="TableCellType_ColumnNameFromDataSource" xml:space="preserve">
+  <data name="TableCellType_ColumnNameFromDataSource" xml:space="preserve">
     <value>Column Name From Data Source</value>
   </data>
-	<data name="TableCellType_ColumnWidth" xml:space="preserve">
+  <data name="TableCellType_ColumnWidth" xml:space="preserve">
     <value>Column Width(Pixel)</value>
   </data>
-	<data name="TableCellType_ColumnMinWidth" xml:space="preserve">
+  <data name="TableCellType_ColumnMinWidth" xml:space="preserve">
     <value>Column Min Width(Pixel)</value>
   </data>
 	<data name="TableCellType_ColumnFormatString" xml:space="preserve">
     <value>Format String</value>
   </data>
-	<data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
+  <data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
     <value>yyyy/MM/dd|HH:mm</value>
   </data>
-	<data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
+  <data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
     <value>left|center|right</value>
   </data>
-	<data name="TableCellType_ColumnAlign" xml:space="preserve">
+  <data name="TableCellType_ColumnAlign" xml:space="preserve">
     <value>Column Align</value>
   </data>
-	<data name="TableCellType_ColumnHeaderAlign" xml:space="preserve">
+  <data name="TableCellType_SelectColumnSettings" xml:space="preserve">
+    <value>Select column settings</value>
+  </data>
+  <data name="TableCellType_LineNumberColumnSetting" xml:space="preserve">
+    <value>Line number column setting</value>
+  </data>
+  <data name="TableCellType_OperationColumnSettings" xml:space="preserve">
+    <value>Operation column settings</value>
+  </data>
+  <data name="TableCellType_Fixed" xml:space="preserve">
+    <value>Fixed Column</value>
+  </data>
+  <data name="TableCellType_ShowOperationColumn" xml:space="preserve">
+    <value>Show Operation Column</value>
+  </data>
+  <data name="TableCellType_ColumnHeaderAlign" xml:space="preserve">
     <value>Column Header Align</value>
   </data>
-	<data name="TableCellType_ColumnResizable" xml:space="preserve">
+  <data name="TableCellType_ColumnResizable" xml:space="preserve">
     <value>Column Resizable</value>
   </data>
-	<data name="TableCellType_ShowColumnOverflowTooltip" xml:space="preserve">
+  <data name="TableCellType_ShowColumnOverflowTooltip" xml:space="preserve">
     <value>Show Overflow Tooltip</value>
   </data>
-	<data name="TableCellType_HorizontalMode" xml:space="preserve">
+  <data name="TableCellType_HorizontalMode" xml:space="preserve">
     <value>Horizontal</value>
   </data>
 	<data name="TableCellType_VerticalMode" xml:space="preserve">

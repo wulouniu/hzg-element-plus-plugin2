@@ -4592,6 +4592,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fixed Column.
+        /// </summary>
+        public static string TableCellType_Fixed {
+            get {
+                return ResourceManager.GetString("TableCellType_Fixed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Config Columns.
         /// </summary>
         public static string TableCellType_GenerateColumnManually {
@@ -4637,6 +4646,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Line number column setting.
+        /// </summary>
+        public static string TableCellType_LineNumberColumnSetting {
+            get {
+                return ResourceManager.GetString("TableCellType_LineNumberColumnSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mutiple Filter.
         /// </summary>
         public static string TableCellType_MultipleFilter {
@@ -4660,6 +4678,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_OperationColumnName {
             get {
                 return ResourceManager.GetString("TableCellType_OperationColumnName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operation column settings.
+        /// </summary>
+        public static string TableCellType_OperationColumnSettings {
+            get {
+                return ResourceManager.GetString("TableCellType_OperationColumnSettings", resourceCulture);
             }
         }
         
@@ -4732,6 +4759,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_SampleData {
             get {
                 return ResourceManager.GetString("TableCellType_SampleData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select column settings.
+        /// </summary>
+        public static string TableCellType_SelectColumnSettings {
+            get {
+                return ResourceManager.GetString("TableCellType_SelectColumnSettings", resourceCulture);
             }
         }
         
@@ -4828,6 +4864,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_ShowIndexColumn {
             get {
                 return ResourceManager.GetString("TableCellType_ShowIndexColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Operation Column.
+        /// </summary>
+        public static string TableCellType_ShowOperationColumn {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowOperationColumn", resourceCulture);
             }
         }
         
@@ -6225,6 +6270,15 @@ namespace ElementUI.Properties {
         public static string TreeSelect_TreeSettings {
             get {
                 return ResourceManager.GetString("TreeSelect_TreeSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to EL-VirtualizedTable.
+        /// </summary>
+        public static string TVirtualizedableCellType_DisplayName {
+            get {
+                return ResourceManager.GetString("TVirtualizedableCellType_DisplayName", resourceCulture);
             }
         }
         
