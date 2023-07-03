@@ -217,14 +217,18 @@ namespace ElementUI
             {
                 return;
             }
-
+            
+            var doMigratingList = new List<SubUIPermission>(uiPermissions);
             foreach (var item in menuItems)
             {
-                var permission = uiPermissions.FirstOrDefault(p => p.Name == item.label);
+                var permission = doMigratingList.FirstOrDefault(p => p.Name == item.label);
                 if (permission == null)
                 {
                     continue;
                 }
+
+                // Because the menu has the same name, you need to remove it from the list each time you query the result
+                doMigratingList.Remove(permission);
                 //Find menu item with same name
                 item.CanVisitRoleList.Clear();
                 var allowRoles = permission.AllowRoles;
