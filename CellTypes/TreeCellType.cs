@@ -581,6 +581,11 @@ public class TreeCellType : ElementCellTypeBase
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsSubNodeSelected))]
         bool isRecurseSubNodes = false) { }
+
+    [SRDisplayName(nameof(Resources.MethodName_ReloadBindingItems))]
+    [SRDescription(nameof(Resources.MethodName_ReloadBindingItems_Description))]
+    [RunTimeMethod]
+    public void ReloadBinding() { }
 }
 
 public class NodeGettingResult
