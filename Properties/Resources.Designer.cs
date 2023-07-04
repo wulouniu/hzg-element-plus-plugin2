@@ -5968,6 +5968,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Note: If the [Only Return Leaf Nodes] checkbox is selected, the final return result will ONLY contain LEAF nodes. In other words, if both options are selected simultaneously, only leaf nodes will be returned in the end..
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes_Description {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Contains half-selected nodes.
         /// </summary>
         public static string TreeCellType_GetSelectedNodes_IsContainsHalf {

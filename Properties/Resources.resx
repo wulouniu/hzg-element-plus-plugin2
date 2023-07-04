@@ -2494,6 +2494,9 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
     <value>Get Selected Nodes</value>
   </data>
+  <data name="TreeCellType_GetSelectedNodes_Description" xml:space="preserve">
+    <value>Note: If the [Only Return Leaf Nodes] checkbox is selected, the final return result will ONLY contain LEAF nodes. In other words, if both options are selected simultaneously, only leaf nodes will be returned in the end.</value>
+  </data>
   <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
     <value>Set Selected Nodes</value>
   </data>

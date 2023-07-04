@@ -537,6 +537,7 @@ public class TreeCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
+    [SRDescription(nameof(Resources.TreeCellType_GetSelectedNodes_Description))]
     public NodeGettingResult GetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
