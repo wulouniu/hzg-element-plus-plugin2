@@ -40,7 +40,7 @@ namespace ElementUI
     {
         public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
         {
-            if(property.Name == nameof(MenuNode.CanVisitRoleList))
+            if (property.Name == nameof(MenuNode.CanVisitRoleList))
             {
                 return new RolePermissionEditorSetting();
             }
@@ -59,7 +59,7 @@ namespace ElementUI
             InitParamValues = nameof(Resources.NavMenuCellType_SelectCommand_InitParamValues),
             BindingDataSourceWithCustomColumnsPropertyName = nameof(bindingOptions))]
         public CustomCommandObject SelectCommand { get; set; }
-        
+
         public bool HideBorder { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
@@ -180,7 +180,7 @@ namespace ElementUI
         [Browsable(false)]
         [SaveJsonIgnore]
         [PageMetadataJsonIgnore]
-        public List<UIPermission> UIPermissions 
+        public List<UIPermission> UIPermissions
         {
             get
             {
@@ -217,7 +217,7 @@ namespace ElementUI
             {
                 return;
             }
-            
+
             var doMigratingList = new List<SubUIPermission>(uiPermissions);
             foreach (var item in menuItems)
             {
@@ -309,7 +309,7 @@ namespace ElementUI
         {
             return Resources.NavMenu;
         }
-        
+
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
@@ -385,8 +385,8 @@ namespace ElementUI
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
             object items)
         {
-        }    
-        
+        }
+
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.ShowItems_Display))]
         public void ShowItems(
@@ -438,7 +438,7 @@ namespace ElementUI
                 DefaultRoleManager.FGC_Anonymous
             };
         }
-        
+
         public override string value { get => base.value; set => base.value = value; }
         public override string label { get => base.label; set => base.label = value; }
 
@@ -456,6 +456,7 @@ namespace ElementUI
         [PageMetadataJsonIgnore]
         [SRDisplayName(nameof(Resources.NavMenuCellType_Permission))]
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [DiffRoleList]
         public List<string> CanVisitRoleList
         {
             get
