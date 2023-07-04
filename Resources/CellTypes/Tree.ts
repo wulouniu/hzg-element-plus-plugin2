@@ -85,8 +85,6 @@ namespace ElementCellTypes {
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
                         self.commitValue();
-                        const pNode = this.findParentNodeRecursively(this.options, nodeData.value);
-                        this.executeSelectCommand(nodeData, pNode);
                     },
                     handleNodeDrop(draggingObj: any, dropObj: any, dropType: any) {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
