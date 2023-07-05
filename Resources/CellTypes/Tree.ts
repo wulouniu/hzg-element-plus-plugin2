@@ -55,7 +55,7 @@ namespace ElementCellTypes {
         :draggable="isDraggable"
         node-key="value"
         @node-click="handleNodeClick"
-        @current-change="handleCurrentChange"
+        @check="handleCurrentChange"
         @node-drop="handleNodeDrop">
         <template #default="scope">
             ${ nodeSlot || self.getDefaultTreeNodeSlot() }
@@ -77,11 +77,16 @@ namespace ElementCellTypes {
                     }
                 },
                 methods: {
+                    reload() {
+                        self.ReloadBinding();
+                    },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
-                    handleCurrentChange(nodeData: ITreeCellTypeNode, nodeObj: any): void {
-                        this.executeSelectCommand(nodeData, nodeObj.parent.data, false);
+                    handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
+                        self.commitValue();
+                        const pNode = this.findParentNodeRecursively(this.options, nodeData.value);
+                        this.executeSelectCommand(nodeData, pNode);
                     },
                     handleNodeDrop(draggingObj: any, dropObj: any, dropType: any) {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
@@ -94,12 +99,7 @@ namespace ElementCellTypes {
                         const initValue = this.buildCommandParam(command, node, pNode);
                         self.executeCustomCommandObject(command, initValue, "click");
                     },
-                    executeSelectCommand(node, pNode, preventCommandExecution = false) {
-                        self.commitValue();
-                        if (preventCommandExecution) {
-                            return;
-                        }
-                        
+                    executeSelectCommand(node, pNode) {
                         const command = cellTypeParam.selectCommand;
                         if (!command) {
                             return;
@@ -107,12 +107,7 @@ namespace ElementCellTypes {
                         const initValue = this.buildCommandParam(command, node, pNode);
                         self.executeCustomCommandObject(command, initValue, "select");
                     },
-                    executeMultiSelectCommand(treeNodeInfos: any[], preventCommandExecution = false) {
-                        self.commitValue();
-                        if (preventCommandExecution) {
-                            return;
-                        }
-
+                    executeMultiSelectCommand(treeNodeInfos: any[]) {
                         const command = cellTypeParam.multiSelectCommand;
                         if (!command) {
                             return;
@@ -175,9 +170,9 @@ namespace ElementCellTypes {
                     getValue() {
                         if (this.isMultiSelection) {
                             // 多选模式，返回所有选中的值
-                            return this.$refs.treeRef.getCheckedNodes(false, false);
+                            return this.$refs.treeRef.getCheckedNodes(false, false)?.map(p => p.value)?.join(',') || "";
                         }
-                        return this.$refs.treeRef.getCurrentNode();
+                        return this.$refs.treeRef.getCurrentNode()?.value;
                     },
                     setValue(value) {
                         if (!value) {
@@ -210,7 +205,7 @@ namespace ElementCellTypes {
                                     buildValidSelectedNodesRecursively(treeNode.children, treeNode);
                                 }
                             }
-                            
+
                             buildValidSelectedNodesRecursively(this.options, null);
                             if (!treeNodeInfos.length) {
                                 this.cleanSelection();
@@ -289,9 +284,7 @@ namespace ElementCellTypes {
 
             this.createVueApp(vueOption);
             
-            if (cellTypeParam.isTreeNodeFromDb) {
-                SupportDataSourceCellType.refreshData(this, cellTypeParam.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
-            }
+            this.ReloadBinding();
             
             super.onPageLoaded(info);
             
@@ -448,6 +441,14 @@ namespace ElementCellTypes {
                 return;
             }
             this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
+        }
+        
+        public ReloadBinding() {
+            if (!this.cellType.isTreeNodeFromDb) {
+                return;
+            }
+
+            SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
     }
 }
