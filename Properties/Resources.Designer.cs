@@ -6085,6 +6085,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ResultArray.
+        /// </summary>
+        public static string TreeCellType_MultiSelectCommand_InitParamValues {
+            get {
+                return ResourceManager.GetString("TreeCellType_MultiSelectCommand_InitParamValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The resulting array of currently selected tree nodes. Each item in the array has three properties: &quot;Value&quot;, &quot;Label&quot;, &quot;ParentValue&quot;..
+        /// </summary>
+        public static string TreeCellType_MultiSelectCommand_InitParamValues_Description {
+            get {
+                return ResourceManager.GetString("TreeCellType_MultiSelectCommand_InitParamValues_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Value|Label|ParentValue.
         /// </summary>
         public static string TreeCellType_SelectCommand_InitParamValues {

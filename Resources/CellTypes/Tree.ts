@@ -11,6 +11,7 @@ namespace ElementCellTypes {
         isCheckStrictly: boolean;
         isDraggable: boolean;
         selectCommand: Forguncy.Plugin.ICustomCommandObject;
+        multiSelectCommand: Forguncy.Plugin.ICustomCommandObject;
         clickCommand: Forguncy.Plugin.ICustomCommandObject;
         dragCommand: Forguncy.Plugin.ICustomCommandObject;
         isTreeNodeFromDb: boolean;
@@ -54,7 +55,7 @@ namespace ElementCellTypes {
         :draggable="isDraggable"
         node-key="value"
         @node-click="handleNodeClick"
-        @current-change="handleCurrentChange"
+        @check="handleCurrentChange"
         @node-drop="handleNodeDrop">
         <template #default="scope">
             ${ nodeSlot || self.getDefaultTreeNodeSlot() }
@@ -76,11 +77,16 @@ namespace ElementCellTypes {
                     }
                 },
                 methods: {
+                    reload() {
+                        self.ReloadBinding();
+                    },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
-                    handleCurrentChange(nodeData: ITreeCellTypeNode, nodeObj: any): void {
-                        this.executeSelectCommand(nodeData, nodeObj.parent.data, false);
+                    handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
+                        self.commitValue();
+                        const pNode = this.findParentNodeRecursively(this.options, nodeData.value);
+                        this.executeSelectCommand(nodeData, pNode);
                     },
                     handleNodeDrop(draggingObj: any, dropObj: any, dropType: any) {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
@@ -91,24 +97,24 @@ namespace ElementCellTypes {
                             return;
                         }
                         const initValue = this.buildCommandParam(command, node, pNode);
-
                         self.executeCustomCommandObject(command, initValue, "click");
                     },
-                    executeSelectCommand(node, pNode, preventCommandExecution = false) {
-                        this.selectedValue = node?.value;
-                        self.commitValue();
-                        if (preventCommandExecution) {
-                            return;
-                        }
-                        
+                    executeSelectCommand(node, pNode) {
                         const command = cellTypeParam.selectCommand;
                         if (!command) {
                             return;
                         }
                         const initValue = this.buildCommandParam(command, node, pNode);
-
                         self.executeCustomCommandObject(command, initValue, "select");
-                        this.executeClickCommand(node, pNode);
+                    },
+                    executeMultiSelectCommand(treeNodeInfos: any[]) {
+                        const command = cellTypeParam.multiSelectCommand;
+                        if (!command) {
+                            return;
+                        }
+                        
+                        const initParam = this.buildMultiSelectCommandParam(command, treeNodeInfos);
+                        self.executeCustomCommandObject(command, initParam, "select");
                     },
                     executeDragCommand(draggingNode, dropNode, type) {
                         const command = cellTypeParam.dragCommand;
@@ -130,6 +136,25 @@ namespace ElementCellTypes {
                         }
                         return initParam;
                     },
+                    buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
+                        const { resultArrayLabel, ...others} = command.ParamProperties;
+                        const resultArray = [];
+                        for (const treeNodeInfo of treeNodeInfos) {
+                            const item = {
+                                "value": treeNodeInfo.cur.value,
+                                "label": treeNodeInfo.cur.label,
+                                "parentValue": treeNodeInfo.parent?.value,
+                            };
+                            for (const othersKey in others) {
+                                item[othersKey] = treeNodeInfo.cur[othersKey];
+                            }
+                            
+                            resultArray.push(item);
+                        }
+                        return {
+                            [resultArrayLabel]: resultArray,
+                        };
+                    },
                     buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
                         const { draggingNodeValue, dropNodeValue, dragType, ...others} = command.ParamProperties;
                         const initParam = {
@@ -145,17 +170,61 @@ namespace ElementCellTypes {
                     getValue() {
                         if (this.isMultiSelection) {
                             // 多选模式，返回所有选中的值
-                            return this.$refs.treeRef.getCheckedNodes(false, false);
+                            return this.$refs.treeRef.getCheckedNodes(false, false)?.map(p => p.value)?.join(',') || "";
                         }
-                        return this.$refs.treeRef.getCurrentNode();
+                        return this.$refs.treeRef.getCurrentNode()?.value;
                     },
                     setValue(value) {
-                        const node = this.findNodeByValueRecursively(this.options, value);
-                        if (!node) {
+                        if (!value) {
+                            if (this.isMultiSelection) {
+                                this.cleanSelection();
+                            }
                             return;
                         }
-                        const pNode = this.findParentNodeRecursively(this.options, value);
-                        this.executeSelectCommand(node, pNode, true);
+                        // 设置值
+                        if (this.isMultiSelection) {
+                            // 查找合法值
+                            const splited = value.split(',');
+                            const treeNodeInfos = [];
+                            const buildValidSelectedNodesRecursively = (
+                                treeNodes: ITreeCellTypeNode[],
+                                parentNode?: ITreeCellTypeNode) => {
+                                if (!treeNodes || !treeNodes.length) {
+                                    return;
+                                }
+
+                                for (const treeNode of treeNodes) {
+                                    for (const selectedValue of splited) {
+                                        if (treeNode.value == selectedValue) {
+                                            treeNodeInfos.push({
+                                                cur: treeNode,
+                                                parent: parentNode
+                                            });
+                                        }
+                                    }
+                                    buildValidSelectedNodesRecursively(treeNode.children, treeNode);
+                                }
+                            }
+
+                            buildValidSelectedNodesRecursively(this.options, null);
+                            if (!treeNodeInfos.length) {
+                                this.cleanSelection();
+                                return;
+                            }
+                            // 多选模式，设置 checked nodes
+                            self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
+                            // 触发多选值变更命令
+                            this.executeMultiSelectCommand(treeNodeInfos);
+                        } else {
+                            // 单选模式，设置 current node
+                            self.SetCurrentNode(value);
+                            const node = this.findNodeByValueRecursively(this.options, value);
+                            if (!node) {
+                                return;
+                            }
+                            const pNode = this.findParentNodeRecursively(this.options, value);
+                            this.executeSelectCommand(node, pNode);
+                        }
                     },
                     setOptions(dataSource) {
                         this.emptyText = self.cellType.emptyText;
@@ -201,15 +270,21 @@ namespace ElementCellTypes {
                             }
                         }
                         return null;
+                    },
+                    cleanSelection() {
+                        if (!this.options) {
+                            return;
+                        }
+                        for (const treeNode of this.options) {
+                            this.$refs.treeRef.setChecked(treeNode.value, false, true);
+                        }
                     }
                 }
             }
 
             this.createVueApp(vueOption);
             
-            if (cellTypeParam.isTreeNodeFromDb) {
-                SupportDataSourceCellType.refreshData(this, cellTypeParam.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
-            }
+            this.ReloadBinding();
             
             super.onPageLoaded(info);
             
@@ -366,6 +441,14 @@ namespace ElementCellTypes {
                 return;
             }
             this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
+        }
+        
+        public ReloadBinding() {
+            if (!this.cellType.isTreeNodeFromDb) {
+                return;
+            }
+
+            SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
     }
 }

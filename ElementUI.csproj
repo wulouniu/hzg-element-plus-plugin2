@@ -166,6 +166,6 @@
 		</EmbeddedResource>
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="$(MSBuildProjectDirectory)\PackageTool\PluginPackageTool.exe $(MSBuildProjectDirectory)\ $(ConfigurationName) " />
+		<Exec Command="&quot;$(ProjectDir)\PackageTool\ForguncyPluginPackageTool.exe&quot; &quot;$(ProjectDir).&quot; &quot;$(ProjectDir)$(OutputPath)$(AssemblyName).dll&quot; $(ConfigurationName)" />
 	</Target>
 </Project>
