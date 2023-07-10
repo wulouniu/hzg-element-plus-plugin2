@@ -1250,7 +1250,7 @@
         "label": "部门3"
     }
 ]
-以上数据假设‘值属性’为value，‘标签属性名’为label,‘下级属性名’为‘children’
+以上数据假设‘值属性名’为value，‘标签属性名’为label，‘子项目属性名’为‘children’
 通常情况下，JSON数据源可以通过HTTP请求命令从Web服务获取，也可以通过服务端命令获取</value>
   </data>
 	<data name="CascaderCellType_valueProperty_Description" xml:space="preserve">
@@ -1278,7 +1278,7 @@
     {"value": 5, "label": "部门2", "parentValue": null},
     {"value": 6, "label": "部门3", "parentValue": null}
 ]
-以上数据假设‘值属性’为value，‘标签属性名’为label,‘父级值属性’为‘parentValue’
+以上数据假设‘值属性名’为value，‘标签属性名’为label，‘父级值属性名’为‘parentValue’
 二维表格式是数据库中常见的多级数据保存格式</value>
   </data>
 	<data name="CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description" xml:space="preserve">
