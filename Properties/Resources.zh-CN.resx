@@ -1250,7 +1250,7 @@
         "label": "部门3"
     }
 ]
-以上数据假设‘值属性’为value，‘标签属性名’为label,‘下级属性名’为‘children’
+以上数据假设‘值属性名’为value，‘标签属性名’为label，‘子项目属性名’为‘children’
 通常情况下，JSON数据源可以通过HTTP请求命令从Web服务获取，也可以通过服务端命令获取</value>
   </data>
 	<data name="CascaderCellType_valueProperty_Description" xml:space="preserve">
@@ -1278,7 +1278,7 @@
     {"value": 5, "label": "部门2", "parentValue": null},
     {"value": 6, "label": "部门3", "parentValue": null}
 ]
-以上数据假设‘值属性’为value，‘标签属性名’为label,‘父级值属性’为‘parentValue’
+以上数据假设‘值属性名’为value，‘标签属性名’为label，‘父级值属性名’为‘parentValue’
 二维表格式是数据库中常见的多级数据保存格式</value>
   </data>
 	<data name="CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description" xml:space="preserve">
@@ -2637,7 +2637,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>高亮当前选中节点</value>
   </data>
   <data name="TreeSelect_defaultExpandAll" xml:space="preserve">
-    <value>是否默认展开所有节点</value>
+    <value>默认展开所有节点</value>
   </data>
   <data name="TreeSelect_expandOnClickNode" xml:space="preserve">
     <value>单击节点时展开或者收缩节点</value>
@@ -2646,7 +2646,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>如果不勾选，则只有点箭头图标的时候才会展开或者收缩节点。</value>
   </data>
   <data name="TreeSelect_accordion" xml:space="preserve">
-    <value>每次只打开一个同级树节点展开</value>
+    <value>每次只展开一个同级树节点</value>
   </data>
   <data name="TreeSelect_TreeSettings" xml:space="preserve">
     <value>下拉树形配置</value>

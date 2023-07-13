@@ -48,6 +48,7 @@ namespace ElementUI.WpfControls
                     viewModel.PlaceHolder = cascader.placeholder;
                     break;
                 case SelectCellType select:
+                    viewModel.Text = select.options.FirstOrDefault(i => i.value == text)?.label ?? viewModel.Text;
                     viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
                     viewModel.PlaceHolder = select.placeholder;
                     break;
