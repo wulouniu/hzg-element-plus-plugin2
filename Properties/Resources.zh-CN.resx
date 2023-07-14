@@ -1336,7 +1336,7 @@
     <value>拖拽节点值|目标节点值|拖拽类型</value>
   </data>
     <data name="TreeCellType_DragCommand_ParameterDescriptions" xml:space="preserve">
-    <value>draggingNodeValue:想要移动节点的值|dropNodeValue:目标节点的值|dragType:before - 表示移动节点在目标节点之前（之上）；inner - 表示移动节点在目标节点内部；after - 表示移动节点在目标节点之后（之下） </value>
+    <value>draggingNodeValue:移动节点的值|dropNodeValue:目标节点的值|dragType:before - 表示移动节点在目标节点之前（之上）；inner - 表示移动节点在目标节点内部；after - 表示移动节点在目标节点之后（之下） </value>
   </data>
 	<data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>节点</value>

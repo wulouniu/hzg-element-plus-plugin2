@@ -5932,7 +5932,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to draggingNodeValue:The value of the node which you want to move|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node.
+        ///   Looks up a localized string similar to draggingNodeValue:The value of the node moving|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node.
         /// </summary>
         public static string TreeCellType_DragCommand_ParameterDescriptions {
             get {

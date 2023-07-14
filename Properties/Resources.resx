@@ -1333,7 +1333,7 @@ The table format is a common multi-level data preservation format in databases</
     <value>DraggingNodeValue|DropNodeValue|DragType</value>
   </data>
   <data name="TreeCellType_DragCommand_ParameterDescriptions" xml:space="preserve">
-    <value>draggingNodeValue:The value of the node which you want to move|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node</value>
+    <value>draggingNodeValue:The value of the node moving|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node</value>
   </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>
