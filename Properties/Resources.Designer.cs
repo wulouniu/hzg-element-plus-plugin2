@@ -5932,6 +5932,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to draggingNodeValue:The value of the node moving|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node.
+        /// </summary>
+        public static string TreeCellType_DragCommand_ParameterDescriptions {
+            get {
+                return ResourceManager.GetString("TreeCellType_DragCommand_ParameterDescriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Empty Text.
         /// </summary>
         public static string TreeCellType_EmptyText {
@@ -5964,6 +5973,15 @@ namespace ElementUI.Properties {
         public static string TreeCellType_GetSelectedNodes {
             get {
                 return ResourceManager.GetString("TreeCellType_GetSelectedNodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Note: If the [Only Return Leaf Nodes] checkbox is selected, the final return result will ONLY contain LEAF nodes. In other words, if both options are selected simultaneously, only leaf nodes will be returned in the end..
+        /// </summary>
+        public static string TreeCellType_GetSelectedNodes_Description {
+            get {
+                return ResourceManager.GetString("TreeCellType_GetSelectedNodes_Description", resourceCulture);
             }
         }
         

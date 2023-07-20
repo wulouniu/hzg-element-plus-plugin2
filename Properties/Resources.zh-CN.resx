@@ -1335,6 +1335,9 @@
     <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
     <value>拖拽节点值|目标节点值|拖拽类型</value>
   </data>
+    <data name="TreeCellType_DragCommand_ParameterDescriptions" xml:space="preserve">
+    <value>draggingNodeValue:移动节点的值|dropNodeValue:目标节点的值|dragType:before - 表示移动节点在目标节点之前（之上）；inner - 表示移动节点在目标节点内部；after - 表示移动节点在目标节点之后（之下） </value>
+  </data>
 	<data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>节点</value>
   </data>
@@ -2572,6 +2575,9 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
     <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
     <value>获取选中节点</value>
+  </data>
+    <data name="TreeCellType_GetSelectedNodes_Description" xml:space="preserve">
+    <value>注意：只要勾选了 [只返回叶子节点] checkbox，那最终的返回结果就只会存在叶子节点。也就是说，如果同时勾选了两个选项，那最终也仅会返回叶子节点</value>
   </data>
     <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
     <value>设置选中节点</value>

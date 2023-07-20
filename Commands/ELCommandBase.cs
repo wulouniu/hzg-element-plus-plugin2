@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace ElementUI
 {
-    [DependenceRuntimModule("vue3")]
+    [DependenceRuntimeModule("vue3")]
     [SRCategory(nameof(Resources.ElementUI_DisplayName))]
     [CommandSupportUsingScope(CommandPageScope.AllPCPage)]
     public abstract class ELCommandBase : Command

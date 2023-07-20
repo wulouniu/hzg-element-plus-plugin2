@@ -85,8 +85,6 @@ namespace ElementCellTypes {
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
                         self.commitValue();
-                        const pNode = this.findParentNodeRecursively(this.options, nodeData.value);
-                        this.executeSelectCommand(nodeData, pNode);
                     },
                     handleNodeDrop(draggingObj: any, dropObj: any, dropType: any) {
                         this.executeDragCommand(draggingObj.data, dropObj.data, dropType);
@@ -157,15 +155,12 @@ namespace ElementCellTypes {
                     },
                     buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
                         const { draggingNodeValue, dropNodeValue, dragType, ...others} = command.ParamProperties;
-                        const initParam = {
+                        // bugx-22177：确定，删除自定义属性
+                        return {
                             [draggingNodeValue]: draggingNode?.value,
                             [dropNodeValue]: dropNode?.value,
                             [dragType]: type,
                         };
-                        for (const othersKey in others) {
-                            initParam[othersKey] = draggingNode[othersKey];
-                        }
-                        return initParam;
                     },
                     getValue() {
                         if (this.isMultiSelection) {

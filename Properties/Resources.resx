@@ -1332,6 +1332,9 @@ The table format is a common multi-level data preservation format in databases</
   <data name="TreeCellType_DragCommand_InitParamValues" xml:space="preserve">
     <value>DraggingNodeValue|DropNodeValue|DragType</value>
   </data>
+  <data name="TreeCellType_DragCommand_ParameterDescriptions" xml:space="preserve">
+    <value>draggingNodeValue:The value of the node moving|dropNodeValue:The value of the moving target node|dragType:before - The node being dragged is positioned in front of (above) the target node; inner - The node being dragged is positioned into the target node; after - The node being dragged is positioned in end of (below) the target node</value>
+  </data>
   <data name="NavMenuCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>
   </data>
@@ -2493,6 +2496,9 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
     <value>Get Selected Nodes</value>
+  </data>
+  <data name="TreeCellType_GetSelectedNodes_Description" xml:space="preserve">
+    <value>Note: If the [Only Return Leaf Nodes] checkbox is selected, the final return result will ONLY contain LEAF nodes. In other words, if both options are selected simultaneously, only leaf nodes will be returned in the end.</value>
   </data>
   <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
     <value>Set Selected Nodes</value>

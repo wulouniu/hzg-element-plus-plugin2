@@ -14,7 +14,7 @@ using System.Windows.Input;
 
 namespace ElementUI
 {
-    [DependenceRuntimModule("vue3")]
+    [DependenceRuntimeModule("vue3")]
     [SRCategory(nameof(Resources.ElementUI_DisplayName))]
     [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
     public abstract class ElementCellTypeBase : CellType, IDisablePropertySettings, ISupportDiff
@@ -199,6 +199,12 @@ namespace ElementUI
         {
             get => ResourceHelper.GetString(base.InitParamValues);
             set => base.InitParamValues = value;
+        }
+
+        public override string ParameterDescriptions
+        {
+            get => ResourceHelper.GetString(base.ParameterDescriptions);
+            set => base.ParameterDescriptions = value;
         }
     }
     internal class SRBindingDataSourcePropertyAttribute : BindingDataSourcePropertyAttribute
