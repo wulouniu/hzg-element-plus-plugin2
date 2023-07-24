@@ -1,7 +1,5 @@
 ﻿/// <reference path = "Base.ts" />
 namespace ElementCellTypes {
-    import IOrderBySqlParam = Forguncy.Plugin.IOrderBySqlParam;
-
     interface IColumnDataModel {
         Label: string;
         DataColumnName: string;
@@ -28,7 +26,6 @@ namespace ElementCellTypes {
         headerCellRenderer?: () => any;
         cellRenderer?: (data: { rowIndex: number, rowData: { checked: boolean } }) => any;
         checked?: boolean;
-        sortable?: boolean;
     }
 
     interface IActionButton {
@@ -175,6 +172,8 @@ namespace ElementCellTypes {
         `,
         props: {
             data: Object,
+            rowData: Object,
+            executeCustomCommandObject: Function,
             getIconComponent: Function
         },
         data() {
@@ -199,13 +198,14 @@ namespace ElementCellTypes {
                 });
             }
         },
-        watch: {
-            innerData(a) {
-            }
-        },
         methods: {
-            handleActionClick(aaa) {
-                console.log(aaa);
+            handleActionClick(item) {
+                if (item.Commands) {
+                    const commands = item.Commands;
+                    const initParam = {};
+                    initParam[commands.ParamProperties["dataRow"]] = this.rowData;
+                    this.executeCustomCommandObject(commands, initParam);
+                }
             },
             getOperateIconStyle(button: IActionButton) {
                 return {
@@ -251,8 +251,6 @@ namespace ElementCellTypes {
             console.log("onWindowResized");
         }
 
-        _orderBySqlParam: IOrderBySqlParam = null;
-
         public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
             return {
                 key: item.DataColumnName,
@@ -261,7 +259,6 @@ namespace ElementCellTypes {
                 width: item.Width,
                 align: item.Align === "left" ? false : item.Align,
                 fixed: parseFixed(item.Fixed),
-                sortable: item.Sortable,
                 headerCellRenderer: () => {
                     return Vue.h(HeaderCell, {
                         label: item.Label,
@@ -276,7 +273,7 @@ namespace ElementCellTypes {
             const self = this;
             let isLoading = false;
 
-            if ((this.isTreeTable && this.cellType.BindingTreeTableOptions != null) || this.cellType.BindingTableOptions !== null) {
+            if ((this.isTreeTable && this.cellType.BindingTreeTableOptions) || this.cellType.BindingTableOptions) {
                 isLoading = true;
             }
 
@@ -352,9 +349,11 @@ namespace ElementCellTypes {
                             align: this.cellType.OperationColumnSettings.HeaderAlign
                         });
                     },
-                    cellRenderer: ({rowIndex}) => {
+                    cellRenderer: (data) => {
                         return Vue.h(ActionButtonsCell, {
                             data: this.cellType.OperationColumnSettings.ActionButtons,
+                            rowData: data.rowData,
+                            executeCustomCommandObject: self.executeCustomCommandObject.bind(self),
                             getIconComponent: self.getIconComponent.bind(self)
                         });
                     }
@@ -367,21 +366,12 @@ namespace ElementCellTypes {
                 newColumns.push(operationColumn);
             }
 
-            const sortStateColumns = newColumns.filter(i => i.sortable).map(i => i.key);
-            const sortState = {};
-
-            for (let key of sortStateColumns) {
-                sortState[key] = "asc";
-            }
-
             const option = {
                 el: "#" + this.uId,
                 template: `
   <el-auto-resizer>
     <template #default="{ height, width }">
       <el-table-v2
-          v-model:sort-state="sortState"
-          @column-sort="onSort"
           :columns="columns"
           :data="data"
           :width="width"
@@ -395,7 +385,6 @@ namespace ElementCellTypes {
           <div>
             <el-empty :image-size="200" v-if="!isLoading"/>
             <div v-if="isLoading">
-              loading....
             </div>
           </div>
         </template>
@@ -408,7 +397,6 @@ namespace ElementCellTypes {
                         columns: newColumns,
                         data: [],
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
-                        sortState,
                         rowEventHandlers: {
                             onClick: (e) => {
                                 this.handleRowCommand(e.rowData, self.cellType.RowClickCommand);
@@ -424,7 +412,10 @@ namespace ElementCellTypes {
                 },
                 computed: {
                     expandColumnKey() {
-                        return this.columns[0].key;
+                        if (self.isTreeTable && this.columns.length) {
+                            return this.columns[0].key;
+                        }
+                        return null;
                     }
                 },
                 methods: {
@@ -466,17 +457,6 @@ namespace ElementCellTypes {
 
                         this.columns = columns;
                     },
-                    onSort({key, order}) {
-                        this.sortState[key] = order
-
-                        const sqlOrder = order === "asc" ? Forguncy.Plugin.SqlOrder.ASC : Forguncy.Plugin.SqlOrder.DESC
-                        self._orderBySqlParam = {
-                            ColumnName: key,
-                            Order: sqlOrder
-                        }
-
-                        self.queryElTable();
-                    }
                 }
             };
             this.createVueApp(option);
@@ -484,6 +464,27 @@ namespace ElementCellTypes {
             this.queryElTable();
 
             super.onPageLoaded(info);
+        }
+
+        private getSubPropertyValue(obj, subProperties: string[]) {
+            for (const prop of subProperties) {
+                if (obj[prop] !== undefined) {
+                    return obj[prop];
+                }
+            }
+            return undefined;
+        }
+
+        private buildTree(dataSource: any[], valueProperty: string[], labelProperty: string[], childrenProperty: string[]) {
+            if (!dataSource) {
+                return undefined;
+            }
+            return dataSource.map(i => <any>{
+                ...i,
+                id: this.getSubPropertyValue(i, valueProperty),
+                label: this.getSubPropertyValue(i, labelProperty),
+                children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, labelProperty, childrenProperty),
+            });
         }
 
         ClearSelection() {
@@ -496,7 +497,8 @@ namespace ElementCellTypes {
             };
         }
 
-        ResetTable(clearSort: boolean, clearFilter: boolean) {
+        ResetTable() {
+            this.queryElTable();
         }
 
         SetTableColumnSetting(name: string, columnSetting: IColumnDataModel) {
@@ -516,21 +518,49 @@ namespace ElementCellTypes {
             }
         }
 
+        SetJsonDataSource(dataSource: any) {
+            this.vue.setData(dataSource);
+        }
 
-        queryElTable() {
-            const query = <Forguncy.Plugin.queryDataOption>{};
+        SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+            if (childrenProperty) {
+                childrenProperty = childrenProperty.split('|');
+            }
+            if (valueProperty) {
+                valueProperty = valueProperty.split('|');
+            }
+            labelProperty = labelProperty ? labelProperty.split('|') : valueProperty;
 
-            if (this._orderBySqlParam) {
-                query.sort = true;
-                query.orderBySqlParams = [this._orderBySqlParam];
+            const source = this.buildTree(dataSource, valueProperty, labelProperty, childrenProperty);
+            this.setDataSource(source);
+        }
+
+        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
             }
 
+            const tree = this.listToTree(dataSource.map(i => <IItem>{
+                ...i,
+                value: i[valueProperty],
+                label: i[labelProperty],
+                parentValue: i[parentValue],
+            }));
+
+            this.vue.setData(tree);
+        }
+
+        queryElTable() {
+
             if (this.cellType.DataType === "table") {
-                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, query, dataSource => {
+                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, null, dataSource => {
                     this.setDataSource(dataSource);
                 });
             } else {
-                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
+                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, null, dataSource => {
                     this.setDataSource(this.listToTree(dataSource));
                 });
             }

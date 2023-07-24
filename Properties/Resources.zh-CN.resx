@@ -2493,7 +2493,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>行号</value>
   </data>
 	<data name="TableCellType_SetJsonDataSource" xml:space="preserve">
-    <value>设置JSON数据源</value>
+    <value>设置数据源(二维表)</value>
   </data>
 	<data name="TableCellType_SetJsonDataSource_Description" xml:space="preserve">
     <value>使用动态JSON字符串数组作为单元格的数据源，JSON格式示例如下
