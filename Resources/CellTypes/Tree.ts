@@ -74,6 +74,7 @@ namespace ElementCellTypes {
                         isCheckStrictly: cellTypeParam.isCheckStrictly ?? false,
                         isDraggable: cellTypeParam.isDraggable ?? false,
                         options,
+                        currentValue: null,
                     }
                 },
                 methods: {
@@ -81,6 +82,7 @@ namespace ElementCellTypes {
                         self.ReloadBinding();
                     },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
+                        self.commitValue();
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
