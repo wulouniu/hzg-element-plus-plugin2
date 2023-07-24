@@ -2323,6 +2323,9 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
   <data name="TableCellType_Fixed" xml:space="preserve">
     <value>Fixed Column</value>
   </data>
+  <data name="TableCellType_Fixed_Display" xml:space="preserve">
+    <value>none|lef|right</value>
+  </data>
   <data name="TableCellType_ShowOperationColumn" xml:space="preserve">
     <value>Show Operation Column</value>
   </data>

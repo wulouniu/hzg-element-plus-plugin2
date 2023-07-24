@@ -249,7 +249,7 @@ namespace ElementUI
                 var itemPermission = new SubUIPermission()
                 {
                     Name = item.label,
-                    AllowRoles = item.CanVisitRoleList.Any() ? item.CanVisitRoleList.Select(r => r).ToList() : new List<string> { DefaultRoleManager.FGC_Anonymous },
+                    AllowRoles = item.CanVisitRoleList.Select(r => r).ToList()
                 };
 
                 if (item.children?.Any() == true)
@@ -470,7 +470,7 @@ namespace ElementUI
             }
             set
             {
-                if (value == null || !value.Any())
+                if (value == null)
                 {
                     _canVisitRoleList = new List<string>()
                     {

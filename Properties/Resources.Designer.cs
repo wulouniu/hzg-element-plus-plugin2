@@ -4601,6 +4601,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to none|lef|right.
+        /// </summary>
+        public static string TableCellType_Fixed_Display {
+            get {
+                return ResourceManager.GetString("TableCellType_Fixed_Display", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Config Columns.
         /// </summary>
         public static string TableCellType_GenerateColumnManually {
