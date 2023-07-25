@@ -74,6 +74,7 @@ namespace ElementCellTypes {
                         isCheckStrictly: cellTypeParam.isCheckStrictly ?? false,
                         isDraggable: cellTypeParam.isDraggable ?? false,
                         options,
+                        currentValue: null,
                     }
                 },
                 methods: {
@@ -81,6 +82,7 @@ namespace ElementCellTypes {
                         self.ReloadBinding();
                     },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
+                        self.commitValue();
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
@@ -187,7 +189,6 @@ namespace ElementCellTypes {
                                 if (!treeNodes || !treeNodes.length) {
                                     return;
                                 }
-
                                 for (const treeNode of treeNodes) {
                                     for (const selectedValue of splited) {
                                         if (treeNode.value == selectedValue) {
@@ -231,7 +232,7 @@ namespace ElementCellTypes {
                             return null;
                         }
                         for (let node of treeNodes) {
-                            if (node.value === value) {
+                            if (node.value == value) {
                                 return node;
                             }
                             
@@ -254,7 +255,7 @@ namespace ElementCellTypes {
                                 continue;
                             }
                             for (let child of node.children) {
-                                if (child.value === value) {
+                                if (child.value == value) {
                                     return node;
                                 }
                             }
