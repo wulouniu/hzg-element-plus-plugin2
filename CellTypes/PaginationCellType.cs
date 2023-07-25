@@ -13,7 +13,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI.CellTypes
 {
-    public class PaginationCellTypeDesigner : CellTypeDesigner<PaginationCellType>, ISupportPropertyInitialize
+    public class PaginationCellTypeDesigner : CellTypeDesigner<PaginationCellType>, ISupportPropertyInitialize,
+        ICellTypeChecker
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -25,19 +26,30 @@ namespace ElementUI.CellTypes
                     layoutItem = item
                 });
             }
+
             var pageSizes = new List<int> { 10, 20, 30, 40, 50, 100 };
             foreach (var pageSize in pageSizes)
             {
                 this.CellType.pageSizes.Add(new PageSize() { value = pageSize });
             }
+
             this.CellType.ListviewName = context.EnumAllListViewInfos(context.PageName).FirstOrDefault()?.ListViewName;
             var allCellTypes = context.EnumAllCellTypes(context.PageName);
-            var firstElementTable = allCellTypes?.FirstOrDefault(cell => cell.GetType() == typeof(TableCellType));
+            var firstElementTable = allCellTypes?.FirstOrDefault(cell =>
+                cell.GetType() == typeof(TableCellType) || cell.GetType() == typeof(VirtualizedTableCellType));
+
             if (firstElementTable is TableCellType elementTable)
             {
                 this.CellType.ElementTableName = elementTable.ElTableName;
             }
+
+            else if (firstElementTable is VirtualizedTableCellType virtualizedTable)
+            {
+                this.CellType.ElementTableName = virtualizedTable.TableName;
+            }
         }
+
+
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -51,11 +63,22 @@ namespace ElementUI.CellTypes
             if (property.Name == nameof(CellType.ElementTableName))
             {
                 var allElementTableNames = builderContext.EnumAllCellTypes(builderContext.PageName)
-                    ?.Where(cell => cell.GetType() == typeof(TableCellType))
-                    .Select(cell => new ComboItem()
+                    ?.Where(cell =>
+                        cell.GetType() == typeof(TableCellType) || cell.GetType() == typeof(VirtualizedTableCellType))
+                    .Select(cell =>
                     {
-                        Name = (cell as TableCellType).ElTableName,
-                        Value = (cell as TableCellType).ElTableName
+                        var name = cell switch
+                        {
+                            TableCellType tableCellType => tableCellType.ElTableName,
+                            VirtualizedTableCellType virtualizedTableCellType => virtualizedTableCellType.TableName,
+                            _ => ""
+                        };
+
+                        return new ComboItem()
+                        {
+                            Name = name,
+                            Value = name
+                        };
                     });
                 List<ComboItem> source = new List<ComboItem>();
                 source.Add(new ComboItem() { Name = Resources.ElementCellType_None, Value = null });
@@ -63,10 +86,38 @@ namespace ElementUI.CellTypes
                 {
                     source.AddRange(allElementTableNames.Where(x => !string.IsNullOrEmpty(x.Value)));
                 }
+
                 return new ComboEditorSetting(source, nameof(ComboItem.Name), nameof(ComboItem.Value));
             }
 
             return base.GetEditorSetting(property, builderContext);
+        }
+
+        public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
+        {
+            var result = new List<ForguncyErrorInfo>();
+
+            if (CellType.ElementTableName != null)
+            {
+                var virtualizedTableCellType = context.EnumAllCellTypes(context.PageName)
+                    .Where(cell => cell.GetType() == typeof(VirtualizedTableCellType))
+                    .Select(i => i as VirtualizedTableCellType)
+                    .FirstOrDefault(i => i?.TableName == CellType.ElementTableName);
+
+                if (virtualizedTableCellType != null)
+                {
+                    if (virtualizedTableCellType.IsTreeTable)
+                    {
+                        result.Add(new ForguncyErrorInfo()
+                        {
+                            ErrorType = ForguncyErrorType.Error,
+                            Message = Resources.PaginationErrorBindingTreeTable
+                        });
+                    }
+                }
+            }
+
+            return result;
         }
     }
 

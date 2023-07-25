@@ -238,6 +238,8 @@ namespace ElementCellTypes {
 
     export class VirtualizedTableCellType extends ElementCellTypeBase<IVirtualizedTableCellTypeParam> {
 
+        public pager: any;
+
         get isTreeTable() {
             return this.cellType.DataType === "treeTable";
         }
@@ -461,7 +463,13 @@ namespace ElementCellTypes {
             };
             this.createVueApp(option);
 
-            this.queryElTable();
+            this.onDependenceCellValueChanged(() => {
+                this.queryElTable();
+            });
+
+            if (!this.IsElTablePaging()) {
+                this.queryElTable();
+            }
 
             super.onPageLoaded(info);
         }
@@ -485,6 +493,15 @@ namespace ElementCellTypes {
                 label: this.getSubPropertyValue(i, labelProperty),
                 children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, labelProperty, childrenProperty),
             });
+        }
+
+        public IsElTablePaging(): boolean {
+            if (this.isEmpty(this.cellType.TableName)) {
+                return false;
+            }
+            const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
+            const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
+            return allElPagerCells.some(({cellType}) => cellType.cellType.ElementTableName === this.cellType.TableName);
         }
 
         ClearSelection() {
@@ -553,14 +570,33 @@ namespace ElementCellTypes {
             this.vue.setData(tree);
         }
 
-        queryElTable() {
+        private queryElTableTotalRecords(): Promise<any> {
+            const tableCellType = <IVirtualizedTableCellTypeParam>this.cellType;
+            const option = <Forguncy.Plugin.queryDataOption>{queryValueType: Forguncy.Plugin.TableValueType.Count};
+
+            return new Promise(resolve => {
+                this.getBindingDataSourceValue(this.isTreeTable ? tableCellType.BindingTreeTableOptions : tableCellType.BindingTableOptions, option, resolve);
+            });
+        }
+
+        async queryElTable() {
+            const query = <Forguncy.Plugin.queryDataOption>{};
+
+            if (this.pager) {
+                query.top = this.pager.pageSize;
+                query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                query.pagerMode = true;
+
+                const total = await this.queryElTableTotalRecords();
+                this.pager.total = total;
+            }
 
             if (this.cellType.DataType === "table") {
-                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, null, dataSource => {
+                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, query, dataSource => {
                     this.setDataSource(dataSource);
                 });
             } else {
-                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, null, dataSource => {
+                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
                     this.setDataSource(this.listToTree(dataSource));
                 });
             }

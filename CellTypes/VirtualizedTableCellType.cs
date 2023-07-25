@@ -52,7 +52,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         }
     }
 
-    [SaveJsonIgnore] internal bool IsTreeTable => DataType == "treeTable";
+    [SaveJsonIgnore] public bool IsTreeTable => DataType == "treeTable";
 
     internal static string GetDefaultFormat(ForguncyTableColumnType columnType)
     {
@@ -546,7 +546,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         int order = 1;
         while (true)
         {
-            var name = string.Format(Resources.TableCellType_DefaultTableName, order);
+            var name = string.Format(Resources.VirtualizedTableCellType_DefaultTableName, order);
             var elTableNames = allElTableNames as string[] ?? allElTableNames.ToArray();
             if (elTableNames.Contains(name))
             {

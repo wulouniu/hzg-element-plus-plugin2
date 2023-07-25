@@ -29,7 +29,7 @@ namespace ElementCellTypes {
 
     export class PaginationCellType extends ElementCellTypeBase<IPaginationCellTypeParam> {
         _listview: Forguncy.ListView;
-        _elementTable: TableCellType;
+        _elementTable: TableCellType | VirtualizedTableCellType;
         _pagingChangedCallBack: Function;
         public createContent() {
             const cellType = this.cellType;
@@ -197,13 +197,20 @@ namespace ElementCellTypes {
             }
         }
 
-        public static getElementTableCellTypeByName(elTableName: string, pageName: string): TableCellType {
+        public static getElementTableCellTypeByName(elTableName: string, pageName: string): TableCellType | VirtualizedTableCellType {
             if (elTableName === null || elTableName === undefined || elTableName === "") {
                 return null;
             }
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([pageName]);
-            const allElTableCells = allCells?.filter(cell => cell.cellType instanceof TableCellType);
-            return allElTableCells.find(({ cellType }) => cellType.cellType.ElTableName === elTableName)?.cellType;
+            const allElTableCells = allCells?.filter(cell => cell.cellType instanceof TableCellType || cell.cellType instanceof VirtualizedTableCellType);
+
+            return allElTableCells.find(({cellType}) => {
+                if (cellType instanceof VirtualizedTableCellType) {
+                    return cellType.cellType.TableName === elTableName;
+                } else {
+                    return cellType.cellType.ElTableName === elTableName;
+                }
+            })?.cellType;
         }
 
         public queryElTable() {

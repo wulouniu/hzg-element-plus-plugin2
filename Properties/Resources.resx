@@ -1593,9 +1593,6 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
   <data name="IconEditor_ChooseIcon" xml:space="preserve">
     <value>Choose Icon</value>
   </data>
-  <data name="Edit" xml:space="preserve">
-    <value>Edit</value>
-  </data>
   <data name="Delete" xml:space="preserve">
     <value>Delete</value>
   </data>
@@ -2446,14 +2443,17 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_SampleData" xml:space="preserve">
     <value>data</value>
   </data>
-	<data name="TableCellType_Description_WorkWithPagination" xml:space="preserve">
+  <data name="TableCellType_Description_WorkWithPagination" xml:space="preserve">
     <value>Table can work with element pagination.</value>
   </data>
-    <data name="TableCellType_Description_OnlyForDisplay" xml:space="preserve">
+  <data name="TableCellType_Description_OnlyForDisplay" xml:space="preserve">
     <value>Sample data are only for display.</value>
   </data>
-	<data name="TableCellType_DefaultTableName" xml:space="preserve">
+  <data name="TableCellType_DefaultTableName" xml:space="preserve">
     <value>EL Table {0}</value>
+  </data>
+  <data name="VirtualizedTableCellType_DefaultTableName" xml:space="preserve">
+    <value>EL Virtualized Table {0}</value>
   </data>
   <data name="SelectAllOnFocus" xml:space="preserve">
     <value>Select text content on focus</value>
@@ -2577,8 +2577,11 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="TreeSelect_TreeSettings" xml:space="preserve">
     <value>Tree Options</value>
-  </data>  
+  </data>
   <data name="IconProperty" xml:space="preserve">
     <value>IconProperty</value>
+  </data>
+  <data name="PaginationErrorBindingTreeTable" xml:space="preserve">
+    <value>The pagination function is only applicable to regular table mode and cannot be used in tree-like table mode. To ensure the proper functioning of your system and to achieve the best user experience, you need to bind the pagination plugin to a regular table.</value>
   </data>
 </root>

@@ -2392,6 +2392,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The pagination function is only applicable to regular table mode and cannot be used in tree-like table mode. To ensure the proper functioning of your system and to achieve the best user experience, you need to bind the pagination plugin to a regular table..
+        /// </summary>
+        public static string PaginationErrorBindingTreeTable {
+            get {
+                return ResourceManager.GetString("PaginationErrorBindingTreeTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Go to.
         /// </summary>
         public static string PaginationPreview_GoTo {
@@ -6504,6 +6513,15 @@ namespace ElementUI.Properties {
         public static string UploadCellType_upload {
             get {
                 return ResourceManager.GetString("UploadCellType_upload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to EL Virtualized Table {0}.
+        /// </summary>
+        public static string VirtualizedTableCellType_DefaultTableName {
+            get {
+                return ResourceManager.GetString("VirtualizedTableCellType_DefaultTableName", resourceCulture);
             }
         }
     }
