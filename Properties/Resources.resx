@@ -2584,4 +2584,7 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="PaginationErrorBindingTreeTable" xml:space="preserve">
     <value>The pagination function is only applicable to regular table mode and cannot be used in tree-like table mode. To ensure the proper functioning of your system and to achieve the best user experience, you need to bind the pagination plugin to a regular table.</value>
   </data>
+  <data name="VirtualizedTableDataType" xml:space="preserve">
+    <value>table|treeTable</value>
+  </data>
 </root>

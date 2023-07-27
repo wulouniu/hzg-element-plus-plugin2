@@ -6524,5 +6524,14 @@ namespace ElementUI.Properties {
                 return ResourceManager.GetString("VirtualizedTableCellType_DefaultTableName", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to table|treeTable.
+        /// </summary>
+        public static string VirtualizedTableDataType {
+            get {
+                return ResourceManager.GetString("VirtualizedTableDataType", resourceCulture);
+            }
+        }
     }
 }

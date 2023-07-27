@@ -84,7 +84,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     public object SelectionChangedCommand { get; set; }
     
     [DisplayName("DataType")]
-    [SRRadioGroupProperty(ValueList = "table|treeTable", DisplayList = "表格数据|树形数据")]
+    [SRRadioGroupProperty(ValueList = "table|treeTable", DisplayList = nameof(Resources.VirtualizedTableDataType))]
     public string DataType
     {
         get => _dataType;
@@ -108,7 +108,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 
     [SRBindingDataSourceProperty(
-        Columns = "value:Value|label:Label|parentValue:ParentValue",
+        Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns),
         IndentLevel = 1,
         IsIdPidStructure = true,
         TreeIdColumnName = "value",

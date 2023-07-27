@@ -2663,4 +2663,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <data name="PaginationErrorBindingTreeTable" xml:space="preserve">
     <value>分页功能仅适用于普通表格模式，而无法在树形表格中使用。为确保您的系统正常运行并获得最佳的用户体验，您需要将分页插件绑定到一个普通表格上。</value>
   </data>
+    <data name="VirtualizedTableDataType" xml:space="preserve">
+    <value>表格数据|树形数据</value>
+  </data>
 </root>
