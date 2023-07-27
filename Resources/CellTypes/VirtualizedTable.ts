@@ -287,6 +287,23 @@ namespace ElementCellTypes {
 
             const newColumns: IColumn[] = [];
 
+            // 行号列
+            if (this.cellType.ShowLineNumberColumn) {
+                newColumns.push({
+                    key: 'fgc-el-line-number',
+                    width: this.cellType.LineNumberColumnSetting.Width,
+                    align: parseAlign(this.cellType.LineNumberColumnSetting.Align),
+                    fixed: parseFixed(this.cellType.LineNumberColumnSetting.Fixed),
+                    cellRenderer: ({rowIndex}) => rowIndex + 1,
+                    headerCellRenderer: () => {
+                        return Vue.h(HeaderCell, {
+                            label: this.cellType.LineNumberColumnSetting.Label,
+                            align: this.cellType.LineNumberColumnSetting.HeaderAlign
+                        });
+                    },
+                });
+            }
+
             // 选择列
             if (this.cellType.ShowSelectionColumn) {
                 newColumns.push({
@@ -315,23 +332,6 @@ namespace ElementCellTypes {
                         return Vue.h(HeaderCell, {
                             label: this.cellType.SelectColumnSettings.Label,
                             align: this.cellType.SelectColumnSettings.HeaderAlign
-                        });
-                    },
-                });
-            }
-
-            // 行号列
-            if (this.cellType.ShowLineNumberColumn) {
-                newColumns.push({
-                    key: 'fgc-el-line-number',
-                    width: this.cellType.LineNumberColumnSetting.Width,
-                    align: parseAlign(this.cellType.LineNumberColumnSetting.Align),
-                    fixed: parseFixed(this.cellType.LineNumberColumnSetting.Fixed),
-                    cellRenderer: ({rowIndex}) => rowIndex + 1,
-                    headerCellRenderer: () => {
-                        return Vue.h(HeaderCell, {
-                            label: this.cellType.LineNumberColumnSetting.Label,
-                            align: this.cellType.LineNumberColumnSetting.HeaderAlign
                         });
                     },
                 });

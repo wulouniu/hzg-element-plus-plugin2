@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Windows;
 using ElementUI.Properties;
+using ElementUI.WpfControls;
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Commands;
 using GrapeCity.Forguncy.Plugin;
@@ -458,6 +460,13 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         });
 
         CellType.TableName = GetUniqueDefaultTableName(context);
+    }
+
+    public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
+    {
+        var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
+        var control = new VirtualizedTableDrawingControl(cellStyle, CellType, drawingHelper);
+        return control;
     }
 
     public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
