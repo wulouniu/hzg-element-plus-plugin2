@@ -19,6 +19,7 @@ namespace ElementCellTypes {
     interface IColumn {
         key: string;
         width?: number;
+        formatStr?: string;
         align?: boolean | "center" | "right",
         fixed?: "left" | "right",
         dataKey?: string;
@@ -261,6 +262,7 @@ namespace ElementCellTypes {
                 width: item.Width,
                 align: item.Align === "left" ? false : item.Align,
                 fixed: parseFixed(item.Fixed),
+                formatStr: item.FormatStr,
                 headerCellRenderer: () => {
                     return Vue.h(HeaderCell, {
                         label: item.Label,
@@ -269,6 +271,14 @@ namespace ElementCellTypes {
                 },
 
             };
+        }
+
+        public formatValue(formatStr: string, cellValue: any) {
+            const result = Forguncy.FormatHelper.format(formatStr, cellValue);
+            if (result) {
+                return result.text;
+            }
+            return cellValue;
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
@@ -429,7 +439,23 @@ namespace ElementCellTypes {
                         }
                     },
                     setData(data) {
-                        this.data = data;
+                        const formatMap = new Map<string, string>();
+
+                        this.columns.forEach(i => {
+                            if (i.formatStr?.toString().length) {
+                                formatMap.set(i.dataKey, i.formatStr);
+                            }
+                        })
+                        
+                        this.data = data.map(i => {
+                            const cloneItem = {...i};
+
+                            formatMap.forEach((value, key) => {
+                                cloneItem[key] = self.formatValue(value, cloneItem[key]);
+                            })
+
+                            return cloneItem;
+                        });
                     },
                     calculateColumnLayout() {
                         let availableWidth = self.getContainer().width();
