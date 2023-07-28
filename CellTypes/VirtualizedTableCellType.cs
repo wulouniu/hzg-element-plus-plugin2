@@ -113,6 +113,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         IsIdPidStructure = true,
         TreeIdColumnName = "value",
         TreePidColumnName = "parentValue",
+        AllowColumnReorder = true,
         AllowAddCustomColumns = true)]
     [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
     public IBindingDataSource BindingTreeTableOptions
