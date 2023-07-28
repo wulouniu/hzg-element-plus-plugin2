@@ -114,9 +114,6 @@ namespace ElementUI.WpfControls
                 grid.RowDefinitions.Add(rowDefination);
             }
 
-            var a = _viewModel.ColumnSettings.Count;
-            var rootGridWidth = RootGrid.Width;
-
             _viewModel.ColumnSettings.ForEach(columnSetting =>
             {
                 var columnDefination = new ColumnDefinition();
@@ -140,46 +137,31 @@ namespace ElementUI.WpfControls
                 BorderBrush = _viewModel.VerticalBorderColor,
                 BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
             };
-            // var headerAlign = TextAlignment.Center;
+            var headerAlign = TextAlignment.Center;
             if (column.HeaderAlign == "left")
             {
-                //   headerAlign = TextAlignment.Left;
+                headerAlign = TextAlignment.Left;
             }
             else if (column.HeaderAlign == "right")
             {
-                //    headerAlign = TextAlignment.Right;
+                headerAlign = TextAlignment.Right;
             }
 
-            if (column.DataColumnName == "arrow-down")
+            var textBlock = new TextBlock()
             {
-                var contentControl = new ContentControl
-                {
-                    Margin = new Thickness(5, 0, 5, 0),
-                    VerticalAlignment = VerticalAlignment.Center,
-                    Width = 12,
-                    Height = 12,
-                    Content = IconHelper.GetBuiltInIcon("arrow-down", _drawingHelper, "#c0c4cc")
-                };
+                Text = column.Label,
+                TextAlignment = headerAlign,
+                Margin = new Thickness(5, 0, 5, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
 
-                border.Child = contentControl;
-            }
-            else
+            if (isHeader)
             {
-                var textBlock = new TextBlock()
-                {
-                    Text = column.Label,
-                    TextAlignment = TextAlignment.Left,
-                    Margin = new Thickness(5, 0, 5, 0),
-                    VerticalAlignment = VerticalAlignment.Center,
-                };
-                if (isHeader)
-                {
-                    textBlock.FontWeight = FontWeights.Bold;
-                    textBlock.Foreground = _viewModel.HeaderColor;
-                }
-
-                border.Child = textBlock;
+                textBlock.FontWeight = FontWeights.Bold;
+                textBlock.Foreground = _viewModel.HeaderColor;
             }
+
+            border.Child = textBlock;
 
             return border;
         }
@@ -201,7 +183,6 @@ namespace ElementUI.WpfControls
                         GridUnitType.Pixel)
                 };
                 grid.RowDefinitions.Add(rowDefinition);
-                var grid1 = new Grid();
 
                 if (row == 0)
                 {
@@ -216,14 +197,6 @@ namespace ElementUI.WpfControls
                     continue;
                 }
 
-                var cell1 = CreateCellView(
-                    new VirtualizedTableColumnSetting()
-                    {
-                        Label = string.Empty,
-                        DataColumnName = "arrow-down"
-                    },
-                    false);
-
                 var cell = CreateCellView(
                     new VirtualizedTableColumnSetting()
                     {
@@ -232,23 +205,8 @@ namespace ElementUI.WpfControls
                     false);
 
 
-                var column1 = new ColumnDefinition();
-                var column2 = new ColumnDefinition();
-                column1.Width = new GridLength(1, GridUnitType.Star);
-                column2.Width = new GridLength(3, GridUnitType.Star);
-                grid1.ColumnDefinitions.Add(column1);
-                grid1.ColumnDefinitions.Add(column2);
-
-                // 设置 Grid.Column 属性，指定内容所在的列
-                Grid.SetColumn(cell1, 0);
-                Grid.SetColumn(cell, 1);
-
-                // 将内容添加到 Grid 容器中
-                grid1.Children.Add(cell1);
-                grid1.Children.Add(cell);
-
-                grid.Children.Add(grid1);
-                Grid.SetRow(grid1, row);
+                grid.Children.Add(cell);
+                Grid.SetRow(cell, row);
             }
         }
 
