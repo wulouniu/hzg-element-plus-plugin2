@@ -2327,25 +2327,28 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_HighlightCurrentRow" xml:space="preserve">
     <value>高亮当前行</value>
   </data>
-	<data name="TableCellType_Stripe" xml:space="preserve">
+    <data name="TableCellType_Stripe" xml:space="preserve">
     <value>斑马纹</value>
   </data>
-	<data name="TableCellType_Border" xml:space="preserve">
+    <data name="TableCellType_Border" xml:space="preserve">
     <value>带有纵向边框</value>
   </data>
-	<data name="TableCellType_ShowIndexColumn" xml:space="preserve">
+    <data name="TableCellType_ShowIndexColumn" xml:space="preserve">
     <value>显示行号</value>
   </data>
-	<data name="TableCellType_ShowSelectColumn" xml:space="preserve">
+    <data name="TableCellType_ShowLineNumberColumn" xml:space="preserve">
+    <value>显示行号列</value>
+  </data>
+    <data name="TableCellType_ShowSelectColumn" xml:space="preserve">
     <value>显示选择列</value>
   </data>
-	<data name="TableCellType_ShowActionButtons" xml:space="preserve">
+    <data name="TableCellType_ShowActionButtons" xml:space="preserve">
     <value>显示操作按钮</value>
   </data>
-	<data name="TableCellType_Button" xml:space="preserve">
+    <data name="TableCellType_Button" xml:space="preserve">
     <value>按钮</value>
   </data>
-	<data name="TableCellType_ConfigActionButtons" xml:space="preserve">
+    <data name="TableCellType_ConfigActionButtons" xml:space="preserve">
     <value>配置操作按钮</value>
   </data>
 	<data name="TableCellType_ShowSummary" xml:space="preserve">
@@ -2665,5 +2668,11 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   </data>
     <data name="VirtualizedTableDataType" xml:space="preserve">
     <value>表格数据|树形数据</value>
+  </data>
+    <data name="VirtualizedTableSetDataSourceByObjTree" xml:space="preserve">
+    <value>设置数据源(对象树)</value>
+  </data>
+    <data name="VirtualizedTableSetDataSourceByIdPidTable" xml:space="preserve">
+    <value>设置数据源(二维表)</value>
   </data>
 </root>

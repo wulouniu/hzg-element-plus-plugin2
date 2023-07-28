@@ -2248,25 +2248,28 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_HighlightCurrentRow" xml:space="preserve">
     <value>Highlight Current Row</value>
   </data>
-	<data name="TableCellType_Stripe" xml:space="preserve">
+  <data name="TableCellType_Stripe" xml:space="preserve">
     <value>Stripe</value>
   </data>
-	<data name="TableCellType_Border" xml:space="preserve">
+  <data name="TableCellType_Border" xml:space="preserve">
     <value>Vertical Border</value>
   </data>
-	<data name="TableCellType_ShowIndexColumn" xml:space="preserve">
+  <data name="TableCellType_ShowIndexColumn" xml:space="preserve">
     <value>Show Index Column</value>
   </data>
-	<data name="TableCellType_ShowSelectColumn" xml:space="preserve">
+  <data name="TableCellType_ShowLineNumberColumn" xml:space="preserve">
+    <value>Show Line Number Column</value>
+  </data>
+  <data name="TableCellType_ShowSelectColumn" xml:space="preserve">
     <value>Show Select Column</value>
   </data>
-	<data name="TableCellType_ShowActionButtons" xml:space="preserve">
+  <data name="TableCellType_ShowActionButtons" xml:space="preserve">
     <value>Show Operation Buttons</value>
   </data>
-	<data name="TableCellType_Button" xml:space="preserve">
+  <data name="TableCellType_Button" xml:space="preserve">
     <value>Button</value>
   </data>
-	<data name="TableCellType_ConfigActionButtons" xml:space="preserve">
+  <data name="TableCellType_ConfigActionButtons" xml:space="preserve">
     <value>Config Operation Buttons</value>
   </data>
 	<data name="TableCellType_ShowSummary" xml:space="preserve">
@@ -2309,13 +2312,13 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Column Align</value>
   </data>
   <data name="TableCellType_SelectColumnSettings" xml:space="preserve">
-    <value>Select column settings</value>
+    <value>Select Column Settings</value>
   </data>
   <data name="TableCellType_LineNumberColumnSetting" xml:space="preserve">
-    <value>Line number column setting</value>
+    <value>Line Number Column Setting</value>
   </data>
   <data name="TableCellType_OperationColumnSettings" xml:space="preserve">
-    <value>Operation column settings</value>
+    <value>Operation Column Settings</value>
   </data>
   <data name="TableCellType_Fixed" xml:space="preserve">
     <value>Fixed Column</value>
@@ -2586,5 +2589,14 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   </data>
   <data name="VirtualizedTableDataType" xml:space="preserve">
     <value>table|treeTable</value>
+  </data>
+  <data name="VirtualizedTableSetDataSourceByObjTree" xml:space="preserve">
+    <value>Set Data Source By ObjTree</value>
+  </data>
+  <data name="VirtualizedTableSetDataSourceByObjTree" xml:space="preserve">
+    <value>Set Data Source By Obj Tree</value>
+  </data>
+  <data name="VirtualizedTableSetDataSourceByIdPidTable" xml:space="preserve">
+    <value>Set Data Source By Id Pid Table</value>
   </data>
 </root>

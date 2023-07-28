@@ -162,7 +162,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [ObjectProperty(IndentLevel = 2, ObjType = typeof(ExtraColumnSettings))]
     public ExtraColumnSettings SelectColumnSettings { get; set; } = new();
 
-    [SRDisplayName(nameof(Resources.TableCellType_ShowIndexColumn))]
+    [SRDisplayName(nameof(Resources.TableCellType_ShowLineNumberColumn))]
     [DefaultValue(false)]
     [BoolProperty]
     public bool ShowLineNumberColumn { get; set; } = false;
@@ -224,7 +224,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 
     [RunTimeMethod]
-    [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
+    [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByObjTree))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
     public void SetDataSourceByObjTree(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
@@ -244,7 +244,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 
     [RunTimeMethod]
-    [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
+    [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByIdPidTable))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
     public void SetDataSourceByIdPidTable(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]

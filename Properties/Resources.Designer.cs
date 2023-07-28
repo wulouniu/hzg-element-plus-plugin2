@@ -4664,7 +4664,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Line number column setting.
+        ///   Looks up a localized string similar to Line Number Column Setting.
         /// </summary>
         public static string TableCellType_LineNumberColumnSetting {
             get {
@@ -4700,7 +4700,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Operation column settings.
+        ///   Looks up a localized string similar to Operation Column Settings.
         /// </summary>
         public static string TableCellType_OperationColumnSettings {
             get {
@@ -4781,7 +4781,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select column settings.
+        ///   Looks up a localized string similar to Select Column Settings.
         /// </summary>
         public static string TableCellType_SelectColumnSettings {
             get {
@@ -4882,6 +4882,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_ShowIndexColumn {
             get {
                 return ResourceManager.GetString("TableCellType_ShowIndexColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Line Number Column.
+        /// </summary>
+        public static string TableCellType_ShowLineNumberColumn {
+            get {
+                return ResourceManager.GetString("TableCellType_ShowLineNumberColumn", resourceCulture);
             }
         }
         
@@ -6531,6 +6540,24 @@ namespace ElementUI.Properties {
         public static string VirtualizedTableDataType {
             get {
                 return ResourceManager.GetString("VirtualizedTableDataType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Data Source By Id Pid Table.
+        /// </summary>
+        public static string VirtualizedTableSetDataSourceByIdPidTable {
+            get {
+                return ResourceManager.GetString("VirtualizedTableSetDataSourceByIdPidTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Data Source By Obj Tree.
+        /// </summary>
+        public static string VirtualizedTableSetDataSourceByObjTree {
+            get {
+                return ResourceManager.GetString("VirtualizedTableSetDataSourceByObjTree", resourceCulture);
             }
         }
     }
