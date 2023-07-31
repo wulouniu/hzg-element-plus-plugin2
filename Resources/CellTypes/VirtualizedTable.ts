@@ -5,20 +5,28 @@ namespace ElementCellTypes {
         DataColumnName: string;
         FormatStr: string;
         Width: number;
-        MinWidth: number;
         Align: "left" | "center" | "right";
         Fixed: "none" | "left" | "right";
         HeaderAlign: "left" | "center" | "right";
+        Sortable: boolean;
+    }
+
+    enum FixedDir {
+        LEFT = 'left',
+        RIGHT = 'right',
     }
 
     interface IColumn {
         key: string;
         width?: number;
+        formatStr?: string;
+        align?: boolean | "center" | "right",
         fixed?: "left" | "right",
         dataKey?: string;
         title?: string;
         headerCellRenderer?: () => any;
-        cellRenderer?: (data: { rowIndex: number }) => any;
+        cellRenderer?: (data: { rowIndex: number, rowData: { checked: boolean } }) => any;
+        checked?: boolean;
     }
 
     interface IActionButton {
@@ -41,7 +49,7 @@ namespace ElementCellTypes {
         Width: number,
     }
 
-    interface OperationColumnSettings extends IExtraColumnSettings {
+    interface IOperationColumnSettings extends IExtraColumnSettings {
         ActionButtons: IActionButton[];
     }
 
@@ -55,14 +63,31 @@ namespace ElementCellTypes {
         ShowSelectionColumn: boolean;
         ShowOperationColumn: boolean;
         ShowLineNumberColumn: boolean;
-        OperationColumnSettings: {
-            Align: "left" | "center" | "right",
-            Fixed: "none" | "left" | "right",
-            HeaderAlign: "left" | "center" | "right",
-            Label: string,
-            Width: number,
-            ActionButtons: any;
-        },
+        SelectColumnSettings: IExtraColumnSettings;
+        LineNumberColumnSetting: IExtraColumnSettings;
+        OperationColumnSettings: IOperationColumnSettings,
+        HeaderAlign: "left" | "center" | "right";
+        RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
+        RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
+        SelectionChangedCommand: Forguncy.Plugin.ICustomCommandObject;
+    }
+
+    const parseAlign = (align: IExtraColumnSettings["Align"]): IColumn["align"] => {
+        return align == "left" ? false : align;
+    }
+
+    const parseFixed = (fixed: IExtraColumnSettings["Fixed"]) => {
+        if (fixed === "none") {
+            return null;
+        }
+
+        if (fixed === "left") {
+            return FixedDir.LEFT;
+        }
+
+        if (fixed === "right") {
+            return FixedDir.RIGHT;
+        }
     }
 
     const isEmpty = (v: unknown) => {
@@ -71,16 +96,42 @@ namespace ElementCellTypes {
 
     const SelectionCell = Vue.defineComponent({
         template: `<div class="fgc-virtualized-table-selection-cell">
-                    <el-checkbox size="large" />
+                    <el-checkbox size="large" :onChange="onChange"  v-model="value" />
                    </div>`,
+        props: {
+            value: Boolean,
+            align: String,
+            onChange: Function
+        },
+        computed: {
+            classNames(): string {
+                const extendClassMap = {
+                    "left": "fgc-virtualized-table-selection-cell-left",
+                    "center": "fgc-virtualized-table-selection-cell-center",
+                    "right": "fgc-virtualized-table-selection-cell-right"
+                }
+                return "fgc-virtualized-table-selection-cell " + extendClassMap[this.align];
+            }
+        }
     });
 
-    const CenterHeaderCell = Vue.defineComponent({
-        template: "<div class='fgc-virtualized-table-center-header-cell'>{{label}}</div>",
+    const HeaderCell = Vue.defineComponent({
+        template: "<div :class='classNames'>{{label}}</div>",
         props: {
-            label: String
+            label: String,
+            align: String
+        },
+        computed: {
+            classNames() {
+                const extendClassMap = {
+                    "left": "fgc-virtualized-table-left-header-cell",
+                    "center": "fgc-virtualized-table-center-header-cell",
+                    "right": "fgc-virtualized-table-right-header-cell"
+                }
+                return "fgc-virtualized-table-header-cell " + extendClassMap[this.align];
+            }
         }
-    })
+    });
 
     const ActionButtonsCell = Vue.defineComponent({
         template: `
@@ -122,6 +173,8 @@ namespace ElementCellTypes {
         `,
         props: {
             data: Object,
+            rowData: Object,
+            executeCustomCommandObject: Function,
             getIconComponent: Function
         },
         data() {
@@ -139,7 +192,6 @@ namespace ElementCellTypes {
 
             for (let i = 0; i < this.innerData.length; i++) {
                 this.$props.getIconComponent(this.$props.data[i].Icon, (icon, result: IconResult) => {
-                    console.log(icon, result);
                     const item = this.innerData[i];
                     item.Icon = icon;
                     item.IsIconSvg = result.isSvg;
@@ -147,13 +199,14 @@ namespace ElementCellTypes {
                 });
             }
         },
-        watch: {
-            innerData(a) {
-            }
-        },
         methods: {
-            handleActionClick(aaa) {
-                console.log(aaa);
+            handleActionClick(item) {
+                if (item.Commands) {
+                    const commands = item.Commands;
+                    const initParam = {};
+                    initParam[commands.ParamProperties["dataRow"]] = this.rowData;
+                    this.executeCustomCommandObject(commands, initParam);
+                }
             },
             getOperateIconStyle(button: IActionButton) {
                 return {
@@ -186,6 +239,8 @@ namespace ElementCellTypes {
 
     export class VirtualizedTableCellType extends ElementCellTypeBase<IVirtualizedTableCellTypeParam> {
 
+        public pager: any;
+
         get isTreeTable() {
             return this.cellType.DataType === "treeTable";
         }
@@ -199,56 +254,118 @@ namespace ElementCellTypes {
             console.log("onWindowResized");
         }
 
+        public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
+            return {
+                key: item.DataColumnName,
+                dataKey: item.DataColumnName,
+                title: item.Label,
+                width: item.Width,
+                align: item.Align === "left" ? false : item.Align,
+                fixed: parseFixed(item.Fixed),
+                formatStr: item.FormatStr,
+                headerCellRenderer: () => {
+                    return Vue.h(HeaderCell, {
+                        label: item.Label,
+                        align: item.HeaderAlign
+                    });
+                },
+
+            };
+        }
+
+        public formatValue(formatStr: string, cellValue: any) {
+            const result = Forguncy.FormatHelper.format(formatStr, cellValue);
+            if (result) {
+                return result.text;
+            }
+            return cellValue;
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
-            console.log("cellType", this.cellType);
             const self = this;
             let isLoading = false;
 
-            if ((this.isTreeTable && this.cellType.BindingTreeTableOptions != null) || this.cellType.BindingTableOptions !== null) {
+            if ((this.isTreeTable && this.cellType.BindingTreeTableOptions) || this.cellType.BindingTableOptions) {
                 isLoading = true;
             }
 
-            const columns: IColumn[] = this.cellType.Columns.map(item => {
-                return {
-                    key: item.DataColumnName,
-                    dataKey: item.DataColumnName,
-                    title: item.Label,
-                }
-            });
+            const columns: IColumn[] = this.cellType.Columns.map(this.convertColumnDataModelToColumn);
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
                 button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
             });
 
+            const newColumns: IColumn[] = [];
+
+            // 行号列
             if (this.cellType.ShowLineNumberColumn) {
-                columns.unshift({
+                newColumns.push({
                     key: 'fgc-el-line-number',
-                    cellRenderer: ({rowIndex}) => {
-                        return rowIndex + 1;
-                    }
+                    width: this.cellType.LineNumberColumnSetting.Width,
+                    align: parseAlign(this.cellType.LineNumberColumnSetting.Align),
+                    fixed: parseFixed(this.cellType.LineNumberColumnSetting.Fixed),
+                    cellRenderer: ({rowIndex}) => rowIndex + 1,
+                    headerCellRenderer: () => {
+                        return Vue.h(HeaderCell, {
+                            label: this.cellType.LineNumberColumnSetting.Label,
+                            align: this.cellType.LineNumberColumnSetting.HeaderAlign
+                        });
+                    },
                 });
             }
 
+            // 选择列
             if (this.cellType.ShowSelectionColumn) {
-                columns.unshift({
+                newColumns.push({
                     key: 'fgc-el-selection',
-                    width: 200,
-                    cellRenderer: () => Vue.h(SelectionCell)
+                    width: this.cellType.SelectColumnSettings.Width,
+                    align: parseAlign(this.cellType.SelectColumnSettings.Align),
+                    fixed: parseFixed(this.cellType.SelectColumnSettings.Fixed),
+                    cellRenderer: (data) => {
+                        const onChange = (value) => {
+                            data.rowData.checked = value;
+                            if (this.cellType.SelectionChangedCommand) {
+                                const commands = this.cellType.SelectionChangedCommand;
+                                const initParam = {};
+                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                                self.executeCustomCommandObject(commands, initParam);
+                            }
+                        };
+
+                        return Vue.h(SelectionCell, {
+                            align: this.cellType.SelectColumnSettings.Align,
+                            onChange: onChange,
+                            value: data.rowData.checked
+                        });
+                    },
+                    headerCellRenderer: () => {
+                        return Vue.h(HeaderCell, {
+                            label: this.cellType.SelectColumnSettings.Label,
+                            align: this.cellType.SelectColumnSettings.HeaderAlign
+                        });
+                    },
                 });
             }
+
+            newColumns.push(...columns);
 
             if (this.cellType.ShowOperationColumn) {
                 const operationColumn: IColumn = {
                     key: 'fgc-el-operations',
-                    width: 200,
+                    width: this.cellType.OperationColumnSettings.Width,
+                    align: parseAlign(this.cellType.OperationColumnSettings.Align),
+                    fixed: parseFixed(this.cellType.OperationColumnSettings.Fixed),
                     headerCellRenderer: () => {
-                        return Vue.h(CenterHeaderCell, {
-                            label: this.cellType.OperationColumnSettings.Label
+                        return Vue.h(HeaderCell, {
+                            label: this.cellType.OperationColumnSettings.Label,
+                            align: this.cellType.OperationColumnSettings.HeaderAlign
                         });
                     },
-                    cellRenderer: ({rowIndex}) => {
+                    cellRenderer: (data) => {
                         return Vue.h(ActionButtonsCell, {
                             data: this.cellType.OperationColumnSettings.ActionButtons,
+                            rowData: data.rowData,
+                            executeCustomCommandObject: self.executeCustomCommandObject.bind(self),
                             getIconComponent: self.getIconComponent.bind(self)
                         });
                     }
@@ -258,7 +375,7 @@ namespace ElementCellTypes {
                     operationColumn.fixed = this.cellType.OperationColumnSettings.Fixed;
                 }
 
-                columns.push(operationColumn);
+                newColumns.push(operationColumn);
             }
 
             const option = {
@@ -272,6 +389,7 @@ namespace ElementCellTypes {
           :width="width"
           :height="height"
           :expand-column-key="expandColumnKey"
+          :row-event-handlers="rowEventHandlers"
           border
           fixed
       >
@@ -279,7 +397,6 @@ namespace ElementCellTypes {
           <div>
             <el-empty :image-size="200" v-if="!isLoading"/>
             <div v-if="isLoading">
-              loading....
             </div>
           </div>
         </template>
@@ -289,67 +406,223 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         isLoading,
-                        columns,
+                        columns: newColumns,
                         data: [],
-                        actionButtons: self.cellType.OperationColumnSettings.ActionButtons
+                        actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
+                        rowEventHandlers: {
+                            onClick: (e) => {
+                                this.handleRowCommand(e.rowData, self.cellType.RowClickCommand);
+                            },
+                            onDblclick: (e) => {
+                                this.handleRowCommand(e.rowData, self.cellType.RowDoubleClickCommand, "dblclick");
+                            },
+                        }
                     };
                 },
                 mounted() {
-                    this.resize();
+                    this.calculateColumnLayout();
                 },
                 computed: {
                     expandColumnKey() {
-                        return columns[0].key;
+                        if (self.isTreeTable && this.columns.length) {
+                            return this.columns[0].key;
+                        }
+                        return null;
                     }
                 },
                 methods: {
-                    setData(data) {
-                        this.data = data;
+                    handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
+                        if (commands) {
+                            const initParam = {};
+                            initParam[commands.ParamProperties["dataRow"]] = row;
+                            self.executeCustomCommandObject(commands, initParam, eventType);
+                        }
                     },
-                    resize() {
-                        const containerWidth = self.getContainer().width() - (self.cellType.ShowSelectionColumn ? 48 : 0);
-                        const averageWidth = Math.floor(containerWidth / (this.columns.length - (self.cellType.ShowSelectionColumn ? 1 : 0)));
-                        const newColumns = [];
+                    setData(data) {
+                        const formatMap = new Map<string, string>();
 
-                        if (self.cellType.ShowSelectionColumn) {
-                            newColumns.push({
-                                ...this.columns[0], minWidth: 62
-                            });
-                        }
-                        const startIndex = self.cellType.ShowSelectionColumn ? 1 : 0;
-                        for (let i = startIndex; i < this.columns.length; i++) {
-                            let width = this.columns[i].width ?? averageWidth;
-                            if (i == this.columns.length - 1) {
-
-                                // width = containerWidth - ((this.columns.length - 1) * averageWidth);
-                                width = 300
-                                console.log(width);
+                        this.columns.forEach(i => {
+                            if (i.formatStr?.toString().length) {
+                                formatMap.set(i.dataKey, i.formatStr);
                             }
-                            newColumns.push({...this.columns[i], width});
-                        }
+                        })
+                        
+                        this.data = data.map(i => {
+                            const cloneItem = {...i};
 
-                        console.log("newColumns", newColumns);
-                        this.columns = Object.freeze(newColumns);
-                    }
+                            formatMap.forEach((value, key) => {
+                                cloneItem[key] = self.formatValue(value, cloneItem[key]);
+                            })
+
+                            return cloneItem;
+                        });
+                    },
+                    calculateColumnLayout() {
+                        let availableWidth = self.getContainer().width();
+                        const columns = [...this.columns] as IColumn[];
+
+                        const needCalcColumns: IColumn[] = [];
+
+                        columns.forEach(c => {
+                            if (!isEmpty(c.width)) {
+                                availableWidth -= c.width;
+                            } else {
+                                needCalcColumns.push(c);
+                            }
+                        });
+
+                        const averageWidth = Math.floor(availableWidth / needCalcColumns.length);
+
+                        needCalcColumns.forEach((c, index) => {
+                            let width = averageWidth;
+
+                            if (index == needCalcColumns.length - 1) {
+                                width = availableWidth - ((needCalcColumns.length - 1) * averageWidth);
+                            }
+
+                            c.width = width
+                        })
+
+                        this.columns = columns;
+                    },
                 }
             };
             this.createVueApp(option);
 
-            this.queryElTable();
+            this.onDependenceCellValueChanged(() => {
+                this.queryElTable();
+            });
+
+            if (!this.IsElTablePaging()) {
+                this.queryElTable();
+            }
 
             super.onPageLoaded(info);
         }
 
-        public async
+        private getSubPropertyValue(obj, subProperties: string[]) {
+            for (const prop of subProperties) {
+                if (obj[prop] !== undefined) {
+                    return obj[prop];
+                }
+            }
+            return undefined;
+        }
 
-        queryElTable() {
+        private buildTree(dataSource: any[], valueProperty: string[], labelProperty: string[], childrenProperty: string[]) {
+            if (!dataSource) {
+                return undefined;
+            }
+            return dataSource.map(i => <any>{
+                ...i,
+                id: this.getSubPropertyValue(i, valueProperty),
+                label: this.getSubPropertyValue(i, labelProperty),
+                children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, labelProperty, childrenProperty),
+            });
+        }
+
+        public IsElTablePaging(): boolean {
+            if (this.isEmpty(this.cellType.TableName)) {
+                return false;
+            }
+            const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
+            const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
+            return allElPagerCells.some(({cellType}) => cellType.cellType.ElementTableName === this.cellType.TableName);
+        }
+
+        ClearSelection() {
+            this.vue.data.map(item => (item.checked = false));
+        }
+
+        GetSelectedRow() {
+            return {
+                SelectedRow: this.vue.data.filter(i => i.checked)
+            };
+        }
+
+        ResetTable() {
+            this.queryElTable();
+        }
+
+        SetTableColumnSetting(name: string, columnSetting: IColumnDataModel) {
+            const column = this.convertColumnDataModelToColumn(columnSetting);
+            const index = this.vue.columns.findIndex(x => x.dataKey === name);
+            if (index !== -1) {
+                const originalColumn = this.vue.columns[index];
+
+                this.vue.columns[index] = {
+                    ...this.vue.columns[index],
+                    ...column,
+                    key: originalColumn.key,
+                    dataKey: originalColumn.dataKey
+                };
+
+                this.vue.calculateColumnLayout();
+            }
+        }
+
+        SetJsonDataSource(dataSource: any) {
+            this.vue.setData(dataSource);
+        }
+
+        SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+            if (childrenProperty) {
+                childrenProperty = childrenProperty.split('|');
+            }
+            if (valueProperty) {
+                valueProperty = valueProperty.split('|');
+            }
+            labelProperty = labelProperty ? labelProperty.split('|') : valueProperty;
+
+            const source = this.buildTree(dataSource, valueProperty, labelProperty, childrenProperty);
+            this.setDataSource(source);
+        }
+
+        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+
+            const tree = this.listToTree(dataSource.map(i => <IItem>{
+                ...i,
+                value: i[valueProperty],
+                label: i[labelProperty],
+                parentValue: i[parentValue],
+            }));
+
+            this.vue.setData(tree);
+        }
+
+        private queryElTableTotalRecords(): Promise<any> {
+            const tableCellType = <IVirtualizedTableCellTypeParam>this.cellType;
+            const option = <Forguncy.Plugin.queryDataOption>{queryValueType: Forguncy.Plugin.TableValueType.Count};
+
+            return new Promise(resolve => {
+                this.getBindingDataSourceValue(this.isTreeTable ? tableCellType.BindingTreeTableOptions : tableCellType.BindingTableOptions, option, resolve);
+            });
+        }
+
+        async queryElTable() {
+            const query = <Forguncy.Plugin.queryDataOption>{};
+
+            if (this.pager) {
+                query.top = this.pager.pageSize;
+                query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                query.pagerMode = true;
+
+                const total = await this.queryElTableTotalRecords();
+                this.pager.total = total;
+            }
+
             if (this.cellType.DataType === "table") {
-                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, null, dataSource => {
+                this.getBindingDataSourceValue(this.cellType.BindingTableOptions, query, dataSource => {
                     this.setDataSource(dataSource);
                 });
             } else {
-                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, null, dataSource => {
-                    console.log(this.listToTree(dataSource));
+                this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
                     this.setDataSource(this.listToTree(dataSource));
                 });
             }
@@ -376,7 +649,6 @@ namespace ElementCellTypes {
                     treeData.push(node);
                 }
             }
-            console.log(treeData);
             return treeData;
         }
     }

@@ -89,7 +89,9 @@ namespace ElementUI.WpfControls.DrawingObject
                     Background = drawingHelper.GetBrush(navMenu.backgroundColor),
                     Foreground = drawingHelper.GetBrush(textColor),
                     Text = navMenu.collapse && viewModel.IsVertical ? null : item.Text,
-                    BorderHorizontalAlignment = navMenu.collapse ? HorizontalAlignment.Left : HorizontalAlignment.Stretch,
+                    BorderHorizontalAlignment = navMenu.collapse && !navMenu.HideBorder
+                        ? HorizontalAlignment.Left
+                        : HorizontalAlignment.Stretch,
                     Margin = new Thickness(level * 20, 0, 0, 0),
                     TextGridWidth = navMenu.collapse && !viewModel.IsVertical ? GridLength.Auto : new GridLength(1, GridUnitType.Star),
                     BorderThickness = viewModel.IsVertical ? new Thickness(0, 0, 1, 0) : (isActive ? new Thickness(0, 0, 0, 3) : new Thickness(0, 0, 0, 1)),

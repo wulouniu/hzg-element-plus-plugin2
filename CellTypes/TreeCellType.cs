@@ -329,7 +329,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRCustomCommandObject(
         InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", 
         InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues),
-        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
+        ParameterDescriptions = nameof(Resources.TreeCellType_DragCommand_ParameterDescriptions))]
     [JsonProperty(PropertyName = "dragCommand")]
     public object DragCommand { get; set; }
 
@@ -537,6 +537,7 @@ public class TreeCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
+    [SRDescription(nameof(Resources.TreeCellType_GetSelectedNodes_Description))]
     public NodeGettingResult GetSelectedNodes(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes_IsLeafNodeOnly))]
