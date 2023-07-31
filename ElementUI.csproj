@@ -151,6 +151,7 @@
 			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
+		<Analyzer Include="PackageTool\PluginAnalyzer.dll"/>
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Update="Properties\Resources.Designer.cs">
