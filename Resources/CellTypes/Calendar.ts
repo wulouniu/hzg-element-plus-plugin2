@@ -76,7 +76,7 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     calculateHeight() {
-                        const height = (Math.floor($(".el-calendar-day").height()) * 5) / 6;
+                        const height = (Math.floor($(".el-calendar-day",  this.$el).height()) * 5) / 6;
                         if (height <= 0) {
                             return;
                         }
