@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
 using GrapeCity.Forguncy.Plugin.Attributes;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ElementUI
 {
@@ -74,6 +75,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CalendarCellType_firstDayOfWeek))]
         [SRComboProperty(ValueList = _valueList, DisplayList = nameof(Resources.DatePickerCellType_firstDayWeek_DisplayList))]
         [DiffJsonIgnore]
+        [SuppressMessage("属性注解", "活字格插件:DefaultValue", Justification = "<Pending>")]
         public int firstDayOfWeek { get; set; } = 1;
 
         public bool NeedFormatDefaultValue => true;
