@@ -417,6 +417,9 @@ namespace ElementCellTypes {
                                 // 不是首次渲染,并且是全部展开，比如 “重新加载绑定数据”，需要手动将每一项展开
                                 if (!_firstRender && isExpand) {
                                     flatOptions.forEach((option) => option?.children?.length && this.$refs?.menu.open(option.index));
+                                    setTimeout(this.enableAnimation, 1000)
+                                } else {
+                                    this.$nextTick(this.enableAnimation);
                                 }
                             });
                         }
