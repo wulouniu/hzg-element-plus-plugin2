@@ -250,10 +250,6 @@ namespace ElementCellTypes {
             return this.vue.setData(dataSource);
         }
 
-        onWindowResized() {
-            console.log("onWindowResized");
-        }
-
         public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
             return {
                 key: item.DataColumnName,
@@ -335,7 +331,7 @@ namespace ElementCellTypes {
                         return Vue.h(SelectionCell, {
                             align: this.cellType.SelectColumnSettings.Align,
                             onChange: onChange,
-                            value: data.rowData.checked
+                            value: !!data.rowData.checked
                         });
                     },
                     headerCellRenderer: () => {
@@ -562,6 +558,10 @@ namespace ElementCellTypes {
         }
 
         SetJsonDataSource(dataSource: any) {
+            if (typeof dataSource === "string") {
+                dataSource = JSON.parse(dataSource);
+            }
+
             this.vue.setData(dataSource);
         }
 

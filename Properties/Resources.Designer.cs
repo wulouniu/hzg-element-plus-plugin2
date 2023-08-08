@@ -6544,6 +6544,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to DataType.
+        /// </summary>
+        public static string VirtualizedTableDataTypeTitle {
+            get {
+                return ResourceManager.GetString("VirtualizedTableDataTypeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set Data Source By Id Pid Table.
         /// </summary>
         public static string VirtualizedTableSetDataSourceByIdPidTable {

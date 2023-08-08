@@ -82,8 +82,8 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRCustomCommandObject(InitParamProperties = "selection",
         InitParamValues = nameof(Resources.TableCellType_Selection))]
     public object SelectionChangedCommand { get; set; }
-    
-    [DisplayName("DataType")]
+
+    [SRDisplayName(nameof(Resources.VirtualizedTableDataTypeTitle))]
     [SRRadioGroupProperty(ValueList = "table|treeTable", DisplayList = nameof(Resources.VirtualizedTableDataType))]
     public string DataType
     {
@@ -113,7 +113,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         IsIdPidStructure = true,
         TreeIdColumnName = "value",
         TreePidColumnName = "parentValue",
-        AllowColumnReorder = true,
         AllowAddCustomColumns = true)]
     [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
     public IBindingDataSource BindingTreeTableOptions
