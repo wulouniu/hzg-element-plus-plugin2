@@ -96,10 +96,11 @@ namespace ElementCellTypes {
 
     const SelectionCell = Vue.defineComponent({
         template: `<div class="fgc-virtualized-table-selection-cell">
-                    <el-checkbox size="large" :onChange="onChange"  v-model="value" />
+                    <el-checkbox size="large" :onChange="onChange" v-model="value" :indeterminate="indeterminate"/>
                    </div>`,
         props: {
             value: Boolean,
+            indeterminate: Boolean,
             align: String,
             onChange: Function
         },
@@ -331,13 +332,32 @@ namespace ElementCellTypes {
                         return Vue.h(SelectionCell, {
                             align: this.cellType.SelectColumnSettings.Align,
                             onChange: onChange,
+                            intermediate: false,
                             value: !!data.rowData.checked
                         });
                     },
                     headerCellRenderer: () => {
-                        return Vue.h(HeaderCell, {
-                            label: this.cellType.SelectColumnSettings.Label,
-                            align: this.cellType.SelectColumnSettings.HeaderAlign
+                        const allSelected = this.vue.data.every((row) => row.checked)
+                        const containsChecked = this.vue.data.some((row) => row.checked)
+
+                        const onChange = (value) => {
+                            (this.vue.data.value = this.vue.data.map((row) => {
+                                row.checked = value
+                                return row
+                            }))
+
+                            if (this.cellType.SelectionChangedCommand) {
+                                const commands = this.cellType.SelectionChangedCommand;
+                                const initParam = {};
+                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                                self.executeCustomCommandObject(commands, initParam);
+                            }
+                        }
+                        return Vue.h(SelectionCell, {
+                            align: this.cellType.SelectColumnSettings.HeaderAlign,
+                            onChange: onChange,
+                            value: allSelected,
+                            indeterminate: containsChecked && !allSelected
                         });
                     },
                 });
