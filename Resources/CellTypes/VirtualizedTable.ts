@@ -496,7 +496,7 @@ namespace ElementCellTypes {
                                 width = availableWidth - ((needCalcColumns.length - 1) * averageWidth);
                             }
 
-                            c.width = width
+                            c.width = Math.max(width, 100)
                         })
 
                         this.columns = columns;
