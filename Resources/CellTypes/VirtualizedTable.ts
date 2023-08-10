@@ -623,14 +623,15 @@ namespace ElementCellTypes {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
-
-            const tree = this.listToTree(dataSource.map(i => <IItem>{
+            const data = dataSource.map(i => <IItem>{
                 ...i,
+                id: i[valueProperty],
                 value: i[valueProperty],
                 label: i[labelProperty],
                 parentValue: i[parentValue],
-            }));
+            });
 
+            const tree = Forguncy.TreeHelper.buildTree(data, "value", "parentValue");
             this.vue.setData(tree);
         }
 
@@ -661,33 +662,12 @@ namespace ElementCellTypes {
                 });
             } else {
                 this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
-                    this.setDataSource(this.listToTree(dataSource));
+
+                    const cloneDataSource = dataSource.map(i => ({id: i?.value, ...i}));
+                    const tree = Forguncy.TreeHelper.buildTree(cloneDataSource, "value", "parentValue");
+                    this.setDataSource(tree);
                 });
             }
-        }
-
-        listToTree(dataSource) {
-            const map: Map<unknown, number> = new Map();
-            const treeData = [];
-            const cloneDataSource = [...dataSource];
-
-            for (let i = 0; i < cloneDataSource.length; i += 1) {
-                map.set(cloneDataSource[i].value, i);
-                cloneDataSource[i].children = [];
-                cloneDataSource[i].id = cloneDataSource[i].value;
-            }
-
-            for (let i = 0; i < cloneDataSource.length; i += 1) {
-                const node = cloneDataSource[i];
-
-                if (node.parentValue && map.has(node.parentValue)) {
-                    const parent = cloneDataSource[map.get(node.parentValue)!];
-                    parent.children.push(node);
-                } else {
-                    treeData.push(node);
-                }
-            }
-            return treeData;
         }
     }
 }
