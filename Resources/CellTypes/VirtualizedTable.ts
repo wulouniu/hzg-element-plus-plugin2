@@ -144,20 +144,20 @@ namespace ElementCellTypes {
           v-html="item.Icon.props.icon"
           :title="item.Name"
           :style="getOperateIconStyle(item)"
-          @click="handleActionClick(item)" />
+          @click.stop="handleActionClick(item)" />
       <el-image v-else
                 class="el-icon"
                 fit="contain"
                 :src="item.Icon.props.src"
                 :title="item.Name"
                 :style="getOperateIconStyle(item)"
-                @click="handleActionClick(scope.row, item)" />
+                @click.stop="handleActionClick(scope.row, item)" />
     </template>
     <el-button v-else-if="item.Type === 'button'"
                class="fgc-el-table-opr-button"
                :round="item.Shape === 'round'"
                :circle="item.Shape === 'circle'"
-               @click="handleActionClick(item)"
+               @click.stop="handleActionClick(item)"
                :icon="item.Icon" bg text
                :style="getOperationButtonStyle(item)"
     >
@@ -441,9 +441,11 @@ namespace ElementCellTypes {
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
                         rowEventHandlers: {
                             onClick: (e) => {
+                                console.log(123,);
                                 this.handleRowCommand(e.rowData, self.cellType.RowClickCommand);
                             },
                             onDblclick: (e) => {
+                                console.log(456);
                                 this.handleRowCommand(e.rowData, self.cellType.RowDoubleClickCommand, "dblclick");
                             },
                         }
