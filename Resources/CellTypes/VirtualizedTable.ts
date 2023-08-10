@@ -341,10 +341,14 @@ namespace ElementCellTypes {
                         const containsChecked = this.vue.data.some((row) => row.checked)
 
                         const onChange = (value) => {
-                            (this.vue.data.value = this.vue.data.map((row) => {
-                                row.checked = value
-                                return row
-                            }))
+                            if (this.isTreeTable) {
+                                Forguncy.TreeHelper.flattenTree<{
+                                    checked: boolean,
+                                    children: any[]
+                                }>(this.vue.data, "children").map(item => (item.checked = value));
+                            } else {
+                                this.vue.data.map(item => (item.checked = value));
+                            }
 
                             if (this.cellType.SelectionChangedCommand) {
                                 const commands = this.cellType.SelectionChangedCommand;
@@ -547,7 +551,21 @@ namespace ElementCellTypes {
         }
 
         ClearSelection() {
-            this.vue.data.map(item => (item.checked = false));
+            if (this.isTreeTable) {
+                Forguncy.TreeHelper.flattenTree<{
+                    checked: boolean,
+                    children: any[]
+                }>(this.vue.data, "children").map(item => (item.checked = false));
+            } else {
+                this.vue.data.map(item => (item.checked = false));
+            }
+
+            if (this.cellType.SelectionChangedCommand) {
+                const commands = this.cellType.SelectionChangedCommand;
+                const initParam = {};
+                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                this.executeCustomCommandObject(commands, initParam);
+            }
         }
 
         GetSelectedRow() {

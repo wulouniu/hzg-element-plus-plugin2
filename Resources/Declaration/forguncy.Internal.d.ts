@@ -10,6 +10,46 @@
         public static AllowMoveFocusByEnterKey(control: JQuery, isInListview: boolean): void
     }
 
+    type TreeNode<T> = T & {
+        children: TreeNode<T>[];
+    }
+
+    class TreeHelper {
+        /**
+         * 是否有循环引用
+         * @param data 数据源
+         * @param valueField 值字段
+         * @param parentField 父值字段
+         * @param needConsoleError 是否在控制台输出错误信息
+         */
+        static hasCircularReference<T>(data: T[], valueField: keyof T, parentField: keyof T, needConsoleError?: boolean): boolean;
+
+        /**
+         * 检测循环引用
+         * @param data 数据源
+         * @param valueField 值字段
+         * @param parentField 父值字段
+         */
+        static detectCircularReferences<T>(data: T[], valueField: keyof T, parentField: keyof T): {
+            [key: string]: any
+        }[] ;
+
+        /**
+         * 构建tree结构
+         * @param data 数据
+         * @param valueField 值字段
+         * @param parentValueField 父值字段
+         */
+        static buildTree<T>(data: T[], valueField: keyof T, parentValueField: keyof T): TreeNode<T>[]
+
+        /**
+         * 展平树结构
+         * @param treeData 数据
+         * @param childrenField 子元素字段
+         */
+        static flattenTree<T>(treeData: T[], childrenField: keyof T): T[];
+    }
+
     class RS {
         static Culture: ForguncySupportCultures;
     }
