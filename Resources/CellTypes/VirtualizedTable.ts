@@ -95,7 +95,7 @@ namespace ElementCellTypes {
     }
 
     const SelectionCell = Vue.defineComponent({
-        template: `<div class="fgc-virtualized-table-selection-cell">
+        template: `<div :class='classNames'> 
                     <el-checkbox size="large" :onChange="onChange" v-model="value" :indeterminate="indeterminate"/>
                    </div>`,
         props: {
