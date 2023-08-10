@@ -159,8 +159,8 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     public bool ShowSelectionColumn { get; set; } = false;
 
     [SRDisplayName(nameof(Resources.TableCellType_SelectColumnSettings))]
-    [ObjectProperty(IndentLevel = 2, ObjType = typeof(ExtraColumnSettings))]
-    public ExtraColumnSettings SelectColumnSettings { get; set; } = new();
+    [ObjectProperty(IndentLevel = 2, ObjType = typeof(SelectColumnSettings))]
+    public SelectColumnSettings SelectColumnSettings { get; set; } = new();
 
     [SRDisplayName(nameof(Resources.TableCellType_ShowLineNumberColumn))]
     [DefaultValue(false)]
@@ -415,7 +415,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
-        CellType.SelectColumnSettings = new ExtraColumnSettings()
+        CellType.SelectColumnSettings = new SelectColumnSettings()
         {
             Width = 62,
             Align = "left",
@@ -670,7 +670,7 @@ public class ExtraColumnSettings : ObjectPropertyBase
 {
     [OrderWeight((int)OperationColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
-    public string Label { get; set; }
+    public virtual string Label { get; set; }
 
     [OrderWeight((int)OperationColumnSettingOrderWeight.Width)]
     [DefaultValue(null)]
@@ -695,6 +695,11 @@ public class ExtraColumnSettings : ObjectPropertyBase
     [SRComboProperty(ValueList = "left|center|right",
         DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
     public string HeaderAlign { get; set; }
+}
+
+public class SelectColumnSettings : ExtraColumnSettings
+{
+    [Browsable(false)] [JsonIgnore] public override string Label { get; set; }
 }
 
 public class OperationColumnSettings : ExtraColumnSettings
