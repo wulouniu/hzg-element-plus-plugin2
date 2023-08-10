@@ -312,7 +312,7 @@ namespace ElementCellTypes {
             }
 
             // 选择列
-            if (this.cellType.ShowSelectionColumn) {
+            if (this.cellType.ShowSelectionColumn && !this.isTreeTable) {
                 newColumns.push({
                     key: 'fgc-el-selection',
                     width: this.cellType.SelectColumnSettings.Width,

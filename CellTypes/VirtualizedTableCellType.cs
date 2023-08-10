@@ -212,6 +212,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
             return ShowOperationColumn;
         }
 
+        if (propertyName == nameof(ShowSelectionColumn) || propertyName == nameof(SelectColumnSettings))
+        {
+            return !IsTreeTable;
+        }
+
         return base.GetDesignerPropertyVisible(propertyName);
     }
 
