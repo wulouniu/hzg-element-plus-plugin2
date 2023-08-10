@@ -44,7 +44,7 @@ namespace ElementUI.WpfControls
             this.InitTableView();
             if (viewModel.ShowOperationColumn)
             {
-                this.InitOperationColumnView(drawingHelper);
+                this.InitOperationColumnView(drawingHelper, cellType);
             }
         }
 
@@ -267,7 +267,7 @@ namespace ElementUI.WpfControls
             }
         }
 
-        private void InitOperationColumnView(IDrawingHelper drawingHelper)
+        private void InitOperationColumnView(IDrawingHelper drawingHelper, VirtualizedTableCellType cellType)
         {
             var grid = this.OperationColumnView;
             for (int row = 0; row < _viewModel.RowCount; row++)
@@ -284,7 +284,7 @@ namespace ElementUI.WpfControls
                 {
                     cell = CreateCellView(
                         new VirtualizedTableColumnSetting()
-                            { Label = Properties.Resources.TableCellType_OperationColumnName }, true);
+                            { Label = cellType.OperationColumnSettings.Label }, true);
                     cell.BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1);
                 }
                 else
