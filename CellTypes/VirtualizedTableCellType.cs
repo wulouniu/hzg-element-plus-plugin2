@@ -549,9 +549,10 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
     private string GetUniqueDefaultTableName(IBuilderContext context)
     {
         var allElTableCellTypes =
-            context.EnumAllCellTypes(context.PageName).Where(x => x is TableCellType && x != CellType);
-        var allElTableNames = allElTableCellTypes.Where(x => !string.IsNullOrEmpty((x as TableCellType).ElTableName))
-            .Select(x => (x as TableCellType).ElTableName);
+            context.EnumAllCellTypes(context.PageName).Where(x => x is VirtualizedTableCellType && x != CellType);
+        var allElTableNames = allElTableCellTypes
+            .Where(x => !string.IsNullOrEmpty((x as VirtualizedTableCellType)?.TableName))
+            .Select(x => (x as VirtualizedTableCellType)?.TableName);
         int order = 1;
         while (true)
         {
@@ -567,7 +568,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             }
         }
     }
-
+    
     public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
     {
         if (string.IsNullOrEmpty(CellType.TableName))
@@ -576,9 +577,10 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         }
 
         var allElTableCellTypes =
-            context.EnumAllCellTypes(context.PageName).Where(x => x is TableCellType && x != CellType);
-        var allElTableNames = allElTableCellTypes.Where(x => !string.IsNullOrEmpty((x as TableCellType).ElTableName))
-            .Select(x => (x as TableCellType).ElTableName);
+            context.EnumAllCellTypes(context.PageName).Where(x => x is VirtualizedTableCellType && x != CellType);
+        var allElTableNames = allElTableCellTypes
+            .Where(x => !string.IsNullOrEmpty((x as VirtualizedTableCellType)?.TableName))
+            .Select(x => (x as VirtualizedTableCellType)?.TableName);
         if (allElTableNames.Contains(CellType.TableName))
         {
             yield return new ForguncyErrorInfo()
