@@ -96,7 +96,7 @@ namespace ElementCellTypes {
 
     const SelectionCell = Vue.defineComponent({
         template: `<div :class='classNames'> 
-                    <el-checkbox size="large" :onChange="onChange" v-model="value" :indeterminate="indeterminate"/>
+                    <el-checkbox size="large" :onChange="onChange" v-model="value" :indeterminate="indeterminate" @click.stop/>
                    </div>`,
         props: {
             value: Boolean,
@@ -441,11 +441,17 @@ namespace ElementCellTypes {
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
                         rowEventHandlers: {
                             onClick: (e) => {
-                                console.log(123,);
+                                const {target} = e.event;
+                                if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
+                                    return;
+                                }
                                 this.handleRowCommand(e.rowData, self.cellType.RowClickCommand);
                             },
                             onDblclick: (e) => {
-                                console.log(456);
+                                const {target} = e.event;
+                                if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
+                                    return;
+                                }
                                 this.handleRowCommand(e.rowData, self.cellType.RowDoubleClickCommand, "dblclick");
                             },
                         }

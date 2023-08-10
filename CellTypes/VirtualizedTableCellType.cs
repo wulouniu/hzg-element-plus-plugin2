@@ -204,7 +204,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
         if (propertyName == nameof(SelectColumnSettings))
         {
-            return ShowSelectionColumn;
+            return ShowSelectionColumn && !IsTreeTable;
         }
 
         if (propertyName == nameof(OperationColumnSettings))
@@ -212,7 +212,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
             return ShowOperationColumn;
         }
 
-        if (propertyName == nameof(ShowSelectionColumn) || propertyName == nameof(SelectColumnSettings))
+        if (propertyName is nameof(ShowSelectionColumn))
         {
             return !IsTreeTable;
         }
