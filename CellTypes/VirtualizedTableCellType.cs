@@ -45,7 +45,8 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         }
         else
         {
-            Columns = dataSource.Columns.Select(i =>
+            Columns = dataSource.Columns
+                .Where(i => i.ColumnName != "value" && i.ColumnName != "parentValue").Select(i =>
                 new VirtualizedTableColumnSetting()
                 {
                     DataColumnName = i.ColumnName,
