@@ -25,8 +25,8 @@ namespace ElementCellTypes {
         dataKey?: string;
         title?: string;
         headerCellRenderer?: () => any;
-        cellRenderer?: (data: { rowIndex: number, rowData: { checked: boolean } }) => any;
-        checked?: boolean;
+        cellRenderer?: (data: { rowIndex: number, rowData: { fgc_checked: boolean } }) => any;
+        fgc_checked?: boolean;
     }
 
     interface IActionButton {
@@ -324,11 +324,11 @@ namespace ElementCellTypes {
                     fixed: parseFixed(this.cellType.SelectColumnSettings.Fixed),
                     cellRenderer: (data) => {
                         const onChange = (value) => {
-                            data.rowData.checked = value;
+                            data.rowData.fgc_checked = value;
                             if (this.cellType.SelectionChangedCommand) {
                                 const commands = this.cellType.SelectionChangedCommand;
                                 const initParam = {};
-                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked);
                                 self.executeCustomCommandObject(commands, initParam);
                             }
                         };
@@ -337,27 +337,27 @@ namespace ElementCellTypes {
                             align: this.cellType.SelectColumnSettings.Align,
                             onChange: onChange,
                             intermediate: false,
-                            value: !!data.rowData.checked
+                            value: !!data.rowData.fgc_checked
                         });
                     },
                     headerCellRenderer: () => {
-                        const allSelected = this.vue.data.every((row) => row.checked)
-                        const containsChecked = this.vue.data.some((row) => row.checked)
+                        const allSelected = this.vue.data.every((row) => row.fgc_checked)
+                        const containsChecked = this.vue.data.some((row) => row.fgc_checked)
 
                         const onChange = (value) => {
                             if (this.isTreeTable) {
                                 Forguncy.TreeHelper.flattenTree<{
-                                    checked: boolean,
+                                    fgc_checked: boolean,
                                     children: any[]
-                                }>(this.vue.data, "children").map(item => (item.checked = value));
+                                }>(this.vue.data, "children").map(item => (item.fgc_checked = value));
                             } else {
-                                this.vue.data.map(item => (item.checked = value));
+                                this.vue.data.map(item => (item.fgc_checked = value));
                             }
 
                             if (this.cellType.SelectionChangedCommand) {
                                 const commands = this.cellType.SelectionChangedCommand;
                                 const initParam = {};
-                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked);
                                 self.executeCustomCommandObject(commands, initParam);
                             }
                         }
@@ -577,24 +577,24 @@ namespace ElementCellTypes {
         ClearSelection() {
             if (this.isTreeTable) {
                 Forguncy.TreeHelper.flattenTree<{
-                    checked: boolean,
+                    fgc_checked: boolean,
                     children: any[]
-                }>(this.vue.data, "children").map(item => (item.checked = false));
+                }>(this.vue.data, "children").map(item => (item.fgc_checked = false));
             } else {
-                this.vue.data.map(item => (item.checked = false));
+                this.vue.data.map(item => (item.fgc_checked = false));
             }
 
             if (this.cellType.SelectionChangedCommand) {
                 const commands = this.cellType.SelectionChangedCommand;
                 const initParam = {};
-                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.checked);
+                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked);
                 this.executeCustomCommandObject(commands, initParam);
             }
         }
 
         GetSelectedRow() {
             return {
-                SelectedRow: this.vue.data.filter(i => i.checked)
+                SelectedRow: this.vue.data.filter(i => i.fgc_checked)
             };
         }
 
