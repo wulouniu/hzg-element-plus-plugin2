@@ -282,7 +282,11 @@ namespace ElementCellTypes {
             const self = this;
             let isLoading = false;
 
-            if ((this.isTreeTable && this.cellType.BindingTreeTableOptions) || this.cellType.BindingTableOptions) {
+            if (this.isTreeTable) {
+                if (this.cellType.BindingTreeTableOptions) {
+                    isLoading = true;
+                }
+            } else if (this.cellType.BindingTableOptions) {
                 isLoading = true;
             }
 
@@ -547,15 +551,17 @@ namespace ElementCellTypes {
             return undefined;
         }
 
-        private buildTree(dataSource: any[], valueProperty: string[], labelProperty: string[], childrenProperty: string[]) {
+        private buildTree(dataSource: any[], valueProperty: string[], childrenProperty: string[]) {
             if (!dataSource) {
                 return undefined;
             }
+            if (!dataSource?.map) {
+                return [];
+            }
             return dataSource.map(i => <any>{
-                ...i,
                 id: this.getSubPropertyValue(i, valueProperty),
-                label: this.getSubPropertyValue(i, labelProperty),
-                children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, labelProperty, childrenProperty),
+                ...i,
+                children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, childrenProperty),
             });
         }
 
@@ -621,7 +627,7 @@ namespace ElementCellTypes {
             this.vue.setData(dataSource);
         }
 
-        SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
+        SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -631,13 +637,12 @@ namespace ElementCellTypes {
             if (valueProperty) {
                 valueProperty = valueProperty.split('|');
             }
-            labelProperty = labelProperty ? labelProperty.split('|') : valueProperty;
 
-            const source = this.buildTree(dataSource, valueProperty, labelProperty, childrenProperty);
+            const source = this.buildTree(dataSource, valueProperty, childrenProperty);
             this.setDataSource(source);
         }
 
-        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue) {
+        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, parentValue) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -645,7 +650,6 @@ namespace ElementCellTypes {
                 ...i,
                 id: i[valueProperty],
                 value: i[valueProperty],
-                label: i[labelProperty],
                 parentValue: i[parentValue],
             });
 

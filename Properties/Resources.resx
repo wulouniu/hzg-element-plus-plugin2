@@ -1197,7 +1197,7 @@ Uncheck this option can customize the click behavior by command.</value>
     <value>value:Value|date:Date|text:Text</value>
   </data>
   <data name="CascaderCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:Value|label:Label|parentValue:ParentValue</value>
+    <value>value:Value|parentValue:ParentValue</value>
   </data>
   <data name="CascaderCellType_options_DefaultNodeName" xml:space="preserve">
     <value>Node</value>
@@ -1247,6 +1247,46 @@ Uncheck this option can customize the click behavior by command.</value>
     }
 ]
 The above data assumes that the 'value attribute' is value, the 'label attribute name' is label, and the 'children attribute name' is 'children'
+Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side command</value>
+  </data>
+  <data name="VirtualizedTableCellType_SetDataSourceByObjTree_Description" xml:space="preserve">
+    <value>Using a dynamic JSON object tree as a data source for cell, an example of JSON format is as follows
+[
+    {
+        "value":1,
+        "column":"John Doe",
+        "children":[
+            {
+                "value":2,
+                "column":"Jane Smith",
+                "children":[
+                    {
+                        "value":4,
+                        "column":"Emily Brown",
+                        "children":[]
+                    }
+                ]
+            },
+            {
+                "value":3,
+                "column":"Michael Johnson",
+                "children":[
+                    {
+                        "value":5,
+                        "column":"David Lee",
+                        "children":[]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "value":6,
+        "Column":"Sarah Wang",
+        "children":[]
+    }
+]
+The above data assumes that the 'value attribute' is value, and the 'children attribute name' is 'children'
 Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side command</value>
   </data>
   <data name="CascaderCellType_valueProperty_Description" xml:space="preserve">

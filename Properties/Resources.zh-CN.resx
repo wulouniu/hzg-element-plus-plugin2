@@ -1201,7 +1201,7 @@
     <value>value:值|date:日期|text:文本</value>
   </data>
 	<data name="CascaderCellType_bindingOptions_Columns" xml:space="preserve">
-    <value>value:值|label:显示文本|parentValue:父节点值</value>
+    <value>value:值|parentValue:父节点值</value>
   </data>
 	<data name="CascaderCellType_options_DefaultNodeName" xml:space="preserve">
     <value>节点</value>
@@ -1253,7 +1253,48 @@
 以上数据假设‘值属性名’为value，‘标签属性名’为label，‘子项目属性名’为‘children’
 通常情况下，JSON数据源可以通过HTTP请求命令从Web服务获取，也可以通过服务端命令获取</value>
   </data>
-	<data name="CascaderCellType_valueProperty_Description" xml:space="preserve">
+    <data name="VirtualizedTableCellType_SetDataSourceByObjTree_Description" xml:space="preserve">
+    <value>使用动态JSON对象树作为单元格的数据源，JSON格式示例如下
+[
+    {
+        "value":1,
+        "column":"John Doe",
+        "children":[
+            {
+                "value":2,
+                "column":"column content",
+                "children":[
+                    {
+                        "value":4,
+                        "column":"column content",
+                        "children":[]
+                    }
+                ]
+            },
+            {
+                "value":3,
+                "column":"column content",
+                "children":[
+                    {
+                        "value":5,
+                        "column":"column content",
+                        "children":[]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "value":6,
+        "column":"Sarah Wang",
+        "children":[]
+    }
+]
+以上数据假设‘值属性名’为value，‘子项目属性名’为‘children’
+通常情况下，JSON数据源可以通过HTTP请求命令从Web服务获取，也可以通过服务端命令获取</value>
+  </data>
+
+    <data name="CascaderCellType_valueProperty_Description" xml:space="preserve">
     <value>多级使用不同值属性名时，可以使用“|”分隔，例如‘provinceId|cityId’</value>
   </data>
 	<data name="CascaderCellType_labelProperty_Description" xml:space="preserve">

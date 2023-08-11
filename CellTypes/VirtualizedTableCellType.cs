@@ -230,7 +230,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByObjTree))]
-    [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
+    [SRDescription(nameof(Resources.VirtualizedTableCellType_SetDataSourceByObjTree_Description))]
     public void SetDataSourceByObjTree(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
         string dataSource,
@@ -238,9 +238,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
         [Required]
         string valueProperty = "value",
-        [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
-        [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
-        string labelProperty = "label",
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
         [Required]
@@ -250,15 +247,12 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByIdPidTable))]
-    [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
+    [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
     public void SetDataSourceByIdPidTable(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
         string dataSource,
         [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))] [Required]
         string valueProperty = "value",
-        [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
-        [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
-        string labelProperty = "label",
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))] [Required]
         string parentValue = "parentValue")
     {

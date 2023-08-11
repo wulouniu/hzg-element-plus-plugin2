@@ -530,7 +530,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue.
+        ///   Looks up a localized string similar to value:Value|parentValue:ParentValue.
         /// </summary>
         public static string CascaderCellType_bindingOptions_Columns {
             get {
@@ -6531,6 +6531,32 @@ namespace ElementUI.Properties {
         public static string VirtualizedTableCellType_DefaultTableName {
             get {
                 return ResourceManager.GetString("VirtualizedTableCellType_DefaultTableName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Using a dynamic JSON object tree as a data source for cell, an example of JSON format is as follows
+        ///[
+        ///    {
+        ///        &quot;value&quot;:1,
+        ///        &quot;column&quot;:&quot;John Doe&quot;,
+        ///        &quot;children&quot;:[
+        ///            {
+        ///                &quot;value&quot;:2,
+        ///                &quot;column&quot;:&quot;Jane Smith&quot;,
+        ///                &quot;children&quot;:[
+        ///                    {
+        ///                        &quot;value&quot;:4,
+        ///                        &quot;column&quot;:&quot;Emily Brown&quot;,
+        ///                        &quot;children&quot;:[]
+        ///                    }
+        ///                ]
+        ///            },
+        ///            [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string VirtualizedTableCellType_SetDataSourceByObjTree_Description {
+            get {
+                return ResourceManager.GetString("VirtualizedTableCellType_SetDataSourceByObjTree_Description", resourceCulture);
             }
         }
         
