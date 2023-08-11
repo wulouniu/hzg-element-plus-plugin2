@@ -350,7 +350,7 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
     [SRComboProperty(ValueList = "left|center|right",
         DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
-    public string HeaderAlign { get; set; } = "center";
+    public string HeaderAlign { get; set; } = "left";
 }
 
 [Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
