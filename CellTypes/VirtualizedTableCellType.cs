@@ -30,7 +30,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     /// <summary>
     /// 根据数据源生成相关列信息
     /// </summary>
-    private void GenerateColumnsByDataSources()
+    private void GenerateColumnsByDataSources(bool force = false)
     {
         if (!IsTreeTable && AutoGenerateColumnsByDataSource)
         {
@@ -45,13 +45,36 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         }
         else
         {
-            Columns = dataSource.Columns
-                .Where(i => i.ColumnName != "value" && i.ColumnName != "parentValue").Select(i =>
-                new VirtualizedTableColumnSetting()
+            var columnList = dataSource
+                .Columns
+                .Where(i => i.ColumnName != "value" && i.ColumnName != "parentValue")
+                .Select(i =>
+                    new VirtualizedTableColumnSetting()
+                    {
+                        DataColumnName = i.ColumnName,
+                        Label = i.ColumnName,
+                    })
+                .OfType<INamedObject>()
+                .ToList();
+
+            var newColumns = new List<INamedObject>();
+
+            var existColumnsDict = Columns.ToDictionary(i => i.Name);
+
+            foreach (var column in columnList)
+            {
+                // 如果已经存在同名列，则使用已存在的列, 保留列的其他设置
+                if (!force && existColumnsDict.TryGetValue(column.Name, out var value))
                 {
-                    DataColumnName = i.ColumnName,
-                    Label = i.ColumnName,
-                }).OfType<INamedObject>().ToList();
+                    newColumns.Add(value);
+                }
+                else
+                {
+                    newColumns.Add(column);
+                }
+            }
+
+            Columns = newColumns;
         }
     }
 
@@ -92,7 +115,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         set
         {
             _dataType = value;
-            Columns = new List<INamedObject>();
+
+            if (!AutoGenerateColumnsByDataSource || IsTreeTable)
+            {
+                GenerateColumnsByDataSources(true);
+            }
         }
     }
 
@@ -150,7 +177,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-    [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn),
+    [SRObjectListProperty(IndentLevel = 1, DefaultName = nameof(Resources.TableCellType_TableColumn),
         ItemType = typeof(VirtualizedTableColumnSetting))]
     [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
