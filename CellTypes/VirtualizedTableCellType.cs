@@ -338,7 +338,7 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     [SRDisplayName(nameof(Resources.TableCellType_Fixed))]
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Fixed)]
     [SRComboProperty(ValueList = "none|left|right", DisplayList = nameof(Resources.TableCellType_Fixed_Display))]
-    public string Fixed { get; set; }
+    public string Fixed { get; set; } = "none";
 
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Align)]
     [SRComboProperty(ValueList = "left|center|right",
