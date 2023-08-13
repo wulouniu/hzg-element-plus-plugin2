@@ -87,6 +87,8 @@ ref="elInput"
                         self.fontDom = inputJqel;
                         if (cellType.type !== "textarea") {
                             Forguncy.FocusMoveHelper.AllowMoveFocusByEnterKey(inputJqel, false);
+                        } else {
+                            inputJqel.css("height", self.getContainer().height() + "px");
                         }
                     }
                 } 
