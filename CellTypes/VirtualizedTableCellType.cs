@@ -463,7 +463,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         {
             Width = 200,
             Align = "left",
-            Fixed = "right",
+            Fixed = "none",
             HeaderAlign = "center",
             Label = Resources.TableCellType_Operations
         };
