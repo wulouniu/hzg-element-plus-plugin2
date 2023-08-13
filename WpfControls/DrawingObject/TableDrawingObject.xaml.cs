@@ -209,8 +209,8 @@ namespace ElementUI.WpfControls
 
                 cell.Child = new CheckBox()
                 {
-                    Width = 14,
-                    Height = 14,
+                    Width = 16,
+                    Height = 16,
                     VerticalAlignment = VerticalAlignment.Center,
                     BorderBrush = _viewModel.DefaultBorderColor,
                     BorderThickness = new Thickness(1)
