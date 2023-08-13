@@ -127,6 +127,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 
     [SRDisplayName(nameof(Resources.TableCellType_AutoGenerateColumnByDataSource))]
+    [DefaultValue(true)]
     [BoolProperty]
     public bool AutoGenerateColumnsByDataSource
     {
