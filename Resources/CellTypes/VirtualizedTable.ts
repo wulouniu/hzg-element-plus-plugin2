@@ -19,6 +19,7 @@ namespace ElementCellTypes {
     interface IColumn {
         key: string;
         width?: number;
+        isWidthAutoCalculated?: boolean;
         formatStr?: string;
         align?: boolean | "center" | "right",
         fixed?: "left" | "right",
@@ -278,6 +279,10 @@ namespace ElementCellTypes {
             return cellValue;
         }
 
+        public onWindowResized() {
+            this.vue.calculateColumnLayout();
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
             let isLoading = false;
@@ -506,7 +511,7 @@ namespace ElementCellTypes {
                         const needCalcColumns: IColumn[] = [];
 
                         columns.forEach(c => {
-                            if (!isEmpty(c.width)) {
+                            if (!isEmpty(c.width) && !c.isWidthAutoCalculated) {
                                 availableWidth -= c.width;
                             } else {
                                 needCalcColumns.push(c);
@@ -522,6 +527,7 @@ namespace ElementCellTypes {
                                 width = availableWidth - ((needCalcColumns.length - 1) * averageWidth);
                             }
 
+                            c.isWidthAutoCalculated = true;
                             c.width = Math.max(width, 100)
                         })
 
@@ -609,6 +615,7 @@ namespace ElementCellTypes {
                 const originalColumn = this.vue.columns[index];
 
                 this.vue.columns[index] = {
+                    isWidthAutoCalculated: !column.width,
                     ...this.vue.columns[index],
                     ...column,
                     key: originalColumn.key,
