@@ -333,7 +333,7 @@ namespace ElementCellTypes {
                             if (this.cellType.SelectionChangedCommand) {
                                 const commands = this.cellType.SelectionChangedCommand;
                                 const initParam = {};
-                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked);
+                                initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked).map(this.vue.convertRowData);
                                 self.executeCustomCommandObject(commands, initParam);
                             }
                         };
@@ -455,14 +455,14 @@ namespace ElementCellTypes {
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
                                 }
-                                this.handleRowCommand(e.rowData, self.cellType.RowClickCommand);
+                                this.handleRowCommand(this.convertRowData(e.rowData), self.cellType.RowClickCommand);
                             },
                             onDblclick: (e) => {
                                 const {target} = e.event;
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
                                 }
-                                this.handleRowCommand(e.rowData, self.cellType.RowDoubleClickCommand, "dblclick");
+                                this.handleRowCommand(this.convertRowData(e.rowData), self.cellType.RowDoubleClickCommand, "dblclick");
                             },
                         }
                     };
@@ -479,6 +479,15 @@ namespace ElementCellTypes {
                     }
                 },
                 methods: {
+                    convertRowData(item) {
+                        const data = {};
+
+                        this.columns.forEach((column) => {
+                            data[column.title ?? column.key] = item[column.key];
+                        });
+
+                        return data;
+                    },
                     handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
                         if (commands) {
                             const initParam = {};
