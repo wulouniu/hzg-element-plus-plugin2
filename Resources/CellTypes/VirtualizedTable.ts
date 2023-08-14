@@ -548,6 +548,10 @@ namespace ElementCellTypes {
             super.onPageLoaded(info);
         }
 
+        reload() {
+            this.queryElTable();
+        }
+
         private getSubPropertyValue(obj, subProperties: string[]) {
             for (const prop of subProperties) {
                 if (obj[prop] !== undefined) {
