@@ -180,7 +180,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-    [SRObjectListProperty(IndentLevel = 1, DefaultName = nameof(Resources.TableCellType_TableColumn),
+    [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn),
         ItemType = typeof(VirtualizedTableColumnSetting))]
     [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
