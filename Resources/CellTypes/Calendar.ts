@@ -76,7 +76,10 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     calculateHeight() {
-                        const height = (Math.floor($(".el-calendar-day",  this.$el).height()) * 5) / 6;
+                        const tbodyHeight = $(".el-calendar", this.$el).height() - 120;
+                        const rowCount = $(".el-calendar-table tbody tr", this.$el).length;
+                        // 18： 上下间距均为8，加上border 1px
+                        const height = Math.floor(tbodyHeight / rowCount) - 18;
                         if (height <= 0) {
                             return;
                         }
@@ -174,6 +177,13 @@ namespace ElementCellTypes {
                     value(newValue, oldValue) {
                         if (self.cacheOldValue?.getTime() !== newValue?.getTime()) {
                             self.commitValue();
+                        }
+
+                        const newDate = new Date(newValue?.getTime());
+                        const oldDate = new Date(oldValue?.getTime());
+
+                        if (newDate.getFullYear() !== oldDate.getFullYear() || newDate.getMonth() !== oldDate.getMonth()) {
+                            this.$nextTick(this.calculateHeight);
                         }
                     },
                     options(newValue, oldValue) {
