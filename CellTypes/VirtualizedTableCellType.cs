@@ -59,12 +59,15 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
             var newColumns = new List<INamedObject>();
 
-            var existColumnsDict = Columns.ToDictionary(i => i.Name);
+            var existColumnsDict = Columns.ToDictionary(i => (i as VirtualizedTableColumnSetting)?.DataColumnName);
 
             foreach (var column in columnList)
             {
                 // 如果已经存在同名列，则使用已存在的列, 保留列的其他设置
-                if (!force && existColumnsDict.TryGetValue(column.Name, out var value))
+                var dataColumnName = (column as VirtualizedTableColumnSetting)?.DataColumnName;
+                if (dataColumnName != null &&
+                    !force &&
+                    existColumnsDict.TryGetValue(dataColumnName, out var value))
                 {
                     newColumns.Add(value);
                 }
