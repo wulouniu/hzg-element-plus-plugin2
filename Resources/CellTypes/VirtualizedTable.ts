@@ -413,6 +413,7 @@ namespace ElementCellTypes {
   <el-auto-resizer>
     <template #default="{ height, width }">
       <el-table-v2
+          row-key="fgc_row_key"
           :columns="columns"
           :data="data"
           :width="width"
@@ -493,9 +494,12 @@ namespace ElementCellTypes {
                                 formatMap.set(i.dataKey, i.formatStr);
                             }
                         })
-                        
-                        this.data = data.map(i => {
-                            const cloneItem = {...i};
+
+                        this.data = data.map((i, index) => {
+                            const cloneItem = {
+                                "fgc_row_key": index,
+                                ...i,
+                            };
 
                             formatMap.forEach((value, key) => {
                                 cloneItem[key] = self.formatValue(value, cloneItem[key]);
@@ -569,7 +573,7 @@ namespace ElementCellTypes {
                 return [];
             }
             return dataSource.map(i => <any>{
-                id: this.getSubPropertyValue(i, valueProperty),
+                fgc_row_key: this.getSubPropertyValue(i, valueProperty),
                 ...i,
                 children: this.buildTree(this.getSubPropertyValue(i, childrenProperty), valueProperty, childrenProperty),
             });
@@ -659,7 +663,7 @@ namespace ElementCellTypes {
             }
             const data = dataSource.map(i => <IItem>{
                 ...i,
-                id: i[valueProperty],
+                fgc_row_key: i[valueProperty],
                 value: i[valueProperty],
                 parentValue: i[parentValue],
             });
@@ -696,7 +700,7 @@ namespace ElementCellTypes {
             } else {
                 this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
 
-                    const cloneDataSource = dataSource.map(i => ({id: i?.value, ...i}));
+                    const cloneDataSource = dataSource.map(i => ({fgc_row_key: i?.value, ...i}));
                     const tree = Forguncy.TreeHelper.buildTree(cloneDataSource, "value", "parentValue");
                     this.setDataSource(tree);
                 });
