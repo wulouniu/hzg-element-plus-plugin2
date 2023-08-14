@@ -132,20 +132,11 @@ namespace ElementUI.WpfControls
                 BorderBrush = _viewModel.VerticalBorderColor,
                 BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
             };
-            var headerAlign = TextAlignment.Center;
-            if (column.HeaderAlign == "left")
-            {
-                headerAlign = TextAlignment.Left;
-            }
-            else if (column.HeaderAlign == "right")
-            {
-                headerAlign = TextAlignment.Right;
-            }
 
             var textBlock = new TextBlock()
             {
                 Text = column.Label,
-                TextAlignment = headerAlign,
+                TextAlignment = GetTextAlignmentAlignment(isHeader ? column.HeaderAlign : column.Align),
                 Margin = new Thickness(5, 0, 5, 0),
                 VerticalAlignment = VerticalAlignment.Center,
             };
@@ -161,6 +152,26 @@ namespace ElementUI.WpfControls
             return border;
         }
 
+        private HorizontalAlignment GetHorizontalAlignment(string align)
+        {
+            return align switch
+            {
+                "left" => HorizontalAlignment.Left,
+                "right" => HorizontalAlignment.Right,
+                _ => HorizontalAlignment.Center
+            };
+        }
+
+        private TextAlignment GetTextAlignmentAlignment(string align)
+        {
+            return align switch
+            {
+                "left" => TextAlignment.Left,
+                "right" => TextAlignment.Right,
+                _ => TextAlignment.Center
+            };
+        }
+        
         private void InitIndexColumnView()
         {
             var grid = this.IndexColumnView;
@@ -179,26 +190,14 @@ namespace ElementUI.WpfControls
                 };
                 grid.RowDefinitions.Add(rowDefinition);
 
-                if (row == 0)
-                {
-                    var border = new Border()
-                    {
-                        BorderBrush = _viewModel.VerticalBorderColor,
-                        BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
-                    };
-
-                    grid.Children.Add(border);
-                    Grid.SetRow(border, row);
-                    continue;
-                }
-
                 var cell = CreateCellView(
                     new VirtualizedTableColumnSetting()
                     {
-                        Label = row == 0 ? string.Empty : row.ToString()
+                        HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
+                        Align = _viewModel.LineNumberColumnSetting.Align,
+                        Label = row == 0 ? _viewModel.LineNumberColumnSetting.Label : row.ToString()
                     },
-                    false);
-
+                    row == 0);
 
                 grid.Children.Add(cell);
                 Grid.SetRow(cell, row);
@@ -228,19 +227,6 @@ namespace ElementUI.WpfControls
                         GridUnitType.Pixel);
                 grid.RowDefinitions.Add(rowDefination);
 
-                if (row == 0)
-                {
-                    var border = new Border()
-                    {
-                        BorderBrush = _viewModel.VerticalBorderColor,
-                        BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
-                    };
-
-                    grid.Children.Add(border);
-                    Grid.SetRow(border, row);
-                    continue;
-                }
-
                 var cell = new Border()
                 {
                     BorderBrush = _viewModel.VerticalBorderColor,
@@ -251,6 +237,9 @@ namespace ElementUI.WpfControls
                 {
                     Width = 16,
                     Height = 16,
+                    HorizontalAlignment = GetHorizontalAlignment(row == 0
+                        ? _viewModel.SelectColumnSettings.HeaderAlign
+                        : _viewModel.SelectColumnSettings.Align),
                     VerticalAlignment = VerticalAlignment.Center,
                     BorderBrush = _viewModel.DefaultBorderColor,
                     BorderThickness = new Thickness(1)
