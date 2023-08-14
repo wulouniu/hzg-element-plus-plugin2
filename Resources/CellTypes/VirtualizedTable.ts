@@ -366,6 +366,11 @@ namespace ElementCellTypes {
                                 self.executeCustomCommandObject(commands, initParam);
                             }
                         }
+
+                        if (!this.vue.data.length) {
+                            return Vue.h("div");
+                        }
+
                         return Vue.h(SelectionCell, {
                             align: this.cellType.SelectColumnSettings.HeaderAlign,
                             onChange: onChange,
