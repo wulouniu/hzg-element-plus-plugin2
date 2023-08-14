@@ -93,11 +93,6 @@ namespace ElementUI.WpfControls
                     Grid.SetRow(tableCell, row);
                     Grid.SetColumn(tableCell, columnNum);
                     columnNum++;
-
-                    if (_viewModel.Stripe && row != 0 && row % 2 == 0)
-                    {
-                        tableCell.Background = _viewModel.StripeColor;
-                    }
                 });
             }
         }
@@ -284,7 +279,12 @@ namespace ElementUI.WpfControls
                 {
                     cell = CreateCellView(
                         new VirtualizedTableColumnSetting()
-                            { Label = cellType.OperationColumnSettings.Label }, true);
+                        {
+                            Label = cellType.OperationColumnSettings.Label,
+                            HeaderAlign = cellType.OperationColumnSettings.HeaderAlign,
+                            Width = cellType.OperationColumnSettings.Width,
+                            Align = cellType.OperationColumnSettings.Align,
+                        }, true);
                     cell.BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1);
                 }
                 else
@@ -295,12 +295,21 @@ namespace ElementUI.WpfControls
                         BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1)
                     };
 
-                    if (_viewModel.Stripe && row != 0 && row % 2 == 0)
+                    var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
+
+                    if (cellType.OperationColumnSettings.Align == "left")
                     {
-                        cell.Background = _viewModel.StripeColor;
+                        stackPanel.HorizontalAlignment = HorizontalAlignment.Left;
+                    }
+                    else if (cellType.OperationColumnSettings.Align == "right")
+                    {
+                        stackPanel.HorizontalAlignment = HorizontalAlignment.Right;
+                    }
+                    else
+                    {
+                        stackPanel.HorizontalAlignment = HorizontalAlignment.Center;
                     }
 
-                    var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
                     _viewModel.ActionButtons.ForEach(button =>
                     {
                         var bg = drawingHelper.GetBrush(button.StyleType);
@@ -493,10 +502,6 @@ namespace ElementUI.WpfControls
 
         public bool ShowSelectColumn { get; set; }
 
-        public bool Stripe { get; set; }
-
-        public Brush StripeColor { get; set; } = ConvertStringToBrush("#fafafa");
-
         public Brush VerticalBorderColor { get; set; } = ConvertStringToBrush("#ebeef5");
 
         public Brush HeaderColor { get; set; } = ConvertStringToBrush("#909399");
@@ -506,16 +511,6 @@ namespace ElementUI.WpfControls
         public bool ShowOperationColumn { get; set; }
 
         public int? OperationColumnWidth { get; set; }
-
-        public GridLength OprColumnWidth
-        {
-            get { return new GridLength(OperationColumnWidth ?? 200, GridUnitType.Pixel); }
-        }
-
-        public GridLength BindingColumnsWidth =>
-            (ColumnSettings.Count != 0)
-                ? new GridLength(1, GridUnitType.Star)
-                : new GridLength(1, GridUnitType.Auto);
 
         public Brush DefaultBorderColor { get; set; } = ConvertStringToBrush("#dcdfe6");
 
