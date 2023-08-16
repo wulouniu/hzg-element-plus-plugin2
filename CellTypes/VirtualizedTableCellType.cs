@@ -30,7 +30,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     /// <summary>
     /// 根据数据源生成相关列信息
     /// </summary>
-    private void GenerateColumnsByDataSources(bool force = false)
+    private void GenerateColumnsByDataSources()
     {
         if (!IsTreeTable && AutoGenerateColumnsByDataSource)
         {
@@ -45,7 +45,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         }
         else
         {
-            var columnList = dataSource
+            Columns = dataSource
                 .Columns
                 .Where(i => i.ColumnName != "value" && i.ColumnName != "parentValue")
                 .Select(i =>
@@ -56,28 +56,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase
                     })
                 .OfType<INamedObject>()
                 .ToList();
-
-            var newColumns = new List<INamedObject>();
-
-            var existColumnsDict = Columns.ToDictionary(i => (i as VirtualizedTableColumnSetting)?.DataColumnName);
-
-            foreach (var column in columnList)
-            {
-                // 如果已经存在同名列，则使用已存在的列, 保留列的其他设置
-                var dataColumnName = (column as VirtualizedTableColumnSetting)?.DataColumnName;
-                if (dataColumnName != null &&
-                    !force &&
-                    existColumnsDict.TryGetValue(dataColumnName, out var value))
-                {
-                    newColumns.Add(value);
-                }
-                else
-                {
-                    newColumns.Add(column);
-                }
-            }
-
-            Columns = newColumns;
         }
     }
 
@@ -121,7 +99,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
             if (!AutoGenerateColumnsByDataSource || IsTreeTable)
             {
-                GenerateColumnsByDataSources(true);
+                GenerateColumnsByDataSources();
             }
         }
     }
@@ -134,7 +112,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         set
         {
             _bindingTableOptions = value;
-            GenerateColumnsByDataSources();
+
+            if (Columns == null || !Columns.Any())
+            {
+                GenerateColumnsByDataSources();
+            }
         }
     }
 
@@ -152,7 +134,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         set
         {
             _bindingTreeTableOptions = value;
-            GenerateColumnsByDataSources();
+
+            if (Columns == null || !Columns.Any())
+            {
+                GenerateColumnsByDataSources();
+            }
         }
     }
 
@@ -185,15 +171,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
 
-    [SRDisplayName(nameof(Resources.TableCellType_ShowSelectColumn))]
-    [BoolProperty]
-    [DefaultValue(false)]
-    public bool ShowSelectionColumn { get; set; } = false;
-
-    [SRDisplayName(nameof(Resources.TableCellType_SelectColumnSettings))]
-    [ObjectProperty(IndentLevel = 2, ObjType = typeof(SelectColumnSettings))]
-    public SelectColumnSettings SelectColumnSettings { get; set; } = new();
-
     [SRDisplayName(nameof(Resources.TableCellType_ShowLineNumberColumn))]
     [DefaultValue(false)]
     [BoolProperty]
@@ -202,6 +179,15 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TableCellType_LineNumberColumnSetting))]
     [ObjectProperty(IndentLevel = 2, ObjType = typeof(ExtraColumnSettings))]
     public ExtraColumnSettings LineNumberColumnSetting { get; set; } = new();
+    
+    [SRDisplayName(nameof(Resources.TableCellType_ShowSelectColumn))]
+    [BoolProperty]
+    [DefaultValue(false)]
+    public bool ShowSelectionColumn { get; set; } = false;
+
+    [SRDisplayName(nameof(Resources.TableCellType_SelectColumnSettings))]
+    [ObjectProperty(IndentLevel = 2, ObjType = typeof(SelectColumnSettings))]
+    public SelectColumnSettings SelectColumnSettings { get; set; } = new();
 
     [SRDisplayName(nameof(Resources.TableCellType_ShowOperationColumn))]
     [BoolProperty]

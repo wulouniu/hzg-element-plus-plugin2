@@ -518,7 +518,7 @@ namespace ElementUI.WpfControls
         {
             ElementTableName = cellType.TableName;
             AutoGenerateColumnsByDataSource = cellType.AutoGenerateColumnsByDataSource;
-            if (AutoGenerateColumnsByDataSource)
+            if (AutoGenerateColumnsByDataSource && !cellType.IsTreeTable)
             {
                 ColumnSettings = cellType.BindingTableOptions?.Columns
                     .Select(x => new VirtualizedTableColumnSetting() { Label = x.ColumnName }).ToList();
@@ -547,7 +547,7 @@ namespace ElementUI.WpfControls
             SelectColumnSettings = cellType.SelectColumnSettings;
             OperationColumnSettings = cellType.OperationColumnSettings;
             ShowIndexColumn = cellType.ShowLineNumberColumn;
-            ShowSelectColumn = cellType.ShowSelectionColumn;
+            ShowSelectColumn = cellType.ShowSelectionColumn && !cellType.IsTreeTable;
             ShowOperationColumn = cellType.ShowOperationColumn;
             ActionButtons = cellType.OperationColumnSettings.ActionButtons
                 .Select(x => x as VirtualizedTableActionButton).ToList();
