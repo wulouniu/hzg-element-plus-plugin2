@@ -16,113 +16,449 @@ namespace ElementUI.WpfControls
     {
         private readonly VirtualizedTableDrawingControlViewModel _viewModel;
 
-        private IDrawingHelper _drawingHelper;
-
         public VirtualizedTableDrawingControl(CellTypeViewModelStyle cellStyle, VirtualizedTableCellType cellType,
             IDrawingHelper drawingHelper)
         {
-            _drawingHelper = drawingHelper;
             var viewModel = new VirtualizedTableDrawingControlViewModel(cellType, drawingHelper);
-            if (cellStyle.Foreground == null)
-            {
-                cellStyle.Foreground = ColorHelper.Text;
-            }
+            cellStyle.Foreground ??= ColorHelper.Text;
 
-            this.DataContext = viewModel;
-            this._viewModel = viewModel;
+            DataContext = viewModel;
+            _viewModel = viewModel;
             InitializeComponent();
-            if (viewModel.ShowIndexColumn)
-            {
-                this.InitIndexColumnView();
-            }
-
-            if (viewModel.ShowSelectColumn)
-            {
-                this.InitSelectColumnView();
-            }
-
-            this.InitTableView();
-            if (viewModel.ShowOperationColumn)
-            {
-                this.InitOperationColumnView(drawingHelper, cellType);
-            }
+            InitTableView(viewModel, cellType, drawingHelper);
         }
 
-        private List<List<string>> CreateTableData()
+        private void InitTableView(VirtualizedTableDrawingControlViewModel viewModel,
+            VirtualizedTableCellType cellType,
+            IDrawingHelper drawingHelper)
         {
-            var result = new List<List<string>>();
-
-            for (int row = 1; row < _viewModel.RowCount; row++)
-            {
-                var rowData = new List<string>();
-                _viewModel.ColumnSettings.ForEach(x => { rowData.Add(Properties.Resources.TableCellType_SampleData); });
-                result.Add(rowData);
-            }
-
-            return result;
-        }
-
-        private void InitTableView()
-        {
-            var grid = this.TableView;
-            InitTableRowAndColumn(grid);
-            var tableData = CreateTableData();
-
+            var grid = TableView;
+            InitGridColumnDefinitions(grid, drawingHelper);
 
             var gridColumn = 0;
-            _viewModel.ColumnSettings.ForEach(x =>
-            {
-                var tableCell = CreateCellView(x, true);
-                grid.Children.Add(tableCell);
-                Grid.SetRow(tableCell, 0);
-                Grid.SetColumn(tableCell, gridColumn);
-                gridColumn++;
-            });
 
-            for (int row = 1; row < _viewModel.RowCount; row++)
+            var columnSettings = GetColumnSettings();
+
+            for (int i = 0; i < columnSettings.Count; i++)
             {
-                var rowData = tableData[row - 1];
-                int columnNum = 0;
-                _viewModel.ColumnSettings.ForEach(x =>
+                var columnSetting = columnSettings[i];
+                Border cell;
+
+                if (columnSetting.IsLineNumberColumn)
                 {
-                    var column = x.Clone() as VirtualizedTableColumnSetting;
-                    column.Label = rowData[columnNum];
-                    column.HeaderAlign = column.Align;
-                    var tableCell = CreateCellView(column, false);
-                    grid.Children.Add(tableCell);
-                    Grid.SetRow(tableCell, row);
-                    Grid.SetColumn(tableCell, columnNum);
-                    columnNum++;
-                });
-            }
-        }
-
-        private void InitTableRowAndColumn(Grid grid)
-        {
-            for (int row = 0; row < _viewModel.RowCount; row++)
-            {
-                var rowDefination = new RowDefinition();
-                rowDefination.Height = new GridLength(
-                    (row == 0) ? _viewModel.SmallerCellSize : _viewModel.CellSize,
-                    GridUnitType.Pixel
-                );
-                grid.RowDefinitions.Add(rowDefination);
-            }
-
-            _viewModel.ColumnSettings.ForEach(columnSetting =>
-            {
-                var columnDefination = new ColumnDefinition();
-                if (columnSetting.Width != null)
+                    cell = CreateCellView(new VirtualizedTableColumnSetting
+                    {
+                        HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
+                        Align = _viewModel.LineNumberColumnSetting.Align,
+                        Label = _viewModel.LineNumberColumnSetting.Label
+                    }, true);
+                }
+                else if (columnSetting.IsSelectColumn)
                 {
-                    columnDefination.Width = new GridLength((int)columnSetting.Width, GridUnitType.Pixel);
+                    cell = new Border
+                    {
+                        BorderBrush = _viewModel.VerticalBorderColor,
+                        BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1),
+                        Child = new CheckBox()
+                        {
+                            Width = 16,
+                            Height = 16,
+                            HorizontalAlignment = GetHorizontalAlignment(_viewModel.SelectColumnSettings.HeaderAlign),
+                            VerticalAlignment = VerticalAlignment.Center,
+                            BorderBrush = _viewModel.DefaultBorderColor,
+                            BorderThickness = new Thickness(1)
+                        }
+                    };
+                }
+                else if (columnSetting.IsOperationColumn)
+                {
+                    cell = CreateCellView(
+                        new VirtualizedTableColumnSetting()
+                        {
+                            Label = cellType.OperationColumnSettings.Label,
+                            HeaderAlign = cellType.OperationColumnSettings.HeaderAlign,
+                            Width = cellType.OperationColumnSettings.Width,
+                            Align = cellType.OperationColumnSettings.Align,
+                        }, true);
+                    cell.BorderThickness = new Thickness(0, 0, 0, 1);
                 }
                 else
                 {
-                    columnDefination.Width = new GridLength(1, GridUnitType.Star);
+                    cell = CreateCellView(columnSetting, true);
                 }
 
-                grid.ColumnDefinitions.Add(columnDefination);
+                if (i != columnSettings.Count - 1 &&
+                    columnSetting.Fixed == "left" &&
+                    columnSettings[i + 1].Fixed == "none")
+                {
+                    cell.BorderThickness = new Thickness(cell.BorderThickness.Left, cell.BorderThickness.Top, 1, 1);
+                }
+
+                if (i >= 1 &&
+                    columnSetting.Fixed == "right" &&
+                    columnSettings[i - 1].Fixed != "right")
+                {
+                    cell.BorderThickness = new Thickness(1, cell.BorderThickness.Top, BorderThickness.Right, 1);
+                }
+
+                grid.Children.Add(cell);
+                Grid.SetRow(cell, 0);
+                Grid.SetColumn(cell, gridColumn);
+                gridColumn++;
+            }
+
+            for (var row = 1; row < _viewModel.RowCount; row++)
+            {
+                for (var i = 0; i < columnSettings.Count; i++)
+                {
+                    var columnSetting = columnSettings[i];
+                    Border cell;
+                    if (columnSetting.IsLineNumberColumn)
+                    {
+                        cell = CreateCellView(new VirtualizedTableColumnSetting
+                        {
+                            HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
+                            Align = _viewModel.LineNumberColumnSetting.Align,
+                            Label = row.ToString()
+                        }, false);
+                    }
+                    else if (columnSetting.IsSelectColumn)
+                    {
+                        cell = new Border
+                        {
+                            BorderBrush = _viewModel.VerticalBorderColor,
+                            BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1),
+                            Child = new CheckBox()
+                            {
+                                Width = 16,
+                                Height = 16,
+                                HorizontalAlignment =
+                                    GetHorizontalAlignment(_viewModel.SelectColumnSettings.Align),
+                                VerticalAlignment = VerticalAlignment.Center,
+                                BorderBrush = _viewModel.DefaultBorderColor,
+                                BorderThickness = new Thickness(1)
+                            }
+                        };
+                    }
+                    else if (columnSetting.IsOperationColumn)
+                    {
+                        cell = new Border()
+                        {
+                            BorderBrush = _viewModel.VerticalBorderColor,
+                            BorderThickness = new Thickness(0, 0, 0, 1)
+                        };
+
+                        var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
+
+                        if (cellType.OperationColumnSettings.Align == "left")
+                        {
+                            stackPanel.HorizontalAlignment = HorizontalAlignment.Left;
+                        }
+                        else if (cellType.OperationColumnSettings.Align == "right")
+                        {
+                            stackPanel.HorizontalAlignment = HorizontalAlignment.Right;
+                        }
+                        else
+                        {
+                            stackPanel.HorizontalAlignment = HorizontalAlignment.Center;
+                        }
+
+                        _viewModel.ActionButtons.ForEach(button =>
+                        {
+                            var bg = drawingHelper.GetBrush(button.StyleType);
+                            if (button.Type == "button")
+                            {
+                                var buttonContent = new StackPanel()
+                                {
+                                    HorizontalAlignment = HorizontalAlignment.Center,
+                                    VerticalAlignment = VerticalAlignment.Center
+                                };
+                                buttonContent.Orientation = Orientation.Horizontal;
+                                var imageControl = GetButtonIcon(button, drawingHelper);
+                                if (imageControl != null)
+                                {
+                                    imageControl.Margin = new Thickness(0, 0, 5, 0);
+                                    buttonContent.Children.Add(imageControl);
+                                }
+
+                                buttonContent.Children.Add(new TextBlock()
+                                {
+                                    Text = button.Name,
+                                    Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
+                                });
+
+                                var border = new Border()
+                                {
+                                    CornerRadius = new CornerRadius(4),
+                                    BorderBrush = bg ?? _viewModel.DefaultBorderColor,
+                                    BorderThickness = new Thickness(1),
+                                    Margin = new Thickness(5, 0, 5, 0),
+                                    Height = 30,
+                                    Width = 60,
+                                    Background = bg
+                                };
+
+                                if (button.Shape == "round")
+                                {
+                                    border.CornerRadius = new CornerRadius(15);
+                                }
+                                else if (button.Shape == "circle")
+                                {
+                                    border.CornerRadius = new CornerRadius(30, 30, 30, 30);
+                                }
+
+                                border.Child = buttonContent;
+                                stackPanel.Children.Add(border);
+                            }
+                            else if (button.Type == "link")
+                            {
+                                var textBlock = new TextBlock()
+                                {
+                                    Text = button.Name,
+                                    Margin = new Thickness(5, 0, 5, 0),
+                                    Foreground = bg ?? _viewModel.DefaultTextColor,
+                                    VerticalAlignment = VerticalAlignment.Center
+                                };
+                                stackPanel.Children.Add(textBlock);
+                            }
+                            else
+                            {
+                                var imageControl = GetButtonIcon(button, drawingHelper);
+                                if (imageControl != null)
+                                {
+                                    imageControl.Margin = new Thickness(5, 0, 5, 0);
+                                    imageControl.Width = button.IconWidth;
+                                    imageControl.Height = button.IconHeight;
+                                    imageControl.VerticalAlignment = VerticalAlignment.Center;
+                                    stackPanel.Children.Add(imageControl);
+                                }
+                            }
+                        });
+                        cell.Child = stackPanel;
+                    }
+                    else
+                    {
+                        var column = columnSetting.Clone() as VirtualizedTableColumnSetting;
+                        column.Label = Properties.Resources.TableCellType_SampleData;
+                        column.HeaderAlign = column.Align;
+                        cell = CreateCellView(column, false);
+                    }
+
+                    if (i != columnSettings.Count - 1 &&
+                        columnSetting.Fixed == "left" &&
+                        columnSettings[i + 1].Fixed == "none")
+                    {
+                        cell.BorderThickness = new Thickness(cell.BorderThickness.Left, cell.BorderThickness.Top, 1, 1);
+                    }
+
+                    if (i >= 1 &&
+                        columnSetting.Fixed == "right" &&
+                        columnSettings[i - 1].Fixed != "right")
+                    {
+                        cell.BorderThickness = new Thickness(1, cell.BorderThickness.Top, BorderThickness.Right, 1);
+                    }
+
+                    grid.Children.Add(cell);
+                    Grid.SetRow(cell, row);
+                    Grid.SetColumn(cell, i);
+                }
+            }
+        }
+
+        private FrameworkElement GetButtonIcon(VirtualizedTableActionButton button,
+            IDrawingHelper drawingHelper)
+        {
+            var imageValue = button.Icon as ImageValue;
+            FrameworkElement imageControl = null;
+            if (imageValue != null)
+            {
+                imageControl = IconHelper.GetIcon(imageValue, drawingHelper) as FrameworkElement;
+            }
+
+            if (imageControl != null)
+            {
+                imageControl.Height = 16;
+                imageControl.Width = 16;
+            }
+
+            return imageControl;
+        }
+
+        public class ColumnSetting : VirtualizedTableColumnSetting
+        {
+            public bool IsLineNumberColumn { get; set; }
+
+            public bool IsSelectColumn { get; set; }
+
+            public bool IsOperationColumn { get; set; }
+        }
+
+        private List<ColumnSetting> GetColumnSettings()
+        {
+            var columnSettings = new List<ColumnSetting>();
+
+            if (_viewModel.ShowIndexColumn)
+            {
+                columnSettings.Add(new ColumnSetting
+                {
+                    Width = _viewModel.LineNumberColumnSetting.Width,
+                    HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
+                    Align = _viewModel.LineNumberColumnSetting.Align,
+                    Label = _viewModel.LineNumberColumnSetting.Label,
+                    Fixed = _viewModel.LineNumberColumnSetting.Fixed,
+                    IsLineNumberColumn = true
+                });
+            }
+
+            if (_viewModel.ShowSelectColumn)
+            {
+                columnSettings.Add(new ColumnSetting
+                {
+                    Width = _viewModel.SelectColumnSettings.Width,
+                    HeaderAlign = _viewModel.SelectColumnSettings.HeaderAlign,
+                    Align = _viewModel.SelectColumnSettings.Align,
+                    Label = _viewModel.SelectColumnSettings.Label,
+                    Fixed = _viewModel.SelectColumnSettings.Fixed,
+                    IsSelectColumn = true
+                });
+            }
+
+            foreach (var columnSetting in _viewModel.ColumnSettings)
+            {
+                columnSettings.Add(new ColumnSetting
+                {
+                    Width = columnSetting.Width,
+                    HeaderAlign = columnSetting.HeaderAlign,
+                    Align = columnSetting.Align,
+                    Label = columnSetting.Label,
+                    Fixed = columnSetting.Fixed,
+                });
+            }
+
+            if (_viewModel.ShowOperationColumn)
+            {
+                columnSettings.Add(new ColumnSetting
+                {
+                    Width = _viewModel.OperationColumnWidth,
+                    HeaderAlign = _viewModel.OperationColumnSettings.HeaderAlign,
+                    Align = _viewModel.OperationColumnSettings.Align,
+                    Label = _viewModel.OperationColumnSettings.Label,
+                    Fixed = _viewModel.OperationColumnSettings.Fixed,
+                    IsOperationColumn = true
+                });
+            }
+
+            var leftFixedColumnSettings = columnSettings.Where(x => x.Fixed == "left").ToList();
+            var noneFixedColumnSettings = columnSettings.Where(x => x.Fixed == "none").ToList();
+            var rightFixedColumnSettings = columnSettings.Where(x => x.Fixed == "right").ToList();
+
+            return leftFixedColumnSettings
+                .Concat(noneFixedColumnSettings)
+                .Concat(rightFixedColumnSettings)
+                .ToList();
+        }
+
+        private void InitGridColumnDefinitions(Grid grid, IDrawingHelper drawingHelper)
+        {
+            var columnSettings = GetColumnSettings();
+
+            var availableWidth = drawingHelper.GetImageCellSize().Width;
+
+            for (var row = 0; row < _viewModel.RowCount; row++)
+            {
+                var rowDefinitions = new RowDefinition
+                {
+                    Height = new GridLength(50, GridUnitType.Pixel)
+                };
+
+                grid.RowDefinitions.Add(rowDefinitions);
+            }
+
+            var needCalcColumnIndexes = new HashSet<VirtualizedTableColumnSetting>();
+
+            foreach (var columnSetting in columnSettings)
+            {
+                if (columnSetting.Width != null)
+                {
+                    availableWidth -= (int)columnSetting.Width;
+                }
+                else
+                {
+                    if (columnSetting.Fixed == "right")
+                    {
+                        availableWidth -= 100;
+                    }
+                    else
+                    {
+                        needCalcColumnIndexes.Add(columnSetting);
+                    }
+                }
+            }
+
+            var averageWidth = Math.Floor(availableWidth / needCalcColumnIndexes.Count);
+            var totalWidth = 0;
+
+            columnSettings.ForEach(columnSetting =>
+            {
+                var columnDefinition = new ColumnDefinition();
+
+                var width = columnSetting.Width;
+
+                if (width is null or 0)
+                {
+                    width = (int)Math.Max(averageWidth, 100);
+                }
+
+                columnDefinition.Width = new GridLength((int)width, GridUnitType.Pixel);
+                totalWidth += (int)width;
+                grid.ColumnDefinitions.Add(columnDefinition);
             });
+
+            // 使用到的列宽度总和大于可用宽度，需要重新计算
+            if (totalWidth > drawingHelper.GetImageCellSize().Width)
+            {
+                var fixedColumnWidth = 0d;
+                var usedWidth = 0d;
+
+                for (int i = 0; i < columnSettings.Count; i++)
+                {
+                    var c = columnSettings[i];
+
+                    // 直接跳过
+                    if (c.Fixed == "left" || c.Fixed == "right")
+                    {
+                        fixedColumnWidth += (int)grid.ColumnDefinitions[i].Width.Value;
+                    }
+                }
+
+                var availableWidth1 = drawingHelper.GetImageCellSize().Width - fixedColumnWidth;
+
+                for (int i = 0; i < columnSettings.Count; i++)
+                {
+                    var c = columnSettings[i];
+
+                    // 直接跳过
+                    if (c.Fixed == "left" || c.Fixed == "right")
+                    {
+                        continue;
+                    }
+
+                    var width = grid.ColumnDefinitions[i].Width.Value;
+
+                    if (usedWidth >= availableWidth1)
+                    {
+                        width = 0;
+                    }
+                    else if (availableWidth1 - usedWidth < width)
+                    {
+                        width = availableWidth1 - usedWidth;
+                    }
+
+                    usedWidth += width;
+
+                    grid.ColumnDefinitions[i].Width = new GridLength(width, GridUnitType.Pixel);
+                }
+            }
         }
 
         private Border CreateCellView(VirtualizedTableColumnSetting column, bool isHeader)
@@ -171,231 +507,6 @@ namespace ElementUI.WpfControls
                 _ => TextAlignment.Center
             };
         }
-        
-        private void InitIndexColumnView()
-        {
-            var grid = this.IndexColumnView;
-
-            if (_viewModel.LineNumberColumnSetting.Width != null)
-            {
-                grid.Width = Convert.ToInt32(_viewModel.LineNumberColumnSetting.Width);
-            }
-
-            for (int row = 0; row < _viewModel.RowCount; row++)
-            {
-                var rowDefinition = new RowDefinition
-                {
-                    Height = new GridLength(row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize,
-                        GridUnitType.Pixel)
-                };
-                grid.RowDefinitions.Add(rowDefinition);
-
-                var cell = CreateCellView(
-                    new VirtualizedTableColumnSetting()
-                    {
-                        HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
-                        Align = _viewModel.LineNumberColumnSetting.Align,
-                        Label = row == 0 ? _viewModel.LineNumberColumnSetting.Label : row.ToString()
-                    },
-                    row == 0);
-
-                grid.Children.Add(cell);
-                Grid.SetRow(cell, row);
-            }
-        }
-
-        private void InitSelectColumnView()
-        {
-            var grid = this.SelectColumnView;
-
-            if (_viewModel.SelectColumnSettings.Width != null)
-            {
-                grid.Width = Convert.ToInt32(_viewModel.SelectColumnSettings.Width);
-            }
-            /*
-            else
-            {
-                SelectColumnDefinition.Width = new GridLength(0.5, GridUnitType.Star);
-            }
-            */
-
-            for (int row = 0; row < _viewModel.RowCount; row++)
-            {
-                var rowDefination = new RowDefinition();
-                rowDefination.Height =
-                    new GridLength(row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize,
-                        GridUnitType.Pixel);
-                grid.RowDefinitions.Add(rowDefination);
-
-                var cell = new Border()
-                {
-                    BorderBrush = _viewModel.VerticalBorderColor,
-                    BorderThickness = new Thickness(0, 0, _viewModel.ShowVerticalBorder ? 1 : 0, 1)
-                };
-
-                cell.Child = new CheckBox()
-                {
-                    Width = 16,
-                    Height = 16,
-                    HorizontalAlignment = GetHorizontalAlignment(row == 0
-                        ? _viewModel.SelectColumnSettings.HeaderAlign
-                        : _viewModel.SelectColumnSettings.Align),
-                    VerticalAlignment = VerticalAlignment.Center,
-                    BorderBrush = _viewModel.DefaultBorderColor,
-                    BorderThickness = new Thickness(1)
-                };
-
-
-                grid.Children.Add(cell);
-                Grid.SetRow(cell, row);
-            }
-        }
-
-        private void InitOperationColumnView(IDrawingHelper drawingHelper, VirtualizedTableCellType cellType)
-        {
-            var grid = this.OperationColumnView;
-            for (int row = 0; row < _viewModel.RowCount; row++)
-            {
-                var rowDefination = new RowDefinition();
-                rowDefination.Height = new GridLength(
-                    row == 0 ? _viewModel.SmallerCellSize : _viewModel.CellSize,
-                    GridUnitType.Pixel);
-                grid.RowDefinitions.Add(rowDefination);
-
-                Border cell;
-                var verticalBorder = _viewModel.ShowVerticalBorder ? 1 : 0;
-                if (row == 0)
-                {
-                    cell = CreateCellView(
-                        new VirtualizedTableColumnSetting()
-                        {
-                            Label = cellType.OperationColumnSettings.Label,
-                            HeaderAlign = cellType.OperationColumnSettings.HeaderAlign,
-                            Width = cellType.OperationColumnSettings.Width,
-                            Align = cellType.OperationColumnSettings.Align,
-                        }, true);
-                    cell.BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1);
-                }
-                else
-                {
-                    cell = new Border()
-                    {
-                        BorderBrush = _viewModel.VerticalBorderColor,
-                        BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1)
-                    };
-
-                    var stackPanel = new StackPanel() { Orientation = Orientation.Horizontal };
-
-                    if (cellType.OperationColumnSettings.Align == "left")
-                    {
-                        stackPanel.HorizontalAlignment = HorizontalAlignment.Left;
-                    }
-                    else if (cellType.OperationColumnSettings.Align == "right")
-                    {
-                        stackPanel.HorizontalAlignment = HorizontalAlignment.Right;
-                    }
-                    else
-                    {
-                        stackPanel.HorizontalAlignment = HorizontalAlignment.Center;
-                    }
-
-                    _viewModel.ActionButtons.ForEach(button =>
-                    {
-                        var bg = drawingHelper.GetBrush(button.StyleType);
-                        if (button.Type == "button")
-                        {
-                            var buttonContent = new StackPanel()
-                            {
-                                HorizontalAlignment = HorizontalAlignment.Center,
-                                VerticalAlignment = VerticalAlignment.Center
-                            };
-                            buttonContent.Orientation = Orientation.Horizontal;
-                            var imageControl = GetButtonIcon(button, drawingHelper);
-                            if (imageControl != null)
-                            {
-                                imageControl.Margin = new Thickness(0, 0, 5, 0);
-                                buttonContent.Children.Add(imageControl);
-                            }
-
-                            buttonContent.Children.Add(new TextBlock()
-                            {
-                                Text = button.Name,
-                                Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
-                            });
-
-                            var border = new Border()
-                            {
-                                CornerRadius = new CornerRadius(4),
-                                BorderBrush = bg ?? _viewModel.DefaultBorderColor,
-                                BorderThickness = new Thickness(1),
-                                Margin = new Thickness(5, 0, 5, 0),
-                                Height = 30,
-                                Width = 60,
-                                Background = bg
-                            };
-
-                            if (button.Shape == "round")
-                            {
-                                border.CornerRadius = new CornerRadius(15);
-                            }
-                            else if (button.Shape == "circle")
-                            {
-                                border.CornerRadius = new CornerRadius(30, 30, 30, 30);
-                            }
-
-                            border.Child = buttonContent;
-                            stackPanel.Children.Add(border);
-                        }
-                        else if (button.Type == "link")
-                        {
-                            var textBlock = new TextBlock()
-                            {
-                                Text = button.Name,
-                                Margin = new Thickness(5, 0, 5, 0),
-                                Foreground = bg ?? _viewModel.DefaultTextColor,
-                                VerticalAlignment = VerticalAlignment.Center
-                            };
-                            stackPanel.Children.Add(textBlock);
-                        }
-                        else
-                        {
-                            var imageControl = GetButtonIcon(button, drawingHelper);
-                            if (imageControl != null)
-                            {
-                                imageControl.Margin = new Thickness(5, 0, 5, 0);
-                                imageControl.Width = button.IconWidth;
-                                imageControl.Height = button.IconHeight;
-                                imageControl.VerticalAlignment = VerticalAlignment.Center;
-                                stackPanel.Children.Add(imageControl);
-                            }
-                        }
-                    });
-                    cell.Child = stackPanel;
-                }
-
-                grid.Children.Add(cell);
-                Grid.SetRow(cell, row);
-            }
-        }
-
-        private FrameworkElement GetButtonIcon(VirtualizedTableActionButton button,
-            IDrawingHelper drawingHelper)
-        {
-            var imageValue = button.Icon as ImageValue;
-            FrameworkElement imageControl = null;
-            if (imageValue != null)
-            {
-                imageControl = IconHelper.GetIcon(imageValue, drawingHelper) as FrameworkElement;
-            }
-
-            if (imageControl != null)
-            {
-                imageControl.Height = 16;
-                imageControl.Width = 16;
-            }
-
-            return imageControl;
-        }
     }
 
     public class VirtualizedTableDrawingControlViewModel
@@ -434,13 +545,14 @@ namespace ElementUI.WpfControls
 
             LineNumberColumnSetting = cellType.LineNumberColumnSetting;
             SelectColumnSettings = cellType.SelectColumnSettings;
+            OperationColumnSettings = cellType.OperationColumnSettings;
             ShowIndexColumn = cellType.ShowLineNumberColumn;
             ShowSelectColumn = cellType.ShowSelectionColumn;
             ShowOperationColumn = cellType.ShowOperationColumn;
             ActionButtons = cellType.OperationColumnSettings.ActionButtons
                 .Select(x => x as VirtualizedTableActionButton).ToList();
             OperationColumnWidth = cellType.ShowOperationColumn ? cellType.OperationColumnSettings.Width : 0;
-            RowCount = (int)drawingHelper.GetImageCellSize().Height * 2 / 3 / CellSize - 1;
+            RowCount = (int)drawingHelper.GetImageCellSize().Height * 2 / 3 / 50 - 1;
         }
 
         private static Brush ConvertStringToBrush(string color)
@@ -454,32 +566,7 @@ namespace ElementUI.WpfControls
 
         public List<VirtualizedTableColumnSetting> ColumnSettings { get; set; }
 
-        public string TableSize { get; set; }
-
         public bool ShowVerticalBorder { get; set; }
-
-        public int CellSize
-        {
-            get
-            {
-                int cellSize = 60;
-                if (TableSize == "default")
-                {
-                    cellSize = 50;
-                }
-                else if (TableSize == "small")
-                {
-                    cellSize = 40;
-                }
-
-                return cellSize;
-            }
-        }
-
-        public int SmallerCellSize
-        {
-            get { return CellSize - 10; }
-        }
 
         public int RowCount { get; set; }
 
@@ -487,7 +574,9 @@ namespace ElementUI.WpfControls
 
         public ExtraColumnSettings LineNumberColumnSetting { get; set; }
 
-        public ExtraColumnSettings SelectColumnSettings { get; set; }
+        public SelectColumnSettings SelectColumnSettings { get; set; }
+
+        public OperationColumnSettings OperationColumnSettings { get; set; }
 
         public bool ShowSelectColumn { get; set; }
 

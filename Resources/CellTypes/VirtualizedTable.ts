@@ -346,7 +346,7 @@ namespace ElementCellTypes {
                         });
                     },
                     headerCellRenderer: () => {
-                        const allSelected = this.vue.data.every((row) => row.fgc_checked)
+                        const allSelected = this.vue.data.length && this.vue.data.every((row) => row.fgc_checked)
                         const containsChecked = this.vue.data.some((row) => row.fgc_checked)
 
                         const onChange = (value) => {
@@ -366,11 +366,6 @@ namespace ElementCellTypes {
                                 self.executeCustomCommandObject(commands, initParam);
                             }
                         }
-
-                        if (!this.vue.data.length) {
-                            return Vue.h("div");
-                        }
-
                         return Vue.h(SelectionCell, {
                             align: this.cellType.SelectColumnSettings.HeaderAlign,
                             onChange: onChange,
