@@ -30,6 +30,8 @@
 		<Content Include="tsconfig.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
+        <None Remove="Resources\images\VirtualizedTable.png"/>
+        <Resource Include="Resources\images\VirtualizedTable.png"/>
 	</ItemGroup>
 	<ItemGroup>
 		<None Update="PluginConfig.json">

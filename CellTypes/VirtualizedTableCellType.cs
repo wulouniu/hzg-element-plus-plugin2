@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 
 namespace ElementUI;
 
-[Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]
+[Icon("pack://application:,,,/ElementUI;component/Resources/Images/VirtualizedTable.png")]
 [OrderWeight((int)Utils.OrderWeight.VirtualizedTable)]
 [Designer("ElementUI.VirtualizedTableCellTypeDesigner, ElementUI")]
 public class VirtualizedTableCellType : ElementCellTypeBase
