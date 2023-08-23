@@ -480,12 +480,12 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     convertRowData(item) {
-                        const data = {};
-
+                        const data = {...item};
+                        delete data.fgc_row_key;
+                        delete data.fgc_checked;
                         this.columns.forEach((column) => {
                             data[column.title ?? column.key] = item[column.key];
                         });
-
                         return data;
                     },
                     handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
