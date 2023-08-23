@@ -1201,6 +1201,9 @@
     <value>value:值|date:日期|text:文本</value>
   </data>
 	<data name="CascaderCellType_bindingOptions_Columns" xml:space="preserve">
+    <value>value:值|label:显示文本|parentValue:父节点值</value>
+  </data>
+    <data name="VirtualizedTableCellType_bindingOptions_Columns" xml:space="preserve">
     <value>value:值|parentValue:父节点值</value>
   </data>
 	<data name="CascaderCellType_options_DefaultNodeName" xml:space="preserve">

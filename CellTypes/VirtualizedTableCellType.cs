@@ -121,7 +121,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 
     [SRBindingDataSourceProperty(
-        Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns),
+        Columns = nameof(Resources.VirtualizedTableCellType_bindingOptions_Columns),
         IndentLevel = 1,
         IsIdPidStructure = true,
         TreeIdColumnName = "value",

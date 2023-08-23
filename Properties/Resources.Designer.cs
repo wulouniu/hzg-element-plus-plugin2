@@ -530,7 +530,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to value:Value|parentValue:ParentValue.
+        ///   Looks up a localized string similar to value:Value|label:Label|parentValue:ParentValue.
         /// </summary>
         public static string CascaderCellType_bindingOptions_Columns {
             get {
@@ -6522,6 +6522,15 @@ namespace ElementUI.Properties {
         public static string UploadCellType_upload {
             get {
                 return ResourceManager.GetString("UploadCellType_upload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to value:Value|parentValue:ParentValue.
+        /// </summary>
+        public static string VirtualizedTableCellType_bindingOptions_Columns {
+            get {
+                return ResourceManager.GetString("VirtualizedTableCellType_bindingOptions_Columns", resourceCulture);
             }
         }
         

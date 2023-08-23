@@ -1197,6 +1197,9 @@ Uncheck this option can customize the click behavior by command.</value>
     <value>value:Value|date:Date|text:Text</value>
   </data>
   <data name="CascaderCellType_bindingOptions_Columns" xml:space="preserve">
+    <value>value:Value|label:Label|parentValue:ParentValue</value>
+  </data>
+  <data name="VirtualizedTableCellType_bindingOptions_Columns" xml:space="preserve">
     <value>value:Value|parentValue:ParentValue</value>
   </data>
   <data name="CascaderCellType_options_DefaultNodeName" xml:space="preserve">
