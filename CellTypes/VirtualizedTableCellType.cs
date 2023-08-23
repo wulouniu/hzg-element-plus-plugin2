@@ -313,7 +313,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     {
         if (name is nameof(ClearSelection) or nameof(GetSelectedRow))
         {
-            return ShowSelectionColumn;
+            return ShowSelectionColumn && !IsTreeTable;
         }
 
         if (name is nameof(SetDataSourceByObjTree) or nameof(SetDataSourceByIdPidTable))
