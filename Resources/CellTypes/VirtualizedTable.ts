@@ -3,12 +3,11 @@ namespace ElementCellTypes {
     interface IColumnDataModel {
         Label: string;
         DataColumnName: string;
-        FormatStr: string;
-        Width: number;
+        FormatStr?: string;
+        Width?: number;
         Align: "left" | "center" | "right";
         Fixed: "none" | "left" | "right";
         HeaderAlign: "left" | "center" | "right";
-        Sortable: boolean;
     }
 
     enum FixedDir {
@@ -294,23 +293,8 @@ namespace ElementCellTypes {
             this.vue.calculateColumnLayout();
         }
 
-        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
-            const self = this;
-            let isLoading = false;
-
-            if (this.isTreeTable) {
-                if (this.cellType.BindingTreeTableOptions) {
-                    isLoading = true;
-                }
-            } else if (this.cellType.BindingTableOptions) {
-                isLoading = true;
-            }
-
-            const columns: IColumn[] = this.cellType.Columns.map(this.convertColumnDataModelToColumn);
-
-            this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
-                button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
-            });
+        private getColumns(items: IColumnDataModel[]) {
+            const columns: IColumn[] = items.map(this.convertColumnDataModelToColumn);
 
             const newColumns: IColumn[] = [];
 
@@ -345,7 +329,7 @@ namespace ElementCellTypes {
                                 const commands = this.cellType.SelectionChangedCommand;
                                 const initParam = {};
                                 initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked).map(this.vue.convertRowData);
-                                self.executeCustomCommandObject(commands, initParam);
+                                this.executeCustomCommandObject(commands, initParam);
                             }
                         };
 
@@ -374,7 +358,7 @@ namespace ElementCellTypes {
                                 const commands = this.cellType.SelectionChangedCommand;
                                 const initParam = {};
                                 initParam[commands.ParamProperties["selection"]] = this.vue.data.filter(i => i.fgc_checked);
-                                self.executeCustomCommandObject(commands, initParam);
+                                this.executeCustomCommandObject(commands, initParam);
                             }
                         }
                         return Vue.h(SelectionCell, {
@@ -405,8 +389,8 @@ namespace ElementCellTypes {
                         return Vue.h(ActionButtonsCell, {
                             data: this.cellType.OperationColumnSettings.ActionButtons,
                             rowData: data.rowData,
-                            executeCustomCommandObject: self.executeCustomCommandObject.bind(self),
-                            getIconComponent: self.getIconComponent.bind(self)
+                            executeCustomCommandObject: this.executeCustomCommandObject.bind(this),
+                            getIconComponent: this.getIconComponent.bind(this)
                         });
                     }
                 };
@@ -417,6 +401,27 @@ namespace ElementCellTypes {
 
                 newColumns.push(operationColumn);
             }
+            return newColumns;
+        }
+
+        public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            const self = this;
+            let isLoading = false;
+
+            if (this.isTreeTable) {
+                if (this.cellType.BindingTreeTableOptions) {
+                    isLoading = true;
+                }
+            } else if (this.cellType.BindingTableOptions) {
+                isLoading = true;
+            }
+
+            const columns: IColumn[] = this.getColumns(this.cellType.Columns);
+
+            this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
+                button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
+            });
+
 
             const option = {
                 el: "#" + this.uId,
@@ -457,7 +462,7 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         isLoading,
-                        columns: newColumns,
+                        columns,
                         data: [],
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
                         rowEventHandlers: {
@@ -668,7 +673,24 @@ namespace ElementCellTypes {
                 dataSource = JSON.parse(dataSource);
             }
 
-            this.vue.setData(dataSource);
+            if (Array.isArray(dataSource) && dataSource.length > 0 && this.cellType.AutoGenerateColumnsByDataSource) {
+                const sample = dataSource[0];
+                if (this.isPlainObject(sample)) {
+                    const data = Object.keys(sample).map((columnName, index) => {
+                        return {
+                            Label: columnName,
+                            DataColumnName: columnName,
+                            Align: "left",
+                            HeaderAlign: "left",
+                            Fixed: "none",
+                        }
+                    });
+
+                    this.vue.columns = this.getColumns(data as IColumnDataModel[]);
+                    this.vue.calculateColumnLayout();
+                }
+            }
+            this.setDataSource(dataSource);
         }
 
         SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty) {
@@ -698,7 +720,7 @@ namespace ElementCellTypes {
             });
 
             const tree = Forguncy.TreeHelper.buildTree(data, "value", "parentValue");
-            this.vue.setData(tree);
+            this.setDataSource(tree);
         }
 
         private queryElTableTotalRecords(): Promise<any> {
