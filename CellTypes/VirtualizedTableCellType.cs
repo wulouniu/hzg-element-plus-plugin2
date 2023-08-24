@@ -554,6 +554,12 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                     {
                         columnSetting.FormatStr = VirtualizedTableCellType.GetDefaultFormat(column.ColumnType);
                     }
+                    else if (item.BindingInfo.ColumnName == "FGC_CreateDate" &&
+                             item.BindingInfo.GetExtendColumnName() == null)
+                    {
+                        columnSetting.FormatStr =
+                            VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                    }
                 }
 
                 columnSettings.Add(columnSetting);

@@ -142,6 +142,12 @@ namespace ElementUI
                         {
                             columnSetting.formatStr = CellType.GetDefaultFormat(column.ColumnType);
                         }
+                        else if (item.BindingInfo.ColumnName == "FGC_CreateDate" &&
+                                 item.BindingInfo.GetExtendColumnName() == null)
+                        {
+                            columnSetting.formatStr =
+                                VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                        }
                     }
                     columnSettings.Add(columnSetting);
                 }
