@@ -241,7 +241,8 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
     [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
-    public void SetJsonDataSource([SRItemDisplayName(nameof(Resources.TableCellType_JsonData))] string dataSource)
+    public void SetJsonDataSource(
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required] string dataSource)
     {
         //
     }
