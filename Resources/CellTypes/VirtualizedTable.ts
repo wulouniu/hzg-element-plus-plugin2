@@ -516,18 +516,26 @@ namespace ElementCellTypes {
                             }
                         })
 
-                        this.data = data.map((i, index) => {
-                            const cloneItem = {
-                                "fgc_row_key": index,
-                                ...i,
-                            };
+                        const loop = (items: any[]) => {
+                            return items.map((i, index) => {
+                                const cloneItem = {
+                                    "fgc_row_key": index,
+                                    ...i,
+                                };
 
-                            formatMap.forEach((value, key) => {
-                                cloneItem[key] = self.formatValue(value, cloneItem[key]);
+                                formatMap.forEach((value, key) => {
+                                    cloneItem[key] = self.formatValue(value, cloneItem[key]);
+                                })
+
+                                if (i?.children?.length) {
+                                    cloneItem.children = loop(i.children);
+                                }
+
+                                return cloneItem;
                             })
+                        }
 
-                            return cloneItem;
-                        });
+                        this.data = loop(data);
                     },
                     calculateColumnLayout() {
                         let availableWidth = self.getContainer().width();
