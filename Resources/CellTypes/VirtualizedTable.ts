@@ -644,9 +644,9 @@ namespace ElementCellTypes {
                 const originalColumn = this.vue.columns[index];
 
                 this.vue.columns[index] = {
-                    isWidthAutoCalculated: !column.width,
                     ...this.vue.columns[index],
                     ...column,
+                    isWidthAutoCalculated: !column.width,
                     key: originalColumn.key,
                     dataKey: originalColumn.dataKey
                 };
