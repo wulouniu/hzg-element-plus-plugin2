@@ -265,7 +265,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByIdPidTable))]
-    [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
+    [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
     public void SetDataSourceByIdPidTable(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
         string dataSource,
