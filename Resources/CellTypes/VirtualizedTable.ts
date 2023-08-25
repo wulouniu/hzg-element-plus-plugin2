@@ -250,7 +250,7 @@ namespace ElementCellTypes {
 
         private resetTimer(fn: Function) {
             clearTimeout(this._clickEventTimer);
-            this._clickEventTimer = setTimeout(fn, 150);
+            this._clickEventTimer = setTimeout(fn, 300);
         }
 
         get isTreeTable() {
