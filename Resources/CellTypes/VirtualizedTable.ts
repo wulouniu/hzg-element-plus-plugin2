@@ -264,8 +264,8 @@ namespace ElementCellTypes {
 
         public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
             return {
-                key: item.DataColumnName,
-                dataKey: item.DataColumnName,
+                key: item.Label,
+                dataKey: item.Label,
                 title: item.Label,
                 width: item.Width,
                 align: item.Align === "left" ? false : item.Align,
@@ -517,7 +517,7 @@ namespace ElementCellTypes {
 
                         this.columns.forEach(i => {
                             if (i.formatStr?.toString().length) {
-                                formatMap.set(i.dataKey, i.formatStr);
+                                formatMap.set(i.title, i.formatStr);
                             }
                         })
 
