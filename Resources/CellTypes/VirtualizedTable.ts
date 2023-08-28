@@ -244,7 +244,7 @@ namespace ElementCellTypes {
 
         private _clickEventTimer: number;
 
-        private jsonDataSource: any[] = [];
+        private jsonDataSource: any[] = null;
 
         private originalDataSource: any[] = [];
 
@@ -652,7 +652,7 @@ namespace ElementCellTypes {
         }
 
         ResetTable() {
-            this.jsonDataSource = [];
+            this.jsonDataSource = null;
             this.queryElTable();
         }
 
@@ -768,7 +768,7 @@ namespace ElementCellTypes {
                 top = this.pager.pageSize;
             }
 
-            if (this.jsonDataSource.length) {
+            if (this.jsonDataSource != null) {
                 this.setDataSource(this.jsonDataSource.slice(offset, Math.min(offset + top, this.jsonDataSource.length)));
                 return;
             }
