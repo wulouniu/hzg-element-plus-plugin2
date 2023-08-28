@@ -715,7 +715,9 @@ namespace ElementCellTypes {
                     this.vue.calculateColumnLayout();
                 }
             }
-            this.pager.total = dataSource.length;
+            if (this.pager != null) {
+                this.pager.total = dataSource.length;
+            }
             this.jsonDataSource = dataSource;
             this.queryElTable();
         }
@@ -769,7 +771,11 @@ namespace ElementCellTypes {
             }
 
             if (this.jsonDataSource != null) {
-                this.setDataSource(this.jsonDataSource.slice(offset, Math.min(offset + top, this.jsonDataSource.length)));
+                if (!this.pager) {
+                    this.setDataSource(this.jsonDataSource);
+                } else {
+                    this.setDataSource(this.jsonDataSource.slice(offset, Math.min(offset + top, this.jsonDataSource.length)));
+                }
                 return;
             }
 
