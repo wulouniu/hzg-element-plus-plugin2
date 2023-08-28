@@ -235,6 +235,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
             return !IsTreeTable;
         }
 
+        if (propertyName is nameof(SelectionChangedCommand))
+        {
+            return !IsTreeTable;
+        }
+
         return base.GetDesignerPropertyVisible(propertyName);
     }
 
