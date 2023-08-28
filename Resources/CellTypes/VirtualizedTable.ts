@@ -23,6 +23,7 @@ namespace ElementCellTypes {
         align?: boolean | "center" | "right",
         fixed?: "left" | "right",
         dataKey?: string;
+        originalDataKey?: string;
         title?: string;
         headerCellRenderer?: () => any;
         cellRenderer?: (data: { rowIndex: number, rowData: { fgc_checked: boolean } }) => any;
@@ -270,6 +271,7 @@ namespace ElementCellTypes {
             return {
                 key: item.Label,
                 dataKey: item.Label,
+                originalDataKey: item.DataColumnName,
                 title: item.Label,
                 width: item.Width,
                 align: item.Align === "left" ? false : item.Align,
@@ -286,6 +288,9 @@ namespace ElementCellTypes {
         }
 
         public formatValue(formatStr: string, cellValue: any) {
+            if (!formatStr) {
+                return cellValue;
+            }
             const result = Forguncy.FormatHelper.format(formatStr, cellValue);
             if (result) {
                 return result.text;
@@ -533,8 +538,8 @@ namespace ElementCellTypes {
                                     ...i,
                                 };
 
-                                formatMap.forEach((value, key) => {
-                                    cloneItem[key] = self.formatValue(value, cloneItem[key]);
+                                this.columns.forEach(i => {
+                                    cloneItem[i.dataKey] = self.formatValue(i.formatStr, cloneItem[i.originalDataKey]);
                                 })
 
                                 if (i?.children?.length) {
@@ -658,7 +663,7 @@ namespace ElementCellTypes {
 
         SetTableColumnSetting(name: string, columnSetting: IColumnDataModel) {
             const column = this.convertColumnDataModelToColumn(columnSetting);
-            const index = this.vue.columns.findIndex(x => x.dataKey === name);
+            const index = this.vue.columns.findIndex(x => x.originalDataKey === name);
             if (index !== -1) {
                 const originalColumn = this.vue.columns[index];
 
