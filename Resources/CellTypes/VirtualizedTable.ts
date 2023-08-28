@@ -246,6 +246,8 @@ namespace ElementCellTypes {
 
         private jsonDataSource: any[] = [];
 
+        private originalDataSource: any[] = [];
+
         private clearTimer() {
             clearTimeout(this._clickEventTimer);
         }
@@ -515,6 +517,7 @@ namespace ElementCellTypes {
                         }
                     },
                     setData(data) {
+                        self.originalDataSource = data;
                         const formatMap = new Map<string, string>();
 
                         this.columns.forEach(i => {
@@ -659,15 +662,34 @@ namespace ElementCellTypes {
             if (index !== -1) {
                 const originalColumn = this.vue.columns[index];
 
+                const oldTitle = originalColumn.title;
+
                 this.vue.columns[index] = {
                     ...this.vue.columns[index],
                     ...column,
                     isWidthAutoCalculated: !column.width,
-                    key: originalColumn.key,
-                    dataKey: originalColumn.dataKey
                 };
 
                 this.vue.calculateColumnLayout();
+
+                let newDataSource = this.originalDataSource;
+
+                if (oldTitle !== this.vue.columns[index].title) {
+                    const loop = (items: any[]) => {
+                        return items.map(i => {
+                            i[this.vue.columns[index].title] = i[oldTitle];
+                            delete i[oldTitle];
+                            if (i?.children?.length) {
+                                i.children = loop(i.children);
+                            }
+                            return i;
+                        })
+                    }
+
+                    newDataSource = loop(newDataSource);
+                }
+
+                this.setDataSource(newDataSource);
             }
         }
 
