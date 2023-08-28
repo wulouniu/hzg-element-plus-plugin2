@@ -244,6 +244,8 @@ namespace ElementCellTypes {
 
         private _clickEventTimer: number;
 
+        private jsonDataSource: any[] = [];
+
         private clearTimer() {
             clearTimeout(this._clickEventTimer);
         }
@@ -647,6 +649,7 @@ namespace ElementCellTypes {
         }
 
         ResetTable() {
+            this.jsonDataSource = [];
             this.queryElTable();
         }
 
@@ -690,7 +693,9 @@ namespace ElementCellTypes {
                     this.vue.calculateColumnLayout();
                 }
             }
-            this.setDataSource(dataSource);
+            this.pager.total = dataSource.length;
+            this.jsonDataSource = dataSource;
+            this.queryElTable();
         }
 
         SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty) {
@@ -733,11 +738,19 @@ namespace ElementCellTypes {
         }
 
         async queryElTable() {
+            const offset = this.pager.pageSize * (this.pager.currentPage - 1);
+            const top = this.pager.pageSize;
+
+            if (this.jsonDataSource.length) {
+                this.setDataSource(this.jsonDataSource.slice(offset, Math.min(offset + top, this.jsonDataSource.length)));
+                return;
+            }
+
             const query = <Forguncy.Plugin.queryDataOption>{};
 
             if (this.pager) {
-                query.top = this.pager.pageSize;
-                query.offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                query.top = top;
+                query.offset = offset;
                 query.pagerMode = true;
 
                 const total = await this.queryElTableTotalRecords();
