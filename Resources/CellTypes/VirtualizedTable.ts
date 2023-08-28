@@ -738,8 +738,13 @@ namespace ElementCellTypes {
         }
 
         async queryElTable() {
-            const offset = this.pager.pageSize * (this.pager.currentPage - 1);
-            const top = this.pager.pageSize;
+            let offset = 0;
+            let top = 0;
+
+            if (this.pager) {
+                offset = this.pager.pageSize * (this.pager.currentPage - 1);
+                top = this.pager.pageSize;
+            }
 
             if (this.jsonDataSource.length) {
                 this.setDataSource(this.jsonDataSource.slice(offset, Math.min(offset + top, this.jsonDataSource.length)));

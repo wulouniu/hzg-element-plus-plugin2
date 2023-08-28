@@ -4727,7 +4727,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reset Table.
+        ///   Looks up a localized string similar to Reload Table.
         /// </summary>
         public static string TableCellType_ResetTable {
             get {

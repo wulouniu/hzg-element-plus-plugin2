@@ -2442,7 +2442,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Get Selected Row</value>
   </data>
 	<data name="TableCellType_ResetTable" xml:space="preserve">
-    <value>Reset Table</value>
+    <value>Reload Table</value>
   </data>
 	<data name="TableCellType_ClearSort" xml:space="preserve">
     <value>Clear Sort</value>
