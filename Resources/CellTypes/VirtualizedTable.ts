@@ -373,7 +373,7 @@ namespace ElementCellTypes {
                         return Vue.h(SelectionCell, {
                             align: this.cellType.SelectColumnSettings.HeaderAlign,
                             onChange: onChange,
-                            value: allSelected,
+                            value: !!allSelected,
                             indeterminate: containsChecked && !allSelected
                         });
                     },
@@ -539,7 +539,7 @@ namespace ElementCellTypes {
                                 };
 
                                 this.columns.forEach(i => {
-                                    cloneItem[i.dataKey] = self.formatValue(i.formatStr, cloneItem[i.originalDataKey]);
+                                    cloneItem[i.dataKey] = self.formatValue(i.formatStr, cloneItem[i.originalDataKey ?? i.dataKey]);
                                 })
 
                                 if (i?.children?.length) {
