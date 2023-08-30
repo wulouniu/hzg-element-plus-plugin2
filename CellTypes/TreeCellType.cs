@@ -289,7 +289,7 @@ public class TreeCellType : ElementCellTypeBase
     [JsonProperty(PropertyName = "selectCommand")]
     public object SelectCommand
     {
-        get => _selectCommand;
+        get => IsMultiSelection ? null : _selectCommand;
         set => _selectCommand = value;
     }
     
@@ -307,7 +307,7 @@ public class TreeCellType : ElementCellTypeBase
     [JsonProperty(PropertyName = "multiSelectCommand")]
     public object MultiSelectCommand
     {
-        get => _selectCommand;
+        get => IsMultiSelection ? _selectCommand : null;
         set => _selectCommand = value;
     }
 
