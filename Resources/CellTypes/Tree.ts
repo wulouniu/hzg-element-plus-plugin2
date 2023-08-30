@@ -137,8 +137,8 @@ namespace ElementCellTypes {
                         return initParam;
                     },
                     buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
-                        const { resultArrayLabel, ...others} = command.ParamProperties;
-                        const resultArray = [];
+                        const { resultArray, ...others} = command.ParamProperties;
+                        const resultArrayValue = [];
                         for (const treeNodeInfo of treeNodeInfos) {
                             const item = {
                                 "value": treeNodeInfo.cur.value,
@@ -148,11 +148,11 @@ namespace ElementCellTypes {
                             for (const othersKey in others) {
                                 item[othersKey] = treeNodeInfo.cur[othersKey];
                             }
-                            
-                            resultArray.push(item);
+
+                            resultArrayValue.push(item);
                         }
                         return {
-                            [resultArrayLabel]: resultArray,
+                            [resultArray]: resultArrayValue,
                         };
                     },
                     buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
