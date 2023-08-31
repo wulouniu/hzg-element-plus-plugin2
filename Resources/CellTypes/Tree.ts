@@ -214,12 +214,6 @@ namespace ElementCellTypes {
                         } else {
                             // 单选模式，设置 current node
                             self.SetCurrentNode(value);
-                            const node = this.findNodeByValueRecursively(this.options, value);
-                            if (!node) {
-                                return;
-                            }
-                            const pNode = this.findParentNodeRecursively(this.options, value);
-                            this.executeSelectCommand(node, pNode);
                         }
                     },
                     setOptions(dataSource) {
@@ -419,6 +413,12 @@ namespace ElementCellTypes {
                 return;
             }
             this.vue.$refs.treeRef.setCurrentKey(currentNodeValue);
+            const node = this.vue.findNodeByValueRecursively(this.vue.options, currentNodeValue);
+            if (!node) {
+                return;
+            }
+            const pNode = this.vue.findParentNodeRecursively(this.vue.options, currentNodeValue);
+            this.vue.executeSelectCommand(node, pNode);
         }
         
         public GetHalfSelectedNodes(): any {
