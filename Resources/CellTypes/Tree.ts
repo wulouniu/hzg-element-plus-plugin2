@@ -137,8 +137,8 @@ namespace ElementCellTypes {
                         return initParam;
                     },
                     buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
-                        const { resultArrayLabel, ...others} = command.ParamProperties;
-                        const resultArray = [];
+                        const { resultArray, ...others} = command.ParamProperties;
+                        const resultArrayValue = [];
                         for (const treeNodeInfo of treeNodeInfos) {
                             const item = {
                                 "value": treeNodeInfo.cur.value,
@@ -148,11 +148,11 @@ namespace ElementCellTypes {
                             for (const othersKey in others) {
                                 item[othersKey] = treeNodeInfo.cur[othersKey];
                             }
-                            
-                            resultArray.push(item);
+
+                            resultArrayValue.push(item);
                         }
                         return {
-                            [resultArrayLabel]: resultArray,
+                            [resultArray]: resultArrayValue,
                         };
                     },
                     buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
@@ -214,12 +214,6 @@ namespace ElementCellTypes {
                         } else {
                             // 单选模式，设置 current node
                             self.SetCurrentNode(value);
-                            const node = this.findNodeByValueRecursively(this.options, value);
-                            if (!node) {
-                                return;
-                            }
-                            const pNode = this.findParentNodeRecursively(this.options, value);
-                            this.executeSelectCommand(node, pNode);
                         }
                     },
                     setOptions(dataSource) {
@@ -419,6 +413,12 @@ namespace ElementCellTypes {
                 return;
             }
             this.vue.$refs.treeRef.setCurrentKey(currentNodeValue);
+            const node = this.vue.findNodeByValueRecursively(this.vue.options, currentNodeValue);
+            if (!node) {
+                return;
+            }
+            const pNode = this.vue.findParentNodeRecursively(this.vue.options, currentNodeValue);
+            this.vue.executeSelectCommand(node, pNode);
         }
         
         public GetHalfSelectedNodes(): any {
