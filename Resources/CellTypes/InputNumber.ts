@@ -100,6 +100,9 @@ ref="elInput"
                     },
                     blurHandler() {
                         self.validate();
+                        if (this.input === null) {
+                            self.commitValue();
+                        }
                     },
                     focusHandler(){
                         if(self.cellType.IsSelectAllOnFocus){
