@@ -250,9 +250,14 @@ public class VirtualizedTableCellType : ElementCellTypeBase
             return !IsTreeTable;
         }
 
+        if (propertyName is nameof(DefaultExpansion))
+        {
+            return IsTreeTable;
+        }
+
         if (propertyName is nameof(ExpandToSpecifiedLevel))
         {
-            return DefaultExpansion == "expandToSpecifiedLevel";
+            return DefaultExpansion == "expandToSpecifiedLevel" && IsTreeTable;
         }
 
         return base.GetDesignerPropertyVisible(propertyName);
