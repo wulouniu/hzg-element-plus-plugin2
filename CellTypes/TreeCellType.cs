@@ -301,8 +301,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
     [SRCustomCommandObject(
         InitParamProperties = "resultArray", 
-        InitParamValues = nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues),
-        BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
+        InitParamValues = nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues))]
     [SRDescription(nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues_Description))]
     [JsonProperty(PropertyName = "multiSelectCommand")]
     public object MultiSelectCommand
