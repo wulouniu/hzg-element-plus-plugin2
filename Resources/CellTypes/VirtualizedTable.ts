@@ -71,6 +71,8 @@ namespace ElementCellTypes {
         RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
         SelectionChangedCommand: Forguncy.Plugin.ICustomCommandObject;
+        DefaultExpansion: "expandAll" | "expandToSpecifiedLevel" | "collapseAll";
+        ExpandToSpecifiedLevel: number;
     }
 
     const parseAlign = (align: IExtraColumnSettings["Align"]): IColumn["align"] => {
@@ -262,9 +264,9 @@ namespace ElementCellTypes {
             return this.cellType.DataType === "treeTable";
         }
 
-        public setDataSource(dataSource) {
+        public setDataSource(dataSource, calcExpandRowKeys = false) {
             this.vue.isLoading = false;
-            return this.vue.setData(dataSource);
+            return this.vue.setData(dataSource, calcExpandRowKeys);
         }
 
         public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
@@ -445,6 +447,7 @@ namespace ElementCellTypes {
           :height="height"
           :expand-column-key="expandColumnKey"
           :row-event-handlers="rowEventHandlers"
+          v-model:expanded-row-keys="expandedRowKeys"
           border
           fixed
       >
@@ -473,6 +476,7 @@ namespace ElementCellTypes {
                         isLoading,
                         columns,
                         data: [],
+                        expandedRowKeys: [],
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
                         rowEventHandlers: {
                             onClick: (e) => {
@@ -521,7 +525,7 @@ namespace ElementCellTypes {
                             self.executeCustomCommandObject(commands, initParam, eventType);
                         }
                     },
-                    setData(data) {
+                    setData(data, calcExpandRowKeys) {
                         self.originalDataSource = data;
                         const formatMap = new Map<string, string>();
 
@@ -531,23 +535,34 @@ namespace ElementCellTypes {
                             }
                         })
 
-                        const loop = (items: any[]) => {
+                        const expandedRowKeys = [];
+                        const loop = (items: any[], level: number = 1) => {
                             return items.map((i, index) => {
                                 const cloneItem = {
                                     "fgc_row_key": index,
                                     ...i,
                                 };
 
+                                if (calcExpandRowKeys && self.isTreeTable) {
+                                    if (self.cellType.DefaultExpansion === "expandAll" || (self.cellType.DefaultExpansion === "expandToSpecifiedLevel" && level < self.cellType.ExpandToSpecifiedLevel)) {
+                                        expandedRowKeys.push(cloneItem.fgc_row_key);
+                                    }
+                                }
+
                                 this.columns.forEach(i => {
                                     cloneItem[i.dataKey] = self.formatValue(i.formatStr, cloneItem[i.originalDataKey ?? i.dataKey]);
                                 })
 
                                 if (i?.children?.length) {
-                                    cloneItem.children = loop(i.children);
+                                    cloneItem.children = loop(i.children, level + 1);
                                 }
 
                                 return cloneItem;
                             })
+                        }
+
+                        if (calcExpandRowKeys && self.isTreeTable) {
+                            this.expandedRowKeys = expandedRowKeys;
                         }
 
                         this.data = loop(data);
@@ -739,7 +754,7 @@ namespace ElementCellTypes {
             }
 
             const source = this.buildTree(dataSource, valueProperty, childrenProperty);
-            this.setDataSource(source);
+            this.setDataSource(source, true);
         }
 
         SetDataSourceByIdPidTable(dataSource: any[], valueProperty, parentValue) {
@@ -754,7 +769,7 @@ namespace ElementCellTypes {
             });
 
             const tree = Forguncy.TreeHelper.buildTree(data, "value", "parentValue");
-            this.setDataSource(tree);
+            this.setDataSource(tree, true);
         }
 
         private queryElTableTotalRecords(): Promise<any> {
@@ -804,7 +819,7 @@ namespace ElementCellTypes {
 
                     const cloneDataSource = dataSource.map(i => ({fgc_row_key: i?.value, ...i}));
                     const tree = Forguncy.TreeHelper.buildTree(cloneDataSource, "value", "parentValue");
-                    this.setDataSource(tree);
+                    this.setDataSource(tree, true);
                 });
             }
         }

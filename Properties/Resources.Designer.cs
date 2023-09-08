@@ -6526,6 +6526,33 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to expand all|expand to specified level|collapse all.
+        /// </summary>
+        public static string VirtualizedTable_DefaultExpansion_DisplayName {
+            get {
+                return ResourceManager.GetString("VirtualizedTable_DefaultExpansion_DisplayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Expansion.
+        /// </summary>
+        public static string VirtualizedTable_TreeTableDefaultExpansion {
+            get {
+                return ResourceManager.GetString("VirtualizedTable_TreeTableDefaultExpansion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expand to specified level.
+        /// </summary>
+        public static string VirtualizedTable_TreeTableExpandToSpecifiedLevel {
+            get {
+                return ResourceManager.GetString("VirtualizedTable_TreeTableExpandToSpecifiedLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to value:Value|parentValue:ParentValue.
         /// </summary>
         public static string VirtualizedTableCellType_bindingOptions_Columns {

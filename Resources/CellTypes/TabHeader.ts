@@ -51,13 +51,14 @@ namespace ElementCellTypes {
             const classStr = "fgc-" + cellType.type;
             const option = {
                 template: `<el-tabs v-model="activeName" class="${classStr}" :type="type" :stretch="stretch" :tab-position="position" @tab-click="ItemClick">
-<template v-for="(tab,index) in tabs">
+<template v-for="(tab,index) in displayedTabs">
   <el-tab-pane :name="tab.ValueStr" :label="tab.Name"></el-tab-pane>
 </template>
 </el-tabs>`,
                 data() {
                     return {
                         tabs,
+                        displayedTabs: tabs,
                         activeName,
                         value: null,
                         type: cellType.type === "default" ? undefined : cellType.type,
@@ -81,7 +82,7 @@ namespace ElementCellTypes {
 
                         setTimeout(() => {
                             const index = Number(tab.index);
-                            const value = this.tabs[index].Value;
+                            const value = this.displayedTabs[index].Value;
                             if (cellType.ClickCommand?.Commands?.length) {
                                 const initValue = {};
                                 initValue[cellType.ClickCommand.ParamProperties["itemIndex"]] = index + 1;
@@ -103,6 +104,7 @@ namespace ElementCellTypes {
                         dataSource.every(i => i.ValueStr = i.Value?.toString());
                     }
                     this.vue.tabs = dataSource ?? [];
+                    this.vue.displayedTabs = this.vue.tabs;
                 });
             }
             super.onPageLoaded(info);
@@ -115,7 +117,17 @@ namespace ElementCellTypes {
                 return;
             }
 
-            this.vue.tabs = this.vue.tabs.filter(tab => !itemArray.includes(tab.Value?.toString()));
+            this.vue.displayedTabs = this.vue.displayedTabs.filter(tab => !itemArray.includes(tab.Value?.toString()));
+        }
+
+        public ShowItems(value) {
+            const itemArray: string[] = value?.split(',')?.map((item) => item.toString());
+
+            if (!itemArray?.length) {
+                return;
+            }
+
+            this.vue.displayedTabs = this.vue.tabs.filter(tab => itemArray.includes(tab.Value?.toString()) || this.vue.displayedTabs.includes(tab));
         }
     }
 }

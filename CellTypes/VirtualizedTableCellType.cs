@@ -171,6 +171,16 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
 
+    [SRDisplayName(nameof(Resources.VirtualizedTable_TreeTableDefaultExpansion))]
+    [SRComboProperty(ValueList = "expandAll|expandToSpecifiedLevel|collapseAll",
+        DisplayList = nameof(Resources.VirtualizedTable_DefaultExpansion_DisplayName))]
+    public string DefaultExpansion { get; set; } = "collapseAll";
+
+    [SRDisplayName(nameof(Resources.VirtualizedTable_TreeTableExpandToSpecifiedLevel))]
+    [IntProperty(Min = 1, Max = int.MaxValue)]
+    [DefaultValue(1)]
+    public int ExpandToSpecifiedLevel { get; set; } = 1;
+
     [SRDisplayName(nameof(Resources.TableCellType_ShowLineNumberColumn))]
     [DefaultValue(false)]
     [BoolProperty]
@@ -238,6 +248,16 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         if (propertyName is nameof(SelectionChangedCommand))
         {
             return !IsTreeTable;
+        }
+
+        if (propertyName is nameof(DefaultExpansion))
+        {
+            return IsTreeTable;
+        }
+
+        if (propertyName is nameof(ExpandToSpecifiedLevel))
+        {
+            return DefaultExpansion == "expandToSpecifiedLevel" && IsTreeTable;
         }
 
         return base.GetDesignerPropertyVisible(propertyName);

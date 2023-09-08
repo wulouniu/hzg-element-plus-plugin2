@@ -2645,4 +2645,13 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="VirtualizedTableSetDataSourceByIdPidTable" xml:space="preserve">
     <value>Set Data Source By Id Pid Table</value>
   </data>
+  <data name="VirtualizedTable_TreeTableDefaultExpansion" xml:space="preserve">
+    <value>Default Expansion</value>
+  </data>
+  <data name="VirtualizedTable_DefaultExpansion_DisplayName" xml:space="preserve">
+    <value>expand all|expand to specified level|collapse all</value>
+  </data>
+  <data name="VirtualizedTable_TreeTableExpandToSpecifiedLevel" xml:space="preserve">
+    <value>Expand to specified level</value>
+  </data>
 </root>

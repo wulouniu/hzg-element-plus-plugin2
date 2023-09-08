@@ -86,6 +86,15 @@ namespace ElementUI
         {
         }
 
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TabHeader_ShowItems_Display))]
+        public void ShowItems(
+            [SRItemDisplayName(nameof(Resources.TabHeader_HideItemsParam_Items))]
+            [SRDescription(nameof(Resources.TabHeader_HideItemsParam_ItemsDescription))]
+            object items)
+        {
+        }
+
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(stretch))
