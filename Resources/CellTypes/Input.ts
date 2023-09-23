@@ -11,7 +11,7 @@ namespace ElementCellTypes {
         suffixIcon: Icon;
         ReadOnly: boolean;
         resize: string;
-        IsSelectAllOnFocus:boolean;
+        IsSelectAllOnFocus: boolean;
     }
 
     export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
@@ -37,7 +37,7 @@ ref="elInput"
                     return {
                         input: null,
                         type: cellType.type === "password" ? "text" : cellType.type,
-                        maxlength: self.getMaxLength(),
+                        maxlength: undefined,
                         showWordLimit: cellType.showWordLimit,
                         placeholder: cellType.placeholder,
                         clearable: cellType.clearable,
@@ -91,31 +91,29 @@ ref="elInput"
                             inputJqel.css("height", self.getContainer().height() + "px");
                         }
                     }
-                } 
+                }
             };
 
             this.createVueApp(option);
 
-            this.onDependenceCellValueChanged(() => {
-                if (this.isFormula(cellType.maxlength)) {
-                    this.vue.maxlength = this.getMaxLength();
-                }
+            this.evaluateFormulaWithChangeCallback(cellType.maxlength, value => {
+                this.vue.maxlength = this.getMaxLength(value);
             });
+
             super.onPageLoaded(info);
 
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);
             super.getIconComponent(cellType.suffixIcon, icon => this.vue.suffixIcon = icon);
         }
 
-        public getMaxLength() {
-            const maxLength = (<IInputCellTypeParam>this.CellElement.CellType).maxlength;
-            const value = this.calcNumber(maxLength);
+        public getMaxLength(value: any) {
+            value = Number(value);
             if (isNaN(value) || value < 1) {
                 return null;
             }
             return value;
-        } 
-        
+        }
+
         public setFocus() {
             this.Focus();
         }

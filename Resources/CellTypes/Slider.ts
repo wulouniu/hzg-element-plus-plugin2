@@ -2,7 +2,7 @@
 namespace ElementCellTypes {
 
     type TMarks = { Value: number, Label: any }[];
-    
+
     interface ISliderCellTypeParam extends IInputCellTypeBaseParam {
         min: any;
         max: any;
@@ -20,10 +20,10 @@ namespace ElementCellTypes {
 
     export class SliderCellType extends InputCellTypeBase<ISliderCellTypeParam> {
 
-        public convertToObjectMarks(marks: TMarks){
+        public convertToObjectMarks(marks: TMarks) {
             return marks.reduce((obj, item) => (obj[item.Value] = item.Label, obj), {});
         }
-        
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
 
@@ -33,7 +33,7 @@ namespace ElementCellTypes {
 
             this.getContainer().css("overflow", "");
 
-            const marks =this.convertToObjectMarks(cellType.Marks);
+            const marks = this.convertToObjectMarks(cellType.Marks);
 
             const option = {
                 template: `<div id="${this.uId}-el-slider" :class="['fgc-slider', 'hasMarks',{ 'is-vertical': vertical }]">
@@ -50,10 +50,10 @@ namespace ElementCellTypes {
                     return {
                         value: null,
                         height: null,
-                        min: self.calcNumber(cellType.min),
-                        max: self.calcNumber(cellType.max),
+                        min: undefined,
+                        max: undefined,
                         disabled: undefined,
-                        step: self.calcNumber(cellType.step),
+                        step: undefined,
                         showTooltip: !!cellType.showTooltip,
                         showInput: cellType.showInput,
                         showInputControls: !!cellType.showInputControls,
@@ -115,29 +115,30 @@ namespace ElementCellTypes {
                     }
                 }
             };
-            this.onDependenceCellValueChanged(() => {
-                if (this.isFormula(cellType.min)) {
-                    this.vue.min = this.calcNumber(cellType.min);
-                }
-                if (this.isFormula(cellType.max)) {
-                    this.vue.max = this.calcNumber(cellType.max);
-                }
-                if (this.isFormula(cellType.step)) {
-                    this.vue.step = this.calcNumber(cellType.step);
-                }
-            });
+
             this.createVueApp(option);
+
+            this.evaluateFormulaWithChangeCallback(cellType.min, value => {
+                this.vue.min = this.toNumber(value);
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.max, value => {
+                this.vue.max = this.toNumber(value);
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.step, value => {
+                this.vue.step = this.toNumber(value);
+            });
+
             super.onPageLoaded(info);
         }
 
         public SetMinValue(value) {
-            this.vue.min = Number(value);
+            this.vue.min = this.toNumber(value);
         }
         public SetMaxValue(value) {
-            this.vue.max = Number(value);
+            this.vue.max = this.toNumber(value);
         }
-        
-        public SetMarks(marks){
+
+        public SetMarks(marks) {
             this.vue.marks = this.convertToObjectMarks(marks?.$values || []);
         }
 

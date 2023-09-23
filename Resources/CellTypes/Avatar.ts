@@ -31,7 +31,6 @@ namespace ElementCellTypes {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
-            const badge = this.evaluateFormula(cellType.badge);
 
             this.addCustomClass("el-avatar-custom");
 
@@ -58,7 +57,7 @@ namespace ElementCellTypes {
                         fit: AvatarFit[cellType.fit],
                         shape: AvatarShape[cellType.shape],
                         size: null,
-                        badge: badge,
+                        badge: undefined,
                         text: undefined,
                     };
                 },
@@ -75,11 +74,11 @@ namespace ElementCellTypes {
                     }
 
                     self.fontDom = $(".el-avatar", self.getContainer());
-                    
+
                     this.calculateSize();
                 },
                 methods: {
-                    calculateSize(){
+                    calculateSize() {
                         this.size = Math.min(self.vueContainer.width(), self.vueContainer.height());
                     },
                     getValue() {
@@ -110,12 +109,10 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
-
-            this.onDependenceCellValueChanged(() => {
-                if (this.isFormula(cellType.badge)) {
-                    this.vue.badge = this.evaluateFormula(cellType.badge);
-                }
+            this.evaluateFormulaWithChangeCallback(cellType.badge, value => {
+                this.vue.badge = this.evaluateFormula(value);
             });
+
             this.getContainer().css("overflow", "");
             super.onPageLoaded(info);
 
