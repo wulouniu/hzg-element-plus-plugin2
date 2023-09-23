@@ -451,8 +451,10 @@ declare namespace Forguncy.Plugin {
          * <cn>查询配置。</cn>
          * @param callback
          * <cn>查询结果回调</cn>
+         * @param reloadWhenDependenceChanged
+         * <cn>当依赖的单元格发生变化时，callback会被再次调用</cn>
          */
-        getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function): void;
+        getBindingDataSourceValue(bindingDataSourceModel: any, options: queryDataOption, callback: Function, reloadWhenDependenceChanged?: boolean): void;
 
         /**
          * <cn>清除“获取数据库数据”构建的缓存。</cn>
