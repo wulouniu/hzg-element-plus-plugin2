@@ -35,8 +35,8 @@ namespace ElementUI.WpfControls
             viewModel.SuffixIcon = cellType.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
             viewModel.IsEnabled = !cellType.IsDisabled;
             viewModel.RangeSeparator = cellType.rangeSeparator;
-            viewModel.StartPlaceholder = cellType.startPlaceholder;
-            viewModel.EndPlaceholder = cellType.endPlaceholder;
+            viewModel.StartPlaceholder = cellType.startPlaceholder?.ToString();
+            viewModel.EndPlaceholder = cellType.endPlaceholder?.ToString();
             this.DataContext = viewModel;
 
             InitializeComponent();
@@ -54,8 +54,8 @@ namespace ElementUI.WpfControls
             viewModel.SuffixIcon = cellType.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
             viewModel.IsEnabled = !cellType.IsDisabled;
             viewModel.RangeSeparator = cellType.rangeSeparator;
-            viewModel.StartPlaceholder = cellType.startPlaceholder;
-            viewModel.EndPlaceholder = cellType.endPlaceholder;
+            viewModel.StartPlaceholder = cellType.startPlaceholder?.ToString();
+            viewModel.EndPlaceholder = cellType.endPlaceholder?.ToString();
             this.DataContext = viewModel;
 
             InitializeComponent();

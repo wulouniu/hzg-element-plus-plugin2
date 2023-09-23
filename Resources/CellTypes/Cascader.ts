@@ -78,7 +78,7 @@ ref="elInput"
                         },
                         options: options,
                         tagType: cellType.tagType,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         clearable: cellType.clearable,
                         showAllLevels: cellType.showAllLevels ? true : false,
                         collapseTags: cellType.collapseTags,
@@ -166,6 +166,10 @@ ref="elInput"
             this.createVueApp(option);
 
             self.ReloadBindingItems();
+
+            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
 
             super.onPageLoaded(info);
         }

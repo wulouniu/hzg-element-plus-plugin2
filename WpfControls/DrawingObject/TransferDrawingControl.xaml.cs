@@ -27,7 +27,7 @@ namespace ElementUI.WpfControls
             var viewModel = new TransferDrawingControlViewModel();
             viewModel.PrimaryColor = drawingHelper.GetBrush("Accent 1");
             viewModel.CanSearch = cellType.filterable;
-            viewModel.PlaceHolder = cellType.filterPlaceholder;
+            viewModel.PlaceHolder = cellType.filterPlaceholder?.ToString();
             var items = new List<string>();
             for (int i = 0; i < 8; i++)
             {

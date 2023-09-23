@@ -28,7 +28,7 @@ namespace ElementUI.WpfControls
             var text = cellInfo.Text;
             viewModel.CellStyle = cellStyle;
             viewModel.Text = drawingHelper.GetHelpTextForPage() ?? text;
-            viewModel.PlaceHolder = cellType.placeholder;
+            viewModel.PlaceHolder = cellType.placeholder?.ToString();
             viewModel.IsEnabled = !cellType.IsDisabled;
             viewModel.ShowControl = cellType.controls;
             viewModel.ShowControlRight = cellType.controlsPosition;
@@ -172,7 +172,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                if(this.IsEnabled == false)
+                if (this.IsEnabled == false)
                 {
                     return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F5F7FA"));
                 }

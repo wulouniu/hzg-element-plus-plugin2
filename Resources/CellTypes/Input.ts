@@ -39,7 +39,7 @@ ref="elInput"
                         type: cellType.type === "password" ? "text" : cellType.type,
                         maxlength: undefined,
                         showWordLimit: cellType.showWordLimit,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         clearable: cellType.clearable,
                         showPassword: cellType.type === "password",
                         disabled: cellType.IsDisabled,
@@ -98,6 +98,9 @@ ref="elInput"
 
             this.evaluateFormulaWithChangeCallback(cellType.maxlength, value => {
                 this.vue.maxlength = this.getMaxLength(value);
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
             });
 
             super.onPageLoaded(info);

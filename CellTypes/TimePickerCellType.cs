@@ -77,16 +77,19 @@ namespace ElementUI
         public bool isRange { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_startPlaceholder))]
-        public string startPlaceholder { get; set; }
+        [FormulaProperty]
+        public object startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_rangeSeparator))]
         public string rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_endPlaceholder))]
-        public string endPlaceholder { get; set; }
+        [FormulaProperty]
+        public object endPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_placeholder))]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_prefixIcon))]
         [IconProperty]

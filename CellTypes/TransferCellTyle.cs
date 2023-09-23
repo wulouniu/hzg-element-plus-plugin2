@@ -84,7 +84,8 @@ namespace ElementUI
         public bool filterable { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_filterPlaceholder))]
-        public string filterPlaceholder { get; set; }
+        [FormulaProperty]
+        public object filterPlaceholder { get; set; }
 
         [Browsable(false)]
         public override bool IsDisabled { get; set; }

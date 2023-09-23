@@ -58,7 +58,7 @@ ref="elInput"
                         precision: cellType.precision,
                         disabled: cellType.IsDisabled,
                         controlsPosition: cellType.controlsPosition === true ? "right" : "",
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         controls: cellType.controls ? true : false,
                     };
                 },
@@ -134,6 +134,9 @@ ref="elInput"
             });
             this.evaluateFormulaWithChangeCallback(cellType.step, value => {
                 this.vue.step = this.toNumber(value);
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
             });
             super.onPageLoaded(info);
         }

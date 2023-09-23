@@ -7,12 +7,12 @@ namespace ElementCellTypes {
     }
 
     interface TreeSettings {
-        indent:number;
-        highlightCurrent:number;
-        defaultExpandAll:number;
-        expandOnClickNode:number;
-        accordion:number;
-        showCheckBox:number;
+        indent: number;
+        highlightCurrent: number;
+        defaultExpandAll: number;
+        expandOnClickNode: number;
+        accordion: number;
+        showCheckBox: number;
     }
 
     interface ITreeSelectCellTypeParam extends IInputCellTypeBaseParam {
@@ -48,7 +48,7 @@ namespace ElementCellTypes {
 
             const self = this;
 
-            const {CssClassName} = this.CellElement; 
+            const { CssClassName } = this.CellElement;
             const popperClass = CssClassName ? `${CssClassName}-popper` : "";
 
             const option = {
@@ -81,7 +81,7 @@ namespace ElementCellTypes {
                         options,
                         value: null,
                         disabled: cellType.IsDisabled,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         clearable: cellType.clearable,
                         collapseTags: cellType.collapseTags,
                         filterable: cellType.filterable,
@@ -154,7 +154,9 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 self.ReloadBindingItems();
             }
-
+            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 

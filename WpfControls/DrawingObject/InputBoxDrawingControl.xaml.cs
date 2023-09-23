@@ -30,7 +30,7 @@ namespace ElementUI.WpfControls
                 cellStyle.Foreground = ColorHelper.Text;
             }
             viewModel.CellStyle = cellStyle;
-            viewModel.PlaceholderCellStyle =  (CellTypeViewModelStyle)cellStyle.Clone();
+            viewModel.PlaceholderCellStyle = (CellTypeViewModelStyle)cellStyle.Clone();
             viewModel.PlaceholderCellStyle.Foreground = ColorHelper.BorderColorLightest;
 
             var text = cellInfo.Text;
@@ -41,16 +41,16 @@ namespace ElementUI.WpfControls
             {
                 case TreeSelectCellType treeSelect:
                     viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
-                    viewModel.PlaceHolder = treeSelect.placeholder;
+                    viewModel.PlaceHolder = treeSelect.placeholder?.ToString();
                     break;
                 case CascaderCellType cascader:
                     viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
-                    viewModel.PlaceHolder = cascader.placeholder;
+                    viewModel.PlaceHolder = cascader.placeholder?.ToString();
                     break;
                 case SelectCellType select:
                     viewModel.Text = select.options.FirstOrDefault(i => i.value == text)?.label ?? viewModel.Text;
                     viewModel.SuffixIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper, "#c0c4cc");
-                    viewModel.PlaceHolder = select.placeholder;
+                    viewModel.PlaceHolder = select.placeholder?.ToString();
                     break;
                 case InputCellType input:
                     if (input.showPassword && text != null)
@@ -63,13 +63,13 @@ namespace ElementUI.WpfControls
                         viewModel.SuffixIcon = IconHelper.GetIcon((ImageValue)input.suffixIcon, drawingHelper);
                         viewModel.PrefixIcon = IconHelper.GetIcon((ImageValue)input.prefixIcon, drawingHelper);
                     }
-                    viewModel.PlaceHolder = input.placeholder;
+                    viewModel.PlaceHolder = input.placeholder?.ToString();
 
                     break;
                 case DatePickerCellType dataPicker:
                     viewModel.PrefixIcon = IconHelper.GetIcon((ImageValue)dataPicker.prefixIcon, drawingHelper) ?? IconHelper.GetBuiltInIcon("date", drawingHelper, "#c0c4cc");
                     viewModel.SuffixIcon = dataPicker.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
-                    viewModel.PlaceHolder = dataPicker.placeholder;
+                    viewModel.PlaceHolder = dataPicker.placeholder?.ToString();
                     break;
                 case TimePickerCellType timePicker:
                     var prefixIcon = IconHelper.GetIcon(timePicker.prefixIcon, drawingHelper);
@@ -96,7 +96,7 @@ namespace ElementUI.WpfControls
                     }
 
                     viewModel.SuffixIcon = suffixIcon;
-                    viewModel.PlaceHolder = timePicker.placeholder;
+                    viewModel.PlaceHolder = timePicker.placeholder?.ToString();
                     break;
                 default:
                     break;
@@ -233,7 +233,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                if(this.IsEnabled == false)
+                if (this.IsEnabled == false)
                 {
                     return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F5F7FA"));
                 }
@@ -265,8 +265,8 @@ namespace ElementUI.WpfControls
                     this.OnPropertyChanged();
                 }
             }
-        }       
-        
+        }
+
         private CellTypeViewModelStyle _placeholderCellStyle;
 
         public CellTypeViewModelStyle PlaceholderCellStyle

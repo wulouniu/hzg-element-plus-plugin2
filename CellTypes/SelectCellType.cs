@@ -79,8 +79,8 @@ namespace ElementUI
         public string EmptyItemLabel { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
-        [SearchableProperty]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_noDataText))]
         public string noDataText { get; set; }

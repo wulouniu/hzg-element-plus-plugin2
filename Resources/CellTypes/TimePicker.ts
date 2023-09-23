@@ -114,11 +114,11 @@ popper-class="${popperClass}"
                         disabled: cellType.IsDisabled,
                         editable: this.boolConvertor(cellType.editable),
                         readOnly: undefined,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         prefixIcon: "",
                         rangeSeparator: cellType.rangeSeparator,
-                        startPlaceholder: cellType.startPlaceholder,
-                        endPlaceholder: cellType.endPlaceholder,
+                        startPlaceholder: undefined,
+                        endPlaceholder: undefined,
                         step: self.parseTime(cellType.step, false).time,
                         format: "HH:mm:ss",
                         start: startTime,
@@ -222,6 +222,16 @@ popper-class="${popperClass}"
             };
 
             this.createVueApp(option);
+
+            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.startPlaceholder, value => {
+                this.vue.startPlaceholder = value?.toString();
+            });
+            this.evaluateFormulaWithChangeCallback(cellType.endPlaceholder, value => {
+                this.vue.endPlaceholder = value?.toString();
+            });
 
             super.onPageLoaded(info);
 
