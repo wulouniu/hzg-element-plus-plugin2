@@ -548,7 +548,7 @@ namespace ElementCellTypes {
             for (const node of nodes) {
                 const menuNode = <IMenuNode>node;
                 if (menuNode && menuNode.notification) {
-                    cellType.evaluateFormulaWithChangeCallback(menuNode.notification, value => {
+                    cellType.onFormulaResultChanged(menuNode.notification, value => {
                         if (value) {
                             menuNode.notice = value + "";
                         }

@@ -319,7 +319,7 @@ namespace ElementCellTypes {
                 }
             }
 
-            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+            this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
             super.onPageLoaded(info);

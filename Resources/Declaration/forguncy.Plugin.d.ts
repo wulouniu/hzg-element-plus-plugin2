@@ -394,11 +394,12 @@ declare namespace Forguncy.Plugin {
         evaluateFormula(formula: any): any;
 
         /**
-         * 计算公式的值，并在公式引用的单元格值发生变更时，重新计算公式的值。
+         * 在公式引用的单元格值发生变更时，重新计算公式的值。
          * @param formula 公式
          * @param callback 公式结果回调
+         * @param calcImmediately 是否立即计算，并调用回调函数，默认为true
          */
-        evaluateFormulaWithChangeCallback(formula: any, callback: (value: any) => void): any;
+        onFormulaResultChanged(formula: any, callback: (value: any) => void, calcImmediately?: boolean): any;
 
         /**
          * Internal use

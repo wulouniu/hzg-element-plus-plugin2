@@ -109,7 +109,7 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
-            this.evaluateFormulaWithChangeCallback(cellType.badge, value => {
+            this.onFormulaResultChanged(cellType.badge, value => {
                 this.vue.badge = this.evaluateFormula(value);
             });
 

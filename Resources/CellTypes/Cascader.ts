@@ -167,7 +167,7 @@ ref="elInput"
 
             self.ReloadBindingItems();
 
-            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+            this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
 

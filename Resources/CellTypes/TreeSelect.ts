@@ -154,7 +154,7 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 self.ReloadBindingItems();
             }
-            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+            this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
             super.onPageLoaded(info);

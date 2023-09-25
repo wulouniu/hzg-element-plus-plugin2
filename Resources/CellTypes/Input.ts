@@ -96,10 +96,10 @@ ref="elInput"
 
             this.createVueApp(option);
 
-            this.evaluateFormulaWithChangeCallback(cellType.maxlength, value => {
+            this.onFormulaResultChanged(cellType.maxlength, value => {
                 this.vue.maxlength = this.getMaxLength(value);
             });
-            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+            this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
 

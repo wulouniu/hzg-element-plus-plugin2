@@ -97,7 +97,7 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }
-            this.evaluateFormulaWithChangeCallback(cellType.filterPlaceholder, value => {
+            this.onFormulaResultChanged(cellType.filterPlaceholder, value => {
                 this.vue.filterPlaceholder = value?.toString();
             });
             super.onPageLoaded(info);

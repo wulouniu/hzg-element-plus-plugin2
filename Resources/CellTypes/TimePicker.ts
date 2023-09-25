@@ -223,13 +223,13 @@ popper-class="${popperClass}"
 
             this.createVueApp(option);
 
-            this.evaluateFormulaWithChangeCallback(cellType.placeholder, value => {
+            this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
-            this.evaluateFormulaWithChangeCallback(cellType.startPlaceholder, value => {
+            this.onFormulaResultChanged(cellType.startPlaceholder, value => {
                 this.vue.startPlaceholder = value?.toString();
             });
-            this.evaluateFormulaWithChangeCallback(cellType.endPlaceholder, value => {
+            this.onFormulaResultChanged(cellType.endPlaceholder, value => {
                 this.vue.endPlaceholder = value?.toString();
             });
 
