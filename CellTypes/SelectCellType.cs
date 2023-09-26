@@ -83,7 +83,8 @@ namespace ElementUI
         public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_noDataText))]
-        public string noDataText { get; set; }
+        [FormulaProperty]
+        public object noDataText { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_multiple))]
         [BoolProperty]
@@ -119,7 +120,8 @@ namespace ElementUI
         public bool allowCreate { get; set; } = false;
 
         [SRDisplayName(nameof(Resources.SelectCellType_noMatchText))]
-        public string noMatchText { get; set; }
+        [FormulaProperty]
+        public object noMatchText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.SelectCellType_clearable))]
@@ -260,7 +262,8 @@ namespace ElementUI
         public string matchMethod { get; set; } = "contains";
 
         [SRDisplayName(nameof(Resources.SelectCellType_loadingText))]
-        public string loadingText { get; set; }
+        [FormulaProperty]
+        public object loadingText { get; set; }
     }
 
     public class NormalItem

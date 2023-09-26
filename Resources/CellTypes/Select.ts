@@ -135,11 +135,11 @@ namespace ElementCellTypes {
                         allowCreate: cellType.allowCreate,
                         reserveKeyword: !!cellType.reserveKeyword,
                         multipleLimit: cellType.multipleLimit,
-                        noMatchText: cellType.noMatchText,
-                        noDataText: cellType.noDataText,
+                        noMatchText: undefined,
+                        noDataText: undefined,
                         loading: false,
                         filterInServer: cellType.filterInServer,
-                        loadingText: cellType.filterInServerOptions.loadingText,
+                        loadingText: undefined,
                     };
                 },
                 methods: {
@@ -321,6 +321,15 @@ namespace ElementCellTypes {
 
             this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.noDataText, value => {
+                this.vue.noDataText = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.noMatchText, value => {
+                this.vue.noMatchText = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.filterInServerOptions.loadingText, value => {
+                this.vue.loadingText = value?.toString();
             });
             super.onPageLoaded(info);
         }
