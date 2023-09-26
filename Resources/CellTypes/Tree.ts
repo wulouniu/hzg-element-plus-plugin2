@@ -18,7 +18,7 @@ namespace ElementCellTypes {
         configTreeNodeOptions: ITreeCellTypeNode[];
         bindingDataSource: any;
     }
-    
+
     interface ITreeCellTypeNode extends ITreeNodeBase {
         label: string;
         icon?: Icon;
@@ -26,7 +26,7 @@ namespace ElementCellTypes {
         iconSrc?: string;
         children: ITreeCellTypeNode[];
     }
-    
+
     export class TreeCellType extends ElementCellTypeBase<ITreeCellTypeParam> {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
@@ -58,7 +58,7 @@ namespace ElementCellTypes {
         @check="handleCurrentChange"
         @node-drop="handleNodeDrop">
         <template #default="scope">
-            ${ nodeSlot || self.getDefaultTreeNodeSlot() }
+            ${nodeSlot || self.getDefaultTreeNodeSlot()}
         </template>
     </el-tree>
 </el-scrollbar>`,
@@ -112,7 +112,7 @@ namespace ElementCellTypes {
                         if (!command) {
                             return;
                         }
-                        
+
                         const initParam = this.buildMultiSelectCommandParam(command, treeNodeInfos);
                         self.executeCustomCommandObject(command, initParam, "select");
                     },
@@ -125,7 +125,7 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(command, initValue, "drag");
                     },
                     buildCommandParam(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const { value, label, parentValue, ...others} = command.ParamProperties;
+                        const { value, label, parentValue, ...others } = command.ParamProperties;
                         const initParam = {
                             [value]: node?.value,
                             [label]: node?.label,
@@ -137,7 +137,7 @@ namespace ElementCellTypes {
                         return initParam;
                     },
                     buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
-                        const { resultArray, ...others} = command.ParamProperties;
+                        const { resultArray, ...others } = command.ParamProperties;
                         const resultArrayValue = [];
                         for (const treeNodeInfo of treeNodeInfos) {
                             const item = {
@@ -156,7 +156,7 @@ namespace ElementCellTypes {
                         };
                     },
                     buildDragCommandParam(command: Forguncy.Plugin.ICustomCommandObject, draggingNode, dropNode, type) {
-                        const { draggingNodeValue, dropNodeValue, dragType, ...others} = command.ParamProperties;
+                        const { draggingNodeValue, dropNodeValue, dragType, ...others } = command.ParamProperties;
                         // bugx-22177：确定，删除自定义属性
                         return {
                             [draggingNodeValue]: draggingNode?.value,
@@ -217,7 +217,12 @@ namespace ElementCellTypes {
                         }
                     },
                     setOptions(dataSource) {
-                        this.emptyText = self.cellType.emptyText;
+                        if (self._dataSourceFirstLoaded === false) {
+                            self._dataSourceFirstLoaded = true;
+                            this.onFormulaResultChanged(self.cellType.emptyText, value => {
+                                this.emptyText = value?.toString();
+                            });
+                        }
                         this.options = dataSource;
                         self.resolveIconRecursively(this.options, self);
                     },
@@ -229,7 +234,7 @@ namespace ElementCellTypes {
                             if (node.value == value) {
                                 return node;
                             }
-                            
+
                             if (node.children) {
                                 const result = this.findNodeByValueRecursively(node.children, value);
                                 if (result) {
@@ -237,7 +242,7 @@ namespace ElementCellTypes {
                                 }
                             }
                         }
-                        
+
                         return null;
                     },
                     findParentNodeRecursively(treeNodes, value) {
@@ -253,7 +258,7 @@ namespace ElementCellTypes {
                                     return node;
                                 }
                             }
-                            
+
                             const result = this.findParentNodeRecursively(node.children, value);
                             if (result) {
                                 return result;
@@ -273,11 +278,11 @@ namespace ElementCellTypes {
             }
 
             this.createVueApp(vueOption);
-            
+
             this.ReloadBinding();
-            
+
             super.onPageLoaded(info);
-            
+
             self.resolveIconRecursively(self.vue.options, self);
         }
 
@@ -288,34 +293,34 @@ namespace ElementCellTypes {
               <span class="el-tree-node__label">&nbsp;{{scope.node.data.label}}</span>
             </div>`;
         }
-        
+
         private setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
-        
+
         private setArrayDataSource(dataSource) {
             const treeNodes = TreeHelper.build(dataSource) ?? [];
             this.setDataSource(treeNodes);
         }
-        
+
         private resolveIconRecursively(options: ITreeCellTypeNode[], cellType: TreeCellType): void {
             if (!options) {
                 return;
             }
-            
+
             for (const treeNode of options) {
                 if (!treeNode || !treeNode.icon) {
                     continue;
                 }
-                
-               cellType.getIcon(treeNode.icon, icon => {
+
+                cellType.getIcon(treeNode.icon, icon => {
                     if (icon.isSvg) {
                         treeNode.svgIcon = icon.icon;
                     } else {
                         treeNode.iconSrc = icon.icon;
                     }
                 });
-                
+
                 if (treeNode.children) {
                     this.resolveIconRecursively(treeNode.children, cellType);
                 }
@@ -329,7 +334,7 @@ namespace ElementCellTypes {
 
             SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
-        
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, iconProperty: string, childrenProperty: string): void {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
@@ -351,7 +356,7 @@ namespace ElementCellTypes {
                 });
                 return result;
             }
-            
+
             this.setDataSource(buildTreeNodesRecursively(dataSource));
         }
 
@@ -359,9 +364,8 @@ namespace ElementCellTypes {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
-            
-            const arrayNodes = dataSource.map(item =>
-            {
+
+            const arrayNodes = dataSource.map(item => {
                 return <IItem>{
                     ...item,
                     label: item[labelProperty],
@@ -371,10 +375,10 @@ namespace ElementCellTypes {
                     parentValue: item[parentValue],
                 };
             });
-            
+
             this.setArrayDataSource(arrayNodes);
         }
-        
+
         public GetSelectedNodes(isLeafOnly: boolean, isContainsHalf: boolean): any {
             const result = {
                 Result: null
@@ -385,7 +389,7 @@ namespace ElementCellTypes {
             }
             return result;
         }
-        
+
         public SetSelectedNodes(isLeafOnly: boolean, selectedIndexes: string): void {
             if (!selectedIndexes) {
                 return;
@@ -396,7 +400,7 @@ namespace ElementCellTypes {
             }
             this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
         }
-        
+
         public GetCurrentNode(): any {
             const result = {
                 Result: null
@@ -407,7 +411,7 @@ namespace ElementCellTypes {
             }
             return result;
         }
-        
+
         public SetCurrentNode(currentNodeValue: string): void {
             if (!currentNodeValue) {
                 return;
@@ -420,7 +424,7 @@ namespace ElementCellTypes {
             const pNode = this.vue.findParentNodeRecursively(this.vue.options, currentNodeValue);
             this.vue.executeSelectCommand(node, pNode);
         }
-        
+
         public GetHalfSelectedNodes(): any {
             const result = {
                 Result: null
@@ -431,14 +435,14 @@ namespace ElementCellTypes {
             }
             return result;
         }
-        
+
         public SetNodeSelectedStatus(nodeValue: string, isSelected: boolean, isRecurseSubNodes: boolean): void {
             if (!nodeValue) {
                 return;
             }
             this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
         }
-        
+
         public ReloadBinding() {
             if (!this.cellType.isTreeNodeFromDb) {
                 return;
@@ -446,6 +450,8 @@ namespace ElementCellTypes {
 
             SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
         }
+
+        _dataSourceFirstLoaded: boolean = false;
     }
 }
 

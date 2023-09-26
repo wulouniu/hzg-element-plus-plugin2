@@ -95,10 +95,12 @@ namespace ElementUI
         public UploadListType listType { get; set; } = UploadListType.upload;
 
         [SRDisplayName(nameof(Resources.UploadCellType_buttonText))]
-        public string buttonText { get; set; }
+        [FormulaProperty]
+        public object buttonText { get; set; }
 
         [SRDisplayName(nameof(Resources.UploadCellType_tipText))]
-        public string tipText { get; set; }
+        [FormulaProperty]
+        public object tipText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.UploadCellType_multiple))]

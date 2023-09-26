@@ -92,15 +92,15 @@ namespace ElementCellTypes {
                         limit: cellType.limit,
                         accept: cellType.accept,
                         sizeLimit: cellType.sizeLimit,
-                        buttonText: cellType.buttonText,
-                        tipText: cellType.tipText,
+                        buttonText: undefined,
+                        tipText: undefined,
                         tipDisplay: cellType.tipText ? "" : "none",
                         disabled: undefined,
                         fileList: [],
                         dialogImageUrl: '',
                         dialogVisible: false,
                         readOnly: null,
-                        successSet:new Set()
+                        successSet: new Set()
                     };
                 },
                 methods: {
@@ -120,11 +120,11 @@ namespace ElementCellTypes {
                         if (value) {
                             const values = value.split("|");
                             const fileList = [];
-                             values.forEach(i => {
+                            values.forEach(i => {
                                 if (i && i.length > 37 && i.charAt(36) === "_") {
                                     const fileName = i.substring(37);
                                     fileList.push({
-                                        isBoundData:true,
+                                        isBoundData: true,
                                         name: fileName,
                                         fgc_fileName: i,
                                         url: UploadCellType.getFileUrl(i)
@@ -190,7 +190,7 @@ namespace ElementCellTypes {
                         });
                     },
                     handlePreview(file) {
-                        if(!file.isBoundData && !this.successSet.has(file.uid)){
+                        if (!file.isBoundData && !this.successSet.has(file.uid)) {
                             return;
                         }
                         if (UploadCellType.isImage(file.name)) {
@@ -224,6 +224,14 @@ namespace ElementCellTypes {
             };
 
             this.createVueApp(option);
+
+            this.onFormulaResultChanged(cellType.buttonText, value => {
+                this.vue.buttonText = value?.toString();
+            });
+
+            this.onFormulaResultChanged(cellType.tipText, value => {
+                this.vue.tipText = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 

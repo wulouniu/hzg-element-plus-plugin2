@@ -84,8 +84,8 @@ namespace ElementCellTypes {
                         pagerCount: cellType.pagerCount,
                         layout: cellType.layout.map(i => i.layoutItem).join(","),
                         pageSizes: cellType.pageSizes.map(i => i.value),
-                        prevText: cellType.prevText,
-                        nextText: cellType.nextText,
+                        prevText: undefined,
+                        nextText: undefined,
                         disabled: undefined,
                         currentPage: 1,
                         hideOnSinglePage: cellType.hideOnSinglePage,
@@ -146,7 +146,7 @@ namespace ElementCellTypes {
                     enable() {
                         this.disabled = false;
                     },
-                    calcJumpInputWidth(){
+                    calcJumpInputWidth() {
                         const pageCount = Math.ceil(this.total / this.pageSize);
 
                         $(".el-pagination__jump .el-input__wrapper", self.vueContainer)
@@ -161,7 +161,7 @@ namespace ElementCellTypes {
                             const numerValue = Number(value);
                             this.value = isNaN(numerValue) ? null : numerValue;
                         }
-                        
+
                         this.calcJumpInputWidth();
                     },
                     total() {
@@ -170,6 +170,13 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
+
+            this.onFormulaResultChanged(cellType.prevText, value => {
+                this.vue.prevText = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.nextText, value => {
+                this.vue.nextText = value?.toString();
+            });
 
             if (elementTable) {
                 elementTable.pager = this.vue;
@@ -204,7 +211,7 @@ namespace ElementCellTypes {
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([pageName]);
             const allElTableCells = allCells?.filter(cell => cell.cellType instanceof TableCellType || cell.cellType instanceof VirtualizedTableCellType);
 
-            return allElTableCells.find(({cellType}) => {
+            return allElTableCells.find(({ cellType }) => {
                 if (cellType instanceof VirtualizedTableCellType) {
                     return cellType.cellType.TableName === elTableName;
                 } else {

@@ -81,7 +81,8 @@ namespace ElementUI
         public object startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_rangeSeparator))]
-        public string rangeSeparator { get; set; }
+        [FormulaProperty]
+        public object rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.TimePickerCellType_endPlaceholder))]
         [FormulaProperty]

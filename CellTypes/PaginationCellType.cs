@@ -186,10 +186,12 @@ namespace ElementUI.CellTypes
         public List<PageSize> pageSizes { get; set; } = new List<PageSize>();
 
         [SRDisplayName(nameof(Resources.PaginationCellType_prevText))]
-        public string prevText { get; set; }
+        [FormulaProperty]
+        public object prevText { get; set; }
 
         [SRDisplayName(nameof(Resources.PaginationCellType_nextText))]
-        public string nextText { get; set; }
+        [FormulaProperty]
+        public object nextText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.PaginationCellType_small))]

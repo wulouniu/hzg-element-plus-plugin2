@@ -70,8 +70,8 @@ namespace ElementUI
         public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_separator))]
-        [SearchableProperty]
-        public string separator { get; set; }
+        [FormulaProperty]
+        public object separator { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_multiple))]
         [BoolProperty]

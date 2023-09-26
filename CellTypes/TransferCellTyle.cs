@@ -70,10 +70,12 @@ namespace ElementUI
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_leftTitle))]
-        public string leftTitle { get; set; }
+        [FormulaProperty]
+        public object leftTitle { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_rightTitle))]
-        public string rightTitle { get; set; }
+        [FormulaProperty]
+        public object rightTitle { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_targetOrder))]
         [DiffDefaultValueInclude]

@@ -56,7 +56,7 @@ popper-class="${popperClass}"
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 @change="handleChange">
     <template #range-separator v-if="type.indexOf('range') !== -1">
-        ${separaterStr || cellType.rangeSeparator}
+        {{rangeSeparator}}
     </template>
     <template #default="cell">
         ${cellStr}
@@ -76,7 +76,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                         placeholder: undefined,
                         prefixIcon: "",
                         readOnly: undefined,
-                        rangeSeparator: cellType.rangeSeparator,
+                        rangeSeparator: separaterStr,
                         startPlaceholder: undefined,
                         endPlaceholder: undefined,
                         pickerOptions: this.getPickerOptions()
@@ -201,6 +201,11 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
             this.onFormulaResultChanged(cellType.endPlaceholder, value => {
                 this.vue.endPlaceholder = value?.toString();
             });
+            if (!separaterStr) {
+                this.onFormulaResultChanged(cellType.rangeSeparator, value => {
+                    this.vue.rangeSeparator = value?.toString();
+                });
+            }
 
             super.onPageLoaded(info);
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);

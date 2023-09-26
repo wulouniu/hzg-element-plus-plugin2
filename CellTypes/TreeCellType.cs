@@ -18,8 +18,8 @@ namespace ElementUI;
 
 public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize
 {
-    private readonly Brush _styleColor = new SolidColorBrush(Color.FromRgb(96, 98, 102)); 
-    
+    private readonly Brush _styleColor = new SolidColorBrush(Color.FromRgb(96, 98, 102));
+
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
         var initDataList = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
@@ -69,7 +69,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
             {
                 continue;
             }
-            
+
             var textBlock = new TextBlock
             {
                 Text = treeNode.label,
@@ -110,10 +110,10 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 var newParent = new HashSet<ITreeNode>(parentSet) { item };
                 var childResult = new List<ElTreeViewItem>();
                 GenerateTreeViewItemControlsRecursively(
-                    treeNode.children.OfType<ITreeNode>().ToList(), 
-                    drawingHelper, 
+                    treeNode.children.OfType<ITreeNode>().ToList(),
+                    drawingHelper,
                     cellInfo,
-                    newParent, 
+                    newParent,
                     childResult);
                 childResult.ForEach(p => treeViewItem.Items.Add(p));
             }
@@ -123,7 +123,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     }
 
     private void BuildElTreeViewItem(
-        ElTreeViewItem treeViewItem, 
+        ElTreeViewItem treeViewItem,
         TextBlock textBlock,
         FrameworkElement arrowIcon,
         FrameworkElement icon)
@@ -150,7 +150,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         gridPanel.ColumnDefinitions.Add(column1);
         gridPanel.ColumnDefinitions.Add(column2);
         gridPanel.ColumnDefinitions.Add(column3);
-        
+
         treeViewItem.Header = null;
         if (CellType.IsMultiSelection)
         {
@@ -193,7 +193,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         {
             return null;
         }
-        
+
         try
         {
             var iconColor = icon.UseCellTypeForeColor ? cellInfo.ForegroundStr ?? "black" : icon.Color;
@@ -210,7 +210,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 public class ElTreeViewItem : TreeViewItem
 {
     public FrameworkElement ArrowIcon { get; set; }
-    
+
     public override void OnApplyTemplate()
     {
         if (ArrowIcon != null)
@@ -259,7 +259,7 @@ public class TreeCellTypeNode : TreeNodeBase<TreeCellTypeNode>
     public override string value { get => base.value; set => base.value = value; }
     public override string label { get => base.label; set => base.label = value; }
     #endregion
-    
+
     [JsonProperty(PropertyName = "icon")]
     [IconProperty(SupportUseCellColor = true)]
     [SRDisplayName(nameof(Resources.TreeCellType_Icon))]
@@ -292,7 +292,7 @@ public class TreeCellType : ElementCellTypeBase
         get => IsMultiSelection ? null : _selectCommand;
         set => _selectCommand = value;
     }
-    
+
     /// <summary>
     /// 编辑多选选择命令
     /// 由于单选模式和多选模式的值变更命令的返回值类型和描述完全不同
@@ -300,7 +300,7 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_SelectCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "resultArray", 
+        InitParamProperties = "resultArray",
         InitParamValues = nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues))]
     [SRDescription(nameof(Resources.TreeCellType_MultiSelectCommand_InitParamValues_Description))]
     [JsonProperty(PropertyName = "multiSelectCommand")]
@@ -315,18 +315,18 @@ public class TreeCellType : ElementCellTypeBase
     /// </summary>
     [SRDisplayName(nameof(Resources.NavMenuCellType_ClicktCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "value|label|parentValue", 
+        InitParamProperties = "value|label|parentValue",
         InitParamValues = nameof(Resources.TreeCellType_SelectCommand_InitParamValues),
         BindingDataSourceWithCustomColumnsPropertyName = nameof(BindingDataSource))]
     [JsonProperty(PropertyName = "clickCommand")]
     public object ClickCommand { get; set; }
-    
+
     /// <summary>
     /// 编辑拖拽命令
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_DragCommand))]
     [SRCustomCommandObject(
-        InitParamProperties = "draggingNodeValue|dropNodeValue|dragType", 
+        InitParamProperties = "draggingNodeValue|dropNodeValue|dragType",
         InitParamValues = nameof(Resources.TreeCellType_DragCommand_InitParamValues),
         ParameterDescriptions = nameof(Resources.TreeCellType_DragCommand_ParameterDescriptions))]
     [JsonProperty(PropertyName = "dragCommand")]
@@ -340,41 +340,42 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_IsTreeNodeGeneratedFromDb))]
     [JsonProperty(PropertyName = "isTreeNodeFromDb")]
     public bool IsTreeNodeGeneratedFromDb { get; set; }
-    
+
     /// <summary>
     /// 配置树节点选项
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_ConfigTreeNodeOptions))]
     [SRTreeProperty(
-        IndentLevel = 1, 
-        NodeType = typeof(TreeCellTypeNode), 
+        IndentLevel = 1,
+        NodeType = typeof(TreeCellTypeNode),
         DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
     [JsonProperty(PropertyName = "configTreeNodeOptions")]
     [DiffTypeNameIgnore]
     public List<ITreeNode> ConfigTreeNodeOptions { get; set; }
-    
+
     /// <summary>
     /// 绑定数据源
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_BindingDataSource))]
     [SRBindingDataSourceProperty(
-        Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns), 
-        IndentLevel = 1, 
-        IsIdPidStructure = true, 
-        TreeIdColumnName = "value", 
+        Columns = nameof(Resources.TreeCellType_BindingDataSource_Columns),
+        IndentLevel = 1,
+        IsIdPidStructure = true,
+        TreeIdColumnName = "value",
         TreePidColumnName = "parentValue",
         AllowAddCustomColumns = true)]
     [JsonProperty(PropertyName = "bindingDataSource")]
     [DiffTypeNameIgnore]
     public object BindingDataSource { get; set; }
-    
+
     /// <summary>
     /// 内容为空的时候展示的文本
     /// empty-text: string
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_EmptyText))]
     [JsonProperty(PropertyName = "emptyText")]
-    public string EmptyText { get; set; }
+    [FormulaProperty]
+    public object EmptyText { get; set; }
 
     /// <summary>
     /// 节点支持多选
@@ -384,7 +385,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_IsMultiSelection))]
     [JsonProperty(PropertyName = "isMultiSelection")]
     public bool IsMultiSelection { get; set; }
-    
+
     /// <summary>
     /// 是否在只点击 checkbox 的时候才会选中节点 - 只在 IsMultiSelection 为 true 的啥情况下才会显示
     /// check-on-click-node: boolean - default: false
@@ -392,13 +393,13 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_IsNodeCheckedOnlyByCheckbox))]
     [JsonProperty(PropertyName = "isCheckedByCheckbox")]
     public bool IsNodeCheckedOnlyByCheckbox { get; set; }
-    
+
     [SRDisplayName(nameof(Resources.CascaderCellType_checkStrictly))]
     [SRDescription(nameof(Resources.CascaderCellType_checkStrictly_Description))]
     [DefaultValue(false)]
     [JsonProperty(PropertyName = "isCheckStrictly")]
     public bool IsCheckStrictly { get; set; } = false;
-    
+
     /// <summary>
     /// 是否默认展开所有节点
     /// default-expand-all: boolean - default: false
@@ -423,7 +424,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_IsOnlyExpandOneLevel))]
     [JsonProperty(PropertyName = "isOnlyExpandOneLevel")]
     public bool IsOnlyExpandOneLevel { get; set; }
-    
+
     /// <summary>
     /// 是否高亮当前选中节点
     /// highlight-current: boolean - default: false
@@ -476,7 +477,7 @@ public class TreeCellType : ElementCellTypeBase
         {
             return IsMultiSelection;
         }
-        
+
         return base.GetDesignerPropertyVisible(propertyName);
     }
 
@@ -498,7 +499,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
     public void SetDataSourceByObjTree(
-        [Required] 
+        [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
         string dataSource,
         [Required]
@@ -513,13 +514,14 @@ public class TreeCellType : ElementCellTypeBase
         [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
-        string childrenProperty = "children") { }
+        string childrenProperty = "children")
+    { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
     public void SetDataSourceByIdPidTable(
-        [Required] 
+        [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
         string dataSource,
         [Required]
@@ -532,7 +534,8 @@ public class TreeCellType : ElementCellTypeBase
         string iconProperty = "icon",
         [Required]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
-        string parentValue = "parentValue") { }
+        string parentValue = "parentValue")
+    { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetSelectedNodes))]
@@ -553,7 +556,8 @@ public class TreeCellType : ElementCellTypeBase
         bool isLeafOnly = false,
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
-        string selectedIndexes = null) { }
+        string selectedIndexes = null)
+    { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetCurrentNodes))]
@@ -564,7 +568,8 @@ public class TreeCellType : ElementCellTypeBase
     public void SetCurrentNode(
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
-        string currentNodeValue) { }
+        string currentNodeValue)
+    { }
 
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_GetHalfSelectedNodes))]
@@ -580,7 +585,8 @@ public class TreeCellType : ElementCellTypeBase
         bool isSelected = false,
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_IsSubNodeSelected))]
-        bool isRecurseSubNodes = false) { }
+        bool isRecurseSubNodes = false)
+    { }
 
     [SRDisplayName(nameof(Resources.MethodName_ReloadBindingItems))]
     [SRDescription(nameof(Resources.MethodName_ReloadBindingItems_Description))]

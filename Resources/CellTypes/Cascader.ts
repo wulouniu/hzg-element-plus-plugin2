@@ -82,7 +82,7 @@ ref="elInput"
                         clearable: cellType.clearable,
                         showAllLevels: cellType.showAllLevels ? true : false,
                         collapseTags: cellType.collapseTags,
-                        separator: cellType.separator,
+                        separator: undefined,
                         filterable: cellType.filterable
                     };
                 },
@@ -170,7 +170,9 @@ ref="elInput"
             this.onFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
-
+            this.onFormulaResultChanged(cellType.separator, value => {
+                this.vue.separator = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 

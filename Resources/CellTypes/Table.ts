@@ -175,7 +175,7 @@ height="100%"
                         showSummary: !!cellType.showSummary,
                         size: cellType.size,
                         stripe: !!cellType.stripe,
-                        sumText: cellType.sumText,
+                        sumText: undefined,
                         operationColumnName: cellType.operationColumnName,
                         operationColumnWidth: cellType.operationColumnWidth ?? 200,
                         filters: {}
@@ -283,7 +283,7 @@ height="100%"
                         const summary = [];
                         columns.forEach((column, index: number) => {
                             if (index === 0) {
-                                summary[index] = cellType.sumText;
+                                summary[index] = this.sumText;
                             } else {
                                 const values: any[] = data.map(x => x[column.property]);
                                 const columnSetting = this.columns.find(x => x.label === column.label);
@@ -324,7 +324,9 @@ height="100%"
             if (!this.IsElTablePaging()) {
                 this.queryElTable();
             }
-
+            this.onFormulaResultChanged(cellType.sumText, value => {
+                this.vue.sumText = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 

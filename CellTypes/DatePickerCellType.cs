@@ -71,7 +71,8 @@ namespace ElementUI
         public object startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_rangeSeparator))]
-        public string rangeSeparator { get; set; }
+        [FormulaProperty]
+        public object rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_endPlaceholder))]
         [FormulaProperty]

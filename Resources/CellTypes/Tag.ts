@@ -138,7 +138,7 @@ namespace ElementCellTypes {
                         disableTransitions: !!cellType.disableTransitions,
                         inputVisible: false,
                         addButtonWidth: cellType.addButtonSettings.width,
-                        addButtonText: cellType.addButtonSettings.text ?? "",
+                        addButtonText: "",
                         addButtonSize: this.getAddButtonSize(cellType.size),
                         inputValue: ''
                     };
@@ -288,6 +288,11 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
+
+            this.onFormulaResultChanged(cellType.addButtonSettings.text, value => {
+                this.vue.addButtonText = value?.toString() ?? "";
+            });
+
             super.onPageLoaded(info);
         }
 

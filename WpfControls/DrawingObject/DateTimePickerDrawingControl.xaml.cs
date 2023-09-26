@@ -34,7 +34,7 @@ namespace ElementUI.WpfControls
             viewModel.PrefixIcon = IconHelper.GetIcon((ImageValue)cellType.prefixIcon, drawingHelper) ?? IconHelper.GetBuiltInIcon("date", drawingHelper, "#c0c4cc");
             viewModel.SuffixIcon = cellType.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
             viewModel.IsEnabled = !cellType.IsDisabled;
-            viewModel.RangeSeparator = cellType.rangeSeparator;
+            viewModel.RangeSeparator = cellType.rangeSeparator?.ToString();
             viewModel.StartPlaceholder = cellType.startPlaceholder?.ToString();
             viewModel.EndPlaceholder = cellType.endPlaceholder?.ToString();
             this.DataContext = viewModel;
@@ -53,7 +53,7 @@ namespace ElementUI.WpfControls
             viewModel.PrefixIcon = IconHelper.GetIcon(cellType.prefixIcon, drawingHelper) ?? IconHelper.GetBuiltInIcon("time", drawingHelper, "#c0c4cc");
             viewModel.SuffixIcon = cellType.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
             viewModel.IsEnabled = !cellType.IsDisabled;
-            viewModel.RangeSeparator = cellType.rangeSeparator;
+            viewModel.RangeSeparator = cellType.rangeSeparator?.ToString();
             viewModel.StartPlaceholder = cellType.startPlaceholder?.ToString();
             viewModel.EndPlaceholder = cellType.endPlaceholder?.ToString();
             this.DataContext = viewModel;
