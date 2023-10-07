@@ -173,12 +173,20 @@ namespace ElementCellTypes {
                     },
                     setValue(value) {
                         if (!value) {
+                            if (!this.currentValue) {
+                                // 第一次刷新时，不需要清空
+                                return;
+                            }
                             if (this.isMultiSelection) {
                                 this.cleanSelection();
+                                this.executeMultiSelectCommand([]);
                             }
+                            this.executeSelectCommand(null, null);
                             return;
                         }
+                        
                         // 设置值
+                        this.currentValue = value;
                         if (this.isMultiSelection) {
                             // 查找合法值
                             const splited = value.split(',');
