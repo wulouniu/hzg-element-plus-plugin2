@@ -125,27 +125,29 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(command, initValue, "drag");
                     },
                     buildCommandParam(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const { value, label, parentValue, ...others } = command.ParamProperties;
+                        const { value, label, parentValue} = command.ParamProperties;
+                        const others = self.cellType?.bindingDataSource?.CustomColumns ?? [];
                         const initParam = {
                             [value]: node?.value,
                             [label]: node?.label,
                             [parentValue]: pNode?.value,
                         };
-                        for (const othersKey in others) {
+                        for (const othersKey of others) {
                             initParam[othersKey] = node[othersKey];
                         }
                         return initParam;
                     },
                     buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
-                        const { resultArray, ...others } = command.ParamProperties;
+                        const { resultArray} = command.ParamProperties;
                         const resultArrayValue = [];
+                        const others = self.cellType?.bindingDataSource?.CustomColumns ?? [];
                         for (const treeNodeInfo of treeNodeInfos) {
                             const item = {
                                 "value": treeNodeInfo.cur.value,
                                 "label": treeNodeInfo.cur.label,
                                 "parentValue": treeNodeInfo.parent?.value,
                             };
-                            for (const othersKey in others) {
+                            for (const othersKey of others) {
                                 item[othersKey] = treeNodeInfo.cur[othersKey];
                             }
 
