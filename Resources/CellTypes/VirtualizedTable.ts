@@ -245,20 +245,9 @@ namespace ElementCellTypes {
 
         public pager: any;
 
-        private _clickEventTimer: number;
-
         private jsonDataSource: any[] = null;
 
         private originalDataSource: any[] = [];
-
-        private clearTimer() {
-            clearTimeout(this._clickEventTimer);
-        }
-
-        private resetTimer(fn: Function) {
-            clearTimeout(this._clickEventTimer);
-            this._clickEventTimer = setTimeout(fn, 300);
-        }
 
         get isTreeTable() {
             return this.cellType.DataType === "treeTable";
@@ -484,10 +473,9 @@ namespace ElementCellTypes {
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
                                 }
-                                self.resetTimer(() => this.handleRowCommand(this.convertRowData(e.rowData), self.cellType.RowClickCommand))
+                                this.handleRowCommand(this.convertRowData(e.rowData), self.cellType.RowClickCommand, "click");
                             },
                             onDblclick: (e) => {
-                                self.clearTimer();
                                 const {target} = e.event;
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
