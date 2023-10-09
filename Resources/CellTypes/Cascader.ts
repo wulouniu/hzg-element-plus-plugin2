@@ -78,11 +78,11 @@ ref="elInput"
                         },
                         options: options,
                         tagType: cellType.tagType,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         clearable: cellType.clearable,
                         showAllLevels: cellType.showAllLevels ? true : false,
                         collapseTags: cellType.collapseTags,
-                        separator: cellType.separator,
+                        separator: undefined,
                         filterable: cellType.filterable
                     };
                 },
@@ -167,6 +167,12 @@ ref="elInput"
 
             self.ReloadBindingItems();
 
+            this.onFormulaResultChanged(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.separator, value => {
+                this.vue.separator = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 

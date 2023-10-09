@@ -64,7 +64,8 @@ namespace ElementUI
         public int precision { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_placeholder))]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.InputNumberCellType_controls))]
@@ -76,7 +77,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_IsDisabled))]
         public override bool IsDisabled { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.SelectAllOnFocus))]
         public bool IsSelectAllOnFocus { get; set; }
 

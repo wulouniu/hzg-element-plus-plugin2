@@ -240,20 +240,15 @@
                 this.vue.setValue(info.value);
             }
         }
-        public calcNumber(value) {
-            if (value === 0) {
-                return value;
+        public toNumber(value) {
+            if (value === null || value === undefined || value === "") {
+                return undefined;
             }
-            if (value) {
-                if (typeof (value) === "string") {
-                    value = this.evaluateFormula(value);
-                }
-                return Number(value);
+            const number = Number(value);
+            if (isNaN(number)) {
+                return undefined;
             }
-        }
-
-        public isFormula(value) {
-            return !this.isEmpty(value) && value.toString()[0] === "=";
+            return number;
         }
 
         public destroy() {
@@ -470,12 +465,7 @@
         public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true, userAction = false) {
             cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource) => {
                 callBack(dataSource, userAction);
-            });
-            if (watchOnDependenceChange) {
-                cellType.onDependenceCellValueChanged((userAction) => {
-                    this.refreshDataWithOption(cellType, bindingDataSourceModel, callBack, options, false, userAction);
-                });
-            }
+            }, true);
         }
     }
 }

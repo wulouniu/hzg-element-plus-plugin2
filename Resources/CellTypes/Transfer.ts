@@ -54,9 +54,9 @@ namespace ElementCellTypes {
                 data() {
                     return {
                         value: [],
-                        titles: [cellType.leftTitle, cellType.rightTitle],
+                        titles: ["", ""],
                         filterable: !!cellType.filterable,
-                        filterPlaceholder: cellType.filterPlaceholder,
+                        filterPlaceholder: undefined,
                         data: cellType.useBinding ? [] : formatData(cellType.options),
                         targetOrder: TransferTargetOrder[cellType.targetOrder]
                     };
@@ -97,6 +97,16 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }
+            this.onFormulaResultChanged(cellType.filterPlaceholder, value => {
+                this.vue.filterPlaceholder = value?.toString();
+            });
+
+            this.onFormulaResultChanged(cellType.leftTitle, value => {
+                this.vue.titles = [value?.toString(), this.vue.titles[1]];
+            });
+            this.onFormulaResultChanged(cellType.rightTitle, value => {
+                this.vue.titles = [this.vue.titles[0], value?.toString()];;
+            });
 
             super.onPageLoaded(info);
         }

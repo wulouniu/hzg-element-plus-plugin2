@@ -155,7 +155,8 @@ namespace ElementUI
         public int width { get; set; } = 100;
 
         [SRDisplayName(nameof(Resources.Tag_text))]
-        public string text { get; set; }
+        [FormulaProperty]
+        public object text { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_space))]
         [DefaultValue(20d)]

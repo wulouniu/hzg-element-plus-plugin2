@@ -81,7 +81,7 @@ namespace ElementCellTypes {
             if (cellType.options && !cellType.useBinding) {
                 options = cellType.options.map(o => self.convertOption(o));
             }
-            let remoteFilterBinding = ''; 
+            let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
@@ -127,7 +127,7 @@ namespace ElementCellTypes {
                         disabled: cellType.IsDisabled,
                         value: "",
                         options: options,
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         clearable: cellType.clearable,
                         collapseTags: cellType.collapseTags,
                         filterable: cellType.filterable,
@@ -135,11 +135,11 @@ namespace ElementCellTypes {
                         allowCreate: cellType.allowCreate,
                         reserveKeyword: !!cellType.reserveKeyword,
                         multipleLimit: cellType.multipleLimit,
-                        noMatchText: cellType.noMatchText,
-                        noDataText: cellType.noDataText,
+                        noMatchText: undefined,
+                        noDataText: undefined,
                         loading: false,
                         filterInServer: cellType.filterInServer,
-                        loadingText: cellType.filterInServerOptions.loadingText,
+                        loadingText: undefined,
                     };
                 },
                 methods: {
@@ -211,7 +211,7 @@ namespace ElementCellTypes {
                                         this.options.push(newOption);
                                         // 等label渲染成功后，在还原options
                                         this.$nextTick(_ => {
-                                           this.options = originalOptions;
+                                            this.options = originalOptions;
                                         });
                                     }
                                 }
@@ -318,6 +318,19 @@ namespace ElementCellTypes {
                     self.ReloadBindingItems();
                 }
             }
+
+            this.onFormulaResultChanged(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.noDataText, value => {
+                this.vue.noDataText = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.noMatchText, value => {
+                this.vue.noMatchText = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.filterInServerOptions.loadingText, value => {
+                this.vue.loadingText = value?.toString();
+            });
             super.onPageLoaded(info);
         }
 
@@ -329,7 +342,7 @@ namespace ElementCellTypes {
             };
         }
         private getSelectedText() {
-            const {value, options} = this.vue;
+            const { value, options } = this.vue;
             if (Array.isArray(value)) {
                 const optionsMap = new Map(options.map(option => ([option.value, option.label])));
                 return value.map(v => optionsMap.has(v) ? optionsMap.get(v) : v).join(",");
@@ -399,16 +412,16 @@ namespace ElementCellTypes {
         public Focus() {
             this.vue.$refs.elInput.focus();
         }
-        
+
         public setFocus() {
             this.Focus();
         }
-        
+
         public hasFocus() {
-            const dom = $(".el-input__inner",this.vueContainer);
+            const dom = $(".el-input__inner", this.vueContainer);
             return dom.length && document.activeElement === dom[0];
         }
-        
+
         public GetSelectedText() {
             return {
                 SelectedText: this.getSelectedText()

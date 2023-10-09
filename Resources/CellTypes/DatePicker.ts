@@ -56,7 +56,7 @@ popper-class="${popperClass}"
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 @change="handleChange">
     <template #range-separator v-if="type.indexOf('range') !== -1">
-        ${separaterStr || cellType.rangeSeparator}
+        {{rangeSeparator}}
     </template>
     <template #default="cell">
         ${cellStr}
@@ -73,12 +73,12 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                         disabled: cellType.IsDisabled,
                         editable: this.boolConvertor(cellType.editable),
                         format: this.getformat(),
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         prefixIcon: "",
                         readOnly: undefined,
-                        rangeSeparator: cellType.rangeSeparator,
-                        startPlaceholder: cellType.startPlaceholder,
-                        endPlaceholder: cellType.endPlaceholder,
+                        rangeSeparator: separaterStr,
+                        startPlaceholder: undefined,
+                        endPlaceholder: undefined,
                         pickerOptions: this.getPickerOptions()
                     };
                 },
@@ -187,10 +187,25 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                     self.fontDom = $('input', self.vueContainer)
                         .add(".el-date-editor", self.vueContainer);
                 },
-            
+
             };
 
             this.createVueApp(option);
+
+            this.onFormulaResultChanged(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.startPlaceholder, value => {
+                this.vue.startPlaceholder = value?.toString();
+            });
+            this.onFormulaResultChanged(cellType.endPlaceholder, value => {
+                this.vue.endPlaceholder = value?.toString();
+            });
+            if (!separaterStr) {
+                this.onFormulaResultChanged(cellType.rangeSeparator, value => {
+                    this.vue.rangeSeparator = value?.toString();
+                });
+            }
 
             super.onPageLoaded(info);
             super.getIconComponent(cellType.prefixIcon, icon => this.vue.prefixIcon = icon);

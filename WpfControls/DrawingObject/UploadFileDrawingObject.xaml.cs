@@ -24,9 +24,9 @@ namespace ElementUI.WpfControls.DrawingObject
         public UploadFileDrawingObject(IDrawingHelper drawingHelper, UploadCellType uploadCellType, Brush buttonBackground)
         {
             var viewModel = new UploadFileDrawingObjectViewModel(drawingHelper);
-            viewModel.ButtonText = uploadCellType.buttonText;
+            viewModel.ButtonText = uploadCellType.buttonText?.ToString();
             viewModel.ButtonBackground = buttonBackground;
-            viewModel.TipText = uploadCellType.tipText;
+            viewModel.TipText = uploadCellType.tipText?.ToString();
             viewModel.Init(uploadCellType);
             viewModel.PrimaryColor = drawingHelper.GetBrush("Accent 1");
             viewModel.ReadOnlyVisibility = uploadCellType.ReadOnly ? Visibility.Collapsed : Visibility.Visible;

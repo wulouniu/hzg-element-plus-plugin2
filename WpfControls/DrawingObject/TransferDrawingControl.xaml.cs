@@ -27,14 +27,14 @@ namespace ElementUI.WpfControls
             var viewModel = new TransferDrawingControlViewModel();
             viewModel.PrimaryColor = drawingHelper.GetBrush("Accent 1");
             viewModel.CanSearch = cellType.filterable;
-            viewModel.PlaceHolder = cellType.filterPlaceholder;
+            viewModel.PlaceHolder = cellType.filterPlaceholder?.ToString();
             var items = new List<string>();
             for (int i = 0; i < 8; i++)
             {
                 items.Add(Properties.Resources.TransferCellType_DefaultItemName + (i + 1).ToString());
             }
-            viewModel.SetSourceList(items.Take(5).ToList(), cellType.leftTitle);
-            viewModel.SetTargetList(items.Skip(5).ToList(), cellType.rightTitle);
+            viewModel.SetSourceList(items.Take(5).ToList(), cellType.leftTitle?.ToString());
+            viewModel.SetTargetList(items.Skip(5).ToList(), cellType.rightTitle?.ToString());
             this.DataContext = viewModel;
             InitializeComponent();
         }

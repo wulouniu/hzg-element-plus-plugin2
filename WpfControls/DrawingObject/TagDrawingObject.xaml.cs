@@ -25,7 +25,7 @@ namespace ElementUI.WpfControls.DrawingObject
         public TagDrawingObject(IDrawingHelper drawingHelper, Tag cellType, ICellInfo cellInfo)
         {
             var viewModel = new TagDrawingObjectViewModel(drawingHelper, cellType, cellInfo);
-            viewModel.SeperateStr = cellType.separator;
+            viewModel.SeperateStr = cellType.separator?.ToString();
             viewModel.SetItems(cellInfo.Text, cellType, drawingHelper);
 
             switch (cellInfo.HorizontalAlignment)
@@ -245,7 +245,7 @@ namespace ElementUI.WpfControls.DrawingObject
         {
             get
             {
-                return _cellType.addButtonSettings.text;
+                return _cellType.addButtonSettings.text?.ToString();
             }
         }
 

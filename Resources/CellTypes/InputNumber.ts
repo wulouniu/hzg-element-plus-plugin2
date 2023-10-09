@@ -11,7 +11,7 @@ namespace ElementCellTypes {
         controlsPosition: boolean;
         placeholder: string;
         controls: boolean;
-        IsSelectAllOnFocus:boolean;
+        IsSelectAllOnFocus: boolean;
     }
 
     export class InputNumberCellType extends InputCellTypeBase<IInputNumberCellTypeParam> {
@@ -25,21 +25,6 @@ namespace ElementCellTypes {
             }
 
             return super.setValueToElement(jelement, value);
-        }
-
-        calcMinOrMax(value) {
-            const calcValue = this.evaluateFormula(value);
-
-            if (this.isEmpty(calcValue) || isNaN(calcValue)) {
-                /**
-                 * 只能返回 undefined,切勿改成 null!!!!
-                 * 
-                 * 在这里，null和undefined不等价，只有是undefined,组件内部才会使用默认值,Infinity 或者 -Infinity
-                 */
-                return undefined;
-            }
-
-            return Number(calcValue);
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
@@ -66,14 +51,14 @@ ref="elInput"
                 data() {
                     return {
                         input: undefined,
-                        min: self.calcMinOrMax(cellType.min),
-                        max: self.calcMinOrMax(cellType.max),
-                        step: self.calcNumber(cellType.step),
+                        min: undefined,
+                        max: undefined,
+                        step: undefined,
                         stepStrictly: cellType.stepStrictly,
                         precision: cellType.precision,
                         disabled: cellType.IsDisabled,
                         controlsPosition: cellType.controlsPosition === true ? "right" : "",
-                        placeholder: cellType.placeholder,
+                        placeholder: undefined,
                         controls: cellType.controls ? true : false,
                     };
                 },
@@ -104,9 +89,9 @@ ref="elInput"
                             self.commitValue();
                         }
                     },
-                    focusHandler(){
-                        if(self.cellType.IsSelectAllOnFocus){
-                            $("input",self.vueContainer).select();
+                    focusHandler() {
+                        if (self.cellType.IsSelectAllOnFocus) {
+                            $("input", self.vueContainer).select();
                         }
                     },
                     changedHandler() {
@@ -141,27 +126,28 @@ ref="elInput"
 
             this.createVueApp(option);
 
-            this.onDependenceCellValueChanged(() => {
-                if (this.isFormula(cellType.min)) {
-                    this.vue.min = this.calcMinOrMax(cellType.min);
-                }
-                if (this.isFormula(cellType.max)) {
-                    this.vue.max = this.calcMinOrMax(cellType.max);
-                }
-                if (this.isFormula(cellType.step)) {
-                    this.vue.step = this.calcNumber(cellType.step);
-                }
+            this.onFormulaResultChanged(cellType.min, value => {
+                this.vue.min = this.toNumber(value);
+            });
+            this.onFormulaResultChanged(cellType.max, value => {
+                this.vue.max = this.toNumber(value);
+            });
+            this.onFormulaResultChanged(cellType.step, value => {
+                this.vue.step = this.toNumber(value);
+            });
+            this.onFormulaResultChanged(cellType.placeholder, value => {
+                this.vue.placeholder = value?.toString();
             });
             super.onPageLoaded(info);
         }
         public SetMinValue(value) {
-            this.vue.min = this.calcMinOrMax(value);
+            this.vue.min = this.toNumber(value);
         }
         public SetMaxValue(value) {
-            this.vue.max = this.calcMinOrMax(value);
+            this.vue.max = this.toNumber(value);
         }
         public SetStep(value) {
-            this.vue.step = Number(value);
+            this.vue.step = this.toNumber(value);
         }
         public Focus() {
             this.vue.$refs.elInput.focus();

@@ -85,8 +85,6 @@ namespace ElementCellTypes {
                 options = this.generateIndex(options);
                 flatOptions = TreeHelper.flat(options);
 
-                NavMenuCellType.recalcNotice(options, this);
-
                 if (isVertical) {
                     defaultOpeneds = this.getDefaultOpeneds(cellType.options);
                     defaultOpeneds.forEach((index) => openeds.add(index));
@@ -94,15 +92,15 @@ namespace ElementCellTypes {
             }
 
             this.addCustomClass(cellType.mode + "-menu");
-            
-            if(cellType.HideBorder) {
+
+            if (cellType.HideBorder) {
                 this.addCustomClass("fgc-el-menu-hide-border")
             }
 
             let intervalTimer = null;
 
             let timeoutTimer = null;
-            
+
             const clearTimers = () => {
                 clearInterval(intervalTimer);
                 clearInterval(timeoutTimer);
@@ -229,10 +227,10 @@ namespace ElementCellTypes {
                     }
                 },
                 methods: {
-                    enableAnimation(){
+                    enableAnimation() {
                         document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
-                    },    
-                    disableAnimation(){
+                    },
+                    disableAnimation() {
                         document.documentElement.style.setProperty('--el-transition-duration', "0s");
                     },
                     updateShownOrHiddenItems(options) {
@@ -267,7 +265,7 @@ namespace ElementCellTypes {
                         if (!isVertical) {
                             $(".el-menu", self.vueContainer)[0].style.setProperty('--el-menu-item-height', (self.vueContainer.height() - 3) + "px");
                         }
-                        
+
                         clearTimers();
 
                         timeoutTimer = setTimeout(clearTimers, 2000);
@@ -288,12 +286,12 @@ namespace ElementCellTypes {
                         let node;
                         let pNode;
                         const pNodeIndex = index.substring(0, index.lastIndexOf("-"));
-                        this.flatOptions.forEach((option:IMenuNode)=>{
-                            if(option.index === index){
+                        this.flatOptions.forEach((option: IMenuNode) => {
+                            if (option.index === index) {
                                 node = option;
                                 return;
                             }
-                            if(option.index === pNodeIndex){
+                            if (option.index === pNodeIndex) {
                                 pNode = option;
                             }
                         });
@@ -305,7 +303,7 @@ namespace ElementCellTypes {
                         this.execClickCommand(node, pNode)
                     },
                     getClickCommandAndSelectCommandInitParams(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const {value, label, parentId, ...others} = command.ParamProperties;
+                        const { value, label, parentId, ...others } = command.ParamProperties;
 
                         const initParam = {
                             [value]: node?.value,
@@ -327,7 +325,7 @@ namespace ElementCellTypes {
                     },
                     handleSelectInternal(key: string, preventCommandExecution = false) {
                         this.selectedKey = key;
-                        const {node, pNode} = this.getNodeAndParentNode(key);
+                        const { node, pNode } = this.getNodeAndParentNode(key);
 
                         this.selectedValue = node?.value;
                         self.commitValue();
@@ -398,15 +396,15 @@ namespace ElementCellTypes {
                             }
                         }
 
-                        if(isVertical) {
+                        if (isVertical) {
                             this.disableAnimation();
                         }
 
                         this.options = optionsTree;
                         this.flatOptions = flatOptions;
-                        
-                        
-                        if(isVertical) {
+
+
+                        if (isVertical) {
                             this.$nextTick(() => {
                                 this.elMenuOnRendered();
 
@@ -429,11 +427,11 @@ namespace ElementCellTypes {
                         this.enableAnimation();
                         if (collapse) {
                             if (cellType.collapseTransition) {
-                                const openeds = this.options.filter(option=>this.openeds.has(option.index));
+                                const openeds = this.options.filter(option => this.openeds.has(option.index));
 
                                 const timeout = openeds.length ? 300 : 0;
 
-                                openeds.forEach(({index}) => this.closeMenuItem(index));
+                                openeds.forEach(({ index }) => this.closeMenuItem(index));
 
                                 setTimeout(() => {
                                     $(".fgc-el-menu-transparent", self.vueContainer).css("opacity", "0");
@@ -446,10 +444,7 @@ namespace ElementCellTypes {
                         } else {
                             this.collapse = false;
                         }
-                    },
-                    refreshNotice() {
-                        NavMenuCellType.recalcNotice(this.options, self);
-                    },
+                    }
                 },
                 beforeDestroy() {
                     clearTimers();
@@ -461,10 +456,9 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }
-
-            this.onDependenceCellValueChanged(() => {
-                this.vue.refreshNotice();
-            });
+            else {
+                NavMenuCellType.recalcNotice(this.vue.options, this);
+            }
 
             super.onPageLoaded(info);
 
@@ -502,7 +496,7 @@ namespace ElementCellTypes {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
-       
+
             const flatItems = [];
 
             const flat = (data, parentValue) => {
@@ -524,7 +518,7 @@ namespace ElementCellTypes {
             this.setDataSource(flatItems);
         }
 
-        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue,iconProperty) {
+        public SetDataSourceByIdPidTable(dataSource: any[], valueProperty, labelProperty, parentValue, iconProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -537,7 +531,7 @@ namespace ElementCellTypes {
             });
             this.setDataSource(items);
         }
-        
+
         public ReloadBindingItems() {
             const cellType = this.cellType;
             if (cellType.useBinding) {
@@ -554,13 +548,14 @@ namespace ElementCellTypes {
             for (const node of nodes) {
                 const menuNode = <IMenuNode>node;
                 if (menuNode && menuNode.notification) {
-                    const result = cellType.evaluateFormula(menuNode.notification);
-                    if (result) {
-                        menuNode.notice = result + "";
-                    }
-                    else {
-                        menuNode.notice = "";
-                    }
+                    cellType.onFormulaResultChanged(menuNode.notification, value => {
+                        if (value) {
+                            menuNode.notice = value + "";
+                        }
+                        else {
+                            menuNode.notice = "";
+                        }
+                    });
                 }
             }
         }
@@ -670,7 +665,7 @@ namespace ElementCellTypes {
 
             items.split(',').forEach(item => this.vue.hideOptionValues.delete(item.toString()));
         }
-        
+
         // RunTimeMethod
         public SetBadge(itemValue, badgeValue) {
             this._badgeDic[itemValue] = badgeValue;

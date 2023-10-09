@@ -49,8 +49,8 @@ namespace ElementUI
         private object _suffixIcon;
 
         [SRDisplayName(nameof(Resources.Input_placeholder))]
-        [SearchableProperty]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
         [SRDisplayName(nameof(Resources.Input_prefixIcon))]
         [IconProperty]
         public object prefixIcon
@@ -98,10 +98,10 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.Input_clearable))]
         public bool clearable { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.SelectAllOnFocus))]
         public bool IsSelectAllOnFocus { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.Input_showPassword))]
         [Browsable(false)]
         public bool showPassword

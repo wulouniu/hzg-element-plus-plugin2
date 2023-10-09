@@ -66,12 +66,12 @@ namespace ElementUI
         public ExpendTrigger expandTrigger { get; set; } = ExpendTrigger.Click;
 
         [SRDisplayName(nameof(Resources.CascaderCellType_placeholder))]
-        [SearchableProperty]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_separator))]
-        [SearchableProperty]
-        public string separator { get; set; }
+        [FormulaProperty]
+        public object separator { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_multiple))]
         [BoolProperty]
@@ -239,7 +239,7 @@ namespace ElementUI
 
     public class TreeNode : TreeNodeBase<TreeNode>
     {
-        
+
     }
 
     public class TreeNodeBase<T> : ITreeNode, ICloneable where T : ITreeNode

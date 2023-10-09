@@ -84,8 +84,8 @@ namespace ElementUI
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
-        [SearchableProperty]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_multiple))]
         [BoolProperty]
@@ -211,7 +211,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TreeSelect_highlightCurrent))]
         [DefaultValue(true)]
         public bool highlightCurrent { get; set; } = true;
-        
+
         [SRDisplayName(nameof(Resources.TreeSelect_defaultExpandAll))]
         public bool defaultExpandAll { get; set; }
 
@@ -219,10 +219,10 @@ namespace ElementUI
         [SRDescription(nameof(Resources.TreeSelect_expandOnClickNode_Desc))]
         [DefaultValue(true)]
         public bool expandOnClickNode { get; set; } = true;
-        
+
         [SRDisplayName(nameof(Resources.TreeSelect_accordion))]
         public bool accordion { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.TreeSelect_showCheckbox))]
         public bool showCheckBox { get; set; }
     }

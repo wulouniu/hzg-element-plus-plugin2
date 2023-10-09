@@ -28,8 +28,8 @@ namespace ElementUI.WpfControls
             var viewModel = new PaginationDrawingControlViewModel(drawingHelper);
             viewModel.Background = cellType.background;
             viewModel.Small = cellType.small;
-            viewModel.PrevText = cellType.prevText;
-            viewModel.NextText = cellType.nextText;
+            viewModel.PrevText = cellType.prevText?.ToString();
+            viewModel.NextText = cellType.nextText?.ToString();
             viewModel.PageCount = cellType.pagerCount;
             viewModel.Layout = cellType.layout;
             if (cellStyle.Foreground == null)

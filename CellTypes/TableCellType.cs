@@ -60,7 +60,7 @@ namespace ElementUI
                     return name;
                 }
             }
-            
+
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -267,7 +267,8 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.TableCellType_SummaryText))]
         [DefaultValue(null)]
-        public string sumText { get; set; }
+        [FormulaProperty]
+        public object sumText { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_tableSize))]
         [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
@@ -545,7 +546,7 @@ namespace ElementUI
             return base.GetDesignerPropertyVisible(propertyName);
         }
     }
-    
+
     public enum TableMode
     {
         [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]

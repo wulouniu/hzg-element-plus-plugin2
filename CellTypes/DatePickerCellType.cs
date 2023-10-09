@@ -63,16 +63,20 @@ namespace ElementUI
         public string type { get; set; } = "date";
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_placeholder))]
-        public string placeholder { get; set; }
+        [FormulaProperty]
+        public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_startPlaceholder))]
-        public string startPlaceholder { get; set; }
+        [FormulaProperty]
+        public object startPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_rangeSeparator))]
-        public string rangeSeparator { get; set; }
+        [FormulaProperty]
+        public object rangeSeparator { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_endPlaceholder))]
-        public string endPlaceholder { get; set; }
+        [FormulaProperty]
+        public object endPlaceholder { get; set; }
 
         [SRDisplayName(nameof(Resources.DatePickerCellType_format))]
         [SRComboProperty(ValueList = nameof(Resources.DatePickerCellType_format_ValueList), IsSelectOnly = false)]
