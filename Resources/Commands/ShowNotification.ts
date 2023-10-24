@@ -31,7 +31,7 @@ namespace ElementCommands {
             const title = this.evaluateFormula(Title);
             const offset = Number(this.evaluateFormula(Offset)) ?? 0;
             const type = this.evaluateFormula(Type);
-            const message = this.evaluateFormula(Message) ?? type;
+            const message = this.evaluateFormula(Message) ?? "";
             const context = this.evaluateFormula(Context);
             const position = this.evaluateFormula(Position) ?? "top-right";
             const clickCommands = Command;
