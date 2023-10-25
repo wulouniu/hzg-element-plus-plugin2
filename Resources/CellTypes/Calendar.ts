@@ -76,8 +76,8 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     calculateHeight() {
-                        const tbodyHeight = $(".el-calendar", this.$el).height() - 120;
-                        const rowCount = $(".el-calendar-table tbody tr", this.$el).length;
+                        const tbodyHeight = $(".el-calendar", $(self.getContainer())).height() - 120;
+                        const rowCount = $(".el-calendar-table tbody tr", $(self.getContainer())).length;
                         // 18： 上下间距均为8，加上border 1px
                         const height = Math.floor(tbodyHeight / rowCount) - 18;
                         if (height <= 0) {
