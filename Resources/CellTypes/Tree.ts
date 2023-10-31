@@ -125,7 +125,7 @@ namespace ElementCellTypes {
                         self.executeCustomCommandObject(command, initValue, "drag");
                     },
                     buildCommandParam(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const { value, label, parentValue} = command.ParamProperties;
+                        const { value, label, parentValue } = command.ParamProperties;
                         const others = self.cellType?.bindingDataSource?.CustomColumns ?? [];
                         const initParam = {
                             [value]: node?.value,
@@ -138,7 +138,7 @@ namespace ElementCellTypes {
                         return initParam;
                     },
                     buildMultiSelectCommandParam(command: Forguncy.Plugin.ICustomCommandObject, treeNodeInfos: any[]) {
-                        const { resultArray} = command.ParamProperties;
+                        const { resultArray } = command.ParamProperties;
                         const resultArrayValue = [];
                         const others = self.cellType?.bindingDataSource?.CustomColumns ?? [];
                         for (const treeNodeInfo of treeNodeInfos) {
@@ -186,7 +186,7 @@ namespace ElementCellTypes {
                             this.executeSelectCommand(null, null);
                             return;
                         }
-                        
+
                         // 设置值
                         this.currentValue = value;
                         if (this.isMultiSelection) {
@@ -229,7 +229,7 @@ namespace ElementCellTypes {
                     setOptions(dataSource) {
                         if (self._dataSourceFirstLoaded === false) {
                             self._dataSourceFirstLoaded = true;
-                            this.onFormulaResultChanged(self.cellType.emptyText, value => {
+                            self.onFormulaResultChanged(self.cellType.emptyText, value => {
                                 this.emptyText = value?.toString();
                             });
                         }
