@@ -155,7 +155,7 @@ namespace ElementCellTypes {
                 self.ReloadBindingItems();
             }
             this.onFormulaResultChanged(cellType.placeholder, value => {
-                this.vue.placeholder = value?.toString();
+                this.vue.placeholder = value?.toString() ?? " ";
             });
             super.onPageLoaded(info);
         }

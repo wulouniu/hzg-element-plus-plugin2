@@ -320,7 +320,7 @@ namespace ElementCellTypes {
             }
 
             this.onFormulaResultChanged(cellType.placeholder, value => {
-                this.vue.placeholder = value?.toString();
+                this.vue.placeholder = value?.toString() ?? " ";
             });
             this.onFormulaResultChanged(cellType.noDataText, value => {
                 this.vue.noDataText = value?.toString();
