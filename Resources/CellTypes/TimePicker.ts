@@ -79,7 +79,6 @@ ${cellType.isRange ? rangeTemplate : ""}
 :end="end"
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
-:readonly="readOnly"
 popper-class="${popperClass}"
 @change="handleChange">
 </el-time-select>`;
@@ -218,6 +217,17 @@ popper-class="${popperClass}"
                 mounted() {
                     self.fontDom = $("input", `#${self.uId}`);
                     self.setFontToDom();
+
+                    if (isSelect) {
+                        const el = $(".select-trigger", `#${self.uId}`);
+                        if (el.length > 0) {
+                            el[0].addEventListener("click", (e) => {
+                                if (this.readOnly) {
+                                    e.stopImmediatePropagation();
+                                }
+                            })
+                        }
+                    }
                 }
             };
 
