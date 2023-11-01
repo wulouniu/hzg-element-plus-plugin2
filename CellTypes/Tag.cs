@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using ElementUI.Properties;
+using Newtonsoft.Json;
 
 namespace ElementUI
 {
@@ -148,7 +149,7 @@ namespace ElementUI
         public override bool NeedFormatDefaultValue => false;
     }
 
-    public class AddButtonSettings : ObjectPropertyBase
+    public class AddButtonSettings : ObjectPropertyBase, ISupportDeclareObjectEmpty
     {
         [SRDisplayName(nameof(Resources.Tag_width))]
         [IntProperty(Min = 10)]
@@ -170,5 +171,13 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Tag_InputPlaceholder))]
         [FormulaProperty]
         public object InputPlaceHolder { get; set; }
+
+        public bool IsObjectEmpty()
+        {
+            var empty = new AddButtonSettings();
+            empty.text = Resources.TagCellType_addButtonText_DefaultValue;
+
+            return JsonConvert.SerializeObject(empty) == JsonConvert.SerializeObject(this);
+        }
     }
 }
