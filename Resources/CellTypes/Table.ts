@@ -139,6 +139,7 @@ height="100%"
                             @click="handleActionClick(scope.row, item)" />
                     </template>
                     <el-button v-else-if="item.type === 'button'"
+                        :size="getOperationButtonSize(item)"
                         class="fgc-el-table-opr-button"
                         :round="item.shape === 'round'"
                         :circle="item.shape === 'circle'"
@@ -255,12 +256,26 @@ height="100%"
                             border: noFill ? '1px solid #dcdfe6' : `1px solid ${button.styleType}`
                         };
                     },
+                    getOperationButtonSize(button: IActionButton) {
+                        const sizeMap = {
+                            large: "default",
+                            default: "default",
+                            small: "small"
+                        };
+                        return sizeMap[this.size];
+                    },
                     getOperationLinkStyle(button: IActionButton) {
                         const noFill = self.isEmpty(button.styleType);
+                        const fontSizeMap = {
+                            large: "14px",
+                            default: "14px",
+                            small: "12px"
+                        };
                         return {
                             margin: '3px 10px',
                             userSelect: 'none',
-                            color: noFill ? "#606266" : button.styleType
+                            color: noFill ? "#606266" : button.styleType,
+                            fontSize: fontSizeMap[this.size]
                         };
                     },
                     handleSortChange(data) {
