@@ -15,9 +15,7 @@ namespace ElementUI
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
-            var control = new TransferDrawingControl(drawingHelper, this.CellType);
-
-            return control;
+            return drawingHelper.GetHeadlessBrowserPreviewControl();
         }
 
         public void InitDefaultPropertyValues(IBuilderContext context)

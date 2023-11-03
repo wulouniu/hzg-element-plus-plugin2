@@ -457,3 +457,27 @@
 }
 
 /* -------------------------Virtualized End-------------------------*/
+
+/* -------------------------Transfer Start-------------------------*/
+.el-transfer {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.el-transfer-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: calc((100% - 162px) / 2);
+}
+
+.el-transfer-panel__body {
+    flex: 1;
+}
+
+.el-transfer-panel__body div {
+    height: 100%;
+}
+
+/* -------------------------Transfer End-------------------------*/
