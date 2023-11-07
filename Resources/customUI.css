@@ -476,7 +476,7 @@
     flex: 1;
 }
 
-.fgc-el-transfer .el-transfer-panel__body div {
+.fgc-el-transfer .el-transfer-panel__body .el-transfer-panel__list {
     height: 100%;
 }
 /* -------------------------Transfer End-------------------------*/
