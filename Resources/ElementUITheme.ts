@@ -16,7 +16,7 @@
 
     let updated = false;
 
-    export function updateCssAndAppend(forceUpdate: boolean) {
+    export function updateCssAndAppend(forceUpdate: boolean = false) {
         if (updated && !forceUpdate) {
             return;
         }
