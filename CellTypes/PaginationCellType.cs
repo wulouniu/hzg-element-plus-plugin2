@@ -117,6 +117,21 @@ namespace ElementUI.CellTypes
                 }
             }
 
+            if (CellType.ListviewName != null)
+            {
+                var listview = context.EnumAllListViewInfos(context.PageName)
+                    .FirstOrDefault(i => i.ListViewName == CellType.ListviewName);
+
+                if (listview is not null && listview.HasBindingStatisticColumn())
+                {
+                    result.Add(new ForguncyErrorInfo()
+                    {
+                        ErrorType = ForguncyErrorType.Warning,
+                        Message = string.Format(Resources.PaginationErrorBindingStatisticColumn, listview.ListViewName)
+                    });
+                }
+            }
+
             return result;
         }
     }
