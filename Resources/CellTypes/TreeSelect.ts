@@ -75,6 +75,7 @@ namespace ElementCellTypes {
                         default-first-option
                         ref="elTreeSelect"
                         @change="handleChange"
+                        @blur="handleBlur"
                     />`,
                 data() {
                     return {
@@ -99,6 +100,9 @@ namespace ElementCellTypes {
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    handleBlur() {
                         self.validate();
                     },
                     getValue() {

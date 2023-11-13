@@ -109,7 +109,9 @@ namespace ElementCellTypes {
     :loading="loading"
     default-first-option
     ref="elInput"
-    @change="handleChange" style="height:100%;width:100%">
+    @change="handleChange"
+    @blur="handleBlur"
+     style="height:100%;width:100%">
         <el-option
               style="font-size:${fontSize}px;"
               v-for="option in options"
@@ -145,6 +147,9 @@ namespace ElementCellTypes {
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    handleBlur() {
                         self.validate();
                     },
                     getValue() {

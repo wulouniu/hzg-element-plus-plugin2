@@ -62,6 +62,7 @@ v-model="value"
 popper-class="${popperClass}"
 ref="elInput"
 @change="handleChange"
+@blur="handleBlur"
 >
     ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
 </el-cascader>
@@ -89,6 +90,9 @@ ref="elInput"
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    handleBlur() {
                         self.validate();
                     },
                     getValue() {
