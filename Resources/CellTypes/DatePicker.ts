@@ -54,7 +54,9 @@ namespace ElementCellTypes {
 popper-class="${popperClass}"
 :picker-options="pickerOptions"
 ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
-@change="handleChange">
+@change="handleChange"
+@blur="handleBlur"
+>
     <template #range-separator v-if="type.indexOf('range') !== -1">
         {{rangeSeparator}}
     </template>
@@ -85,6 +87,9 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    handleBlur() {
                         self.validate();
                     },
                     getValue() {

@@ -66,7 +66,8 @@ namespace ElementCellTypes {
 :readonly="readOnly"
 popper-class="${popperClass}"
 ${cellType.isRange ? rangeTemplate : ""}
-@change="handleChange">
+@change="handleChange"
+@blur="handleBlur">
 </el-time-picker>`;
 
             const selectTemplate = `
@@ -80,7 +81,8 @@ ${cellType.isRange ? rangeTemplate : ""}
 :placeholder="placeholder"
 :prefix-icon="prefixIcon"
 popper-class="${popperClass}"
-@change="handleChange">
+@change="handleChange"
+@blur="handleBlur">
 </el-time-select>`;
 
             const isSelect = cellType.mode === "select";
@@ -127,6 +129,9 @@ popper-class="${popperClass}"
                 methods: {
                     handleChange() {
                         self.commitValue();
+                        self.validate();
+                    },
+                    handleBlur() {
                         self.validate();
                     },
                     makeRange(start: number, end: number) {
