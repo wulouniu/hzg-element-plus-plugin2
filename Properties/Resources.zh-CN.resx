@@ -2239,7 +2239,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>菜单项</value>
   </data>
   <data name="HideItemsParam_ItemsDescription" xml:space="preserve">
-    <value>多个菜单项可以用英文逗号分隔，如：菜单1,菜单2。</value>
+    <value>多个菜单项可以用英文逗号分隔，如：菜单1,菜单2。(输入的是菜单项对应的值而非菜单项的文本。)</value>
   </data>
   <data name="TabHeader_ShowItems_Display" xml:space="preserve">
     <value>显示标签项</value>

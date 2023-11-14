@@ -1257,7 +1257,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2..
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2.(The input is the value corresponding to the menu item and not the text of the menu item.).
         /// </summary>
         public static string HideItemsParam_ItemsDescription {
             get {

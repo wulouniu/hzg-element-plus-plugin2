@@ -2151,7 +2151,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Items</value>
   </data>
 	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
-    <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.</value>
+    <value>Multiple menu items can be separated by English commas. Such as Menu1,Menu2.(The input is the value corresponding to the menu item and not the text of the menu item.)</value>
   </data>
 	<data name="TabHeader_HideItems_Display" xml:space="preserve">
     <value>HideItems</value>
