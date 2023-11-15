@@ -16,8 +16,8 @@
 
     let updated = false;
 
-    export function updateCssAndAppend() {
-        if (updated) {
+    export function updateCssAndAppend(forceUpdate: boolean = false) {
+        if (updated && !forceUpdate) {
             return;
         }
 
@@ -29,6 +29,8 @@
 
         cssStr = `:root{ ${cssStr} }`;
 
+        $("#FGC_Element_Plus_Variables").remove();
+
         const style = document.createElement("style");
         style.type = "text/css";
         style.id = "FGC_Element_Plus_Variables";
@@ -37,4 +39,7 @@
 
         updated = true;
     }
+
+    // @ts-ignore
+    Forguncy.CellTypePreview?.addThemeChangeListener(() => updateCssAndAppend(true));
 }

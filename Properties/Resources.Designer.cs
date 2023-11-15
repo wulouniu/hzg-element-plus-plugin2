@@ -683,7 +683,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you do not set a label property name, the value property is considered equal, 
+        ///   Looks up a localized string similar to If you do not set a label property name, the value property is considered equal,
         ///and when using different label properties at multiple levels, you can use the | Separation, e.g. &apos;provinceName|cityName&apos;.
         /// </summary>
         public static string CascaderCellType_labelProperty_Description {
@@ -1257,7 +1257,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2..
+        ///   Looks up a localized string similar to Multiple menu items can be separated by English commas. Such as Menu1,Menu2.(The input is the value corresponding to the menu item and not the text of the menu item.).
         /// </summary>
         public static string HideItemsParam_ItemsDescription {
             get {
@@ -1788,7 +1788,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select path is a array, 
+        ///   Looks up a localized string similar to Select path is a array,
         ///Can use formula =TEXTJOIN(&quot;/&quot;,1,valuePath) convert array to string, or use loop command access every path part..
         /// </summary>
         public static string NavMenuCellType_GetSelectPath_Description {
@@ -2388,6 +2388,15 @@ namespace ElementUI.Properties {
         public static string PaginationCellType_value {
             get {
                 return ResourceManager.GetString("PaginationCellType_value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The target listview &quot;{0}&quot; should not include aggregated fields..
+        /// </summary>
+        public static string PaginationErrorBindingStatisticColumn {
+            get {
+                return ResourceManager.GetString("PaginationErrorBindingStatisticColumn", resourceCulture);
             }
         }
         

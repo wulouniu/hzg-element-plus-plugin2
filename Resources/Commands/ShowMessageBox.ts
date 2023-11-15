@@ -83,7 +83,7 @@ namespace ElementCommands {
             Forguncy.PageBuilder.hidePageLoadingCover();
             window.ElementPlus.ElMessageBox({
                 title,
-                message,
+                message: message.split('\n').join('<br>'),
                 type,
                 showClose,
                 showConfirmButton,
@@ -97,6 +97,7 @@ namespace ElementCommands {
                 inputType,
                 center,
                 roundButton,
+                dangerouslyUseHTMLString: true,
                 callback,
                 distinguishCancelAndClose,
                 customClass: "fgc-el-message-box"

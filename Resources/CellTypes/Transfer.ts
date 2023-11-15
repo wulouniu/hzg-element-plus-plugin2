@@ -37,6 +37,8 @@ namespace ElementCellTypes {
                 disabled: !!disabled
             }));
 
+            this.addCustomClass("fgc-el-transfer")
+
             const option = {
                 template: `<div id="${containerId}" style="width: 100%;height: 100%;overflow: auto">
                                 <el-transfer

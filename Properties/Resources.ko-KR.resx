@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
-    Microsoft ResX Schema 
-    
+  <!--
+    Microsoft ResX Schema
+
     Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
     associated with the data types.
-    
+
     Example:
-    
+
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
@@ -26,36 +26,36 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-                
-    There are any number of "resheader" rows that contain simple 
+
+    There are any number of "resheader" rows that contain simple
     name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
     mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
     extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
     read any of the formats listed below.
-    
+
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
+    value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
             : and then encoded with base64 encoding.
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
+    value   : The object must be serialized into a byte array
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
@@ -169,7 +169,7 @@
     <value>시스템 아바타 표시</value>
   </data>
   <data name="AvatarCellType_showSystemAvatar_Description" xml:space="preserve">
-    <value>「시스템 아바타 표시」 옵션을 체크하시면 「아바타 셀 유형」은 시스템 기본 사용자 이름을 셀 값에 표시합니다. 현재 사용자의 이름이 "홍길동"이라면 "홍길동"의 아바타를 표시하려 하려고 시도하지만, 이 아바타가 설정되지 않은 경우 셀에 사용자 이름을 대신 표시합니다. 
+    <value>「시스템 아바타 표시」 옵션을 체크하시면 「아바타 셀 유형」은 시스템 기본 사용자 이름을 셀 값에 표시합니다. 현재 사용자의 이름이 "홍길동"이라면 "홍길동"의 아바타를 표시하려 하려고 시도하지만, 이 아바타가 설정되지 않은 경우 셀에 사용자 이름을 대신 표시합니다.
 
 사용자 이름을 가져오시려는 경우 UserInfoView 또는 %CurrentUser% 키워드를 사용하십시오.</value>
   </data>
@@ -1001,7 +1001,7 @@
     <value>태그 간 거리</value>
   </data>
   <data name="TagCellType_ColorList_Description" xml:space="preserve">
-    <value>태그 생성 시 색상을 지정합니다. 
+    <value>태그 생성 시 색상을 지정합니다.
 
 태그 색상은 여러 개를 추가하실 수 있으며, 태그 생성 시 설정된 색상 목록의 첫 번 째 색상부터 시작해 순환 적용합니다. 예를 들어, 색상 목록에 3개의 항목이 설정되어 있다면, 4번째 태그 생성 시 첫 번 째 색상을 다시 사용합니다.
 
@@ -1177,5 +1177,8 @@
   </data>
 	<data name="DisplayText" xml:space="preserve">
     <value>텍스트 표시</value>
+  </data>
+  <data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
+    <value>대상 리스트뷰 「{0}」의 셀 형식에는 통계열이 포함되지 않아야 합니다.</value>
   </data>
 </root>
