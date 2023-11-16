@@ -463,7 +463,7 @@
         }
 
         public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true, userAction = false) {
-            cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource) => {
+            cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource, userAction) => {
                 callBack(dataSource, userAction);
             }, true);
         }
