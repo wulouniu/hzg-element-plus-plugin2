@@ -36,6 +36,8 @@ namespace ElementCellTypes {
 
     export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
 
+        private _labelWithValueDict: Map<string, any> = new Map<string, any>();
+
         public setDataSource(dataSource: any[], userAction: boolean) {
             if (userAction) {
                 this.vue.value = null;
@@ -79,7 +81,11 @@ namespace ElementCellTypes {
             this.addCustomClass("el-select-custom");
             let options = [];
             if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(o => self.convertOption(o));
+                options = cellType.options.map(o => {
+                    this._labelWithValueDict.set(o.value, o.label);
+                    return self.convertOption(o);
+                });
+
             }
             let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
@@ -299,7 +305,10 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         if (options) {
-                            this.options = options.map(o => self.convertOption(o));
+                            this.options = options.map(o => {
+                                self._labelWithValueDict.set(o.value, o.label);
+                                return self.convertOption(o);
+                            });
                         } else {
                             this.options = [];
                         }
@@ -347,13 +356,11 @@ namespace ElementCellTypes {
             };
         }
         private getSelectedText() {
-            const { value, options } = this.vue;
+            const {value} = this.vue;
             if (Array.isArray(value)) {
-                const optionsMap = new Map(options.map(option => ([option.value, option.label])));
-                return value.map(v => optionsMap.has(v) ? optionsMap.get(v) : v).join(",");
+                return value.map(v => this._labelWithValueDict.has(v) ? this._labelWithValueDict.get(v) : v).join(",");
             } else {
-                const option = options.find(option => option.value === value);
-                return option ? option?.label : value;
+                return this._labelWithValueDict.has(value) ? this._labelWithValueDict.get(value) : value;
             }
         }
 
