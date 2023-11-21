@@ -96,6 +96,7 @@ namespace ElementCellTypes {
             const option = {
                 template: `
 <el-select
+    :title="title"
     v-model="value"
     :placeholder="placeholder"
     :disabled = "disabled"
@@ -312,6 +313,11 @@ namespace ElementCellTypes {
                         } else {
                             this.options = [];
                         }
+                    }
+                },
+                computed: {
+                    title() {
+                        return self.getSelectedText();
                     }
                 },
                 mounted() {

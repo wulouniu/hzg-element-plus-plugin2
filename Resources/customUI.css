@@ -52,7 +52,7 @@
 
 /* -------------------------Input Number End-------------------------*/
 
-/* -------------------------Selec Start-------------------------*/
+/* -------------------------Select Start-------------------------*/
 .el-select-custom > div,
 .el-select-custom .el-select,
 .el-select-custom .select-trigger,
@@ -61,6 +61,11 @@
     width: 100%;
     height: 100%;
 }
+
+.el-select-custom .el-input__inner {
+    text-overflow: ellipsis !important;
+}
+
 /* -------------------------Selec End-------------------------*/
 
 /* -------------------------Cascader Start-------------------------*/
