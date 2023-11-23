@@ -426,6 +426,7 @@
 
     export interface IInputCellTypeBaseParam {
         TabIndex: number;
+        DisableTabOrder?: boolean;
     }
 
     export class InputCellTypeBase<T = object> extends ElementCellTypeBase<T> {
@@ -451,7 +452,7 @@
             }
             if (this.shouldEnableTabIndex()) {
                 const inputCellType = <any>this.cellType as IInputCellTypeBaseParam;
-                $('button, input, a, textarea', `#${this.ID}`).attr("tabindex", inputCellType.TabIndex);
+                $('button, input, a, textarea', `#${this.ID}`).attr("tabindex", inputCellType.DisableTabOrder ? -1 : inputCellType.TabIndex);
             }
         }
     }
