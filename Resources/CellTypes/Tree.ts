@@ -233,7 +233,7 @@ namespace ElementCellTypes {
                             });
                         }
                         this.options = dataSource;
-                        self.resolveIconRecursively(this.options, self);
+                        self.resolveIconRecursively(dataSource, self);
                     },
                     findNodeByValueRecursively(treeNodes, value) {
                         if (!treeNodes) {
@@ -318,18 +318,16 @@ namespace ElementCellTypes {
             }
 
             for (const treeNode of options) {
-                if (!treeNode || !treeNode.icon) {
-                    continue;
+                if (treeNode && treeNode.icon) {
+                    cellType.getIcon(treeNode.icon, icon => {
+                        if (icon.isSvg) {
+                            treeNode.svgIcon = icon.icon;
+                        } else {
+                            treeNode.iconSrc = icon.icon;
+                        }
+                    });
                 }
-
-                cellType.getIcon(treeNode.icon, icon => {
-                    if (icon.isSvg) {
-                        treeNode.svgIcon = icon.icon;
-                    } else {
-                        treeNode.iconSrc = icon.icon;
-                    }
-                });
-
+                
                 if (treeNode.children) {
                     this.resolveIconRecursively(treeNode.children, cellType);
                 }
