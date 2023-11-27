@@ -37,7 +37,7 @@ namespace ElementCellTypes {
             clearTimeout(this._timer);
             this._timer = setTimeout(fn, 300);
         }
-        
+
         onWindowResized() {
             this.vue?.calculateHeight();
         }
@@ -70,6 +70,10 @@ namespace ElementCellTypes {
                 },
                 mounted() {
                     this.calculateHeight();
+
+                    // fix FORGUNCY-18790 CLONE - [FromCN][EL-日历]Double click command does not work on iOS Mobile app
+                    document.addEventListener("dblclick", () => {
+                    });
                 },
                 created() {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
