@@ -48,7 +48,6 @@ namespace ElementCellTypes {
         :check-on-click-node="isCheckedByCheckbox"
         :default-expand-all="isDefaultExpandAll"
         :expand-on-click-node="isClickCanExpandNode"
-        :auto-expand-parent="isAutoExpandParent"
         :accordion="isOnlyExpandOneLevel"
         :highlight-current="isHighlightCurrent"
         :check-strictly="isCheckStrictly"
