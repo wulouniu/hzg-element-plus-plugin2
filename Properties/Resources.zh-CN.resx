@@ -2624,13 +2624,13 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>节点图标</value>
   </data>
     <data name="TreeCellType_GetSelectedNodes" xml:space="preserve">
-    <value>获取选中节点</value>
+    <value>获取勾选节点</value>
   </data>
     <data name="TreeCellType_GetSelectedNodes_Description" xml:space="preserve">
     <value>注意：只要勾选了 [只返回叶子节点] checkbox，那最终的返回结果就只会存在叶子节点。也就是说，如果同时勾选了两个选项，那最终也仅会返回叶子节点</value>
   </data>
     <data name="TreeCellType_SetSelectedNodes" xml:space="preserve">
-    <value>设置选中节点</value>
+    <value>设置勾选节点</value>
   </data>
     <data name="TreeCellType_GetCurrentNodes" xml:space="preserve">
     <value>获取当前选中节点</value>
@@ -2654,7 +2654,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>只返回叶子节点</value>
   </data>
     <data name="TreeCellType_SetSelectedNodes_IsLeafNodeOnly" xml:space="preserve">
-    <value>只选中叶子节点</value>
+    <value>只勾选叶子节点</value>
   </data>
     <data name="TreeCellType_GetSelectedNodes_IsContainsHalf" xml:space="preserve">
     <value>包含半选节点</value>
@@ -2663,13 +2663,13 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>返回选中节点的值</value>
   </data>
     <data name="TreeCellType_SetSelectedNodes_SelectedIndexes" xml:space="preserve">
-    <value>设置选中节点的值</value>
+    <value>设置勾选节点的值</value>
   </data>
     <data name="TreeCellType_SetNodeSelections_NodeValue" xml:space="preserve">
     <value>节点的值</value>
   </data>
     <data name="TreeCellType_SetNodeSelections_IsNodeSelected" xml:space="preserve">
-    <value>是否设为被选中</value>
+    <value>是否设为被勾选</value>
   </data>
     <data name="TreeCellType_SetNodeSelections_IsSubNodeSelected" xml:space="preserve">
     <value>是否递归设置所有子节点</value>
