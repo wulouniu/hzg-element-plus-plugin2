@@ -75,6 +75,7 @@ namespace ElementCellTypes {
                         value: new Set(),
                         options,
                         isFromClick: false,
+                        isDisabled: false,
                     }
                 },
                 methods: {
@@ -260,7 +261,8 @@ namespace ElementCellTypes {
                             if (newValueSet.size) {
                                 // 查找合法值
                                 const newValueArr = Array.from(newValueSet);
-                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr);
+                                const checkedSet = new Set(newValueArr);
+                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
                                 if (treeNodeInfos.length) {
                                     self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
                                     treeNodeInfos.forEach(v => this.value.add(v.cur.value));
@@ -278,7 +280,8 @@ namespace ElementCellTypes {
                         if (!treeNodeInfos.length) {
                             // 没有新值输入，则使用现有记录的值构建
                             const newValueArr = Array.from(this.value);
-                            this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr);
+                            const checkedSet = new Set(newValueArr);
+                            this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
                         }
 
                         this.isFromClick = false;
@@ -289,6 +292,7 @@ namespace ElementCellTypes {
                         treeNodes: ITreeCellTypeNode[], 
                         treeNodeInfos: any[],
                         newValueArr: any[],
+                        checkedSet: Set<string>,
                         parentNode?: ITreeCellTypeNode): void {
                         if (!treeNodes || !treeNodes.length) {
                             return;
@@ -300,9 +304,18 @@ namespace ElementCellTypes {
                                         cur: treeNode,
                                         parent: parentNode
                                     });
+                                    checkedSet.add(treeNode.value.toString());
                                 }
                             }
-                            this.buildValidSelectedNodesRecursively(treeNode.children, treeNodeInfos, newValueArr, treeNode);
+                            if (!this.isCheckStrictly && parentNode && checkedSet.has(parentNode.value) && !checkedSet.has(treeNode.value.toString())) {
+                                // 如果不允许选中每个节点，则勾选了父节点肯定要勾选子节点
+                                treeNodeInfos.push({
+                                    cur: treeNode,
+                                    parent: parentNode
+                                });
+                                checkedSet.add(treeNode.value.toString());
+                            }
+                            this.buildValidSelectedNodesRecursively(treeNode.children, treeNodeInfos, newValueArr, checkedSet, treeNode);
                         }
                     },
                     setOptions(dataSource) {
@@ -312,10 +325,10 @@ namespace ElementCellTypes {
                                 this.emptyText = value?.toString();
                             });
                         }
+
                         this.options = dataSource;
                         self.resolveIconRecursively(dataSource, self);
                         self.SetSelectedNodes(false, Array.from(this.value).join(","));
-                        
                     },
                     findNodeByValueRecursively(treeNodes, value) {
                         if (!treeNodes) {
@@ -387,6 +400,7 @@ namespace ElementCellTypes {
         }
 
         private setDataSource(dataSource) {
+            this.setCheckboxDisabledRecursively(dataSource);
             return this.vue.setOptions(dataSource);
         }
 
@@ -416,6 +430,22 @@ namespace ElementCellTypes {
                 }
             }
         }
+        
+        private setCheckboxDisabledRecursively(options: ITreeCellTypeNode[]): void {
+            if (!options) {
+                return;
+            }
+
+            for (const treeNode of options) {
+                if (treeNode) {
+                    treeNode["disabled"] = this.vue.isDisabled;
+                }
+
+                if (treeNode.children) {
+                    this.setCheckboxDisabledRecursively(treeNode.children);
+                }
+            }
+        }
 
         public reload() {
             if (!this.cellType.isTreeNodeFromDb) {
@@ -437,6 +467,7 @@ namespace ElementCellTypes {
                 const result: ITreeCellTypeNode[] = [];
                 data.forEach(item => {
                     const node: ITreeCellTypeNode = {
+                        ...item,
                         label: item[labelProperty],
                         value: item[valueProperty],
                         icon: item[iconProperty],
@@ -539,6 +570,12 @@ namespace ElementCellTypes {
             }
 
             SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+        }
+        
+        public DisableAllCheckbox(isDisable: boolean): void {
+            this.vue.isDisabled = isDisable;
+            const dataSource = this.vue.options;
+            this.setDataSource(dataSource);
         }
 
         _dataSourceFirstLoaded: boolean = false;
