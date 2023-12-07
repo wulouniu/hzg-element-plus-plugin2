@@ -83,6 +83,13 @@ namespace ElementCellTypes {
                     },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
+                        if (!this.isMultiSelection) {
+                            // 单选模式不会触发 handleCurrentChange 事件，会导致 this.value 不被修改
+                            // 因此需要额外处理一遍 value
+                            this.value = new Set();
+                            this.value.add(nodeData.value);
+                        }
+                        self.commitValue();
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
                         const { checkedKeys, halfCheckedKeys } = treeStatus;
@@ -209,9 +216,20 @@ namespace ElementCellTypes {
                             if (!value) {
                                 this.cleanSelection();
                             } else {
-                                self.SetCurrentNode(value);
+                                const splitArr = value.toString().split(',');
+                                let certainValue = "0";
+                                if (splitArr.length > 1) {
+                                    // 说明传入了一个逗号分割的字符串，那么应该获取第一项
+                                    certainValue = splitArr[0];
+                                } else {
+                                    certainValue = value.toString();
+                                }
+                                
+                                self.SetCurrentNode(certainValue);
+                                const node = this.$refs.treeRef.getCurrentNode();
+                                const parentNode = this.findParentNodeRecursively(this.options, node.value);
+                                this.executeSelectCommand(node, parentNode);
                             }
-                            this.executeSelectCommand(null, null);
                             this.isFromClick = false;
                             return;
                         }
@@ -220,7 +238,6 @@ namespace ElementCellTypes {
                         if (!value) {
                             // 值不存在
                             this.cleanSelection();
-                            this.executeMultiSelectCommand([]);
                             this.isFromClick = false;
                             return;
                         }
@@ -232,7 +249,7 @@ namespace ElementCellTypes {
                             const newValueSet = new Set();
                             const oldValueSet = new Set();
                             const compareSet =  new Set(Array.from(this.value).map(toString));
-                            const splitArr = value.split(',');
+                            const splitArr = value.toString().split(',');
                             splitArr.forEach((v) => {
                                 if (!compareSet.has(v)) {
                                     newValueSet.add(v);
