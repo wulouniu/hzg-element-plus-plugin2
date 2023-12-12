@@ -121,7 +121,7 @@
     <value>フォーカス設定</value>
   </data>
   <data name="ElementUI_TargetCell" xml:space="preserve">
-    <value>対象セル1</value>
+    <value>対象セル</value>
   </data>
 	<data name="GetDisplayText" xml:space="preserve">
     <value>表示テキストの取得</value>
