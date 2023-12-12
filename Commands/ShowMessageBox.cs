@@ -3,11 +3,13 @@ using GrapeCity.Forguncy.Plugin;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.CellTypes;
 
 namespace ElementUI.Commands
 {
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/MessageBox.png")]
     [SRDisplayName(nameof(Resources.ShowMessageBox_ShowMessageBox))]
+    [SupportLanguageScope(LanguageScope.All)]
     public class ShowMessageBox : ELCommandBase
     {
         [FormulaProperty]

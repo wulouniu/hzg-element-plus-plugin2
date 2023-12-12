@@ -24,6 +24,7 @@ namespace ElementUI
     [Designer("ElementUI.BackupTopCellTypeDesigner, ElementUI")]
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/BackupTop.png")]
     [OrderWeight((int)Utils.OrderWeight.BackupTop)]
+     [SupportLanguageScope(LanguageScope.All)]
     public class BackupTopCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.BackupTopCellType_VisibilityHeight))]

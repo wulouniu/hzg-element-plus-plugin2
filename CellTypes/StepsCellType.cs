@@ -47,6 +47,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Steps.png")]
     [OrderWeight((int)Utils.OrderWeight.Steps)]
     [Designer("ElementUI.StepsCellTypeDesigner, ElementUI")]
+    [SupportLanguageScope(LanguageScope.All)]
     public class StepsCellType : ElementCellTypeBase, ICommandCellType
     {
         [SRDisplayName(nameof(Resources.Common_ValueChangeCommand))]

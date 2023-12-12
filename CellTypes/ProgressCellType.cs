@@ -52,6 +52,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Progress.png")]
     [OrderWeight((int)Utils.OrderWeight.Progress)]
     [Designer("ElementUI.ProgressCellTypeDesigner, ElementUI")]
+    [SupportLanguageScope(LanguageScope.All)]
     public class ProgressCellType : ElementCellTypeBase, ICommandCellType
     {
         [SRDisplayName(nameof(Resources.Common_ValueChangeCommand))]

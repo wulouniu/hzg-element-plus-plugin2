@@ -1,18 +1,14 @@
-﻿using GrapeCity.Forguncy.Commands;
-using GrapeCity.Forguncy.Plugin;
-using System;
-using System.Collections.Generic;
+﻿using GrapeCity.Forguncy.Plugin;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using ElementUI.Properties;
+using GrapeCity.Forguncy.CellTypes;
 
 namespace ElementUI.Commands
 {
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Message.png")]
     [SRDisplayName(nameof(Resources.ShowMessage_ShowMessage))]
+    [SupportLanguageScope(LanguageScope.All)]
     public class ShowMessage : ELCommandBase
     {
         [FormulaProperty]

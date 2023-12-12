@@ -32,6 +32,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Breadcrumb.png")]
     [OrderWeight((int)Utils.OrderWeight.Breadcrumb)]
     [Designer("ElementUI.BreadcrumbCellTypeDesigner, ElementUI")]
+    [SupportLanguageScope(LanguageScope.All)]
     public class BreadcrumbCellType : ElementCellTypeBase, ISupportDefaultValue
     {
         [SRDisplayName(nameof(Resources.Breadcrumb_ClickCommand))]

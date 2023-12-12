@@ -54,6 +54,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Timeline.png")]
     [OrderWeight((int)Utils.OrderWeight.Timeline)]
     [Designer("ElementUI.TimelineCellTypeDesigner, ElementUI")]
+    [SupportLanguageScope(LanguageScope.All)]
     public class TimelineCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.TimelineCellType_useBinding))]
