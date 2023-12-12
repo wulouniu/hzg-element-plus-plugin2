@@ -2597,6 +2597,15 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
     <value>Result</value>
   </data>
+  <data name="TreeCellType_DisableAllCheckbox" xml:space="preserve">
+    <value>Enable/Disable tree node selection</value>
+  </data>
+  <data name="TreeCellType_DisableAllCheckbox_Description" xml:space="preserve">
+    <value>Enable or Disable the node selection function</value>
+  </data>
+  <data name="TreeCellType_DisableAllCheckbox_IsDisable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>TreeSelect</value>
   </data>

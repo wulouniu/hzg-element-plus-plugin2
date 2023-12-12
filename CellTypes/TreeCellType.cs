@@ -483,7 +483,11 @@ public class TreeCellType : ElementCellTypeBase
 
     public override bool GetRunTimeMethodVisible(string name)
     {
-        if (name is nameof(GetSelectedNodes) or nameof(SetSelectedNodes) or nameof(GetHalfSelectedNodes) or nameof(SetNodeSelectedStatus))
+        if (name is nameof(GetSelectedNodes) 
+            or nameof(SetSelectedNodes) 
+            or nameof(GetHalfSelectedNodes) 
+            or nameof(SetNodeSelectedStatus)
+            or nameof(DisableAllCheckbox))
         {
             return IsMultiSelection;
         }
@@ -592,6 +596,14 @@ public class TreeCellType : ElementCellTypeBase
     [SRDescription(nameof(Resources.MethodName_ReloadBindingItems_Description))]
     [RunTimeMethod]
     public void ReloadBinding() { }
+
+    [SRDisplayName(nameof(Resources.TreeCellType_DisableAllCheckbox))]
+    [SRDescription(nameof(Resources.TreeCellType_DisableAllCheckbox_Description))]
+    [RunTimeMethod]
+    public void DisableAllCheckbox(
+        [BoolProperty]
+        [SRItemDisplayName(nameof(Resources.TreeCellType_DisableAllCheckbox_IsDisable))]
+        bool isDisable = false) { }
 }
 
 public class NodeGettingResult

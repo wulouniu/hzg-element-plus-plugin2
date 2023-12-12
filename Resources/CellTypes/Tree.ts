@@ -75,6 +75,7 @@ namespace ElementCellTypes {
                         value: new Set(),
                         options,
                         isFromClick: false,
+                        isDisabled: false,
                     }
                 },
                 methods: {
@@ -83,6 +84,13 @@ namespace ElementCellTypes {
                     },
                     handleNodeClick(nodeData: ITreeCellTypeNode, nodeObj: any): void {
                         this.executeClickCommand(nodeData, nodeObj.parent.data);
+                        if (!this.isMultiSelection) {
+                            // 单选模式不会触发 handleCurrentChange 事件，会导致 this.value 不被修改
+                            // 因此需要额外处理一遍 value
+                            this.value = new Set();
+                            this.value.add(nodeData.value);
+                        }
+                        self.commitValue();
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
                         const { checkedKeys, halfCheckedKeys } = treeStatus;
@@ -209,9 +217,20 @@ namespace ElementCellTypes {
                             if (!value) {
                                 this.cleanSelection();
                             } else {
-                                self.SetCurrentNode(value);
+                                const splitArr = value.toString().split(',');
+                                let certainValue = "0";
+                                if (splitArr.length > 1) {
+                                    // 说明传入了一个逗号分割的字符串，那么应该获取第一项
+                                    certainValue = splitArr[0];
+                                } else {
+                                    certainValue = value.toString();
+                                }
+                                
+                                self.SetCurrentNode(certainValue);
+                                const node = this.$refs.treeRef.getCurrentNode();
+                                const parentNode = this.findParentNodeRecursively(this.options, node.value);
+                                this.executeSelectCommand(node, parentNode);
                             }
-                            this.executeSelectCommand(null, null);
                             this.isFromClick = false;
                             return;
                         }
@@ -220,7 +239,6 @@ namespace ElementCellTypes {
                         if (!value) {
                             // 值不存在
                             this.cleanSelection();
-                            this.executeMultiSelectCommand([]);
                             this.isFromClick = false;
                             return;
                         }
@@ -232,7 +250,7 @@ namespace ElementCellTypes {
                             const newValueSet = new Set();
                             const oldValueSet = new Set();
                             const compareSet =  new Set(Array.from(this.value).map(toString));
-                            const splitArr = value.split(',');
+                            const splitArr = value.toString().split(',');
                             splitArr.forEach((v) => {
                                 if (!compareSet.has(v)) {
                                     newValueSet.add(v);
@@ -243,7 +261,8 @@ namespace ElementCellTypes {
                             if (newValueSet.size) {
                                 // 查找合法值
                                 const newValueArr = Array.from(newValueSet);
-                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr);
+                                const checkedSet = new Set(newValueArr);
+                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
                                 if (treeNodeInfos.length) {
                                     self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
                                     treeNodeInfos.forEach(v => this.value.add(v.cur.value));
@@ -261,7 +280,8 @@ namespace ElementCellTypes {
                         if (!treeNodeInfos.length) {
                             // 没有新值输入，则使用现有记录的值构建
                             const newValueArr = Array.from(this.value);
-                            this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr);
+                            const checkedSet = new Set(newValueArr);
+                            this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
                         }
 
                         this.isFromClick = false;
@@ -272,6 +292,7 @@ namespace ElementCellTypes {
                         treeNodes: ITreeCellTypeNode[], 
                         treeNodeInfos: any[],
                         newValueArr: any[],
+                        checkedSet: Set<string>,
                         parentNode?: ITreeCellTypeNode): void {
                         if (!treeNodes || !treeNodes.length) {
                             return;
@@ -283,9 +304,18 @@ namespace ElementCellTypes {
                                         cur: treeNode,
                                         parent: parentNode
                                     });
+                                    checkedSet.add(treeNode.value.toString());
                                 }
                             }
-                            this.buildValidSelectedNodesRecursively(treeNode.children, treeNodeInfos, newValueArr, treeNode);
+                            if (!this.isCheckStrictly && parentNode && checkedSet.has(parentNode.value) && !checkedSet.has(treeNode.value.toString())) {
+                                // 如果不允许选中每个节点，则勾选了父节点肯定要勾选子节点
+                                treeNodeInfos.push({
+                                    cur: treeNode,
+                                    parent: parentNode
+                                });
+                                checkedSet.add(treeNode.value.toString());
+                            }
+                            this.buildValidSelectedNodesRecursively(treeNode.children, treeNodeInfos, newValueArr, checkedSet, treeNode);
                         }
                     },
                     setOptions(dataSource) {
@@ -295,10 +325,10 @@ namespace ElementCellTypes {
                                 this.emptyText = value?.toString();
                             });
                         }
+
                         this.options = dataSource;
                         self.resolveIconRecursively(dataSource, self);
                         self.SetSelectedNodes(false, Array.from(this.value).join(","));
-                        
                     },
                     findNodeByValueRecursively(treeNodes, value) {
                         if (!treeNodes) {
@@ -370,6 +400,7 @@ namespace ElementCellTypes {
         }
 
         private setDataSource(dataSource) {
+            this.setCheckboxDisabledRecursively(dataSource);
             return this.vue.setOptions(dataSource);
         }
 
@@ -399,6 +430,22 @@ namespace ElementCellTypes {
                 }
             }
         }
+        
+        private setCheckboxDisabledRecursively(options: ITreeCellTypeNode[]): void {
+            if (!options) {
+                return;
+            }
+
+            for (const treeNode of options) {
+                if (treeNode) {
+                    treeNode["disabled"] = this.vue.isDisabled;
+                }
+
+                if (treeNode.children) {
+                    this.setCheckboxDisabledRecursively(treeNode.children);
+                }
+            }
+        }
 
         public reload() {
             if (!this.cellType.isTreeNodeFromDb) {
@@ -420,6 +467,7 @@ namespace ElementCellTypes {
                 const result: ITreeCellTypeNode[] = [];
                 data.forEach(item => {
                     const node: ITreeCellTypeNode = {
+                        ...item,
                         label: item[labelProperty],
                         value: item[valueProperty],
                         icon: item[iconProperty],
@@ -522,6 +570,12 @@ namespace ElementCellTypes {
             }
 
             SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+        }
+        
+        public DisableAllCheckbox(isDisable: boolean): void {
+            this.vue.isDisabled = isDisable;
+            const dataSource = this.vue.options;
+            this.setDataSource(dataSource);
         }
 
         _dataSourceFirstLoaded: boolean = false;

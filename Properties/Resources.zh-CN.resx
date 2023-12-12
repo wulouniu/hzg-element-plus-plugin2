@@ -2682,6 +2682,15 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <data name="TreeCellType_SelectedNodeResult" xml:space="preserve">
     <value>获取结果</value>
   </data>
+  <data name="TreeCellType_DisableAllCheckbox" xml:space="preserve">
+    <value>启用/禁用节点选择</value>
+  </data>
+  <data name="TreeCellType_DisableAllCheckbox_Description" xml:space="preserve">
+    <value>启用/禁用节点选择功能</value>
+  </data>
+  <data name="TreeCellType_DisableAllCheckbox_IsDisable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
   <data name="TreeSelect" xml:space="preserve">
     <value>EL-树形选择</value>
   </data>

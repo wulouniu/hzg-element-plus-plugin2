@@ -5950,6 +5950,33 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable/Disable tree node selection.
+        /// </summary>
+        public static string TreeCellType_DisableAllCheckbox {
+            get {
+                return ResourceManager.GetString("TreeCellType_DisableAllCheckbox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or Disable the node selection function.
+        /// </summary>
+        public static string TreeCellType_DisableAllCheckbox_Description {
+            get {
+                return ResourceManager.GetString("TreeCellType_DisableAllCheckbox_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable.
+        /// </summary>
+        public static string TreeCellType_DisableAllCheckbox_IsDisable {
+            get {
+                return ResourceManager.GetString("TreeCellType_DisableAllCheckbox_IsDisable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Drag Command.
         /// </summary>
         public static string TreeCellType_DragCommand {
