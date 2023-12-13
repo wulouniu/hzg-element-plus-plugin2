@@ -453,12 +453,13 @@ height="100%"
                 if (this._orderParam !== null) {
                     this.vue.$refs["elTable"].clearSort();
                     this._orderParam = null;
-                    this.queryElTable();
                 }
             }
             if (clearFilter) {
                 this.vue.$refs["elTable"].clearFilter();
             }
+
+            this.queryElTable();
         }
     }
 }
