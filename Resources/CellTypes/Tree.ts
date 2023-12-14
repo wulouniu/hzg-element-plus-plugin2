@@ -239,6 +239,9 @@ namespace ElementCellTypes {
                         if (!value) {
                             // 值不存在
                             this.cleanSelection();
+                            if (this.isFromClick) {
+                                this.executeMultiSelectCommand([]);
+                            }
                             this.isFromClick = false;
                             return;
                         }
