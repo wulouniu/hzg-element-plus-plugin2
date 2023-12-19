@@ -66,6 +66,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.ProgressCellType_strokeWidth))]
         [DefaultValue(6d)]
+        [DoubleProperty(Min = 6)]
         public double strokeWidth { get; set; } = 6;
 
         [SRDisplayName(nameof(Resources.ProgressCellType_status))]
