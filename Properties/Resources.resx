@@ -1568,7 +1568,7 @@ Support rgb or rgba formats such as: "rgb(0,10,100)" or "rgba(0,10,100,0.5)"</va
     <value>Automatic sorting based on timestamp, otherwise, use default data order</value>
   </data>
   <data name="Timeline_format_ValueList" xml:space="preserve">
-    <value>yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss</value>
+    <value>yyyy|yyyy/MM|yyyy/MM/dd|yyyy/MM/dd HH:mm:ss</value>
   </data>
   <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
     <value>Normal|Large</value>

@@ -5322,7 +5322,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to yyyy|yyyy/MM|yyyy/MM/DD|yyyy/MM/DD HH:mm:ss.
+        ///   Looks up a localized string similar to yyyy|yyyy/MM|yyyy/MM/dd|yyyy/MM/dd HH:mm:ss.
         /// </summary>
         public static string Timeline_format_ValueList {
             get {

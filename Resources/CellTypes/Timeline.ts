@@ -31,6 +31,7 @@ namespace ElementCellTypes {
     function formatDate(date: Date, fmt: string) {
         let o = {
             "M+": date.getMonth() + 1,
+            "D+": date.getDate(),
             "d+": date.getDate(),
             "H+": date.getHours(),
             "m+": date.getMinutes(),
