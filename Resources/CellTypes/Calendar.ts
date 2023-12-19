@@ -37,7 +37,7 @@ namespace ElementCellTypes {
             clearTimeout(this._timer);
             this._timer = setTimeout(fn, 300);
         }
-        
+
         onWindowResized() {
             this.vue?.calculateHeight();
         }
@@ -86,7 +86,7 @@ namespace ElementCellTypes {
                         if (height <= 30) {
                             this.insufficientHeight = true;
                         }
-                        this.calendarContainerStyle = `height:${height}px;`;
+                        this.calendarContainerStyle = `height:${height}px;padding: 8px;`;
                     },
                     getValue() {
                         if (this.value !== null) {
