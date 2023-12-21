@@ -37,46 +37,6 @@
 		<None Update="PluginConfig.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
-		<TypeScriptCompile Include="Resources\CellTypes\BackupTop.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\TabHeader.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Table.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Tag.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Pagination.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Breadcrumb.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Base.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Avatar.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Calendar.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Cascader.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\CommonHelper.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\DatePicker.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Input.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\InputNumber.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\NavMenu.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Progress.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Rate.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Select.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Slider.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Steps.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Timeline.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\TimePicker.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Transfer.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\TreeHelper.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\TreeSelect.ts" />
-		<TypeScriptCompile Include="Resources\CellTypes\Upload.ts" />
-		<TypeScriptCompile Include="Resources\Commands\ELCommandBase.ts" />
-		<TypeScriptCompile Include="Resources\Commands\ShowMessage.ts" />
-		<TypeScriptCompile Include="Resources\Commands\ShowMessageBox.ts" />
-		<TypeScriptCompile Include="Resources\Commands\ShowNotification.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\window.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\forguncy.Internal.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\forguncy.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\forguncy.Plugin.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\jquery.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\element-ui.d.ts" />
-		<TypeScriptCompile Include="Resources\Declaration\vue.d.ts" />
-		<TypeScriptCompile Include="Resources\Utils\DayjsHelper.ts" />
-		<TypeScriptCompile Include="Resources\Utils\ElementIcon.ts" />
-		<TypeScriptCompile Include="Resources\Utils\Date.ts" />
 	</ItemGroup>
 	<ItemGroup>
 		<Content Include="Resources\customUI.css" />
