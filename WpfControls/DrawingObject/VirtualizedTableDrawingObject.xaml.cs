@@ -204,6 +204,8 @@ namespace ElementUI.WpfControls
                                 }
                                 else if (button.Shape == "circle")
                                 {
+                                    border.Width = 32;
+                                    border.Height = 32;
                                     border.CornerRadius = new CornerRadius(30, 30, 30, 30);
                                 }
 
