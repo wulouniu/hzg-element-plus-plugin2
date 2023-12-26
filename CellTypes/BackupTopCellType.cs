@@ -33,14 +33,14 @@ namespace ElementUI
         public int VisibilityHeight { get; set; } = 200;
 
         [SRDisplayName(nameof(Resources.BackupTopCellType_Right))]
-        [IntProperty(Min = 0, AllowNull = true)]
+        [IntProperty(Min = 0, AllowNull = false)]
         [DefaultValue(40)]
-        public int? Right { get; set; } = 40;
+        public int Right { get; set; } = 40;
 
         [SRDisplayName(nameof(Resources.BackupTopCellType_Bottom))]
-        [IntProperty(Min = 0, AllowNull = true)]
+        [IntProperty(Min = 0, AllowNull = false)]
         [DefaultValue(40)]
-        public int? Bottom { get; set; } = 40;
+        public int Bottom { get; set; } = 40;
 
         public override string ToString()
         {
