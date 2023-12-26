@@ -14,7 +14,7 @@ namespace ElementCommands {
         public execute() {
             const { Center, Duration, Message, Offset, ShowClose, Type } = <ShowMessageParam>this.CommandParam;
 
-            const duration = this.evaluateFormula(Duration) ?? 0;
+            const duration = parseFloat(this.evaluateFormula(Duration)) ?? 0;
             const offset = this.evaluateFormula(Offset) ?? 20;
             const type = this.evaluateFormula(Type);
             const message = this.evaluateFormula(Message) ?? "";
