@@ -125,7 +125,6 @@ namespace ElementUI.Commands
             if (
                 propertyName == nameof(InputPlaceholder) ||
                 propertyName == nameof(InputType) ||
-                propertyName == nameof(RoundButton) ||
                 propertyName == nameof(InputBoxResult)
             )
             {
