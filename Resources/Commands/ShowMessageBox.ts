@@ -50,7 +50,7 @@ namespace ElementCommands {
             } = <ShowMessageBoxParam>this.CommandParam;
 
             const title = this.evaluateFormula(Title);
-            const message = this.evaluateFormula(Message);
+            const message = this.evaluateFormula(Message)?.toString() ?? "";
             const type = this.evaluateFormula(Type);
 
             const showConfirmButton = !!ShowConfirmButton;
