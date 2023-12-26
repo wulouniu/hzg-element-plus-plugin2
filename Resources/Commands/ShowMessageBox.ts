@@ -71,7 +71,7 @@ namespace ElementCommands {
 
             const distinguishCancelAndClose = !!DistinguishCancelAndClose;
 
-            const callback = (parameter: TAction | { value: string; action: TAction }, instance) => {
+            const callback = (parameter: TAction | { value: string; action: TAction }) => {
                 if (typeof parameter === "string") {
                     Forguncy.CommandHelper.setVariableValue(DialogResult, parameter);
                 } else {
@@ -98,10 +98,9 @@ namespace ElementCommands {
                 center,
                 roundButton,
                 dangerouslyUseHTMLString: true,
-                callback,
                 distinguishCancelAndClose,
                 customClass: "fgc-el-message-box"
-            });
+            }).then(callback).catch(callback);
             this.CommandExecutingInfo.suspend = true;
         }
     }
