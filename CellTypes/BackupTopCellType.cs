@@ -34,13 +34,13 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.BackupTopCellType_Right))]
         [IntProperty(Min = 0, AllowNull = true)]
-        [DefaultValue(0)]
-        public int? Right { get; set; } = 0;
+        [DefaultValue(40)]
+        public int? Right { get; set; } = 40;
 
         [SRDisplayName(nameof(Resources.BackupTopCellType_Bottom))]
         [IntProperty(Min = 0, AllowNull = true)]
-        [DefaultValue(0)]
-        public int? Bottom { get; set; } = 0;
+        [DefaultValue(40)]
+        public int? Bottom { get; set; } = 40;
 
         public override string ToString()
         {
