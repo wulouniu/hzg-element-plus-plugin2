@@ -16,14 +16,12 @@ namespace ElementUI.Commands
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Title))]
         [DefaultValue(null)]
-        [Required]
         public object Title { get; set; }
 
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Message))]
         [DefaultValue(null)]
-        [Required]
         public object Message { get; set; }
 
         [SearchableProperty]

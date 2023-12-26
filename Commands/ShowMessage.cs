@@ -15,7 +15,6 @@ namespace ElementUI.Commands
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Message))]
         [DefaultValue(null)]
-        [Required]
         public object Message { get; set; }
 
         [SearchableProperty]

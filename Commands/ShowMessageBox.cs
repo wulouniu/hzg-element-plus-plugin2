@@ -15,7 +15,6 @@ namespace ElementUI.Commands
         [FormulaProperty]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessageBox_Title))]
-        [Required]
         public object Title { get; set; }
 
         [FormulaProperty(AcceptsReturn = true)]
