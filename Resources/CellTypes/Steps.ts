@@ -68,7 +68,7 @@ namespace ElementCellTypes {
                         value: null,
                         options: cellType.useBinding ? [] : cellType.options,
                         simple: cellType.simple && cellType.layout === "horizontal",
-                        alignCenter: cellType.alignCenter,
+                        alignCenter: cellType.simple ? false : cellType.alignCenter,
                         direction: cellType.layout,
                         processStatus: StepsStatus[cellType.processStatus],
                         finishStatus: StepsStatus[cellType.finishStatus],
