@@ -97,6 +97,10 @@
 			<HintPath>ReferForguncyDLL\Forguncy.Commands.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
+		<Reference Include="Forguncy.Commands.Design">
+			<HintPath>ReferForguncyDLL\Forguncy.Commands.Design.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
 		<Reference Include="GrapeCity.Forguncy.CellTypes">
 			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.CellTypes.dll</HintPath>
 			<Private>False</Private>

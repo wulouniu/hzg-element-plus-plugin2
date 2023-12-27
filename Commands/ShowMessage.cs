@@ -1,14 +1,33 @@
 ﻿using GrapeCity.Forguncy.Plugin;
 using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 using ElementUI.Properties;
 using GrapeCity.Forguncy.CellTypes;
 
 namespace ElementUI.Commands
 {
+    public class ShowMessageCommandDesigner : CommandDesignerBase<ShowMessage>
+    {
+        public override string Validate()
+        {
+            if (!IsValidNumberFormula(Command.Duration, 0))
+            {
+                return string.Format(Resources.NumberFormualValidMsg_GreaterThanOrEqualToZero,
+                    Resources.ShowMessage_Duration);
+            }
+
+            if (!IsValidNumberFormula(Command.Offset))
+            {
+                return string.Format(Resources.NumberFormualValidMsg, Resources.ShowMessage_Offset);
+            }
+
+            return base.Validate();
+        }
+    }
+
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Message.png")]
     [SRDisplayName(nameof(Resources.ShowMessage_ShowMessage))]
     [SupportLanguageScope(LanguageScope.All)]
+    [Designer("ElementUI.Commands.ShowMessageCommandDesigner, ElementUI")]
     public class ShowMessage : ELCommandBase
     {
         [FormulaProperty]

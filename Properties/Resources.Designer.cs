@@ -2122,6 +2122,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} The value entered is invalid, enter a number..
+        /// </summary>
+        public static string NumberFormualValidMsg {
+            get {
+                return ResourceManager.GetString("NumberFormualValidMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} The value entered is invalid, please enter a number greater than or equal to 0..
+        /// </summary>
+        public static string NumberFormualValidMsg_GreaterThanOrEqualToZero {
+            get {
+                return ResourceManager.GetString("NumberFormualValidMsg_GreaterThanOrEqualToZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to OK.
         /// </summary>
         public static string OK {

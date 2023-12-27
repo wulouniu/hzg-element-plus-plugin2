@@ -2666,4 +2666,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
     <value>The target listview "{0}" should not include aggregated fields.</value>
   </data>
+  <data name="NumberFormualValidMsg" xml:space="preserve">
+  <value>{0} The value entered is invalid, enter a number.</value>
+</data>
+  <data name="NumberFormualValidMsg_GreaterThanOrEqualToZero" xml:space="preserve">
+  <value>{0} The value entered is invalid, please enter a number greater than or equal to 0.</value>
+</data>
 </root>

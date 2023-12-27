@@ -1,15 +1,34 @@
 ﻿using GrapeCity.Forguncy.Plugin;
 using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 using ElementUI.Properties;
 using GrapeCity.Forguncy.CellTypes;
 
 namespace ElementUI.Commands
 {
+    public class ShowNotificationCommandDesigner : CommandDesignerBase<ShowNotification>
+    {
+        public override string Validate()
+        {
+            if (!IsValidNumberFormula(Command.Duration, 0))
+            {
+                return string.Format(Resources.NumberFormualValidMsg_GreaterThanOrEqualToZero,
+                    Resources.Notification_Duration);
+            }
+
+            if (!IsValidNumberFormula(Command.Offset))
+            {
+                return string.Format(Resources.NumberFormualValidMsg, Resources.Notification_Duration);
+            }
+
+            return base.Validate();
+        }
+    }
+
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Notification.png")]
     [SRDisplayName(nameof(Resources.Notification_ShowNotification))]
     [SupportLanguageScope(LanguageScope.All)]
+    [Designer("ElementUI.Commands.ShowNotificationCommandDesigner, ElementUI")]
     public class ShowNotification : ELCommandBase
     {
         [FormulaProperty]
