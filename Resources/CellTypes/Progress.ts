@@ -86,7 +86,8 @@ namespace ElementCellTypes {
                         return this.percentage;
                     },
                     setValue(value) {
-                        this.percentage = Number(value);
+                        const numberValue = Number(value);
+                        this.percentage = isNaN(numberValue) ? value : numberValue;
                     },
                     format(percentage) {
                         if (cellType.textFormula) {
