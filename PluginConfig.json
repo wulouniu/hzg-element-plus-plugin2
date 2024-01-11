@@ -4,10 +4,6 @@
   ],
   "javascript": [
     "Resources/element-plus@2.4.4.js",
-    "Resources/locales/zhCN.js",
-    "Resources/locales/en.js",
-    "Resources/locales/ja.js",
-    "Resources/locales/ko.js",
     "Resources/dist.js",
     "Resources/bignumber.min.js"
   ],
@@ -25,6 +21,7 @@
   "name_cn": "PC组件包-ElementPlus",
   "name_kr": "엘리멘트UI",
   "pluginType": "cellType,command",
+  "locale": "Resources/locale.json",
   "guid": "2CCB2F02-D923-491E-94E4-72C9BD8C5ABE",
   "version": "10.0.0.0",
   "dependenceVersion": "10.0.0.0",

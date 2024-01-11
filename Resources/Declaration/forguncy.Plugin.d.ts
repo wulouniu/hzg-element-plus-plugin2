@@ -285,6 +285,10 @@ declare namespace Forguncy.Plugin {
          * <cn>指定单元格是否在母版页中。</cn>
          */
         IsInMasterPage: boolean;
+        /**
+         * <cn>插件的多语言资源</cn>
+         */
+        localizationResourceProxy: { [name: string]: string };
 
         constructor(...params: any[]);
         /**
