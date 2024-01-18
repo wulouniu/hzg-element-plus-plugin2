@@ -41,10 +41,6 @@ namespace ElementUI.WpfControls.DrawingObject
             for (var i = 0; i < strs.Length; i++)
             {
                 var str = strs[i];
-                if (str != null)
-                {
-                    str = str.Replace("\r\n", " ");
-                }
                 var item = new Item() { Text = str, CellStyle = cellStyle.Clone() as CellTypeViewModelStyle };
                 var isLast = i == strs.Length - 1;
                 if (isLast)
@@ -60,7 +56,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 itemList.Add(item);
                 if (!isLast)
                 {
-                    var seperateItem = new Item()
+                    var seperateItem = new Item() 
                     {
                         Text = SeperateStr,
                         CellStyle = cellStyle.Clone() as CellTypeViewModelStyle,
