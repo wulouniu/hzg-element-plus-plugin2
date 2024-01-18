@@ -39,7 +39,7 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "pageName", InitParamValues = nameof(Resources.Breadcrumb_ClickCommand_InitParamValues))]
         public object ClickCommand { get; set; }
 
-        [FormulaProperty]
+        [FormulaProperty(AcceptsReturn = true)]
         [SRDisplayName(nameof(Resources.Common_DefaultValue))]
         public object DefaultValue { get; set; }
 
