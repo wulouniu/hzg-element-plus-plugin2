@@ -1,11 +1,4 @@
 ﻿namespace ElementCellTypes {
-    enum CultureEnum {
-        CN = "ElementPlusLocaleZhCn",
-        EN = "ElementPlusLocaleEn",
-        KR = 'ElementPlusLocaleKo',
-        JA = 'ElementPlusLocaleJa'
-    }
-
     export interface Icon {
         Name: string;
         BuiltIn?: boolean;
@@ -57,6 +50,129 @@
             this.setFontStyleElement();
         }
 
+        public getLocale() {
+
+            return {
+                colorpicker: {
+                    confirm: this.localizationResourceProxy["colorpicker.confirm"],
+                    clear: this.localizationResourceProxy["colorpicker.clear"]
+                },
+                datepicker: {
+                    now: this.localizationResourceProxy["datepicker.now"],
+                    today: this.localizationResourceProxy["datepicker.today"],
+                    cancel: this.localizationResourceProxy["datepicker.cancel"],
+                    clear: this.localizationResourceProxy["datepicker.clear"],
+                    confirm: this.localizationResourceProxy["datepicker.confirm"],
+                    selectDate: this.localizationResourceProxy["datepicker.selectDate"],
+                    selectTime: this.localizationResourceProxy["datepicker.selectTime"],
+                    startDate: this.localizationResourceProxy["datepicker.startDate"],
+                    startTime: this.localizationResourceProxy["datepicker.startTime"],
+                    endDate: this.localizationResourceProxy["datepicker.endDate"],
+                    endTime: this.localizationResourceProxy["datepicker.endTime"],
+                    prevYear: this.localizationResourceProxy["datepicker.prevYear"],
+                    nextYear: this.localizationResourceProxy["datepicker.nextYear"],
+                    prevMonth: this.localizationResourceProxy["datepicker.prevMonth"],
+                    nextMonth: this.localizationResourceProxy["datepicker.nextMonth"],
+                    year: this.localizationResourceProxy["datepicker.year"],
+                    month1: this.localizationResourceProxy["datepicker.month1"],
+                    month2: this.localizationResourceProxy["datepicker.month2"],
+                    month3: this.localizationResourceProxy["datepicker.month3"],
+                    month4: this.localizationResourceProxy["datepicker.month4"],
+                    month5: this.localizationResourceProxy["datepicker.month5"],
+                    month6: this.localizationResourceProxy["datepicker.month6"],
+                    month7: this.localizationResourceProxy["datepicker.month7"],
+                    month8: this.localizationResourceProxy["datepicker.month8"],
+                    month9: this.localizationResourceProxy["datepicker.month9"],
+                    month10: this.localizationResourceProxy["datepicker.month10"],
+                    month11: this.localizationResourceProxy["datepicker.month11"],
+                    month12: this.localizationResourceProxy["datepicker.month12"],
+                    week: this.localizationResourceProxy["datepicker.week"],
+                    weeks: {
+                        sun: this.localizationResourceProxy["datepicker.weeks.sun"],
+                        mon: this.localizationResourceProxy["datepicker.weeks.mon"],
+                        tue: this.localizationResourceProxy["datepicker.weeks.tue"],
+                        wed: this.localizationResourceProxy["datepicker.weeks.wed"],
+                        thu: this.localizationResourceProxy["datepicker.weeks.thu"],
+                        fri: this.localizationResourceProxy["datepicker.weeks.fri"],
+                        sat: this.localizationResourceProxy["datepicker.weeks.sat"],
+                    },
+                    months: {
+                        jan: this.localizationResourceProxy["datepicker.months.jan"],
+                        feb: this.localizationResourceProxy["datepicker.months.feb"],
+                        mar: this.localizationResourceProxy["datepicker.months.mar"],
+                        apr: this.localizationResourceProxy["datepicker.months.apr"],
+                        may: this.localizationResourceProxy["datepicker.months.may"],
+                        jun: this.localizationResourceProxy["datepicker.months.jun"],
+                        jul: this.localizationResourceProxy["datepicker.months.jul"],
+                        aug: this.localizationResourceProxy["datepicker.months.aug"],
+                        sep: this.localizationResourceProxy["datepicker.months.sep"],
+                        oct: this.localizationResourceProxy["datepicker.months.oct"],
+                        nov: this.localizationResourceProxy["datepicker.months.nov"],
+                        dec: this.localizationResourceProxy["datepicker.months.dec"],
+                    }
+                },
+                select: {
+                    loading: this.localizationResourceProxy["select.loading"],
+                    noMatch: this.localizationResourceProxy["select.noMatch"],
+                    noData: this.localizationResourceProxy["select.noData"],
+                    placeholder: this.localizationResourceProxy["select.placeholder"],
+                },
+                cascader: {
+                    noMatch: this.localizationResourceProxy["cascader.noMatch"],
+                    loading: this.localizationResourceProxy["cascader.loading"],
+                    placeholder: this.localizationResourceProxy["cascader.placeholder"],
+                    noData: this.localizationResourceProxy["cascader.noData"],
+                },
+                pagination: {
+                    goto: this.localizationResourceProxy["pagination.goto"],
+                    pagesize: this.localizationResourceProxy["pagination.pagesize"],
+                    total: this.localizationResourceProxy["pagination.total"],
+                    pageClassifier: this.localizationResourceProxy["pagination.pageClassifier"],
+                    deprecationWarning: this.localizationResourceProxy["pagination.deprecationWarning"],
+                },
+                messagebox: {
+                    title: this.localizationResourceProxy["messagebox.title"],
+                    confirm: this.localizationResourceProxy["messagebox.confirm"],
+                    cancel: this.localizationResourceProxy["messagebox.cancel"],
+                    error: this.localizationResourceProxy["messagebox.error"],
+                },
+                upload: {
+                    deleteTip: this.localizationResourceProxy["upload.deleteTip"],
+                    delete: this.localizationResourceProxy["upload.delete"],
+                    preview: this.localizationResourceProxy["upload.preview"],
+                    continue: this.localizationResourceProxy["upload.continue"],
+                },
+                table: {
+                    emptyText: this.localizationResourceProxy["table.emptyText"],
+                    confirmFilter: this.localizationResourceProxy["table.confirmFilter"],
+                    resetFilter: this.localizationResourceProxy["table.resetFilter"],
+                    clearFilter: this.localizationResourceProxy["table.clearFilter"],
+                    sumText: this.localizationResourceProxy["table.sumText"],
+                },
+                tree: {
+                    emptyText: this.localizationResourceProxy["tree.emptyText"],
+                },
+                transfer: {
+                    noMatch: this.localizationResourceProxy["transfer.noMatch"],
+                    noData: this.localizationResourceProxy["transfer.noData"],
+                    titles: this.localizationResourceProxy["transfer.titles"],
+                    filterPlaceholder: this.localizationResourceProxy["transfer.filterPlaceholder"],
+                    noCheckedFormat: this.localizationResourceProxy["transfer.noCheckedFormat"],
+                    hasCheckedFormat: this.localizationResourceProxy["transfer.hasCheckedFormat"],
+                },
+                image: {
+                    error: this.localizationResourceProxy["image.error"],
+                },
+                pageHeader: {
+                    title: this.localizationResourceProxy["pageHeader.title"],
+                },
+                popconfirm: {
+                    confirmButtonText: this.localizationResourceProxy["popconfirm.confirmButtonText"],
+                    cancelButtonText: this.localizationResourceProxy["popconfirm.cancelButtonText"],
+                }
+            }
+        }
+
         public createVueApp(option: any) {
             const self = this;
 
@@ -75,7 +191,10 @@
 
             const vueApp = Vue.createApp(option);
             vueApp.use(window.ElementPlus, {
-                locale: window[CultureEnum[Forguncy.RS.Culture]],
+                locale: {
+                    name: Forguncy.RS.Culture,
+                    el: this.getLocale()
+                }
             });
             vueApp.mount(`#${this.uId}`);
             this._vueApp = vueApp;

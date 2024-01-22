@@ -1,0 +1,525 @@
+{
+  "colorpicker.confirm": {
+    "en": "OK",
+    "cn": "确定",
+    "ja": "OK",
+    "kr": "확인"
+  },
+  "colorpicker.clear": {
+    "en": "Clear",
+    "cn": "清空",
+    "ja": "クリア",
+    "kr": "초기화"
+  },
+  "datepicker.now": {
+    "en": "Now",
+    "cn": "此刻",
+    "ja": "現在",
+    "kr": "지금"
+  },
+  "datepicker.today": {
+    "en": "Today",
+    "cn": "今天",
+    "ja": "今日",
+    "kr": "오늘"
+  },
+  "datepicker.cancel": {
+    "en": "Cancel",
+    "cn": "取消",
+    "ja": "キャンセル",
+    "kr": "취소"
+  },
+  "datepicker.clear": {
+    "en": "Clear",
+    "cn": "清空",
+    "ja": "クリア",
+    "kr": "초기화"
+  },
+  "datepicker.confirm": {
+    "en": "OK",
+    "cn": "确定",
+    "ja": "OK",
+    "kr": "확인"
+  },
+  "datepicker.selectDate": {
+    "en": "Select date",
+    "cn": "选择日期",
+    "ja": "日付を選択",
+    "kr": "날짜 선택"
+  },
+  "datepicker.selectTime": {
+    "en": "Select time",
+    "cn": "选择时间",
+    "ja": "時間を選択",
+    "kr": "시간 선택"
+  },
+  "datepicker.startDate": {
+    "en": "Start Date",
+    "cn": "开始日期",
+    "ja": "開始日",
+    "kr": "시작 날짜"
+  },
+  "datepicker.startTime": {
+    "en": "Start Time",
+    "cn": "开始时间",
+    "ja": "開始時間",
+    "kr": "시작 시간"
+  },
+  "datepicker.endDate": {
+    "en": "End Date",
+    "cn": "结束日期",
+    "ja": "終了日",
+    "kr": "종료 날짜"
+  },
+  "datepicker.endTime": {
+    "en": "End Time",
+    "cn": "结束时间",
+    "ja": "終了時間",
+    "kr": "종료 시간"
+  },
+  "datepicker.prevYear": {
+    "en": "Previous Year",
+    "cn": "前一年",
+    "ja": "前年",
+    "kr": "지난해"
+  },
+  "datepicker.nextYear": {
+    "en": "Next Year",
+    "cn": "后一年",
+    "ja": "翌年",
+    "kr": "다음해"
+  },
+  "datepicker.prevMonth": {
+    "en": "Previous Month",
+    "cn": "上个月",
+    "ja": "前月",
+    "kr": "지난달"
+  },
+  "datepicker.nextMonth": {
+    "en": "Next Month",
+    "cn": "下个月",
+    "ja": "翌月",
+    "kr": "다음달"
+  },
+  "datepicker.year": {
+    "en": "",
+    "cn": "年",
+    "ja": "年",
+    "kr": "년"
+  },
+  "datepicker.month1": {
+    "en": "January",
+    "cn": "1 月",
+    "ja": "1月",
+    "kr": "1월"
+  },
+  "datepicker.month2": {
+    "en": "February",
+    "cn": "2 月",
+    "ja": "2月",
+    "kr": "2월"
+  },
+  "datepicker.month3": {
+    "en": "March",
+    "cn": "3 月",
+    "ja": "3月",
+    "kr": "3월"
+  },
+  "datepicker.month4": {
+    "en": "April",
+    "cn": "4 月",
+    "ja": "4月",
+    "kr": "4월"
+  },
+  "datepicker.month5": {
+    "en": "May",
+    "cn": "5 月",
+    "ja": "5月",
+    "kr": "5월"
+  },
+  "datepicker.month6": {
+    "en": "June",
+    "cn": "6 月",
+    "ja": "6月",
+    "kr": "6월"
+  },
+  "datepicker.month7": {
+    "en": "July",
+    "cn": "7 月",
+    "ja": "7月",
+    "kr": "7월"
+  },
+  "datepicker.month8": {
+    "en": "August",
+    "cn": "8 月",
+    "ja": "8月",
+    "kr": "8월"
+  },
+  "datepicker.month9": {
+    "en": "September",
+    "cn": "9 月",
+    "ja": "9月",
+    "kr": "9월"
+  },
+  "datepicker.month10": {
+    "en": "October",
+    "cn": "10 月",
+    "ja": "10月",
+    "kr": "10월"
+  },
+  "datepicker.month11": {
+    "en": "November",
+    "cn": "11 月",
+    "ja": "11月",
+    "kr": "11월"
+  },
+  "datepicker.month12": {
+    "en": "December",
+    "cn": "12 月",
+    "ja": "12月",
+    "kr": "12월"
+  },
+  "datepicker.week": {
+    "en": "week"
+  },
+  "datepicker.weeks.sun": {
+    "en": "Sun",
+    "cn": "日",
+    "ja": "日",
+    "kr": "일"
+  },
+  "datepicker.weeks.mon": {
+    "en": "Mon",
+    "cn": "一",
+    "ja": "月",
+    "kr": "월"
+  },
+  "datepicker.weeks.tue": {
+    "en": "Tue",
+    "cn": "二",
+    "ja": "火",
+    "kr": "화"
+  },
+  "datepicker.weeks.wed": {
+    "en": "Wed",
+    "cn": "三",
+    "ja": "水",
+    "kr": "수"
+  },
+  "datepicker.weeks.thu": {
+    "en": "Thu",
+    "cn": "四",
+    "ja": "木",
+    "kr": "목"
+  },
+  "datepicker.weeks.fri": {
+    "en": "Fri",
+    "cn": "五",
+    "ja": "金",
+    "kr": "금"
+  },
+  "datepicker.weeks.sat": {
+    "en": "Sat",
+    "cn": "六",
+    "ja": "土",
+    "kr": "토"
+  },
+  "datepicker.months.jan": {
+    "en": "Jan",
+    "cn": "一月",
+    "ja": "1月",
+    "kr": "1월"
+  },
+  "datepicker.months.feb": {
+    "en": "Feb",
+    "cn": "二月",
+    "ja": "2月",
+    "kr": "2월"
+  },
+  "datepicker.months.mar": {
+    "en": "Mar",
+    "cn": "三月",
+    "ja": "3月",
+    "kr": "3월"
+  },
+  "datepicker.months.apr": {
+    "en": "Apr",
+    "cn": "四月",
+    "ja": "4月",
+    "kr": "4월"
+  },
+  "datepicker.months.may": {
+    "en": "May",
+    "cn": "五月",
+    "ja": "5月",
+    "kr": "5월"
+  },
+  "datepicker.months.jun": {
+    "en": "Jun",
+    "cn": "六月",
+    "ja": "6月",
+    "kr": "6월"
+  },
+  "datepicker.months.jul": {
+    "en": "Jul",
+    "cn": "七月",
+    "ja": "7月",
+    "kr": "7월"
+  },
+  "datepicker.months.aug": {
+    "en": "Aug",
+    "cn": "八月",
+    "ja": "8月",
+    "kr": "8월"
+  },
+  "datepicker.months.sep": {
+    "en": "Sep",
+    "cn": "九月",
+    "ja": "9月",
+    "kr": "9월"
+  },
+  "datepicker.months.oct": {
+    "en": "Oct",
+    "cn": "十月",
+    "ja": "10月",
+    "kr": "10월"
+  },
+  "datepicker.months.nov": {
+    "en": "Nov",
+    "cn": "十一月",
+    "ja": "11月",
+    "kr": "11월"
+  },
+  "datepicker.months.dec": {
+    "en": "Dec",
+    "cn": "十二月",
+    "ja": "12月",
+    "kr": "12월"
+  },
+  "select.loading": {
+    "en": "Loading",
+    "cn": "加载中",
+    "ja": "ロード中",
+    "kr": "불러오는 중"
+  },
+  "select.noMatch": {
+    "en": "No matching data",
+    "cn": "无匹配数据",
+    "ja": "データなし",
+    "kr": "검색된 데이터 없음"
+  },
+  "select.noData": {
+    "en": "No data",
+    "cn": "无数据",
+    "ja": "データなし",
+    "kr": "데이터 없음"
+  },
+  "select.placeholder": {
+    "en": "Select",
+    "cn": "请选择",
+    "ja": "選択してください",
+    "kr": "선택"
+  },
+  "cascader.noMatch": {
+    "en": "No matching data",
+    "cn": "无匹配数据",
+    "ja": "データなし",
+    "kr": "검색된 데이터 없음"
+  },
+  "cascader.loading": {
+    "en": "Loading",
+    "cn": "加载中",
+    "ja": "ロード中",
+    "kr": "불러오는 중"
+  },
+  "cascader.placeholder": {
+    "en": "Select",
+    "cn": "请选择",
+    "ja": "選択してください",
+    "kr": "선택"
+  },
+  "cascader.noData": {
+    "en": "No data",
+    "cn": "暂无数据",
+    "ja": "データなし",
+    "kr": "데이터 없음"
+  },
+  "pagination.goto": {
+    "en": "Go to",
+    "cn": "前往",
+    "ja": "",
+    "kr": ""
+  },
+  "pagination.pagesize": {
+    "en": "/page",
+    "cn": "条/页",
+    "ja": "件/ページ",
+    "kr": "건/페이지"
+  },
+  "pagination.total": {
+    "en": "Total {total}",
+    "cn": "共 {total} 条",
+    "ja": "総計 {total} 件",
+    "kr": "총 {total} 건"
+  },
+  "pagination.pageClassifier": {
+    "en": "",
+    "cn": "页",
+    "ja": "ページ目へ",
+    "kr": "페이지로"
+  },
+  "pagination.deprecationWarning": {
+    "en": "Deprecated usages detected, please refer to the el-pagination documentation for more details",
+    "cn": "你使用了一些已被废弃的用法，请参考 el-pagination 的官方文档"
+  },
+  "messagebox.title": {
+    "en": "Message",
+    "cn": "提示",
+    "ja": "メッセージ",
+    "kr": "메시지"
+  },
+  "messagebox.confirm": {
+    "en": "OK",
+    "cn": "确定",
+    "ja": "OK",
+    "kr": "확인"
+  },
+  "messagebox.cancel": {
+    "en": "Cancel",
+    "cn": "取消",
+    "ja": "キャンセル",
+    "kr": "취소"
+  },
+  "messagebox.error": {
+    "en": "Illegal input",
+    "cn": "输入的数据不合法!",
+    "ja": "正しくない入力",
+    "kr": "올바르지 않은 입력"
+  },
+  "upload.deleteTip": {
+    "en": "press delete to remove",
+    "cn": "按 delete 键可删除",
+    "ja": "Delキーを押して削除する",
+    "kr": "Delete 키를 눌러 삭제"
+  },
+  "upload.delete": {
+    "en": "Delete",
+    "cn": "删除",
+    "ja": "削除する",
+    "kr": "삭제"
+  },
+  "upload.preview": {
+    "en": "Preview",
+    "cn": "查看图片",
+    "ja": "プレビュー",
+    "kr": "미리보기"
+  },
+  "upload.continue": {
+    "en": "Continue",
+    "cn": "继续上传",
+    "ja": "続行する",
+    "kr": "계속하기"
+  },
+  "table.emptyText": {
+    "en": "No Data",
+    "cn": "暂无数据",
+    "ja": "データなし",
+    "kr": "데이터 없음"
+  },
+  "table.confirmFilter": {
+    "en": "Confirm",
+    "cn": "筛选",
+    "ja": "確認",
+    "kr": "확인"
+  },
+  "table.resetFilter": {
+    "en": "Reset",
+    "cn": "重置",
+    "ja": "初期化",
+    "kr": "초기화"
+  },
+  "table.clearFilter": {
+    "en": "All",
+    "cn": "全部",
+    "ja": "すべて",
+    "kr": "전체"
+  },
+  "table.sumText": {
+    "en": "Sum",
+    "cn": "合计",
+    "ja": "合計",
+    "kr": "합계"
+  },
+  "tree.emptyText": {
+    "en": "No Data",
+    "cn": "暂无数据",
+    "ja": "データなし",
+    "kr": "데이터 없음"
+  },
+  "transfer.noMatch": {
+    "en": "No matching data",
+    "cn": "无匹配数据",
+    "ja": "データなし",
+    "kr": "검색된 데이터 없음"
+  },
+  "transfer.noData": {
+    "en": "No data",
+    "cn": "无数据",
+    "ja": "データなし",
+    "kr": "데이터 없음"
+  },
+  "transfer.titles.0": {
+    "en": "List 1",
+    "cn": "列表 1",
+    "ja": "リスト 1",
+    "kr": "리스트 1"
+  },
+  "transfer.titles.1": {
+    "en": "List 2",
+    "cn": "列表 2",
+    "ja": "リスト 2",
+    "kr": "리스트 2"
+  },
+  "transfer.filterPlaceholder": {
+    "en": "Enter keyword",
+    "cn": "请输入搜索内容",
+    "ja": "キーワードを入力",
+    "kr": "검색어를 입력하세요"
+  },
+  "transfer.noCheckedFormat": {
+    "en": "{total} items",
+    "cn": "共 {total} 项",
+    "ja": "総計 {total} 件",
+    "kr": "총 {total} 건"
+  },
+  "transfer.hasCheckedFormat": {
+    "en": "{checked}/{total} checked",
+    "cn": "已选 {checked}/{total} 项",
+    "ja": "{checked}/{total} を選択した",
+    "kr": "{checked}/{total} 선택됨"
+  },
+  "image.error": {
+    "en": "FAILED",
+    "cn": "加载失败",
+    "ja": "失敗",
+    "kr": "불러오기 실패"
+  },
+  "pageHeader.title": {
+    "en": "Back",
+    "cn": "返回",
+    "ja": "戻る",
+    "kr": "뒤로"
+  },
+  "popconfirm.confirmButtonText": {
+    "en": "Yes",
+    "cn": "确定",
+    "ja": "はい",
+    "kr": "예"
+  },
+  "popconfirm.cancelButtonText": {
+    "en": "No",
+    "cn": "取消",
+    "ja": "いいえ",
+    "kr": "아니오"
+  }
+}

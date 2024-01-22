@@ -30,8 +30,8 @@
 		<Content Include="tsconfig.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
-        <None Remove="Resources\images\VirtualizedTable.png"/>
-        <Resource Include="Resources\images\VirtualizedTable.png"/>
+        <None Remove="Resources\images\VirtualizedTable.png" />
+        <Resource Include="Resources\images\VirtualizedTable.png" />
 	</ItemGroup>
 	<ItemGroup>
 		<None Update="PluginConfig.json">
@@ -42,10 +42,6 @@
 		<Content Include="Resources\customUI.css" />
 		<Resource Include="Resources\images\TabHeader.png" />
 		<Resource Include="Resources\images\BackupTop.png" />
-		<Content Include="Resources\locales\en.js" />
-		<Content Include="Resources\locales\ja.js" />
-		<Content Include="Resources\locales\ko.js" />
-		<Content Include="Resources\locales\zhCN.js" />
 		<Resource Include="Resources\images\Tag.png" />
 		<Resource Include="Resources\images\Pagination.png" />
 		<Resource Include="Resources\images\Search.png" />
@@ -117,7 +113,7 @@
 			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
-		<Analyzer Include="PackageTool\PluginAnalyzer.dll"/>
+		<Analyzer Include="PackageTool\PluginAnalyzer.dll" />
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Update="Properties\Resources.Designer.cs">
