@@ -363,7 +363,7 @@
     "kr": "총 {total} 건"
   },
   "pagination.pageClassifier": {
-    "en": " ",
+    "en": "",
     "cn": "页",
     "ja": "ページ目へ",
     "kr": "페이지로"
