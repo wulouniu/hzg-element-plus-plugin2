@@ -40,9 +40,19 @@ namespace ElementUI.WpfControls
         {
             _cellType = cellType;
             _drawingHelper = drawingHelper;
-            _weekList.AddRange(_cellType.GetPluginResource(nameof(Resources.CalendarCellType_Weekdays)).Split(','));
+            var weekList = new List<string>()
+            {
+                _cellType.GetPluginResource("datepicker.weeks.mon"),
+                _cellType.GetPluginResource("datepicker.weeks.tue"),
+                _cellType.GetPluginResource("datepicker.weeks.wed"),
+                _cellType.GetPluginResource("datepicker.weeks.thu"),
+                _cellType.GetPluginResource("datepicker.weeks.fri"),
+                _cellType.GetPluginResource("datepicker.weeks.sat"),
+                _cellType.GetPluginResource("datepicker.weeks.sun"),
+            };
+            _weekList.AddRange(weekList);
             // 添加两遍，方便处理第一日不是周一的情况
-            _weekList.AddRange(_cellType.GetPluginResource(nameof(Resources.CalendarCellType_Weekdays)).Split(','));
+            _weekList.AddRange(weekList);
             _today = DateTime.Now.ToString(_cellType.GetPluginResource(nameof(Resources.CalendarCellType_DefaultFormatString)));
         }
         
@@ -92,7 +102,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                return _cellType.GetPluginResource(nameof(Resources.CalendarCellType_PreMonth));
+                return _cellType.GetPluginResource("datepicker.prevMonth");
             }
         }
 
@@ -100,7 +110,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                return _cellType.GetPluginResource(nameof(Resources.CalendarCellType_Today));
+                return _cellType.GetPluginResource("datepicker.today");
             }
         }
 
@@ -108,7 +118,7 @@ namespace ElementUI.WpfControls
         {
             get
             {
-                return _cellType.GetPluginResource(nameof(Resources.CalendarCellType_NextMonth));
+                return _cellType.GetPluginResource("datepicker.nextMonth");
             }
         }
 
