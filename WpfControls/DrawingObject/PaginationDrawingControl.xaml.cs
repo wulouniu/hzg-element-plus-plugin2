@@ -1,5 +1,7 @@
 ﻿using ElementUI.CellTypes;
+using ElementUI.Properties;
 using GrapeCity.Forguncy.CellTypes;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -25,7 +27,7 @@ namespace ElementUI.WpfControls
     {
         public PaginationDrawingControl(CellTypeViewModelStyle cellStyle, PaginationCellType cellType, IDrawingHelper drawingHelper)
         {
-            var viewModel = new PaginationDrawingControlViewModel(drawingHelper);
+            var viewModel = new PaginationDrawingControlViewModel(drawingHelper, cellType);
             viewModel.Background = cellType.background;
             viewModel.Small = cellType.small;
             viewModel.PrevText = cellType.prevText?.ToString();
@@ -54,7 +56,16 @@ namespace ElementUI.WpfControls
         public PaginationDrawingControlViewModel Owner { get; set; }
     }
 
-    public class SizesControlViewModel : BaseControlViewModel { }
+    public class SizesControlViewModel : BaseControlViewModel
+    {
+        public string PageSize
+        {
+            get
+            {
+                return "100" + Owner.CellType.GetPluginResource("pagination.pagesize");
+            }
+        }
+    }
 
     public class PrevControlViewModel : BaseControlViewModel { }
 
@@ -62,18 +73,47 @@ namespace ElementUI.WpfControls
 
     public class NextControlViewModel : BaseControlViewModel { }
 
-    public class JumperControlViewModel : BaseControlViewModel { }
+    public class JumperControlViewModel : BaseControlViewModel
+    {
+        public string Goto
+        {
+            get
+            {
+                return Owner.CellType.GetPluginResource("pagination.goto");
+            }
+        }
 
-    public class TotalControlViewModel : BaseControlViewModel { }
+        public string Page
+        {
+            get
+            {
+                return Owner.CellType.GetPluginResource("pagination.pageClassifier");
+            }
+        }
+    }
+
+    public class TotalControlViewModel : BaseControlViewModel
+    {
+        public string Total
+        {
+            get
+            {
+                return Owner.CellType.GetPluginResource("pagination.total").Replace("{total}", "400");
+            }
+        }
+    }
 
     public class PaginationDrawingControlViewModel : ModelBase
     {
-        public PaginationDrawingControlViewModel(IDrawingHelper drawingHelper)
+        public PaginationDrawingControlViewModel(IDrawingHelper drawingHelper, PaginationCellType cellType)
         {
+            CellType = cellType;
             arrowDownIcon = IconHelper.GetBuiltInIcon("arrow-down", drawingHelper);
             arrowRightIcon = IconHelper.GetBuiltInIcon("arrow-right", drawingHelper);
             arrowLeftIcon = IconHelper.GetBuiltInIcon("arrow-left", drawingHelper);
         }
+
+        public PaginationCellType CellType { get; set; }
 
         private int _pageCount;
 

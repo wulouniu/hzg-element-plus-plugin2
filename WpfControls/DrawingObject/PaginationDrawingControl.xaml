@@ -70,7 +70,7 @@
         <!--总行数-->
         <DataTemplate DataType="{x:Type local:TotalControlViewModel}">
             <StackPanel Orientation="Horizontal" Style="{StaticResource StackPanelContainer}" Margin="4 0 4 0 " Height="23">
-                <TextBlock Style="{StaticResource TitleText}" Text="{x:Static p:Resources.PaginationPreview_TotalPart}"></TextBlock>
+                <TextBlock Style="{StaticResource TitleText}" Text="{Binding Total}"></TextBlock>
             </StackPanel>
         </DataTemplate>
 
@@ -78,7 +78,7 @@
         <DataTemplate DataType="{x:Type local:SizesControlViewModel}">
             <Border BorderThickness="0.5" Width="90" BorderBrush="#dcdfe6"  CornerRadius="2" Margin="4 0 4 0" Padding="10 0 10 0" Height="23">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
-                    <TextBlock Style="{StaticResource TitleText}" Margin="0 0 5 0" Text="{x:Static p:Resources.PaginationPreview_PerPagePart}"></TextBlock>
+                    <TextBlock Style="{StaticResource TitleText}" Margin="0 0 5 0" Text="{Binding PageSize}"></TextBlock>
                     <ContentControl Width="12" Height="12" Content="{Binding Owner.arrowDownIcon}" VerticalAlignment="Center" HorizontalAlignment="Center"  />
                 </StackPanel>
             </Border>
@@ -135,11 +135,11 @@
         <!--直接前往-->
         <DataTemplate DataType="{x:Type local:JumperControlViewModel}">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="6 0 6 0" Height="23">
-                <TextBlock Style="{StaticResource TitleText}" Text="{x:Static p:Resources.PaginationPreview_GoTo}"></TextBlock>
+                <TextBlock Style="{StaticResource TitleText}" Text="{Binding Goto}"></TextBlock>
                 <Border  BorderThickness="0.5" Width="30" BorderBrush="#dcdfe6"  CornerRadius="2" Margin="2 0 2 0 ">
                     <TextBlock Style="{StaticResource TitleText}">5</TextBlock>
                 </Border>
-                <TextBlock Style="{StaticResource TitleText}" Text="{x:Static p:Resources.PaginationPreview_Page}"></TextBlock>
+                <TextBlock Style="{StaticResource TitleText}" Text="{Binding Page}"></TextBlock>
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
