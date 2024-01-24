@@ -521,5 +521,36 @@
     "cn": "取消",
     "ja": "いいえ",
     "kr": "아니오"
+  },
+  //preview
+  "CalendarCellType_DefaultFormatString": {
+    "en": "yyyy MM",
+    "cn": "yyyy\"年\"MM\"月\"",
+    "ja": "yyyy MM",
+    "kr": "yyyy\"년\"MM\"월\""
+  },
+  "CalendarCellType_Weekdays": {
+    "en": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+    "cn": "一,二,三,四,五,六,日",
+    "ja": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+    "kr": "월,화,수,목,금,토,일"
+  },
+  "CalendarCellType_PreMonth": {
+    "en": "Previouse Month",
+    "cn": "上个月",
+    "ja": "Previouse Month",
+    "kr": "이전 달"
+  },
+  "CalendarCellType_Today": {
+    "en": "Today",
+    "cn": "今天",
+    "ja": "Today",
+    "kr": "오늘"
+  },
+  "CalendarCellType_NextMonth": {
+    "en": "Next Month",
+    "cn": "下个月",
+    "ja": "Next Month",
+    "kr": "다음 달"
   }
 }

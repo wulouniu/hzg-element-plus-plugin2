@@ -24,11 +24,11 @@
                 <TextBlock Text="{Binding Today}" FontSize="15" VerticalAlignment="Center" DockPanel.Dock="Left"/>
                 <Border BorderBrush="#DCDFE6" BorderThickness="1" CornerRadius="1" DockPanel.Dock="Right">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{x:Static p:Resources.CalendarCellType_PreMonth}" Style="{StaticResource ButtonGroup}"/>
+                        <TextBlock Text="{Binding PreMonTab}" Style="{StaticResource ButtonGroup}"/>
                         <Border BorderBrush="#DCDFE6" BorderThickness="1 0">
-                            <TextBlock Text="{x:Static p:Resources.CalendarCellType_Today}" Style="{StaticResource ButtonGroup}"/>
+                            <TextBlock Text="{Binding TodayTab}" Style="{StaticResource ButtonGroup}"/>
                         </Border>
-                        <TextBlock Text="{x:Static p:Resources.CalendarCellType_NextMonth}" Style="{StaticResource ButtonGroup}"/>
+                        <TextBlock Text="{Binding NextMonTab}" Style="{StaticResource ButtonGroup}"/>
                     </StackPanel>
                 </Border>
             </DockPanel>
