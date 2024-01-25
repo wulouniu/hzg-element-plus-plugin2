@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
 using GrapeCity.Forguncy.CellTypes;
+using ElementUI.Properties;
 
 namespace ElementUI.WpfControls
 {
@@ -24,7 +25,7 @@ namespace ElementUI.WpfControls
     {
         public CalendarCellTypeDrawingControl(IDrawingHelper drawingHelper, CalendarCellType cellType)
         {
-            var viewModel = new CalendarCellTypeDrawingControlViewModel(drawingHelper);
+            var viewModel = new CalendarCellTypeDrawingControlViewModel(drawingHelper, cellType);
             viewModel.FirstDayOfWeek = cellType.firstDayOfWeek;
             this.DataContext = viewModel;
             InitializeComponent();
@@ -34,12 +35,25 @@ namespace ElementUI.WpfControls
     public class CalendarCellTypeDrawingControlViewModel : ModelBase
     {
         IDrawingHelper _drawingHelper;
-        public CalendarCellTypeDrawingControlViewModel(IDrawingHelper drawingHelper)
+        CalendarCellType _cellType;
+        public CalendarCellTypeDrawingControlViewModel(IDrawingHelper drawingHelper, CalendarCellType cellType)
         {
+            _cellType = cellType;
             _drawingHelper = drawingHelper;
-            _weekList.AddRange(Properties.Resources.CalendarCellType_Weekdays.Split(','));
+            var weekList = new List<string>()
+            {
+                _cellType.GetPluginResource("datepicker.weeks.mon"),
+                _cellType.GetPluginResource("datepicker.weeks.tue"),
+                _cellType.GetPluginResource("datepicker.weeks.wed"),
+                _cellType.GetPluginResource("datepicker.weeks.thu"),
+                _cellType.GetPluginResource("datepicker.weeks.fri"),
+                _cellType.GetPluginResource("datepicker.weeks.sat"),
+                _cellType.GetPluginResource("datepicker.weeks.sun"),
+            };
+            _weekList.AddRange(weekList);
             // 添加两遍，方便处理第一日不是周一的情况
-            _weekList.AddRange(Properties.Resources.CalendarCellType_Weekdays.Split(','));
+            _weekList.AddRange(weekList);
+            _today = DateTime.Now.ToString(_cellType.GetPluginResource(nameof(Resources.CalendarCellType_DefaultFormatString)));
         }
         
         private List<string> _weekList = new List<string>();
@@ -66,7 +80,7 @@ namespace ElementUI.WpfControls
             }
         }
 
-        private string _today = DateTime.Now.ToString(Properties.Resources.CalendarCellType_DefaultFormatString);
+        private string _today;
 
         public string Today
         {
@@ -81,6 +95,30 @@ namespace ElementUI.WpfControls
                     _today = value;
                     OnPropertyChanged();
                 }
+            }
+        }
+
+        public string PreMonTab
+        {
+            get
+            {
+                return _cellType.GetPluginResource("datepicker.prevMonth");
+            }
+        }
+
+        public string TodayTab
+        {
+            get
+            {
+                return _cellType.GetPluginResource("datepicker.today");
+            }
+        }
+
+        public string NextMonTab
+        {
+            get
+            {
+                return _cellType.GetPluginResource("datepicker.nextMonth");
             }
         }
 

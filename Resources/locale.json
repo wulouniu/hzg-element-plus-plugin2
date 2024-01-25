@@ -521,5 +521,12 @@
     "cn": "取消",
     "ja": "いいえ",
     "kr": "아니오"
+  },
+  //preview
+  "CalendarCellType_DefaultFormatString": {
+    "en": "yyyy MM",
+    "cn": "yyyy\"年\"MM\"月\"",
+    "ja": "yyyy MM",
+    "kr": "yyyy\"년\"MM\"월\""
   }
 }

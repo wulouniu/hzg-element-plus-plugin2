@@ -13,7 +13,8 @@ namespace ElementUI
     {
         public override CommandScope GetCommandScope()
         {
-            return CommandScope.Cell | CommandScope.ListView | CommandScope.PageLoad | CommandScope.ShareCommand | CommandScope.ValueChangedCommandInListview;
+            return CommandScope.Cell | CommandScope.ListView | CommandScope.PageLoad | CommandScope.ShareCommand | 
+                CommandScope.ValueChangedCommandInListview | CommandScope.ValidateCommand;
         }
     }
 

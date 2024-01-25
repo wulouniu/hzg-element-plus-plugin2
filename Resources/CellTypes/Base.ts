@@ -558,21 +558,11 @@
                 }
                 this._inputTextCache = this.getValueFromElement()?.toString();
             });
-            this.setTabIndexToElement();
             super.onPageLoaded(info);
         }
         public setValueToElement(jElement: JQuery, value: any) {
             super.setValueToElement(jElement, value);
             this._inputTextCache = this.getValueFromElement()?.toString();
-        }
-        private setTabIndexToElement() {
-            if (!this.cellType) {
-                return;
-            }
-            if (this.shouldEnableTabIndex()) {
-                const inputCellType = <any>this.cellType as IInputCellTypeBaseParam;
-                $('button, input, a, textarea', `#${this.ID}`).attr("tabindex", inputCellType.DisableTabOrder ? -1 : inputCellType.TabIndex);
-            }
         }
     }
 
