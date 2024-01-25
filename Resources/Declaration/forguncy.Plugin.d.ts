@@ -289,6 +289,10 @@ declare namespace Forguncy.Plugin {
          * <cn>插件的多语言资源</cn>
          */
         localizationResourceProxy: { [name: string]: string };
+        /**
+         * <cn>应用资源</cn>
+         */
+        publicResourceProxy: { [name: string]: string };
 
         constructor(...params: any[]);
         /**
