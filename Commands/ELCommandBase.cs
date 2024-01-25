@@ -22,7 +22,7 @@ namespace ElementUI
     {
         protected bool IsValidNumberFormula(object value, double? minValue = null)
         {
-            var stringValue = value.ToString();
+            var stringValue = value?.ToString();
 
             if (stringValue is null)
             {
