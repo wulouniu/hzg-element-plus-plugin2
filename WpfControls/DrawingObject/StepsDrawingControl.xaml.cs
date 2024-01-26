@@ -26,27 +26,12 @@ namespace ElementUI.WpfControls
         public StepsDrawingControl(IDrawingHelper drawingHelper, StepsCellType cellType)
         {
             var viewModel = new StepsDrawingControlViewModel();
-            var options = new List<StepsOptionlItem>();
-            options.Add(new StepsOptionlItem()
-            {
-                title = Properties.Resources.StepsCellType_step1,
-                description = Properties.Resources.StepsCellType_step1_Description,
-            });
-            options.Add(new StepsOptionlItem()
-            {
-                title = Properties.Resources.StepsCellType_step2,
-                description = Properties.Resources.StepsCellType_step2_Description,
-            });
-            options.Add(new StepsOptionlItem()
-            {
-                title = Properties.Resources.StepsCellType_step3,
-                description = Properties.Resources.StepsCellType_step3_Description,
-            });
+            
             viewModel.Vertical = cellType.layout == "vertical";
             viewModel.Center = cellType.alignCenter;
             viewModel.Simple = cellType.simple && cellType.layout != "vertical";
 
-            viewModel.SetNodes(options, drawingHelper);
+            viewModel.SetNodes(cellType.options, drawingHelper, cellType);
             this.DataContext = viewModel;
             InitializeComponent();
         }
@@ -139,7 +124,7 @@ namespace ElementUI.WpfControls
 
         private StepsNode _empty { get; set; } = new StepsNode { BorderVisibility = false };
 
-        public void SetNodes(List<StepsOptionlItem> items, IDrawingHelper drawingHelper)
+        public void SetNodes(List<StepsOptionlItem> items, IDrawingHelper drawingHelper, StepsCellType cellType)
         {
             Nodes = new ObservableCollection<StepsNode>();
 
@@ -148,8 +133,8 @@ namespace ElementUI.WpfControls
                 var item = items[i];
                 Nodes.Add(new StepsNode
                 {
-                    Description = item.description,
-                    Title = item.title,
+                    Description = cellType.GetPublicResource(item.description),
+                    Title = cellType.GetPublicResource(item.title),
                     Icon = i == 0 ? IconHelper.GetBuiltInIcon("circleCheckFull", drawingHelper, "#C0C4CC") : IconHelper.GetBuiltInIcon("circleCheck", drawingHelper, "#C0C4CC"),
                     BorderVisibility = item != items.LastOrDefault(),
                     LeftBorderVisibility = item != items.FirstOrDefault(),

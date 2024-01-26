@@ -146,9 +146,11 @@ namespace ElementUI
         public string value { get; set; }
 
         [SRDisplayName(nameof(Resources.StepsCellType_title))]
+        [TextProperty(CanSelectResource = true)]
         public string title { get; set; }
 
         [SRDisplayName(nameof(Resources.StepsCellType_description))]
+        [TextProperty(CanSelectResource = true)]
         public string description { get; set; }
 
         private object _icon;

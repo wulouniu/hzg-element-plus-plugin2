@@ -39,6 +39,14 @@ namespace ElementCellTypes {
             const containerId = `${this.uId}-el-steps`;
             this.addCustomClass("el-steps-custom");
 
+            if (!cellType.useBinding && cellType.options) {
+
+                cellType.options.forEach(option => {
+                    option.title = this.publicResourceProxy[option.title];
+                    option.description = this.publicResourceProxy[option.description];
+                });
+            }
+
             const option = {
                 el: "#" + this.uId,
                 template: `<div id="${containerId}" style="width: 100%;height: 100%;">
