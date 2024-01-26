@@ -92,6 +92,10 @@ namespace ElementCellTypes {
                         this.updateActive();
                     },
                     setOptions(options) {
+                        options.forEach(option => {
+                            option.title = this.publicResourceProxy[option.title];
+                            option.description = this.publicResourceProxy[option.description];
+                        });
                         this.options = options;
                         this.updateActive();
                         self.recalcIcon();

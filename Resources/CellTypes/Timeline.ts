@@ -142,6 +142,7 @@ namespace ElementCellTypes {
                             ...option,
                             timestamp: newTimestamp,
                             color: Forguncy.ConvertToCssColor(color),
+                            content: self.publicResourceProxy[option.content]
                         };
                     },
                     setOptions(options) {

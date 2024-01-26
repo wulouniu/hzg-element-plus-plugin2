@@ -71,14 +71,12 @@ namespace ElementCellTypes {
             if (cellType.autoGenerateColumnsByDataSource) {
                 cellType.columns = cellType.bindingColumns;
             }
-            else {
-                cellType.columns.forEach(c => {
-                    c.label = this.publicResourceProxy[c.label];
-                });
-                cellType.actionButtons.forEach(b => {
-                    b.Name = this.publicResourceProxy[b.Name];
-                });
-            }
+            cellType.columns.forEach(c => {
+                c.label = this.publicResourceProxy[c.label];
+            });
+            cellType.actionButtons.forEach(b => {
+                b.Name = this.publicResourceProxy[b.Name];
+            });
             const operationColumnName = this.localizationResourceProxy.TableCellType_Operations;
             const option = {
                 el: "#" + this.uId,

@@ -387,7 +387,7 @@ namespace ElementCellTypes {
                         this.updateShownOrHiddenItems(optionsTree)
 
                         const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand" && isVertical;
-
+                        self.translateMenuTitle(optionsTree);
                         const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
 
                         const { _firstRender } = self;

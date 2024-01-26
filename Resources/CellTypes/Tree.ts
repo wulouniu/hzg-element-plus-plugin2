@@ -331,6 +331,7 @@ namespace ElementCellTypes {
                         }
 
                         this.options = dataSource;
+                        self.configTreeNodeOptions(this.options);
                         self.resolveIconRecursively(dataSource, self);
                         self.SetSelectedNodes(false, Array.from(this.value).join(","));
                     },

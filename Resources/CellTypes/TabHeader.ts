@@ -104,7 +104,10 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                     if (dataSource) {
-                        dataSource.every(i => i.ValueStr = i.Value?.toString());
+                        dataSource.every(i => {
+                            i.ValueStr = i.Value?.toString();
+                            i.Name = this.publicResourceProxy[i.Name];
+                        });
                     }
                     this.vue.tabs = dataSource ?? [];
                     this.vue.displayedTabs = this.vue.tabs;
