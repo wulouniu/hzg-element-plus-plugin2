@@ -88,7 +88,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 {
                     Background = drawingHelper.GetBrush(navMenu.backgroundColor),
                     Foreground = drawingHelper.GetBrush(textColor),
-                    Text = navMenu.collapse && viewModel.IsVertical ? null : item.Text,
+                    Text = navMenu.collapse && viewModel.IsVertical ? null : navMenu.GetPublicResource(item.Text),
                     BorderHorizontalAlignment = navMenu.collapse && !navMenu.HideBorder
                         ? HorizontalAlignment.Left
                         : HorizontalAlignment.Stretch,

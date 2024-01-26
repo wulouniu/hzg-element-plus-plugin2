@@ -440,6 +440,7 @@ namespace ElementUI
         }
 
         public override string value { get => base.value; set => base.value = value; }
+        [TextProperty(CanSelectResource = true)]
         public override string label { get => base.label; set => base.label = value; }
 
 
