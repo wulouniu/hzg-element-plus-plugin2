@@ -76,6 +76,7 @@ namespace ElementUI
         public bool AllowAddEmptyItem { get; set; }
 
         [SRDisplayName(nameof(Resources.Select_EmptyItemText))]
+        [TextProperty(CanSelectResource = true)]
         public string EmptyItemLabel { get; set; }
 
         [SRDisplayName(nameof(Resources.SelectCellType_placeholder))]
