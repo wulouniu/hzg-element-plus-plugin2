@@ -34,6 +34,7 @@ namespace ElementCellTypes {
 
             let options: any[] = [];
             if (!cellTypeParam.isTreeNodeFromDb && cellTypeParam.configTreeNodeOptions) {
+                this.configTreeNodeOptions(cellTypeParam.configTreeNodeOptions)
                 options = cellTypeParam.configTreeNodeOptions;
             }
             const nodeSlot = this.getCustomSlotByPath(SlotPath.treeNode);
@@ -392,6 +393,17 @@ namespace ElementCellTypes {
             super.onPageLoaded(info);
 
             self.resolveIconRecursively(self.vue.options, self);
+        }
+
+        private configTreeNodeOptions(nodes: ITreeCellTypeNode[]): void {
+
+            for (let node of nodes) {
+                node.label = this.publicResourceProxy[node.label];
+
+                if (node.children) {
+                    this.configTreeNodeOptions(node.children);
+                }
+            }
         }
 
         private getDefaultTreeNodeSlot(): string {

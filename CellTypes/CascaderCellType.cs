@@ -249,6 +249,7 @@ namespace ElementUI
         public virtual string value { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_label))]
         [Required]
+        [TextProperty(CanSelectResource = true)]
         public virtual string label { get; set; }
 
         [SRDisplayName(nameof(Resources.Children_Diff))]
