@@ -522,6 +522,12 @@
     "ja": "いいえ",
     "kr": "아니오"
   },
+  "TableCellType_Operations": {
+    "en": "Operations",
+    "cn": "操作",
+    "ja": "Operations",
+    "kr": "Operations"
+  },
   //preview
   "CalendarCellType_DefaultFormatString": {
     "en": "yyyy MM",

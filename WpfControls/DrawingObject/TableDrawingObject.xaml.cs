@@ -15,9 +15,11 @@ namespace ElementUI.WpfControls
     public partial class TableDrawingControl : UserControl
     {
         private TableDrawingControlViewModel _viewModel;
+        private TableCellType _cellType;
 
         public TableDrawingControl(CellTypeViewModelStyle cellStyle, TableCellType cellType, IDrawingHelper drawingHelper)
         {
+            _cellType = cellType;
             var viewModel = new TableDrawingControlViewModel(cellType, drawingHelper);
             if (cellStyle.Foreground == null)
             {
@@ -154,7 +156,7 @@ namespace ElementUI.WpfControls
             }
             var textBlock = new TextBlock()
             {
-                Text = column.label,
+                Text = _cellType.GetPublicResource(column.label),
                 TextAlignment = headerAlign,
                 Margin = new Thickness(5, 0, 5, 0),
                 VerticalAlignment = VerticalAlignment.Center,
@@ -239,7 +241,10 @@ namespace ElementUI.WpfControls
                 var verticalBorder = _viewModel.ShowVerticalBorder ? 1 : 0;
                 if (row == 0)
                 {
-                    cell = CreateCellView(new ColumnSetting() { label = Properties.Resources.TableCellType_OperationColumnName }, true);
+                    cell = CreateCellView(new ColumnSetting()
+                    {
+                        label = _cellType.GetPluginResource(nameof(Properties.Resources.TableCellType_Operations))
+                    }, true);
                     cell.BorderThickness = new Thickness(verticalBorder, 0, verticalBorder, 1);
                 }
                 else
@@ -275,7 +280,7 @@ namespace ElementUI.WpfControls
                             }
                             buttonContent.Children.Add(new TextBlock()
                             {
-                                Text = button.Name,
+                                Text = _cellType.GetPublicResource(button.Name),
                                 Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
                             });
 
@@ -305,7 +310,7 @@ namespace ElementUI.WpfControls
                         {
                             var textBlock = new TextBlock()
                             {
-                                Text = button.Name,
+                                Text = _cellType.GetPublicResource(button.Name),
                                 Margin = new Thickness(5, 0, 5, 0),
                                 Foreground = bg ?? _viewModel.DefaultTextColor,
                                 VerticalAlignment = VerticalAlignment.Center
