@@ -358,7 +358,7 @@ namespace ElementCellTypes {
             return <INormalItem>{
                 ...item,
                 value: item.value ?? "",
-                label: this.format(item.label)
+                label: this.publicResourceProxy[this.format(item.label)]
             };
         }
         private getSelectedText() {

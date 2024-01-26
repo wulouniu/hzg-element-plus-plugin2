@@ -35,12 +35,23 @@ namespace ElementCellTypes {
             return this.vue.setOptions(dataSource);
         }
 
+        private configTreeNodes(nodes: ITreeNode[]): void {
+
+            for (let node of nodes) {
+                node.label = this.publicResourceProxy[node.label];
+                if (node.children) {
+                    this.configTreeNodes(node.children);
+                }
+            }
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
 
             let options = [];
 
             if (!cellType.useBinding && cellType.options) {
+                this.configTreeNodes(cellType.options);
                 options = cellType.options;
             }
 
