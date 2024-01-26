@@ -365,6 +365,7 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
 {
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
+    [TextProperty(CanSelectResource = true)]
     public string Label { get; set; }
 
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.FormatStr)]
@@ -650,6 +651,7 @@ public class VirtualizedTableActionButton : ObjectPropertyBase, INamedObject
 
     [Required]
     [SRDisplayName(nameof(Resources.TableCellType_ActionButtonText))]
+    [TextProperty(CanSelectResource = true)]
     public string Name { get; set; }
 
     private object _icon;
@@ -721,6 +723,7 @@ public class ExtraColumnSettings : ObjectPropertyBase
 {
     [OrderWeight((int)OperationColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
+    [TextProperty(CanSelectResource = true)]
     public virtual string Label { get; set; }
 
     [OrderWeight((int)OperationColumnSettingOrderWeight.Width)]

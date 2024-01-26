@@ -270,7 +270,7 @@ namespace ElementCellTypes {
                 formatStr: item.FormatStr,
                 headerCellRenderer: () => {
                     return Vue.h(HeaderCell, {
-                        label: item.Label,
+                        label: this.publicResourceProxy[item.Label],
                         align: item.HeaderAlign
                     });
                 },
@@ -294,7 +294,7 @@ namespace ElementCellTypes {
         }
 
         private getColumns(items: IColumnDataModel[]) {
-            const columns: IColumn[] = items.map(this.convertColumnDataModelToColumn);
+            const columns: IColumn[] = items.map(this.convertColumnDataModelToColumn.bind(this));
 
             const newColumns: IColumn[] = [];
 
@@ -308,7 +308,7 @@ namespace ElementCellTypes {
                     cellRenderer: ({rowIndex}) => rowIndex + 1,
                     headerCellRenderer: () => {
                         return Vue.h(HeaderCell, {
-                            label: this.cellType.LineNumberColumnSetting.Label,
+                            label: this.publicResourceProxy[this.cellType.LineNumberColumnSetting.Label],
                             align: this.cellType.LineNumberColumnSetting.HeaderAlign
                         });
                     },
@@ -381,7 +381,7 @@ namespace ElementCellTypes {
                     fixed: parseFixed(this.cellType.OperationColumnSettings.Fixed),
                     headerCellRenderer: () => {
                         return Vue.h(HeaderCell, {
-                            label: this.cellType.OperationColumnSettings.Label,
+                            label: this.publicResourceProxy[this.cellType.OperationColumnSettings.Label],
                             align: this.cellType.OperationColumnSettings.HeaderAlign
                         });
                     },
@@ -420,6 +420,7 @@ namespace ElementCellTypes {
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
                 button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
+                button.Name = this.publicResourceProxy[button.Name];
             });
 
 
