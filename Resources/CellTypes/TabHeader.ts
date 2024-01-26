@@ -42,7 +42,10 @@ namespace ElementCellTypes {
             const self = this;
             let tabs = [];
             if (!cellType.useBinding && cellType.Tabs) {
-                cellType.Tabs.every(i => i.ValueStr = i.Value?.toString());
+                cellType.Tabs.every(i => {
+                    i.ValueStr = i.Value?.toString();
+                    i.Name = this.publicResourceProxy[i.Name];
+                });
                 tabs = cellType.Tabs;
             }
 
