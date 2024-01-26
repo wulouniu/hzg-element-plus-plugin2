@@ -59,7 +59,11 @@ namespace ElementCellTypes {
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
-
+            if (!cellType.useBinding && cellType.options) {
+                cellType.options.forEach(option => {
+                    option.content = this.publicResourceProxy[option.content];
+                });
+            }
             const self = this;
             const option = {
                 el: "#" + this.uId,
