@@ -153,7 +153,7 @@ namespace ElementCellTypes {
                         if (options) {
                             TreeHelper.flat(options).forEach(i => {
                                 if ((<any>i)?.label) {
-                                    (<any>i).label = self.publicResourceProxy[self.format((<any>i).label)];
+                                    (<any>i).label = self.format(self.publicResourceProxy[(<any>i).label]);
                                 }
                             });
                             this.options = options;
