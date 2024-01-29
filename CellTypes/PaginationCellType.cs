@@ -53,9 +53,7 @@ namespace ElementUI.CellTypes
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
-            var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
-            var control = new PaginationDrawingControl(cellStyle, this.CellType, drawingHelper);
-            return control;
+            return drawingHelper.GetHeadlessBrowserPreviewControl();
         }
 
         public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
