@@ -157,6 +157,7 @@ namespace ElementUI
     public class TimelineOptionItem
     {
         [SRDisplayName(nameof(Resources.TimelineCellType_content))]
+        [TextProperty(CanSelectResource = true)]
         public string content { get; set; }
 
         [SRDisplayName(nameof(Resources.TimelineCellType_timestamp))]

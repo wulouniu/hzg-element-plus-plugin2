@@ -46,7 +46,7 @@ namespace ElementCellTypes {
             const cloneDataSource = [...dataSource];
             if (this.cellType.AllowAddEmptyItem) {
 
-                const label = this.cellType.EmptyItemLabel ?? "";
+                const label = this.publicResourceProxy[this.cellType.EmptyItemLabel] ?? "";
 
                 if (!label) {
                     this.vue.placeholder = null;
@@ -358,7 +358,7 @@ namespace ElementCellTypes {
             return <INormalItem>{
                 ...item,
                 value: item.value ?? "",
-                label: this.format(item.label)
+                label: this.publicResourceProxy[this.format(item.label)]
             };
         }
         private getSelectedText() {

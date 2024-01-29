@@ -165,6 +165,7 @@ namespace ElementUI
             public double Value { get; set; }
             
             [SRDisplayName(nameof(Resources.SliderCellType_label))]
+            [TextProperty(CanSelectResource = true)]
             public string Label { get; set; }
         }
     }

@@ -23,7 +23,6 @@ namespace ElementCellTypes {
         showSelectColumn: boolean;
         showActionButtons: boolean;
         actionButtons: IActionButton[];
-        operationColumnName: string;
         operationColumnWidth: number;
     }
     interface IActionButton {
@@ -72,6 +71,13 @@ namespace ElementCellTypes {
             if (cellType.autoGenerateColumnsByDataSource) {
                 cellType.columns = cellType.bindingColumns;
             }
+            cellType.columns.forEach(c => {
+                c.label = this.publicResourceProxy[c.label];
+            });
+            cellType.actionButtons.forEach(b => {
+                b.Name = this.publicResourceProxy[b.Name];
+            });
+            const operationColumnName = this.localizationResourceProxy.TableCellType_Operations;
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -177,7 +183,7 @@ height="100%"
                         size: cellType.size,
                         stripe: !!cellType.stripe,
                         sumText: undefined,
-                        operationColumnName: cellType.operationColumnName,
+                        operationColumnName,
                         operationColumnWidth: cellType.operationColumnWidth ?? 200,
                         filters: {}
                     };
@@ -443,6 +449,7 @@ height="100%"
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
                 columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
+                columnSetting.label = this.publicResourceProxy[columnSetting.label];
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }

@@ -127,6 +127,7 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.TabHeader_tab_name))]
         [Required]
+        [TextProperty(CanSelectResource = true)]
         public string Name { get; set; }
     }
 }

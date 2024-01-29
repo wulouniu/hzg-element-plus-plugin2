@@ -63,14 +63,15 @@ namespace ElementUI.WpfControls
                             Top = height - height * (mark.Value - min) / (max - min)
                         });
 
-                        var textBlock = new TextBlock { Text = mark.Label, FontSize = 14 };
+                        var translatedMark = cellType.GetPublicResource(mark.Label);
+                        var textBlock = new TextBlock { Text = translatedMark, FontSize = 14 };
                         // auto sized
                         textBlock.Measure(new Size(Double.PositiveInfinity, Double.PositiveInfinity));
                         textBlock.Arrange(new Rect(textBlock.DesiredSize));
 
                         viewModel.MarkerText.Add(new MarkerTextViewModel()
                         {
-                            MarkerText = mark.Label,
+                            MarkerText = translatedMark,
                             Left = width * (mark.Value - min) / (max - min) - textBlock.ActualWidth / 2,
                             Top = height - (height * (mark.Value - min) / (max - min)) - textBlock.ActualHeight / 2,
                         });

@@ -4,10 +4,14 @@ namespace ElementCellTypes {
         Click,
         Hover
     }
-
+    interface ITreeNode {
+        value: any;
+        label: any;
+        children: ITreeNode[];
+    }
     interface ICascaderCellTypeParam extends IInputCellTypeBaseParam {
         useBinding: boolean;
-        options: any;
+        options: ITreeNode[];
         bindingOptions: any;
         placeholder: string;
         IsDisabled: boolean;
@@ -28,12 +32,23 @@ namespace ElementCellTypes {
             return this.vue.setOptions(dataSource);
         }
 
+        private configTreeNodes(nodes: ITreeNode[]): void {
+
+            for (let node of nodes) {
+                node.label = this.publicResourceProxy[node.label];
+                if (node.children) {
+                    this.configTreeNodes(node.children);
+                }
+            }
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
             const cellType = this.cellType;
             let options = [];
             if (!cellType.useBinding && cellType.options) {
+                this.configTreeNodes(cellType.options);
                 options = cellType.options;
             }
             this.addCustomClass("el-cascader-custom");
@@ -153,7 +168,7 @@ ref="elInput"
                         if (options) {
                             TreeHelper.flat(options).forEach(i => {
                                 if ((<any>i)?.label) {
-                                    (<any>i).label = self.format((<any>i).label);
+                                    (<any>i).label = self.publicResourceProxy[self.format((<any>i).label)];
                                 }
                             });
                             this.options = options;

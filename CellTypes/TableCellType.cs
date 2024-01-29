@@ -308,9 +308,6 @@ namespace ElementUI
         [DefaultValue(false)]
         public bool highlightCurrentRow { get; set; } = false;
 
-        [Browsable(false)]
-        [SaveJsonIgnore]
-        public string operationColumnName { get; set; } = Resources.TableCellType_Operations;
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(actionButtons) || propertyName == nameof(operationColumnWidth))
@@ -483,6 +480,7 @@ namespace ElementUI
 
         [OrderWeight(0)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
+        [TextProperty(CanSelectResource = true)]
         public string label { get; set; }
 
         [OrderWeight(2)]
@@ -563,6 +561,7 @@ namespace ElementUI
 
         [Required]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonText))]
+        [TextProperty(CanSelectResource = true)]
         public string Name { get; set; }
 
         private object _icon;

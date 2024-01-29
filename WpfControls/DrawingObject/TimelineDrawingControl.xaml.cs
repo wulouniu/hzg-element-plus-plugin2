@@ -29,7 +29,7 @@ namespace ElementUI.WpfControls
             var nodes = cellType.options.Count > 0 ? cellType.options : defaultOptions;
             viewModel.HideTimestamp = cellType.hideTimestamp;
             viewModel.Placement = cellType.placement;
-            viewModel.SetNodes(nodes, drawingHelper);
+            viewModel.SetNodes(nodes, drawingHelper, cellType);
             if (cellStyle.Foreground == null)
             {
                 cellStyle.Foreground = ColorHelper.Text;
@@ -84,7 +84,7 @@ namespace ElementUI.WpfControls
             return Visibility.Collapsed;
         }
 
-        public void SetNodes(List<TimelineOptionItem> nodes, IDrawingHelper drawingHelper)
+        public void SetNodes(List<TimelineOptionItem> nodes, IDrawingHelper drawingHelper, TimelineCellType cellType)
         {
             var topTimestampVisibility = GetTopTimestampVisibility();
             var bottomTimestampVisibility = GetBottomTimestampVisibility();
@@ -93,14 +93,14 @@ namespace ElementUI.WpfControls
             {
                 Nodes.Add(new Node
                 {
-                    Content = option.content,
+                    Content = cellType.GetPublicResource(option.content),
                     Timestamp = option.timestamp,
                     Icon = IconHelper.GetIcon((ImageValue)option.icon, drawingHelper),
                     Color = drawingHelper.GetBrush(option.color ?? "#e4e7ed"),
                     TopTimestampVisibility = topTimestampVisibility,
                     BottomTimestamptVisibility = bottomTimestampVisibility,
                 });
-            };
+            }
             if (Nodes.Count > 0)
             {
                 Nodes[Nodes.Count - 1].Visibility = Visibility.Collapsed;

@@ -42,7 +42,10 @@ namespace ElementCellTypes {
             const self = this;
             let tabs = [];
             if (!cellType.useBinding && cellType.Tabs) {
-                cellType.Tabs.every(i => i.ValueStr = i.Value?.toString());
+                cellType.Tabs.every(i => {
+                    i.ValueStr = i.Value?.toString();
+                    i.Name = this.publicResourceProxy[i.Name];
+                });
                 tabs = cellType.Tabs;
             }
 
@@ -101,7 +104,10 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                     if (dataSource) {
-                        dataSource.every(i => i.ValueStr = i.Value?.toString());
+                        dataSource.every(i => {
+                            i.ValueStr = i.Value?.toString();
+                            i.Name = this.publicResourceProxy[i.Name];
+                        });
                     }
                     this.vue.tabs = dataSource ?? [];
                     this.vue.displayedTabs = this.vue.tabs;

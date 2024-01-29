@@ -61,6 +61,17 @@ namespace ElementCellTypes {
             });
         }
 
+        private translateMenuTitle(nodes: IMenuNode[]) {
+
+            for (let node of nodes) {
+
+                node.label = this.publicResourceProxy[node.label];
+                if (node.children?.length) {
+                    this.translateMenuTitle(node.children);
+                }
+            }
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
             this.addCustomClass("el-menu-custom");
@@ -80,6 +91,7 @@ namespace ElementCellTypes {
 
             if (!cellType.useBinding && cellType.options) {
 
+                this.translateMenuTitle(cellType.options);
                 const permission = this.getUIPermission(Forguncy.Plugin.UIPermissionScope.Visible);
                 options = this.filterOptionsByPermission(cellType.options, permission?.Children);
                 options = this.generateIndex(options);
@@ -375,7 +387,7 @@ namespace ElementCellTypes {
                         this.updateShownOrHiddenItems(optionsTree)
 
                         const isExpand = !cellType.uniqueOpened && cellType.DefaultExpansion === "expand" && isVertical;
-
+                        self.translateMenuTitle(optionsTree);
                         const flatOptions = <ITreeNode[]>TreeHelper.flat(optionsTree);
 
                         const { _firstRender } = self;

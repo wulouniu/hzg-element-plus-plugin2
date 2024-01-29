@@ -152,6 +152,7 @@ namespace ElementUI
         public string key { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_label))]
+        [TextProperty(CanSelectResource = true)]
         public string label { get; set; }
 
         [SRDisplayName(nameof(Resources.TransferCellTyle_disabled))]
