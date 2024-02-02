@@ -70,6 +70,13 @@ namespace ElementCellTypes {
                 },
                 mounted() {
                     this.calculateHeight();
+
+                    $(".el-calendar-table > tbody", $(self.getContainer())).on("dblclick", (e) => {
+                        if (e.target.classList.contains("el-calendar-day")) {
+                            const date = new Date(Number($(".calendar-container", $(e.target))[0].getAttribute("data-date")));
+                            this.handleDoubleClick(<IDateCell>{date});
+                        }
+                    });
                 },
                 created() {
                     ElementUtils.Dayjs.toggleLocale({ weekStart: cellType.firstDayOfWeek });
