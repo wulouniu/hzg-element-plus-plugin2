@@ -383,6 +383,7 @@ namespace ElementUI
         public void HideItems(
             [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            [FormulaProperty(CanSelectResource = false)]
             object items)
         {
         }
@@ -392,6 +393,7 @@ namespace ElementUI
         public void ShowItems(
             [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            [FormulaProperty(CanSelectResource = false)]
             object items)
         {
         }
@@ -400,6 +402,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.RunTimeMethod_SetBadge))]
         public void SetBadge(
             [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_itemValue))]
+            [FormulaProperty(CanSelectResource = false)]
             string itemValue,
             [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_badgeValue))]
             string badgeValue)

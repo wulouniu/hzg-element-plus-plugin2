@@ -33,7 +33,7 @@ namespace ElementUI.WpfControls
             viewModel.PlaceholderCellStyle = (CellTypeViewModelStyle)cellStyle.Clone();
             viewModel.PlaceholderCellStyle.Foreground = ColorHelper.BorderColorLightest;
 
-            var text = cellInfo.Text;
+            var text = cellType.DefaultValue?.ToString();
             viewModel.Text = drawingHelper.GetHelpTextForPage() ?? text;
             viewModel.IsEnabled = !cellType.IsDisabled;
 
@@ -101,6 +101,8 @@ namespace ElementUI.WpfControls
                 default:
                     break;
             }
+            viewModel.Text = cellType.GetPublicResource(viewModel.Text);
+            viewModel.PlaceHolder = cellType.GetPublicResource(viewModel.PlaceHolder);
             this.DataContext = viewModel;
             InitializeComponent();
         }

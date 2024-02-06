@@ -558,6 +558,7 @@ public class TreeCellType : ElementCellTypeBase
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_IsLeafNodeOnly))]
         bool isLeafOnly = false,
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
         string selectedIndexes = null)
@@ -570,6 +571,7 @@ public class TreeCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetCurrentNodes))]
     public void SetCurrentNode(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
         string currentNodeValue)
@@ -582,6 +584,7 @@ public class TreeCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetNodeSelections))]
     public void SetNodeSelectedStatus(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_NodeValue))]
         string nodeValue,
         [BoolProperty]

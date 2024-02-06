@@ -42,6 +42,7 @@ namespace ElementUI
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override bool NeedFormatDefaultValue => false;
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;

@@ -45,7 +45,7 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "itemIndex|itemValue|itemText", InitParamValues = nameof(Resources.TabHeaderCellType_ClickCommand_InitParamValues))]
         public object ClickCommand { get; set; }
 
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         [SRDisplayName(nameof(Resources.Common_DefaultValue))]
         public object DefaultValue { get; set; }
 
@@ -80,6 +80,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TabHeader_HideItems_Display))]
         public void HideItems(
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.TabHeader_HideItemsParam_Items))]
             [SRDescription(nameof(Resources.TabHeader_HideItemsParam_ItemsDescription))]
             object items)
@@ -89,6 +90,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TabHeader_ShowItems_Display))]
         public void ShowItems(
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.TabHeader_HideItemsParam_Items))]
             [SRDescription(nameof(Resources.TabHeader_HideItemsParam_ItemsDescription))]
             object items)

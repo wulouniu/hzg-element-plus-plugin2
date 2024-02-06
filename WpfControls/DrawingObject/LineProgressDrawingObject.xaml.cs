@@ -33,7 +33,8 @@ namespace ElementUI.WpfControls
             var width = cellType.strokeWidth;
             viewModel.Corner = new CornerRadius(width / 2);
             viewModel.Height = width;
-            viewModel.Text = string.IsNullOrEmpty(cellType.textFormula?.ToString()) ? "50%" : cellType.textFormula?.ToString();
+            string text = cellType.GetPublicResource(cellType.textFormula?.ToString());
+            viewModel.Text = string.IsNullOrEmpty(text) ? "50%" : text;
 
             if (cellStyle.Foreground == null)
             {

@@ -305,7 +305,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
     public void SetTableColumnSetting(
-        [FormulaProperty] [SRItemDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+        [FormulaProperty(CanSelectResource = false)] [SRItemDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         string dataColumnName,
         [SRItemDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
         [ObjectProperty(ObjType = typeof(VirtualizedTableColumnSettingBase))]

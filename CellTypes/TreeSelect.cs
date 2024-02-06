@@ -55,6 +55,7 @@ namespace ElementUI
             set => base.UIPermissions = value;
         }
 
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue
         {
             get => base.DefaultValue;

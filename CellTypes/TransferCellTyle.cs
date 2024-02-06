@@ -48,6 +48,7 @@ namespace ElementUI
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         [Browsable(false)]
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override bool NeedFormatDefaultValue => false;
 

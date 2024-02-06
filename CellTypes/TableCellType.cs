@@ -356,7 +356,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
         public void SetTableColumnSetting(
-            [FormulaProperty]
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
             string dataColumnName,
             [SRItemDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
@@ -375,7 +375,9 @@ namespace ElementUI
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_SetCurrentRow))]
-        public void SetCurrentRow([SRItemDisplayName(nameof(Resources.TableCellType_RowIndex))] int rowIndex)
+        public void SetCurrentRow(
+            [SRItemDisplayName(nameof(Resources.TableCellType_RowIndex))]
+            [FormulaProperty(CanSelectResource = false)] int rowIndex)
         {
             //
         }

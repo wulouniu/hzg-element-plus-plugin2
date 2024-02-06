@@ -38,7 +38,7 @@ namespace ElementUI
         public string type { get; set; } = "text";
 
         [SRDisplayName(nameof(Resources.Input_maxlength))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object maxlength { get; set; }
 
         [SRDisplayName(nameof(Resources.Input_showWordLimit))]
