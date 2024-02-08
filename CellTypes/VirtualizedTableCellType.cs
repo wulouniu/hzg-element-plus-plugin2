@@ -276,12 +276,15 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByObjTree))]
     [SRDescription(nameof(Resources.VirtualizedTableCellType_SetDataSourceByObjTree_Description))]
     public void SetDataSourceByObjTree(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
         string dataSource,
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
         [Required]
         string valueProperty = "value",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
         [Required]
@@ -293,10 +296,13 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByIdPidTable))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
     public void SetDataSourceByIdPidTable(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
         string dataSource,
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))] [Required]
         string valueProperty = "value",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))] [Required]
         string parentValue = "parentValue")
     {

@@ -187,6 +187,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SelectCellType_SetDataSourceByStringArray))]
         [SRDescription(nameof(Resources.SelectCellType_SetDataSourceByStringArray_Description))]
         public void SetDataSourceByStringArray(
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.SelectCellType_dataSource))]
             [Required]
             string dataSource)
@@ -199,12 +200,15 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SelectCellType_SetDataSourceByObjArray))]
         [SRDescription(nameof(Resources.SelectCellType_SetDataSourceByObjArray_Description))]
         public void SetDataSourceByObjArray(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.SelectCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.SelectCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.SelectCellType_labelProperty))]
                 [Required]
                 [SRDescription(nameof(Resources.SelectCellType_SetDataSourceByObjArray_labelProperty_Description))]
@@ -235,8 +239,9 @@ namespace ElementUI
         }
         public class GetSelectedTextResult
         {
+            [FormulaProperty(CanSelectResource = false)]
             [SRDisplayName(nameof(Resources.DisplayText))]
-            public string SelectedText { get; set; }
+            public object SelectedText { get; set; }
         }
 
         public override bool GetRunTimeMethodVisible(string name)

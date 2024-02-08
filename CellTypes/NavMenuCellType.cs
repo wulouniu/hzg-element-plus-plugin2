@@ -314,18 +314,23 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
         public void SetDataSourceByObjTree(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 [SRDescription(nameof(Resources.NavMenuCellType_labelProperty_Description))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
                 [Required]
                 string childrenProperty = "children",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.IconProperty))]
                 string iconProperty = "icon"
                 )
@@ -337,17 +342,22 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
         public void SetDataSourceByIdPidTable(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
                 [Required]
                 string parentValue = "parentValue",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.IconProperty))]
                 string iconProperty = "icon")
         {
@@ -425,6 +435,7 @@ namespace ElementUI
 
         public class GetSelectPathResult
         {
+            [FormulaProperty(CanSelectResource = false)]
             [SRDisplayName(nameof(Resources.NavMenuCellType_PathArray))]
             public object PathArray { get; set; }
         }

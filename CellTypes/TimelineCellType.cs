@@ -96,12 +96,15 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Timeline_SetDataSource))]
         [SRDescription(nameof(Resources.Timeline_SetDataSource_Description))]
         public void SetDataSource(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.Timeline_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.Timeline_contentProperty))]
                 [Required]
                 string contentProperty = "content",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.Timeline_timestampProperty))]
                 [Required]
                 string timestampProperty = "timestamp")

@@ -347,6 +347,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
         [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
         public void SetJsonDataSource(
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
             string dataSource)
         {
@@ -401,8 +402,9 @@ namespace ElementUI
 
     public class GetSelectedRowResult
     {
+        [FormulaProperty(CanSelectResource = false)]
         [SRDisplayName(nameof(Resources.TableCellType_SelectedRow))]
-        public string SelectedRow { get; set; }
+        public object SelectedRow { get; set; }
     }
 
     public class ColumnSettingDesigner : ObjectDesigner
