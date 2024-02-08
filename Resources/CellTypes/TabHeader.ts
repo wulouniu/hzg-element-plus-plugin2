@@ -42,7 +42,7 @@ namespace ElementCellTypes {
             const self = this;
             let tabs = [];
             if (!cellType.useBinding && cellType.Tabs) {
-                cellType.Tabs.every(i => {
+                cellType.Tabs.forEach(i => {
                     i.ValueStr = i.Value?.toString();
                     i.Name = this.publicResourceProxy[i.Name];
                 });
@@ -104,7 +104,7 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => {
                     if (dataSource) {
-                        dataSource.every(i => {
+                        dataSource.forEach(i => {
                             i.ValueStr = i.Value?.toString();
                             i.Name = this.publicResourceProxy[i.Name];
                         });
