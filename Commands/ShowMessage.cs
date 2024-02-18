@@ -52,7 +52,7 @@ namespace ElementUI.Commands
         [SRDisplayName(nameof(Resources.ShowMessage_Offset))]
         [SRDescription(nameof(Resources.ShowMessage_Offset_Description))]
         [DefaultValue(20)]
-        public object Offset { get; set; }
+        public object Offset { get; set; } = 20;
 
         [SRDisplayName(nameof(Resources.ShowMessage_ShowClose))]
         [DefaultValue(false)]
