@@ -43,20 +43,21 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SliderCellType_Marks))] 
         [ListProperty]
         public List<Mark> Marks { get; set; } = new List<Mark>();
-        
+
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         #endregion
 
         [SRDisplayName(nameof(Resources.SliderCellType_min))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object min { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_max))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object max { get; set; }
 
         [SRDisplayName(nameof(Resources.SliderCellType_step))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object step { get; set; }
 
         [SRDisplayName(nameof(Resources.layout))]
@@ -125,12 +126,16 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.SliderCellType_SetMinValue))]
         [RunTimeMethod]
-        public void SetMinValue([SRItemDisplayName(nameof(Resources.SliderCellType_min))][Required] object value)
+        public void SetMinValue(
+            [SRItemDisplayName(nameof(Resources.SliderCellType_min))][Required]
+            [FormulaProperty(CanSelectResource = false)] object value)
         {
         }
         [SRDisplayName(nameof(Resources.SliderCellType_SetMaxValue))]
         [RunTimeMethod]
-        public void SetMaxValue([SRItemDisplayName(nameof(Resources.SliderCellType_max))][Required] object value)
+        public void SetMaxValue(
+            [SRItemDisplayName(nameof(Resources.SliderCellType_max))][Required]
+            [FormulaProperty(CanSelectResource = false)] object value)
         {
         }
 

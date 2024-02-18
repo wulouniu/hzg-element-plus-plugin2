@@ -347,6 +347,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
         [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
         public void SetJsonDataSource(
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
             string dataSource)
         {
@@ -356,7 +357,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
         public void SetTableColumnSetting(
-            [FormulaProperty]
+            [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
             string dataColumnName,
             [SRItemDisplayName(nameof(Resources.TableCellType_ConfigColumnProperties))]
@@ -375,7 +376,9 @@ namespace ElementUI
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_SetCurrentRow))]
-        public void SetCurrentRow([SRItemDisplayName(nameof(Resources.TableCellType_RowIndex))] int rowIndex)
+        public void SetCurrentRow(
+            [SRItemDisplayName(nameof(Resources.TableCellType_RowIndex))]
+            [FormulaProperty(CanSelectResource = false)] int rowIndex)
         {
             //
         }
@@ -399,8 +402,9 @@ namespace ElementUI
 
     public class GetSelectedRowResult
     {
+        [FormulaProperty(CanSelectResource = false)]
         [SRDisplayName(nameof(Resources.TableCellType_SelectedRow))]
-        public string SelectedRow { get; set; }
+        public object SelectedRow { get; set; }
     }
 
     public class ColumnSettingDesigner : ObjectDesigner

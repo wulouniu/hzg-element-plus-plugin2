@@ -221,21 +221,27 @@ namespace ElementUI.CellTypes
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.PaginationCellType_SetPageSize))]
-        public void SetPageSize([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_PageSize_Param))] int pageSize)
+        public void SetPageSize(
+            [Required][FormulaProperty(CanSelectResource = false)]
+            [SRItemDisplayName(nameof(Resources.PaginationCellType_PageSize_Param))] int pageSize)
         {
 
         }
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.PaginationCellType_SetCurrentPageIndex))]
-        public void SetCurrentPageIndex([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_PageIndex_Param))] int index)
+        public void SetCurrentPageIndex(
+            [Required][FormulaProperty(CanSelectResource = false)]
+            [SRItemDisplayName(nameof(Resources.PaginationCellType_PageIndex_Param))] int index)
         {
 
         }
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.PaginationCellType_SetTotal))]
-        public void SetTotal([Required][SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))] int total)
+        public void SetTotal(
+            [Required][FormulaProperty(CanSelectResource = false)]
+            [SRItemDisplayName(nameof(Resources.PaginationCellType_Total_Param))] int total)
         {
 
         }

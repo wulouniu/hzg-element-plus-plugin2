@@ -44,7 +44,7 @@ namespace ElementUI
         }
 
         [SRDisplayName(nameof(Resources.Common_DefaultValue))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object DefaultValue { get; set; }
 
         [SRCategoryHeader(nameof(Resources.CalendarProjectCommand))]

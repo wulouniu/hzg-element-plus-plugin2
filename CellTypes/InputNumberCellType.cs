@@ -41,20 +41,21 @@ namespace ElementUI
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetTabOrder;
         #endregion
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_min))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object min { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_max))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object max { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_step))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object step { get; set; }
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_stepStrictly))]
@@ -96,17 +97,23 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.InputNumberCellType_SetMinValue))]
         [RunTimeMethod]
-        public void SetMinValue([SRItemDisplayName(nameof(Resources.InputNumberCellType_min))][Required] object value)
+        public void SetMinValue(
+            [SRItemDisplayName(nameof(Resources.InputNumberCellType_min))][Required]
+            [FormulaProperty(CanSelectResource = false)] object value)
         {
         }
         [SRDisplayName(nameof(Resources.InputNumberCellType_SetMaxValue))]
         [RunTimeMethod]
-        public void SetMaxValue([SRItemDisplayName(nameof(Resources.InputNumberCellType_max))][Required] object value)
+        public void SetMaxValue(
+            [SRItemDisplayName(nameof(Resources.InputNumberCellType_max))][Required]
+            [FormulaProperty(CanSelectResource = false)] object value)
         {
         }
         [SRDisplayName(nameof(Resources.InputNumberCellType_SetStep))]
         [RunTimeMethod]
-        public void SetStep([SRItemDisplayName(nameof(Resources.InputNumberCellType_step))][Required] object value)
+        public void SetStep(
+            [SRItemDisplayName(nameof(Resources.InputNumberCellType_step))][Required]
+            [FormulaProperty(CanSelectResource = false)] object value)
         {
         }
         [SRDisplayName(nameof(Resources.InputNumberCellType_Focus))]

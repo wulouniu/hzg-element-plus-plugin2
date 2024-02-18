@@ -93,8 +93,8 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         options.forEach(option => {
-                            option.title = this.publicResourceProxy[option.title];
-                            option.description = this.publicResourceProxy[option.description];
+                            option.title = self.publicResourceProxy[option.title];
+                            option.description = self.publicResourceProxy[option.description];
                         });
                         this.options = options;
                         this.updateActive();

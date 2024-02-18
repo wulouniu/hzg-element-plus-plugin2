@@ -165,7 +165,7 @@ namespace ElementUI
         public double space { get; set; } = 20;
 
         [SRDisplayName(nameof(Resources.Tag_InputMaxLength))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object InputMaxLength { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_InputPlaceholder))]

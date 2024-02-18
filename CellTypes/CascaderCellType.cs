@@ -42,6 +42,7 @@ namespace ElementUI
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
+        [FormulaProperty(CanSelectResource = false)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override bool NeedFormatDefaultValue => false;
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
@@ -140,16 +141,20 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
         public void SetDataSourceByObjTree(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
                 [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
                 [Required]
@@ -162,15 +167,19 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
         public void SetDataSourceByIdPidTable(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
                 [Required]
                 string parentValue = "parentValue")
@@ -208,6 +217,7 @@ namespace ElementUI
 
         public class GetCheckedNodesResult
         {
+            [FormulaProperty(CanSelectResource = false)]
             [SRDisplayName(nameof(Resources.CascaderCellType_CheckedItems))]
             public object CheckedItems { get; set; }
         }

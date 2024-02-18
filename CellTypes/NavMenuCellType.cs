@@ -314,18 +314,23 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
         public void SetDataSourceByObjTree(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 [SRDescription(nameof(Resources.NavMenuCellType_labelProperty_Description))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
                 [Required]
                 string childrenProperty = "children",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.IconProperty))]
                 string iconProperty = "icon"
                 )
@@ -337,17 +342,22 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
         public void SetDataSourceByIdPidTable(
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
                 [Required]
                 string dataSource,
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
                 [Required]
                 string valueProperty = "value",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
                 string labelProperty = "label",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
                 [Required]
                 string parentValue = "parentValue",
+                [FormulaProperty(CanSelectResource = false)]
                 [SRItemDisplayName(nameof(Resources.IconProperty))]
                 string iconProperty = "icon")
         {
@@ -383,6 +393,7 @@ namespace ElementUI
         public void HideItems(
             [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            [FormulaProperty(CanSelectResource = false)]
             object items)
         {
         }
@@ -392,6 +403,7 @@ namespace ElementUI
         public void ShowItems(
             [SRItemDisplayName(nameof(Resources.HideItemsParam_Items))]
             [SRDescription(nameof(Resources.HideItemsParam_ItemsDescription))]
+            [FormulaProperty(CanSelectResource = false)]
             object items)
         {
         }
@@ -400,6 +412,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.RunTimeMethod_SetBadge))]
         public void SetBadge(
             [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_itemValue))]
+            [FormulaProperty(CanSelectResource = false)]
             string itemValue,
             [SRItemDisplayName(nameof(Resources.RunTimeMethod_SetBadge_badgeValue))]
             string badgeValue)
@@ -422,6 +435,7 @@ namespace ElementUI
 
         public class GetSelectPathResult
         {
+            [FormulaProperty(CanSelectResource = false)]
             [SRDisplayName(nameof(Resources.NavMenuCellType_PathArray))]
             public object PathArray { get; set; }
         }

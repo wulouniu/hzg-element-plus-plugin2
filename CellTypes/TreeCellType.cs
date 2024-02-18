@@ -504,18 +504,23 @@ public class TreeCellType : ElementCellTypeBase
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByObjTree_Description))]
     public void SetDataSourceByObjTree(
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
         string dataSource,
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_valueProperty_Description))]
         string valueProperty = "value",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_labelProperty_Description))]
         string labelProperty = "label",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.IconProperty))]
         string iconProperty = "icon",
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
         string childrenProperty = "children")
@@ -526,17 +531,22 @@ public class TreeCellType : ElementCellTypeBase
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
     public void SetDataSourceByIdPidTable(
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
         string dataSource,
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_valueProperty))]
         string valueProperty = "value",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_labelProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_labelProperty_Description))]
         string labelProperty = "label",
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.IconProperty))]
         string iconProperty = "icon",
         [Required]
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))]
         string parentValue = "parentValue")
     { }
@@ -558,6 +568,7 @@ public class TreeCellType : ElementCellTypeBase
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_IsLeafNodeOnly))]
         bool isLeafOnly = false,
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
         string selectedIndexes = null)
@@ -570,6 +581,7 @@ public class TreeCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetCurrentNodes))]
     public void SetCurrentNode(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetSelectedNodes_SelectedIndexes))]
         [SRDescription(nameof(Resources.TreeCellType_SelectedIndexes_Descrption))]
         string currentNodeValue)
@@ -582,6 +594,7 @@ public class TreeCellType : ElementCellTypeBase
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TreeCellType_SetNodeSelections))]
     public void SetNodeSelectedStatus(
+        [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.TreeCellType_SetNodeSelections_NodeValue))]
         string nodeValue,
         [BoolProperty]
