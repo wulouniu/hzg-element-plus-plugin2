@@ -14,7 +14,7 @@ namespace ElementCommands {
         public execute() {
             const { Center, Duration, Message, Offset, ShowClose, Type } = <ShowMessageParam>this.CommandParam;
 
-            const duration = parseFloat(this.evaluateFormula(Duration)) ?? 0;
+            const duration = parseFloat(this.evaluateFormula(Duration));
             const offset = this.evaluateFormula(Offset) ?? 20;
             const type = this.evaluateFormula(Type);
             const message = this.evaluateFormula(Message) ?? "";
@@ -22,7 +22,7 @@ namespace ElementCommands {
             const showClose = !!ShowClose;
 
             window.ElementPlus.ElMessage({
-                duration,
+                duration: (!duration || isNaN(duration)) ? 0 : duration,
                 message,
                 type,
                 center,

@@ -27,7 +27,7 @@ namespace ElementCommands {
                 Offset,
                 Command
             } = <ShowNotificationParam>this.CommandParam;
-            const duration = this.evaluateFormula(Duration) ?? 0;
+            const duration = parseFloat(this.evaluateFormula(Duration));
             const title = this.evaluateFormula(Title);
             const offset = Number(this.evaluateFormula(Offset)) ?? 0;
             const type = this.evaluateFormula(Type);
@@ -55,7 +55,7 @@ namespace ElementCommands {
                 title: title,
                 message: message,
                 type: type,
-                duration: duration,
+                duration: (!duration || isNaN(duration)) ? 0 : duration,
                 position: position,
                 showClose: showClose,
                 offset: offset,
