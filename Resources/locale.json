@@ -1,16 +1,4 @@
 {
-  "colorpicker.confirm": {
-    "en": "OK",
-    "cn": "确定",
-    "ja": "OK",
-    "kr": "확인"
-  },
-  "colorpicker.clear": {
-    "en": "Clear",
-    "cn": "清空",
-    "ja": "クリア",
-    "kr": "초기화"
-  },
   "datepicker.now": {
     "en": "Now",
     "cn": "此刻",
@@ -23,23 +11,11 @@
     "ja": "今日",
     "kr": "오늘"
   },
-  "datepicker.cancel": {
-    "en": "Cancel",
-    "cn": "取消",
-    "ja": "キャンセル",
-    "kr": "취소"
-  },
   "datepicker.clear": {
     "en": "Clear",
     "cn": "清空",
     "ja": "クリア",
     "kr": "초기화"
-  },
-  "datepicker.confirm": {
-    "en": "OK",
-    "cn": "确定",
-    "ja": "OK",
-    "kr": "확인"
   },
   "datepicker.selectDate": {
     "en": "Select date",
@@ -296,49 +272,19 @@
     "ja": "12月",
     "kr": "12월"
   },
-  "select.loading": {
+  "loading": {
     "en": "Loading",
     "cn": "加载中",
     "ja": "ロード中",
     "kr": "불러오는 중"
   },
-  "select.noMatch": {
+  "noMatch": {
     "en": "No matching data",
     "cn": "无匹配数据",
     "ja": "データなし",
     "kr": "검색된 데이터 없음"
   },
-  "select.noData": {
-    "en": "No data",
-    "cn": "无数据",
-    "ja": "データなし",
-    "kr": "데이터 없음"
-  },
-  "select.placeholder": {
-    "en": "Select",
-    "cn": "请选择",
-    "ja": "選択してください",
-    "kr": "선택"
-  },
-  "cascader.noMatch": {
-    "en": "No matching data",
-    "cn": "无匹配数据",
-    "ja": "データなし",
-    "kr": "검색된 데이터 없음"
-  },
-  "cascader.loading": {
-    "en": "Loading",
-    "cn": "加载中",
-    "ja": "ロード中",
-    "kr": "불러오는 중"
-  },
-  "cascader.placeholder": {
-    "en": "Select",
-    "cn": "请选择",
-    "ja": "選択してください",
-    "kr": "선택"
-  },
-  "cascader.noData": {
+  "noData": {
     "en": "No data",
     "cn": "暂无数据",
     "ja": "データなし",
@@ -368,23 +314,13 @@
     "ja": "ページ目へ",
     "kr": "페이지로"
   },
-  "pagination.deprecationWarning": {
-    "en": "Deprecated usages detected, please refer to the el-pagination documentation for more details",
-    "cn": "你使用了一些已被废弃的用法，请参考 el-pagination 的官方文档"
-  },
-  "messagebox.title": {
-    "en": "Message",
-    "cn": "提示",
-    "ja": "メッセージ",
-    "kr": "메시지"
-  },
-  "messagebox.confirm": {
+  "confirm": {
     "en": "OK",
     "cn": "确定",
     "ja": "OK",
     "kr": "확인"
   },
-  "messagebox.cancel": {
+  "cancel": {
     "en": "Cancel",
     "cn": "取消",
     "ja": "キャンセル",
@@ -420,12 +356,6 @@
     "ja": "続行する",
     "kr": "계속하기"
   },
-  "table.emptyText": {
-    "en": "No Data",
-    "cn": "暂无数据",
-    "ja": "データなし",
-    "kr": "데이터 없음"
-  },
   "table.confirmFilter": {
     "en": "Confirm",
     "cn": "筛选",
@@ -444,48 +374,6 @@
     "ja": "すべて",
     "kr": "전체"
   },
-  "table.sumText": {
-    "en": "Sum",
-    "cn": "合计",
-    "ja": "合計",
-    "kr": "합계"
-  },
-  "tree.emptyText": {
-    "en": "No Data",
-    "cn": "暂无数据",
-    "ja": "データなし",
-    "kr": "데이터 없음"
-  },
-  "transfer.noMatch": {
-    "en": "No matching data",
-    "cn": "无匹配数据",
-    "ja": "データなし",
-    "kr": "검색된 데이터 없음"
-  },
-  "transfer.noData": {
-    "en": "No data",
-    "cn": "无数据",
-    "ja": "データなし",
-    "kr": "데이터 없음"
-  },
-  "transfer.titles.0": {
-    "en": "List 1",
-    "cn": "列表 1",
-    "ja": "リスト 1",
-    "kr": "리스트 1"
-  },
-  "transfer.titles.1": {
-    "en": "List 2",
-    "cn": "列表 2",
-    "ja": "リスト 2",
-    "kr": "리스트 2"
-  },
-  "transfer.filterPlaceholder": {
-    "en": "Enter keyword",
-    "cn": "请输入搜索内容",
-    "ja": "キーワードを入力",
-    "kr": "검색어를 입력하세요"
-  },
   "transfer.noCheckedFormat": {
     "en": "{total} items",
     "cn": "共 {total} 项",
@@ -503,24 +391,6 @@
     "cn": "加载失败",
     "ja": "失敗",
     "kr": "불러오기 실패"
-  },
-  "pageHeader.title": {
-    "en": "Back",
-    "cn": "返回",
-    "ja": "戻る",
-    "kr": "뒤로"
-  },
-  "popconfirm.confirmButtonText": {
-    "en": "Yes",
-    "cn": "确定",
-    "ja": "はい",
-    "kr": "예"
-  },
-  "popconfirm.cancelButtonText": {
-    "en": "No",
-    "cn": "取消",
-    "ja": "いいえ",
-    "kr": "아니오"
   },
   "TableCellType_Operations": {
     "en": "Operations",

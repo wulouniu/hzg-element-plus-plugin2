@@ -53,16 +53,12 @@
         public getLocale() {
 
             return {
-                colorpicker: {
-                    confirm: this.localizationResourceProxy["colorpicker.confirm"],
-                    clear: this.localizationResourceProxy["colorpicker.clear"]
-                },
                 datepicker: {
                     now: this.localizationResourceProxy["datepicker.now"],
                     today: this.localizationResourceProxy["datepicker.today"],
-                    cancel: this.localizationResourceProxy["datepicker.cancel"],
+                    cancel: this.localizationResourceProxy["cancel"],
                     clear: this.localizationResourceProxy["datepicker.clear"],
-                    confirm: this.localizationResourceProxy["datepicker.confirm"],
+                    confirm: this.localizationResourceProxy["confirm"],
                     selectDate: this.localizationResourceProxy["datepicker.selectDate"],
                     selectTime: this.localizationResourceProxy["datepicker.selectTime"],
                     startDate: this.localizationResourceProxy["datepicker.startDate"],
@@ -112,28 +108,20 @@
                     }
                 },
                 select: {
-                    loading: this.localizationResourceProxy["select.loading"],
-                    noMatch: this.localizationResourceProxy["select.noMatch"],
-                    noData: this.localizationResourceProxy["select.noData"],
-                    placeholder: this.localizationResourceProxy["select.placeholder"],
+                    loading: this.localizationResourceProxy["loading"],
                 },
                 cascader: {
-                    noMatch: this.localizationResourceProxy["cascader.noMatch"],
-                    loading: this.localizationResourceProxy["cascader.loading"],
-                    placeholder: this.localizationResourceProxy["cascader.placeholder"],
-                    noData: this.localizationResourceProxy["cascader.noData"],
+                    noMatch: this.localizationResourceProxy["noMatch"],
+                    loading: this.localizationResourceProxy["loading"],
+                    noData: this.localizationResourceProxy["noData"],
                 },
                 pagination: {
                     goto: this.localizationResourceProxy["pagination.goto"],
                     pagesize: this.localizationResourceProxy["pagination.pagesize"],
                     total: this.localizationResourceProxy["pagination.total"],
-                    pageClassifier: this.localizationResourceProxy["pagination.pageClassifier"],
-                    deprecationWarning: this.localizationResourceProxy["pagination.deprecationWarning"],
+                    pageClassifier: this.localizationResourceProxy["pagination.pageClassifier"]
                 },
                 messagebox: {
-                    title: this.localizationResourceProxy["messagebox.title"],
-                    confirm: this.localizationResourceProxy["messagebox.confirm"],
-                    cancel: this.localizationResourceProxy["messagebox.cancel"],
                     error: this.localizationResourceProxy["messagebox.error"],
                 },
                 upload: {
@@ -143,32 +131,19 @@
                     continue: this.localizationResourceProxy["upload.continue"],
                 },
                 table: {
-                    emptyText: this.localizationResourceProxy["table.emptyText"],
+                    emptyText: this.localizationResourceProxy["noData"],
                     confirmFilter: this.localizationResourceProxy["table.confirmFilter"],
                     resetFilter: this.localizationResourceProxy["table.resetFilter"],
                     clearFilter: this.localizationResourceProxy["table.clearFilter"],
-                    sumText: this.localizationResourceProxy["table.sumText"],
-                },
-                tree: {
-                    emptyText: this.localizationResourceProxy["tree.emptyText"],
                 },
                 transfer: {
-                    noMatch: this.localizationResourceProxy["transfer.noMatch"],
-                    noData: this.localizationResourceProxy["transfer.noData"],
-                    titles: this.localizationResourceProxy["transfer.titles"],
-                    filterPlaceholder: this.localizationResourceProxy["transfer.filterPlaceholder"],
+                    noMatch: this.localizationResourceProxy["noMatch"],
+                    noData: this.localizationResourceProxy["noData"],
                     noCheckedFormat: this.localizationResourceProxy["transfer.noCheckedFormat"],
                     hasCheckedFormat: this.localizationResourceProxy["transfer.hasCheckedFormat"],
                 },
                 image: {
                     error: this.localizationResourceProxy["image.error"],
-                },
-                pageHeader: {
-                    title: this.localizationResourceProxy["pageHeader.title"],
-                },
-                popconfirm: {
-                    confirmButtonText: this.localizationResourceProxy["popconfirm.confirmButtonText"],
-                    cancelButtonText: this.localizationResourceProxy["popconfirm.cancelButtonText"],
                 }
             }
         }
