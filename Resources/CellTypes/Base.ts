@@ -82,7 +82,6 @@
                     month10: this.localizationResourceProxy["datepicker.month10"],
                     month11: this.localizationResourceProxy["datepicker.month11"],
                     month12: this.localizationResourceProxy["datepicker.month12"],
-                    week: this.localizationResourceProxy["datepicker.week"],
                     weeks: {
                         sun: this.localizationResourceProxy["datepicker.weeks.sun"],
                         mon: this.localizationResourceProxy["datepicker.weeks.mon"],
@@ -141,9 +140,6 @@
                     noData: this.localizationResourceProxy["noData"],
                     noCheckedFormat: this.localizationResourceProxy["transfer.noCheckedFormat"],
                     hasCheckedFormat: this.localizationResourceProxy["transfer.hasCheckedFormat"],
-                },
-                image: {
-                    error: this.localizationResourceProxy["image.error"],
                 }
             }
         }
