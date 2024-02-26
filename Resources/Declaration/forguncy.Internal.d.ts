@@ -66,6 +66,8 @@
     class ForguncyData {
         static pageInfo: PageInfo;
         static initListviewPaginationInfo(runTimePageName: string, listviewName: string, pageSize: number);
+
+        static IsAutoTest: boolean;
     }
 
     class PageInfo {

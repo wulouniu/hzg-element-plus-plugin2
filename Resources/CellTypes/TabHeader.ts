@@ -16,7 +16,7 @@ namespace ElementCellTypes {
         bindingOptions: any;
     }
 
-    const transitionDuration = 0.3;
+    const transitionDuration = Forguncy.ForguncyData.IsAutoTest ? 0 : 0.3;
 
     const setElTransitionDurationPropertyTimeOut = 0.3 * 1000;
 
