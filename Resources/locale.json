@@ -155,9 +155,6 @@
     "ja": "12月",
     "kr": "12월"
   },
-  "datepicker.week": {
-    "en": "week"
-  },
   "datepicker.weeks.sun": {
     "en": "Sun",
     "cn": "日",
@@ -385,12 +382,6 @@
     "cn": "已选 {checked}/{total} 项",
     "ja": "{checked}/{total} を選択した",
     "kr": "{checked}/{total} 선택됨"
-  },
-  "image.error": {
-    "en": "FAILED",
-    "cn": "加载失败",
-    "ja": "失敗",
-    "kr": "불러오기 실패"
   },
   "TableCellType_Operations": {
     "en": "Operations",
