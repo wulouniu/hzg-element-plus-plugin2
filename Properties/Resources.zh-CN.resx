@@ -2754,5 +2754,11 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="NumberFormualValidMsg_GreaterThanOrEqualToZero" xml:space="preserve">
   <value>{0} 输入的值无效，请输入一个大于或等于0的数字。</value>
 </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseAddNewRow" xml:space="preserve">
+    <value>当前分页单元格类型所指定的表格{0}不应该开启新增行功能</value>
+  </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
+    <value>当前分页单元格类型所指定的表格{0}不应该开启删除行功能</value>
+  </data>
 
 </root>

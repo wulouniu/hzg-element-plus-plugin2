@@ -2158,6 +2158,24 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The target listview &quot;{0}&quot; should not have the &apos;Allow New Rows to be added&apos; option, checked..
+        /// </summary>
+        public static string PageNavigateCell_TargetListviewNameShouldCloseAddNewRow {
+            get {
+                return ResourceManager.GetString("PageNavigateCell_TargetListviewNameShouldCloseAddNewRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The target listview &quot;{0}&quot; should not have the &apos;Show Delete Icon&apos; option, checked..
+        /// </summary>
+        public static string PageNavigateCell_TargetListviewNameShouldCloseDeleteRow {
+            get {
+                return ResourceManager.GetString("PageNavigateCell_TargetListviewNameShouldCloseDeleteRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pagination.
         /// </summary>
         public static string Pagination {

@@ -120,13 +120,39 @@ namespace ElementUI.CellTypes
                 var listview = context.EnumAllListViewInfos(context.PageName)
                     .FirstOrDefault(i => i.ListViewName == CellType.ListviewName);
 
-                if (listview is not null && listview.HasBindingStatisticColumn())
+                if (listview is not null)
                 {
-                    result.Add(new ForguncyErrorInfo()
+                    if (listview.AllowAddNewRow)
                     {
-                        ErrorType = ForguncyErrorType.Warning,
-                        Message = string.Format(Resources.PaginationErrorBindingStatisticColumn, listview.ListViewName)
-                    });
+                        result.Add(new ForguncyErrorInfo()
+                        {
+                            ErrorType = ForguncyErrorType.Warning,
+                            Message = string.Format(
+                                Resources.PageNavigateCell_TargetListviewNameShouldCloseAddNewRow,
+                                CellType.ListviewName)
+                        });
+                    }
+
+                    if (listview.AllowDeleteRow)
+                    {
+                        result.Add(new ForguncyErrorInfo()
+                        {
+                            ErrorType = ForguncyErrorType.Warning,
+                            Message = string.Format(
+                                Properties.Resources.PageNavigateCell_TargetListviewNameShouldCloseDeleteRow,
+                                this.CellType.ListviewName)
+                        });
+                    }
+
+                    if (listview.HasBindingStatisticColumn())
+                    {
+                        result.Add(new ForguncyErrorInfo()
+                        {
+                            ErrorType = ForguncyErrorType.Warning,
+                            Message = string.Format(Resources.PaginationErrorBindingStatisticColumn,
+                                listview.ListViewName)
+                        });
+                    }
                 }
             }
 

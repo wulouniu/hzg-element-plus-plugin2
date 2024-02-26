@@ -1181,4 +1181,10 @@
   <data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
     <value>대상 리스트뷰 「{0}」의 셀 형식에는 통계열이 포함되지 않아야 합니다.</value>
   </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseAddNewRow" xml:space="preserve">
+    <value>대상 리스트뷰 「{0}」의 새 행 추가를 옵션이 켜짐으로 설정되어 있으므로, 해당 옵션을 꺼짐으로 변경하셔야 합니다.</value>
+  </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
+    <value>대상 리스트뷰 「{0}」의 행 삭제 옵션이 켜짐으로 설정되어 있으므로, 해당 옵션을 꺼짐으로 변경하셔야 합니다.</value>
+  </data>
 </root>

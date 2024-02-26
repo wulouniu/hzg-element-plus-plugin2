@@ -132,4 +132,10 @@
   <data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
     <value>対象リストビュー「{0}」に集計フィールドが使用されています。</value>
   </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseAddNewRow" xml:space="preserve">
+    <value>対象リストビュー「{0}」の［新規行の追加を許可］オプションがオンに設定されています。</value>
+  </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
+    <value>対象リストビュー「{0}」の［削除アイコンを表示］オプションがオンに設定されています。</value>
+  </data>
 </root>

@@ -2672,4 +2672,12 @@ Usually, the data source can be obtained from a web service through an HTTP requ
   <data name="NumberFormualValidMsg_GreaterThanOrEqualToZero" xml:space="preserve">
   <value>{0} The value entered is invalid, please enter a number greater than or equal to 0.</value>
 </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseAddNewRow" xml:space="preserve">
+    <value>The target listview "{0}" should not have the 'Allow New Rows to be added' option, checked.</value>
+    <comment>ok. edited. (VS) - As per JP</comment>
+  </data>
+  <data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
+    <value>The target listview "{0}" should not have the 'Show Delete Icon' option, checked.</value>
+    <comment>ok. edited. (VS) - As per JP</comment>
+  </data>
 </root>
