@@ -72,12 +72,12 @@ namespace ElementCellTypes {
                 cellType.columns = cellType.bindingColumns;
             }
             cellType.columns.forEach(c => {
-                c.label = this.publicResourceProxy[c.label];
+                c.label = this.getPluginResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
-                b.Name = this.publicResourceProxy[b.Name];
+                b.Name = this.getPluginResource(b.Name);
             });
-            const operationColumnName = this.localizationResourceProxy.TableCellType_Operations;
+            const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -449,7 +449,7 @@ height="100%"
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
                 columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
-                columnSetting.label = this.publicResourceProxy[columnSetting.label];
+                columnSetting.label = this.getPluginResource(columnSetting.label);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }

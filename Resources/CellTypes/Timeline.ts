@@ -61,7 +61,7 @@ namespace ElementCellTypes {
             const cellType = this.cellType;
             if (!cellType.useBinding && cellType.options) {
                 cellType.options.forEach(option => {
-                    option.content = this.publicResourceProxy[option.content];
+                    option.content = this.getPluginResource(option.content);
                 });
             }
             const self = this;
@@ -142,7 +142,7 @@ namespace ElementCellTypes {
                             ...option,
                             timestamp: newTimestamp,
                             color: Forguncy.ConvertToCssColor(color),
-                            content: self.publicResourceProxy[option.content]
+                            content: self.getPluginResource(option.content)
                         };
                     },
                     setOptions(options) {

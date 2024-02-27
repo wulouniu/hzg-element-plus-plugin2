@@ -42,8 +42,8 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.options) {
 
                 cellType.options.forEach(option => {
-                    option.title = this.publicResourceProxy[option.title];
-                    option.description = this.publicResourceProxy[option.description];
+                    option.title = this.getPublicResource(option.title);
+                    option.description = this.getPublicResource(option.description);
                 });
             }
 
@@ -93,8 +93,8 @@ namespace ElementCellTypes {
                     },
                     setOptions(options) {
                         options.forEach(option => {
-                            option.title = self.publicResourceProxy[option.title];
-                            option.description = self.publicResourceProxy[option.description];
+                            option.title = self.getPublicResource(option.title);
+                            option.description = self.getPublicResource(option.description);
                         });
                         this.options = options;
                         this.updateActive();
