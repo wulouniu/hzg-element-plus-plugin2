@@ -41,13 +41,13 @@ namespace ElementUI.Commands
         [SRComboProperty(ValueList = "success|warning|info|error", DisplayList = nameof(Resources.Type_DisplayList))]
         public string Type { get; set; } = "info";
 
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Duration))]
         [SRDescription(nameof(Resources.ShowMessage_Duration_Description))]
         public object Duration { get; set; }
 
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.ShowMessage_Offset))]
         [SRDescription(nameof(Resources.ShowMessage_Offset_Description))]

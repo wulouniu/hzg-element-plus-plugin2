@@ -48,7 +48,7 @@ namespace ElementUI.Commands
         [SRComboProperty(ValueList = "success|warning|info|error", DisplayList = nameof(Resources.Type_DisplayList))]
         public string Type { get; set; } = "success";
 
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Duration))]
         [SRDescription(nameof(Resources.ShowNotification_Duration_Description))]
@@ -59,7 +59,7 @@ namespace ElementUI.Commands
         [SRComboProperty(ValueList = "top-right|top-left|bottom-right|bottom-left", DisplayList = nameof(Resources.Notification_Position_DisplayList))]
         public string Position { get; set; } = "top-right";
 
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         [SearchableProperty]
         [SRDisplayName(nameof(Resources.Notification_Offset))]
         [SRDescription(nameof(Resources.ShowNotification_Offset_Description))]
