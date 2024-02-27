@@ -65,7 +65,7 @@ namespace ElementCellTypes {
 
             for (let node of nodes) {
 
-                node.label = this.publicResourceProxy[node.label];
+                node.label = this.getPublicResource(node.label);
                 if (node.children?.length) {
                     this.translateMenuTitle(node.children);
                 }

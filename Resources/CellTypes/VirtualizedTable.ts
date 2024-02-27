@@ -270,7 +270,7 @@ namespace ElementCellTypes {
                 formatStr: item.FormatStr,
                 headerCellRenderer: () => {
                     return Vue.h(HeaderCell, {
-                        label: this.publicResourceProxy[item.Label],
+                        label: this.getPluginResource(item.Label),
                         align: item.HeaderAlign
                     });
                 },
@@ -308,7 +308,7 @@ namespace ElementCellTypes {
                     cellRenderer: ({rowIndex}) => rowIndex + 1,
                     headerCellRenderer: () => {
                         return Vue.h(HeaderCell, {
-                            label: this.publicResourceProxy[this.cellType.LineNumberColumnSetting.Label],
+                            label: this.getPluginResource(this.cellType.LineNumberColumnSetting.Label),
                             align: this.cellType.LineNumberColumnSetting.HeaderAlign
                         });
                     },
@@ -381,7 +381,7 @@ namespace ElementCellTypes {
                     fixed: parseFixed(this.cellType.OperationColumnSettings.Fixed),
                     headerCellRenderer: () => {
                         return Vue.h(HeaderCell, {
-                            label: this.publicResourceProxy[this.cellType.OperationColumnSettings.Label],
+                            label: this.getPluginResource(this.cellType.OperationColumnSettings.Label),
                             align: this.cellType.OperationColumnSettings.HeaderAlign
                         });
                     },
@@ -420,7 +420,7 @@ namespace ElementCellTypes {
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
                 button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
-                button.Name = this.publicResourceProxy[button.Name];
+                button.Name = this.getPluginResource(button.Name);
             });
 
 

@@ -38,7 +38,7 @@ namespace ElementCellTypes {
         private configTreeNodes(nodes: ITreeNode[]): void {
 
             for (let node of nodes) {
-                node.label = this.publicResourceProxy[node.label];
+                node.label = this.getPluginResource(node.label);
                 if (node.children) {
                     this.configTreeNodes(node.children);
                 }
@@ -153,7 +153,7 @@ namespace ElementCellTypes {
                         if (options) {
                             TreeHelper.flat(options).forEach(i => {
                                 if ((<any>i)?.label) {
-                                    (<any>i).label = self.format(self.publicResourceProxy[(<any>i).label]);
+                                    (<any>i).label = self.format(self.getPluginResource((<any>i).label));
                                 }
                             });
                             this.options = options;

@@ -399,7 +399,7 @@ namespace ElementCellTypes {
         private configTreeNodeOptions(nodes: ITreeCellTypeNode[]): void {
 
             for (let node of nodes) {
-                node.label = this.publicResourceProxy[node.label];
+                node.label = this.getPluginResource(node.label);
 
                 if (node.children) {
                     this.configTreeNodeOptions(node.children);

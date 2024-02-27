@@ -44,7 +44,7 @@ namespace ElementCellTypes {
             if (!cellType.useBinding && cellType.Tabs) {
                 cellType.Tabs.forEach(i => {
                     i.ValueStr = i.Value?.toString();
-                    i.Name = this.publicResourceProxy[i.Name];
+                    i.Name = this.getPublicResource(i.Name);
                 });
                 tabs = cellType.Tabs;
             }
@@ -106,7 +106,7 @@ namespace ElementCellTypes {
                     if (dataSource) {
                         dataSource.forEach(i => {
                             i.ValueStr = i.Value?.toString();
-                            i.Name = this.publicResourceProxy[i.Name];
+                            i.Name = this.getPublicResource(i.Name);
                         });
                     }
                     this.vue.tabs = dataSource ?? [];
