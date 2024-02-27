@@ -17,7 +17,7 @@ namespace ElementUI.Commands
 
             if (!IsValidNumberFormula(Command.Offset))
             {
-                return string.Format(Resources.NumberFormualValidMsg, Resources.Notification_Duration);
+                return string.Format(Resources.NumberFormualValidMsg, Resources.Notification_Offset);
             }
 
             return base.Validate();
