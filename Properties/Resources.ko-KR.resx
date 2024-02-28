@@ -898,9 +898,6 @@
   <data name="UploadCellType_pictureCard" xml:space="preserve">
     <value>이미지 미리보기 형태 표시</value>
   </data>
-  <data name="UploadCellType_OverFileSizeLimitError" xml:space="preserve">
-    <value>업로드하신 파일이 설정한 제한 용량보다 큽니다.</value>
-  </data>
   <data name="UploadCellType_IsDisabled" xml:space="preserve">
     <value>비활성화</value>
   </data>
@@ -909,12 +906,6 @@
   </data>
   <data name="UploadCellType_multiple" xml:space="preserve">
     <value>여러 파일 동시 업로드 허용</value>
-  </data>
-  <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
-    <value>현재 ${length}개의 파일을 추가하려고 시도하셨으나, 이를 모두 처리할 경우 총 ${total} 개가 되므로, 요청하신 업로드를 수행할 수 없습니다.</value>
-  </data>
-  <data name="UploadCellType_FileFormatError" xml:space="preserve">
-    <value>업로드 요청하신 파일의 형식이 올바르지 않습니다.</value>
   </data>
   <data name="UploadCellType_File" xml:space="preserve">
     <value>파일</value>

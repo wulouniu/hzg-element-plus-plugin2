@@ -9,9 +9,6 @@ namespace ElementCellTypes {
         listType: UploadListType;
         buttonText: string;
         tipText: string;
-        OverFileCountLimitError: string;
-        OverFileSizeLimitError: string;
-        FileFormatError: string;
     }
 
     enum UploadListType {
@@ -159,7 +156,7 @@ namespace ElementCellTypes {
                         self.commitValue();
                     },
                     handleExceed(files, fileList) {
-                        let error = cellType.OverFileCountLimitError;
+                        let error = self.getPluginResource("UploadCellType_OverFileCountLimitError");
                         error = error.replace("${limit}", this.limit);
                         error = error.replace("${length}", files.length);
                         error = error.replace("${total}", files.length + fileList.length);
@@ -204,13 +201,13 @@ namespace ElementCellTypes {
                         if (cellType.accept) {
                             const exts = cellType.accept.split(",").filter(i => i).map(i => i.trim());
                             if (!exts.some(i => file.name.endsWith(i))) {
-                                this.$message.error(cellType.FileFormatError);
+                                this.$message.error(self.getPluginResource("UploadCellType_FileFormatError"));
                                 return false;
                             }
                         }
                         if (cellType.sizeLimit) {
                             if (file.size / 1024 / 1024 > cellType.sizeLimit) {
-                                this.$message.error(cellType.OverFileSizeLimitError);
+                                this.$message.error(self.getPluginResource("UploadCellType_OverFileSizeLimitError"));
                                 return false;
                             }
                         }
