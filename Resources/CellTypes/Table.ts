@@ -71,10 +71,10 @@ namespace ElementCellTypes {
                 cellType.columns = cellType.bindingColumns;
             }
             cellType.columns.forEach(c => {
-                c.label = this.getPluginResource(c.label);
+                c.label = this.getPublicResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
-                b.Name = this.getPluginResource(b.Name);
+                b.Name = this.getPublicResource(b.Name);
             });
             const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
