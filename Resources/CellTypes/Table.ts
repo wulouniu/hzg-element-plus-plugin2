@@ -16,7 +16,6 @@ namespace ElementCellTypes {
         fit: boolean;
         showHeader: boolean;
         highlightCurrentRow: boolean;
-        emptyText: string;
         showSummary: boolean;
         sumText: string;
         showIndexColumn: boolean;
@@ -89,7 +88,6 @@ ref="elTable"
 :fit="fit"
 :show-header="showHeader"
 :highlight-current-row="highlightCurrentRow"
-:empty-text="emptyText"
 :show-summary="showSummary"
 :sum-text="sumText"
 :summary-method="formatSummary"
@@ -171,7 +169,6 @@ height="100%"
                         tableData: undefined,
                         columns: cellType.columns,
                         border: !!cellType.border,
-                        emptyText: cellType.emptyText,
                         fit: !!cellType.fit,
                         highlightCurrentRow: !!cellType.highlightCurrentRow,
                         showHeader: !!cellType.showHeader,
