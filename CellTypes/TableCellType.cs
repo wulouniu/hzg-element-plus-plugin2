@@ -37,7 +37,6 @@ namespace ElementUI
                 iconHeight = 18
             });
             CellType.sumText = Resources.TableCellType_Summary;
-            CellType.emptyText = Resources.TableCellType_NoData;
             CellType.operationColumnWidth = 200;
 
             CellType.ElTableName = GetUniqueDefaultTableName(context);
@@ -273,11 +272,6 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_tableSize))]
         [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
         public string size { get; set; } = "default";
-
-        [Browsable(false)]
-        [DefaultValue(null)]
-        [DiffJsonIgnore]
-        public string emptyText { get; set; }
 
         [SRCategoryHeader(nameof(Resources.Category_Options))]
         [SRDisplayName(nameof(Resources.TableCellType_ShowHeader))]

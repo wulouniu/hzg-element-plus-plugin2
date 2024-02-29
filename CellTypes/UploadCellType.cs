@@ -41,9 +41,6 @@ namespace ElementUI
         {
             this.CellType.buttonText = Resources.UploadCellType_buttonText_DefaultValue;
             this.CellType.tipText = Resources.UploadCellType_tipText_DefaultValue;
-            this.CellType.OverFileCountLimitError = Resources.UploadCellType_OverFileCountLimitError;
-            this.CellType.OverFileSizeLimitError = Resources.UploadCellType_OverFileSizeLimitError;
-            this.CellType.FileFormatError = Resources.UploadCellType_FileFormatError;
             this.CellType.accept = ".jpg, .jpeg, .png";
         }
     }
@@ -127,13 +124,6 @@ namespace ElementUI
                 };
             }
         }
-
-        [Browsable(false)]
-        public string OverFileCountLimitError { get; set; }
-        [Browsable(false)]
-        public string OverFileSizeLimitError { get; set; }
-        [Browsable(false)]
-        public string FileFormatError { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {

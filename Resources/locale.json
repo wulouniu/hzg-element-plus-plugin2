@@ -389,6 +389,24 @@
     "ja": "Operations",
     "kr": "Operations"
   },
+  "UploadCellType_OverFileCountLimitError": {
+    "en": "The file count limit is ${limit}, This time choosed file count is ${length} ,totally ${total}",
+    "cn": "当前限制选择 ${limit} 个文件，本次选择了 ${length} 个文件，共选择了 ${total} 个文件",
+    "ja": "The file count limit is ${limit}, This time choosed file count is ${length} ,totally ${total}",
+    "kr": "현재 ${length}개의 파일을 추가하려고 시도하셨으나, 이를 모두 처리할 경우 총 ${total} 개가 되므로, 요청하신 업로드를 수행할 수 없습니다"
+  },
+  "UploadCellType_OverFileSizeLimitError": {
+    "en": "The size of the uploaded file exceeds the limit",
+    "cn": "上传文件的大小超出限制",
+    "ja": "The size of the uploaded file exceeds the limit",
+    "kr": "업로드하신 파일이 설정한 제한 용량보다 큽니다"
+  },
+  "UploadCellType_FileFormatError": {
+    "en": "The uploaded file is malformed",
+    "cn": "上传文件的格式不正确",
+    "ja": "The uploaded file is malformed",
+    "kr": "업로드 요청하신 파일의 형식이 올바르지 않습니다"
+  },
   //preview
   "CalendarCellType_DefaultFormatString": {
     "en": "yyyy MM",

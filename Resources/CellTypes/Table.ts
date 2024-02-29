@@ -16,7 +16,6 @@ namespace ElementCellTypes {
         fit: boolean;
         showHeader: boolean;
         highlightCurrentRow: boolean;
-        emptyText: string;
         showSummary: boolean;
         sumText: string;
         showIndexColumn: boolean;
@@ -72,10 +71,10 @@ namespace ElementCellTypes {
                 cellType.columns = cellType.bindingColumns;
             }
             cellType.columns.forEach(c => {
-                c.label = this.getPluginResource(c.label);
+                c.label = this.getPublicResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
-                b.Name = this.getPluginResource(b.Name);
+                b.Name = this.getPublicResource(b.Name);
             });
             const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
@@ -89,7 +88,6 @@ ref="elTable"
 :fit="fit"
 :show-header="showHeader"
 :highlight-current-row="highlightCurrentRow"
-:empty-text="emptyText"
 :show-summary="showSummary"
 :sum-text="sumText"
 :summary-method="formatSummary"
@@ -171,7 +169,6 @@ height="100%"
                         tableData: undefined,
                         columns: cellType.columns,
                         border: !!cellType.border,
-                        emptyText: cellType.emptyText,
                         fit: !!cellType.fit,
                         highlightCurrentRow: !!cellType.highlightCurrentRow,
                         showHeader: !!cellType.showHeader,
@@ -449,7 +446,7 @@ height="100%"
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
                 columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
-                columnSetting.label = this.getPluginResource(columnSetting.label);
+                columnSetting.label = this.getPublicResource(columnSetting.label);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }

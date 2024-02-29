@@ -2045,15 +2045,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <data name="Data_DefautWeekFormat" xml:space="preserve">
     <value>yyyy 第 WW 周</value>
   </data>
-  <data name="UploadCellType_OverFileCountLimitError" xml:space="preserve">
-    <value>当前限制选择 ${limit} 个文件，本次选择了 ${length} 个文件，共选择了 ${total} 个文件</value>
-  </data>
-  <data name="UploadCellType_FileFormatError" xml:space="preserve">
-    <value>上传文件的格式不正确</value>
-  </data>
-  <data name="UploadCellType_OverFileSizeLimitError" xml:space="preserve">
-    <value>上传文件的大小超出限制</value>
-  </data>
   <data name="CalendarCellType_Weekdays" xml:space="preserve">
     <value>一,二,三,四,五,六,日</value>
   </data>

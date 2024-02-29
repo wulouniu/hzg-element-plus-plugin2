@@ -32,7 +32,7 @@ namespace ElementCellTypes {
             const self = this;
 
             const formatData = (data = []) => data.map(({ key, label, disabled = false }) => ({
-                label: this.format(this.getPluginResource(label))?.toString(),
+                label: this.format(this.getPublicResource(label))?.toString(),
                 key: key?.toString(),
                 disabled: !!disabled
             }));
