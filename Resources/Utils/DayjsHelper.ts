@@ -4,6 +4,9 @@
 
     const { dayjs } = window.ElementPlus;
 
+    // @ts-ignore
+    dayjs.extend(window.dayjs_plugin_isoWeek);
+
     export class Dayjs {
 
         private static _localeIndex = 0;

@@ -114,6 +114,7 @@ namespace ElementCellTypes {
     ${remoteFilterBinding}
     :loading-text="loadingText"
     :loading="loading"
+    
     default-first-option
     ref="elInput"
     @change="handleChange"

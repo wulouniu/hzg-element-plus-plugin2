@@ -4,6 +4,7 @@
   ],
   "javascript": [
     "Resources/element-plus@2.4.4.js",
+    "Resources/isoWeek.js",
     "Resources/dist.js",
     "Resources/bignumber.min.js"
   ],
