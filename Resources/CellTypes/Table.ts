@@ -446,7 +446,7 @@ height="100%"
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
                 columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
-                columnSetting.label = this.getPluginResource(columnSetting.label);
+                columnSetting.label = this.getPublicResource(columnSetting.label);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
