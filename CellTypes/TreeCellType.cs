@@ -44,6 +44,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
                 ? drawingHelper.GetBrush(cellInfo.BackgroundStr)
                 : Brushes.Transparent;
 
+        treeView.BorderThickness = new Thickness(0);
         return treeView;
     }
 
