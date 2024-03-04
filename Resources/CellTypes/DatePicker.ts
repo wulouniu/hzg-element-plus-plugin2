@@ -172,13 +172,13 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             format = cellType.DefautWeekFormat;
                             // 如果不是周一做为周起始日，那么就用非ISO来计算
                             if (cellType.firstDayOfWeek !== 1) {
-                                format = format.replace("WW", "ww");
+                                format = format?.replace("WW", "ww");
                             }
                         } else {
-                            format = cellType.format;
+                            format = cellType?.format;
                         }
 
-                        return format.replace("yyyy", "YYYY").replace("dd", "DD");
+                        return format?.replace("yyyy", "YYYY").replace("dd", "DD");
                     },
                     isInvalidDate(value: unknown) {
                         if (!(value instanceof Date)) {
