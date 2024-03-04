@@ -529,6 +529,9 @@ namespace ElementCellTypes {
         }
 
         public SetSelectedNodes(isLeafOnly: boolean, selectedIndexes: string): void {
+            if (this.vue.isDisabled) {
+                return;
+            }
             if (!selectedIndexes) {
                 return;
             }
@@ -551,6 +554,9 @@ namespace ElementCellTypes {
         }
 
         public SetCurrentNode(currentNodeValue: string): void {
+            if (this.vue.isDisabled) {
+                return;
+            }
             if (!currentNodeValue) {
                 return;
             }
@@ -575,6 +581,9 @@ namespace ElementCellTypes {
         }
 
         public SetNodeSelectedStatus(nodeValue: string, isSelected: boolean, isRecurseSubNodes: boolean): void {
+            if (this.vue.isDisabled) {
+                return;
+            }
             if (!nodeValue) {
                 return;
             }
