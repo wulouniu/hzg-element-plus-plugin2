@@ -77,6 +77,7 @@ namespace ElementCellTypes {
                         options,
                         isFromClick: false,
                         isDisabled: false,
+                        isDraggableSource: cellTypeParam.isDraggable ?? false,
                     }
                 },
                 methods: {
@@ -590,6 +591,12 @@ namespace ElementCellTypes {
         
         public DisableAllCheckbox(isDisable: boolean): void {
             this.vue.isDisabled = isDisable;
+            if (isDisable && this.vue.isDraggableSource) {
+                // 禁用时需要把拖拽功能也禁用
+                this.vue.isDraggable = false;
+            } else if (!isDisable && this.vue.isDraggableSource) {
+                this.vue.isDraggable = true;
+            }
             const dataSource = this.vue.options;
             this.setDataSource(dataSource);
         }
