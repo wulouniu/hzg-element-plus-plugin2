@@ -230,8 +230,10 @@ namespace ElementCellTypes {
                                 
                                 self.SetCurrentNode(certainValue);
                                 const node = this.$refs.treeRef.getCurrentNode();
-                                const parentNode = this.findParentNodeRecursively(this.options, node.value);
-                                this.executeSelectCommand(node, parentNode);
+                                if (node) {
+                                    const parentNode = this.findParentNodeRecursively(this.options, node.value);
+                                    this.executeSelectCommand(node, parentNode);
+                                }
                             }
                             this.isFromClick = false;
                             return;
