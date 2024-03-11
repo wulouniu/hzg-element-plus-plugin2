@@ -100,7 +100,7 @@ namespace ElementCellTypes {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }
             this.onFormulaResultChanged(cellType.filterPlaceholder, value => {
-                this.vue.filterPlaceholder = value?.toString() ?? " ";
+                this.vue.filterPlaceholder = this.isEmpty(value) ? " " : value.toString();
             });
 
             this.onFormulaResultChanged(cellType.leftTitle, value => {

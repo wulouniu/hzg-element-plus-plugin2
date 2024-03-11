@@ -187,7 +187,7 @@ ref="elInput"
             self.ReloadBindingItems();
 
             this.onFormulaResultChanged(cellType.placeholder, value => {
-                this.vue.placeholder = value?.toString() ?? " ";
+                this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
             });
             this.onFormulaResultChanged(cellType.separator, value => {
                 this.vue.separator = value?.toString();
