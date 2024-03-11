@@ -71,7 +71,7 @@ namespace ElementUI
         public object placeholder { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_separator))]
-        [FormulaProperty]
+        [FormulaProperty(CanSelectResource = false)]
         public object separator { get; set; }
 
         [SRDisplayName(nameof(Resources.CascaderCellType_multiple))]
