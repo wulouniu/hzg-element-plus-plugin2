@@ -71,10 +71,10 @@ namespace ElementCellTypes {
                 cellType.columns = cellType.bindingColumns;
             }
             cellType.columns.forEach(c => {
-                c.label = this.getPublicResource(c.label);
+                c.label = this.getApplicationResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
-                b.Name = this.getPublicResource(b.Name);
+                b.Name = this.getApplicationResource(b.Name);
             });
             const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
@@ -446,7 +446,7 @@ height="100%"
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
                 columnSetting.key = this.vue.GetUniqueKey(columnSetting.key);
-                columnSetting.label = this.getPublicResource(columnSetting.label);
+                columnSetting.label = this.getApplicationResource(columnSetting.label);
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }

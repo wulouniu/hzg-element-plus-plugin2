@@ -402,7 +402,7 @@ namespace ElementCellTypes {
         private configTreeNodeOptions(nodes: ITreeCellTypeNode[]): void {
 
             for (let node of nodes) {
-                node.label = this.getPublicResource(node.label);
+                node.label = this.getApplicationResource(node.label);
 
                 if (node.children) {
                     this.configTreeNodeOptions(node.children);

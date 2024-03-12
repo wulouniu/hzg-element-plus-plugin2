@@ -21,7 +21,7 @@ namespace ElementCellTypes {
     export class SliderCellType extends InputCellTypeBase<ISliderCellTypeParam> {
 
         public convertToObjectMarks(marks: TMarks) {
-            return marks.reduce((obj, item) => (obj[item.Value] = this.getPublicResource(item.Label), obj), {});
+            return marks.reduce((obj, item) => (obj[item.Value] = this.getApplicationResource(item.Label), obj), {});
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {

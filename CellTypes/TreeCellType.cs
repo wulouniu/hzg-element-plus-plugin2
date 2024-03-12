@@ -73,7 +73,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
             var textBlock = new TextBlock
             {
-                Text = this.GetPublicResource(treeNode.label),
+                Text = this.getApplicationResource(treeNode.label),
                 FontSize = 14,
                 Foreground = _styleColor,
             };

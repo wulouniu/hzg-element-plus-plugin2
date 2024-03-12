@@ -51,7 +51,7 @@ namespace ElementUI.WpfControls
                     {
                         HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
                         Align = _viewModel.LineNumberColumnSetting.Align,
-                        Label = cellType.GetPublicResource(_viewModel.LineNumberColumnSetting.Label)
+                        Label = cellType.getApplicationResource(_viewModel.LineNumberColumnSetting.Label)
                     }, true);
                 }
                 else if (columnSetting.IsSelectColumn)
@@ -76,7 +76,7 @@ namespace ElementUI.WpfControls
                     cell = CreateCellView(
                         new VirtualizedTableColumnSetting()
                         {
-                            Label = cellType.GetPublicResource(cellType.OperationColumnSettings.Label),
+                            Label = cellType.getApplicationResource(cellType.OperationColumnSettings.Label),
                             HeaderAlign = cellType.OperationColumnSettings.HeaderAlign,
                             Width = cellType.OperationColumnSettings.Width,
                             Align = cellType.OperationColumnSettings.Align,
@@ -184,7 +184,7 @@ namespace ElementUI.WpfControls
 
                                 buttonContent.Children.Add(new TextBlock()
                                 {
-                                    Text = _cellType.GetPublicResource(button.Name),
+                                    Text = _cellType.getApplicationResource(button.Name),
                                     Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
                                 });
 
@@ -217,7 +217,7 @@ namespace ElementUI.WpfControls
                             {
                                 var textBlock = new TextBlock()
                                 {
-                                    Text = _cellType.GetPublicResource(button.Name),
+                                    Text = _cellType.getApplicationResource(button.Name),
                                     Margin = new Thickness(5, 0, 5, 0),
                                     Foreground = bg ?? _viewModel.DefaultTextColor,
                                     VerticalAlignment = VerticalAlignment.Center
@@ -307,7 +307,7 @@ namespace ElementUI.WpfControls
                     Width = _viewModel.LineNumberColumnSetting.Width,
                     HeaderAlign = _viewModel.LineNumberColumnSetting.HeaderAlign,
                     Align = _viewModel.LineNumberColumnSetting.Align,
-                    Label = _cellType.GetPublicResource(_viewModel.LineNumberColumnSetting.Label),
+                    Label = _cellType.getApplicationResource(_viewModel.LineNumberColumnSetting.Label),
                     Fixed = _viewModel.LineNumberColumnSetting.Fixed,
                     IsLineNumberColumn = true
                 });
@@ -320,7 +320,7 @@ namespace ElementUI.WpfControls
                     Width = _viewModel.SelectColumnSettings.Width,
                     HeaderAlign = _viewModel.SelectColumnSettings.HeaderAlign,
                     Align = _viewModel.SelectColumnSettings.Align,
-                    Label = _cellType.GetPublicResource(_viewModel.SelectColumnSettings.Label),
+                    Label = _cellType.getApplicationResource(_viewModel.SelectColumnSettings.Label),
                     Fixed = _viewModel.SelectColumnSettings.Fixed,
                     IsSelectColumn = true
                 });
@@ -345,7 +345,7 @@ namespace ElementUI.WpfControls
                     Width = _viewModel.OperationColumnWidth,
                     HeaderAlign = _viewModel.OperationColumnSettings.HeaderAlign,
                     Align = _viewModel.OperationColumnSettings.Align,
-                    Label = _cellType.GetPublicResource(_viewModel.OperationColumnSettings.Label),
+                    Label = _cellType.getApplicationResource(_viewModel.OperationColumnSettings.Label),
                     Fixed = _viewModel.OperationColumnSettings.Fixed,
                     IsOperationColumn = true
                 });
@@ -474,7 +474,7 @@ namespace ElementUI.WpfControls
 
             var textBlock = new TextBlock()
             {
-                Text = _cellType.GetPublicResource(column.Label),
+                Text = _cellType.getApplicationResource(column.Label),
                 TextAlignment = GetTextAlignmentAlignment(isHeader ? column.HeaderAlign : column.Align),
                 Margin = new Thickness(5, 0, 5, 0),
                 VerticalAlignment = VerticalAlignment.Center,

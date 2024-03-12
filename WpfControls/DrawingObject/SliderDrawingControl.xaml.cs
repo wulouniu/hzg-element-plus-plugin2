@@ -63,7 +63,7 @@ namespace ElementUI.WpfControls
                             Top = height - height * (mark.Value - min) / (max - min)
                         });
 
-                        var translatedMark = cellType.GetPublicResource(mark.Label);
+                        var translatedMark = cellType.getApplicationResource(mark.Label);
                         var textBlock = new TextBlock { Text = translatedMark, FontSize = 14 };
                         // auto sized
                         textBlock.Measure(new Size(Double.PositiveInfinity, Double.PositiveInfinity));

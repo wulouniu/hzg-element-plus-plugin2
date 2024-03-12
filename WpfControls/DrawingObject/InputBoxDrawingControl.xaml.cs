@@ -101,8 +101,8 @@ namespace ElementUI.WpfControls
                 default:
                     break;
             }
-            viewModel.Text = cellType.GetPublicResource(viewModel.Text);
-            viewModel.PlaceHolder = cellType.GetPublicResource(viewModel.PlaceHolder);
+            viewModel.Text = cellType.getApplicationResource(viewModel.Text);
+            viewModel.PlaceHolder = cellType.getApplicationResource(viewModel.PlaceHolder);
             this.DataContext = viewModel;
             InitializeComponent();
         }

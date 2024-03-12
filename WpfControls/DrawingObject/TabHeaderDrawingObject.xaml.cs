@@ -47,7 +47,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 var item = items[i];
                 Items.Add(new TabItem()
                 {
-                    Text = cellType.GetPublicResource(item.Name),
+                    Text = cellType.getApplicationResource(item.Name),
                     BorderBrush = GetBorderBrush(i, cellType, drawingHelper),
                     BorderThickness = GetBorderThickness(i, cellType),
                     OuterBorderBrush = GetOuterBorderBrush(i, cellType, drawingHelper),

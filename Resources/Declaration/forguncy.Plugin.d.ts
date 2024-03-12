@@ -292,7 +292,7 @@ declare namespace Forguncy.Plugin {
         /**
          * <cn>应用资源</cn>
          */
-        getPublicResource(key: string): string;
+        getApplicationResource(key: string): string;
 
         constructor(...params: any[]);
         /**
