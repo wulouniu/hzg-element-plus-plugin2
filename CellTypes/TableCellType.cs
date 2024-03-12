@@ -60,7 +60,7 @@ namespace ElementUI
                     return name;
                 }
             }
-            
+
         }
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -388,6 +388,14 @@ namespace ElementUI
         {
             return null;
         }
+
+        [RunTimeMethod]
+        [SRDisplayName(nameof(Resources.TableCellType_GetSourceData))]
+        public GetSelectedRowResult GetSourceData()
+        {
+            return null;
+        }
+
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_ResetTable))]
         public void ResetTable(
@@ -403,6 +411,12 @@ namespace ElementUI
     {
         [SRDisplayName(nameof(Resources.TableCellType_SelectedRow))]
         public string SelectedRow { get; set; }
+    }
+
+    public class GetSourceDataResult
+    {
+        [SRDisplayName(nameof(Resources.TableCellType_SourceData))]
+        public string SourceData { get; set; }
     }
 
     public class ColumnSettingDesigner : ObjectDesigner
@@ -545,7 +559,7 @@ namespace ElementUI
             return base.GetDesignerPropertyVisible(propertyName);
         }
     }
-    
+
     public enum TableMode
     {
         [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]

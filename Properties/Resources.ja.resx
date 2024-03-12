@@ -123,10 +123,13 @@
   <data name="ElementUI_TargetCell" xml:space="preserve">
     <value>対象セル</value>
   </data>
-	<data name="GetDisplayText" xml:space="preserve">
+  <data name="GetDisplayText" xml:space="preserve">
     <value>表示テキストの取得</value>
   </data>
-	<data name="DisplayText" xml:space="preserve">
+  <data name="DisplayText" xml:space="preserve">
     <value>表示テキスト</value>
+  </data>
+  <data name="TableCellType_GetSourceData" xml:space="preserve">
+    <value>Get TableData</value>
   </data>
 </root>

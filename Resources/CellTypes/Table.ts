@@ -421,7 +421,6 @@ height="100%"
             this.setDataSource(data);
             this.SetColumnFilters(data);
         }
-
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
@@ -429,7 +428,6 @@ height="100%"
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
-
         ClearSelection() {
             this.vue.$refs["elTable"].clearSelection();
         }
@@ -448,6 +446,11 @@ height="100%"
                 SelectedRow: this.vue.$refs["elTable"].getSelectionRows()
             };
         }
+        GetSourceData() {
+            return {
+                SelectedRow: this.vue.tableData
+            };
+        }
         ResetTable(clearSort: boolean, clearFilter: boolean) {
             if (clearSort) {
                 if (this._orderParam !== null) {
@@ -461,6 +464,7 @@ height="100%"
 
             this.queryElTable();
         }
+
     }
 }
 
