@@ -99,7 +99,7 @@ namespace ElementUI.WpfControls
             }
             if (!string.IsNullOrEmpty(cellType.textFormula?.ToString()))
             {
-                Text = cellType.getApplicationResource(cellType.textFormula?.ToString());
+                Text = cellType.GetApplicationResource(cellType.textFormula?.ToString());
             }
             else if (cellType.type == ProgressType.circle)
             {

@@ -93,7 +93,7 @@ namespace ElementUI.WpfControls
             {
                 Nodes.Add(new Node
                 {
-                    Content = cellType.getApplicationResource(option.content),
+                    Content = cellType.GetApplicationResource(option.content),
                     Timestamp = option.timestamp,
                     Icon = IconHelper.GetIcon((ImageValue)option.icon, drawingHelper),
                     Color = drawingHelper.GetBrush(option.color ?? "#e4e7ed"),

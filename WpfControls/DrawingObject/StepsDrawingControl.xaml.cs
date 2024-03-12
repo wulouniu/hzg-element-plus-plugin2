@@ -133,8 +133,8 @@ namespace ElementUI.WpfControls
                 var item = items[i];
                 Nodes.Add(new StepsNode
                 {
-                    Description = cellType.getApplicationResource(item.description),
-                    Title = cellType.getApplicationResource(item.title),
+                    Description = cellType.GetApplicationResource(item.description),
+                    Title = cellType.GetApplicationResource(item.title),
                     Icon = i == 0 ? IconHelper.GetBuiltInIcon("circleCheckFull", drawingHelper, "#C0C4CC") : IconHelper.GetBuiltInIcon("circleCheck", drawingHelper, "#C0C4CC"),
                     BorderVisibility = item != items.LastOrDefault(),
                     LeftBorderVisibility = item != items.FirstOrDefault(),

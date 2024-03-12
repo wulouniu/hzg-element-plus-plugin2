@@ -28,7 +28,7 @@ namespace ElementUI.WpfControls
             var text = cellInfo.Text;
             viewModel.CellStyle = cellStyle;
             viewModel.Text = drawingHelper.GetHelpTextForPage() ?? text;
-            viewModel.PlaceHolder = cellType.getApplicationResource(cellType.placeholder?.ToString());
+            viewModel.PlaceHolder = cellType.GetApplicationResource(cellType.placeholder?.ToString());
             viewModel.IsEnabled = !cellType.IsDisabled;
             viewModel.ShowControl = cellType.controls;
             viewModel.ShowControlRight = cellType.controlsPosition;

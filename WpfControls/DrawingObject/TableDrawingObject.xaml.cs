@@ -156,7 +156,7 @@ namespace ElementUI.WpfControls
             }
             var textBlock = new TextBlock()
             {
-                Text = _cellType.getApplicationResource(column.label),
+                Text = _cellType.GetApplicationResource(column.label),
                 TextAlignment = headerAlign,
                 Margin = new Thickness(5, 0, 5, 0),
                 VerticalAlignment = VerticalAlignment.Center,
@@ -280,7 +280,7 @@ namespace ElementUI.WpfControls
                             }
                             buttonContent.Children.Add(new TextBlock()
                             {
-                                Text = _cellType.getApplicationResource(button.Name),
+                                Text = _cellType.GetApplicationResource(button.Name),
                                 Foreground = bg == null ? _viewModel.DefaultTextColor : Brushes.White
                             });
 
@@ -310,7 +310,7 @@ namespace ElementUI.WpfControls
                         {
                             var textBlock = new TextBlock()
                             {
-                                Text = _cellType.getApplicationResource(button.Name),
+                                Text = _cellType.GetApplicationResource(button.Name),
                                 Margin = new Thickness(5, 0, 5, 0),
                                 Foreground = bg ?? _viewModel.DefaultTextColor,
                                 VerticalAlignment = VerticalAlignment.Center
