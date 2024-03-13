@@ -391,7 +391,7 @@ namespace ElementUI
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_GetSourceData))]
-        public GetSelectedRowResult GetSourceData()
+        public GetSourceDataResult GetSourceData()
         {
             return null;
         }

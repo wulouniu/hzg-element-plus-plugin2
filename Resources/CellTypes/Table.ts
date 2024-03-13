@@ -448,7 +448,7 @@ height="100%"
         }
         GetSourceData() {
             return {
-                SelectedRow: this.vue.tableData
+                SourceData: this.vue.tableData
             };
         }
         ResetTable(clearSort: boolean, clearFilter: boolean) {
