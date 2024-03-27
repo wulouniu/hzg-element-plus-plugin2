@@ -370,13 +370,32 @@ public class TreeCellType : ElementCellTypeBase
     public object BindingDataSource { get; set; }
 
     /// <summary>
+    /// default empty text
+    /// </summary>
+    private string _emptyText = Resources.TableCellType_NoData;
+
+    /// <summary>
     /// 内容为空的时候展示的文本
     /// empty-text: string
     /// </summary>
     [SRDisplayName(nameof(Resources.TreeCellType_EmptyText))]
     [JsonProperty(PropertyName = "emptyText")]
     [FormulaProperty]
-    public object EmptyText { get; set; }
+    public object EmptyText
+    {
+        get => _emptyText;
+        set
+        {
+            if (value is not string strValue || string.IsNullOrWhiteSpace(strValue))
+            {
+                _emptyText = Resources.TableCellType_NoData;
+            }
+            else
+            {
+                _emptyText = strValue;
+            }
+        }
+    }
 
     /// <summary>
     /// 节点支持多选
