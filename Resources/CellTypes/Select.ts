@@ -350,13 +350,13 @@ namespace ElementCellTypes {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
             });
             this.onFormulaResultChanged(cellType.noDataText, value => {
-                this.vue.noDataText = value?.toString();
+                this.vue.noDataText = this.isEmpty(value)  ? " " : value.toString();
             });
             this.onFormulaResultChanged(cellType.noMatchText, value => {
-                this.vue.noMatchText = value?.toString();
+                this.vue.noMatchText = this.isEmpty(value) ? " " : value.toString();
             });
             this.onFormulaResultChanged(cellType.filterInServerOptions.loadingText, value => {
-                this.vue.loadingText = value?.toString();
+                this.vue.loadingText = this.isEmpty(value) ? " " : value.toString();
             });
             super.onPageLoaded(info);
         }

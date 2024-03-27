@@ -329,7 +329,7 @@ namespace ElementCellTypes {
                         if (self._dataSourceFirstLoaded === false) {
                             self._dataSourceFirstLoaded = true;
                             self.onFormulaResultChanged(self.cellType.emptyText, value => {
-                                this.emptyText = value?.toString();
+                                this.emptyText = self.isEmpty(value) ? " " : value.toString();
                             });
                         }
 

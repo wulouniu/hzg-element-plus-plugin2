@@ -104,10 +104,10 @@ namespace ElementCellTypes {
             });
 
             this.onFormulaResultChanged(cellType.leftTitle, value => {
-                this.vue.titles = [value?.toString(), this.vue.titles[1]];
+                this.vue.titles = [this.isEmpty(value) ? " " : value.toString(), this.vue.titles[1]];
             });
             this.onFormulaResultChanged(cellType.rightTitle, value => {
-                this.vue.titles = [this.vue.titles[0], value?.toString()];;
+                this.vue.titles = [this.vue.titles[0], this.isEmpty(value) ? " " : value.toString()];
             });
 
             super.onPageLoaded(info);
