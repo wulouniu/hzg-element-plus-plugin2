@@ -333,8 +333,8 @@ namespace ElementCellTypes {
                             });
                         }
 
-                        self.resolveIconRecursively(this.options, self);
                         this.options = dataSource;
+                        self.resolveIconRecursively(this.options, self);
                         self.configTreeNodeOptions(this.options);
                         self.SetSelectedNodes(false, Array.from(this.value).join(","));
                     },
