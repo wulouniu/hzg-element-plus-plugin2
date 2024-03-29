@@ -369,11 +369,8 @@ public class TreeCellType : ElementCellTypeBase
     [DiffTypeNameIgnore]
     public object BindingDataSource { get; set; }
 
-    /// <summary>
-    /// default empty text
-    /// </summary>
-    private string _emptyText = Resources.TableCellType_NoData;
 
+    object _emptyText;
     /// <summary>
     /// 内容为空的时候展示的文本
     /// empty-text: string
@@ -383,17 +380,17 @@ public class TreeCellType : ElementCellTypeBase
     [FormulaProperty]
     public object EmptyText
     {
-        get => _emptyText;
+        get
+        {
+            if (_emptyText == null || Equals(string.Empty, _emptyText))
+            {
+                return Resources.TableCellType_NoData;
+            }
+            return _emptyText;
+        }
         set
         {
-            if (value is not string strValue || string.IsNullOrWhiteSpace(strValue))
-            {
-                _emptyText = Resources.TableCellType_NoData;
-            }
-            else
-            {
-                _emptyText = strValue;
-            }
+            _emptyText = value;
         }
     }
 
@@ -503,9 +500,9 @@ public class TreeCellType : ElementCellTypeBase
 
     public override bool GetRunTimeMethodVisible(string name)
     {
-        if (name is nameof(GetSelectedNodes) 
-            or nameof(SetSelectedNodes) 
-            or nameof(GetHalfSelectedNodes) 
+        if (name is nameof(GetSelectedNodes)
+            or nameof(SetSelectedNodes)
+            or nameof(GetHalfSelectedNodes)
             or nameof(SetNodeSelectedStatus)
             or nameof(DisableAllCheckbox))
         {
@@ -636,7 +633,8 @@ public class TreeCellType : ElementCellTypeBase
     public void DisableAllCheckbox(
         [BoolProperty]
         [SRItemDisplayName(nameof(Resources.TreeCellType_DisableAllCheckbox_IsDisable))]
-        bool isDisable = false) { }
+        bool isDisable = false)
+    { }
 }
 
 public class NodeGettingResult
