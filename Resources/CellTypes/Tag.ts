@@ -125,8 +125,8 @@ namespace ElementCellTypes {
                 template,
                 data() {
                     return {
-                        maxlength: cellType.addButtonSettings.InputMaxLength,
-                        placeholder: cellType.addButtonSettings.InputPlaceHolder,
+                        maxlength: undefined,
+                        placeholder: undefined,
                         items: [],
                         size: cellType.size === "mini" ? "small" : cellType.size,
                         effect: cellType.effect,
@@ -292,7 +292,12 @@ namespace ElementCellTypes {
             this.onFormulaResultChanged(cellType.addButtonSettings.text, value => {
                 this.vue.addButtonText = value?.toString() ?? "";
             });
-
+            this.onFormulaResultChanged(cellType.addButtonSettings.InputPlaceHolder, value => {
+                this.vue.placeholder = value?.toString() ?? "";
+            });
+            this.onFormulaResultChanged(cellType.addButtonSettings.InputMaxLength, value => {
+                this.vue.maxlength = self.toNumber(value);
+            });
             super.onPageLoaded(info);
         }
 
