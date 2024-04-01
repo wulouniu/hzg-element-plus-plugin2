@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
+  <!-- 
+    Microsoft ResX Schema 
+    
     Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
     associated with the data types.
-
+    
     Example:
-
+    
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
@@ -26,36 +26,36 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-
-    There are any number of "resheader" rows that contain simple
+                
+    There are any number of "resheader" rows that contain simple 
     name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
     mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
     extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
     read any of the formats listed below.
-
+    
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
+    value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-
+    
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
+    value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
             : and then encoded with base64 encoding.
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
+    value   : The object must be serialized into a byte array 
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
@@ -118,15 +118,15 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ElementUI_DisplayName" xml:space="preserve">
-    <value>フォーカス設定</value>
+    <value>ElementUI</value>
   </data>
   <data name="ElementUI_TargetCell" xml:space="preserve">
     <value>対象セル</value>
   </data>
-	<data name="GetDisplayText" xml:space="preserve">
+  <data name="GetDisplayText" xml:space="preserve">
     <value>表示テキストの取得</value>
   </data>
-	<data name="DisplayText" xml:space="preserve">
+  <data name="DisplayText" xml:space="preserve">
     <value>表示テキスト</value>
   </data>
   <data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
@@ -137,5 +137,494 @@
   </data>
   <data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
     <value>対象リストビュー「{0}」の［削除アイコンを表示］オプションがオンに設定されています。</value>
+  </data>
+  <data name="AdvancedSettings" xml:space="preserve">
+    <value>その他の設定</value>
+  </data>
+  <data name="BackupTopCellType_Bottom" xml:space="preserve">
+    <value>表示位置の下側余白（ピクセル）</value>
+  </data>
+  <data name="BackupTopCellType_PluginName" xml:space="preserve">
+    <value>トップへ戻る</value>
+  </data>
+  <data name="BackupTopCellType_Right" xml:space="preserve">
+    <value>表示位置の右側余白（ピクセル）</value>
+  </data>
+  <data name="BackupTopCellType_VisibilityHeight" xml:space="preserve">
+    <value>表示されるまでのスクロール距離（ピクセル）</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>パンくずリスト</value>
+  </data>
+  <data name="BreadcrumbCellType_NullPreview" xml:space="preserve">
+    <value>ホーム/ページ1/ページ2/ページ3</value>
+  </data>
+  <data name="Breadcrumb_ClickCommand" xml:space="preserve">
+    <value>クリック時のコマンド</value>
+  </data>
+  <data name="Breadcrumb_ClickCommand_InitParamValues" xml:space="preserve">
+    <value>パンくずリストでクリックされたページ名</value>
+  </data>
+  <data name="Breadcrumb_separator" xml:space="preserve">
+    <value>区切り文字</value>
+  </data>
+  <data name="Common_CommandList" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="Common_DataValidationLink" xml:space="preserve">
+    <value>データの入力規則</value>
+  </data>
+  <data name="Common_DefaultValue" xml:space="preserve">
+    <value>既定値</value>
+  </data>
+  <data name="Common_IsDisabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="Common_UIPermissions" xml:space="preserve">
+    <value>セルのアクセス制御</value>
+  </data>
+  <data name="Common_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Common_ValueChangeCommand" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="MethodName_ReloadBindingItems" xml:space="preserve">
+    <value>テーブルデータの再読み込み</value>
+  </data>
+  <data name="MethodName_ReloadBindingItems_Description" xml:space="preserve">
+    <value>連結データが変更された際に自動的にデータを再読み込みできない場合、この設定により意図的にデータを再読み込みします。</value>
+  </data>
+  <data name="Notification" xml:space="preserve">
+    <value>バナー通知</value>
+  </data>
+  <data name="Notification_Command" xml:space="preserve">
+    <value>バナー通知クリック時のコマンド</value>
+  </data>
+  <data name="Notification_Context" xml:space="preserve">
+    <value>コンテキスト</value>
+  </data>
+  <data name="Notification_Context_Description" xml:space="preserve">
+    <value>バナー通知クリック時のコマンド内で参照可能な、コンテキスト変数の値を設定できます。</value>
+  </data>
+  <data name="Notification_Duration" xml:space="preserve">
+    <value>表示時間（ミリ秒）</value>
+  </data>
+  <data name="Notification_Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Notification_Offset" xml:space="preserve">
+    <value>オフセット（ピクセル）</value>
+  </data>
+  <data name="Notification_Position" xml:space="preserve">
+    <value>表示位置</value>
+  </data>
+  <data name="Notification_Position_DisplayList" xml:space="preserve">
+    <value>右上|左上|右下|左下</value>
+  </data>
+  <data name="Notification_ShowClose" xml:space="preserve">
+    <value>閉じるボタンの表示</value>
+  </data>
+  <data name="Notification_ShowNotification" xml:space="preserve">
+    <value>バナー通知の表示</value>
+  </data>
+  <data name="Notification_Title" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Notification_Type" xml:space="preserve">
+    <value>スタイルのテーマ</value>
+  </data>
+  <data name="NumberFormualValidMsg" xml:space="preserve">
+    <value>入力が不正です。数値を入力してください。：{0}</value>
+  </data>
+  <data name="NumberFormualValidMsg_GreaterThanOrEqualToZero" xml:space="preserve">
+    <value>入力が不正です。0以上の数値を入力してください。：{0}</value>
+  </data>
+  <data name="PaginationCellType_dashboard" xml:space="preserve">
+    <value>メーター</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進捗バー</value>
+  </data>
+  <data name="ProgressCellType_circle" xml:space="preserve">
+    <value>ドーナツ</value>
+  </data>
+  <data name="ProgressCellType_color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="ProgressCellType_exception" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="ProgressCellType_line" xml:space="preserve">
+    <value>ライン</value>
+  </data>
+  <data name="ProgressCellType_none" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="ProgressCellType_SetBackgroundColor" xml:space="preserve">
+    <value>色の設定</value>
+  </data>
+  <data name="ProgressCellType_SetBackgroundColor_Description" xml:space="preserve">
+    <value>ステータスが「なし」のときの色を設定します。</value>
+  </data>
+  <data name="ProgressCellType_SetStatus" xml:space="preserve">
+    <value>ステータスの設定</value>
+  </data>
+  <data name="ProgressCellType_showText" xml:space="preserve">
+    <value>テキストを表示</value>
+  </data>
+  <data name="ProgressCellType_status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="ProgressCellType_strokeWidth" xml:space="preserve">
+    <value>バーの太さ（ピクセル）</value>
+  </data>
+  <data name="ProgressCellType_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="ProgressCellType_textFormula" xml:space="preserve">
+    <value>テキストをカスタマイズ</value>
+  </data>
+  <data name="ProgressCellType_textFormula_Description" xml:space="preserve">
+    <value>数式を利用してテキストをカスタマイズできます。空白時はパーセンテージが表示されます。</value>
+  </data>
+  <data name="ProgressCellType_textInside" xml:space="preserve">
+    <value>テキストをバーの中に表示</value>
+  </data>
+  <data name="ProgressCellType_type" xml:space="preserve">
+    <value>バーの種類</value>
+  </data>
+  <data name="ProgressCellType_warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="ShowMessage" xml:space="preserve">
+    <value>メッセージ通知</value>
+  </data>
+  <data name="ShowMessageBox" xml:space="preserve">
+    <value>モーダル通知</value>
+  </data>
+  <data name="ShowMessageBox_CancelButtonText" xml:space="preserve">
+    <value>キャンセルボタンのテキスト</value>
+  </data>
+  <data name="ShowMessageBox_Center" xml:space="preserve">
+    <value>コンテンツを中央揃え</value>
+  </data>
+  <data name="ShowMessageBox_CloseOnClickModal" xml:space="preserve">
+    <value>クリックでモーダルを閉じる</value>
+  </data>
+  <data name="ShowMessageBox_CloseOnPressEscape" xml:space="preserve">
+    <value>Escキーでモーダルを閉じる</value>
+  </data>
+  <data name="ShowMessageBox_ConfirmButtonText" xml:space="preserve">
+    <value>OKボタンのテキスト</value>
+  </data>
+  <data name="ShowMessageBox_DialogResult" xml:space="preserve">
+    <value>リターンコードを格納する変数名</value>
+  </data>
+  <data name="ShowMessageBox_DialogResultDescription" xml:space="preserve">
+    <value>モーダルを閉じた時の操作を、このコマンド内で利用できる変数に格納します。
+OKボタンクリック時に「confirm」、それ以外で「cancel」を格納します。
+［詳細設定］＞［キャンセル操作と閉じる操作を区別］をチェックすると、キャンセルボタンクリック時に「cancel」、それ以外で「close」を格納します。</value>
+  </data>
+  <data name="ShowMessageBox_DistinguishCancelAndClose" xml:space="preserve">
+    <value>キャンセル操作と閉じる操作を区別</value>
+  </data>
+  <data name="ShowMessageBox_InputBoxResult" xml:space="preserve">
+    <value>入力を格納する変数名</value>
+  </data>
+  <data name="ShowMessageBox_InputPlaceholder" xml:space="preserve">
+    <value>透かし文字</value>
+  </data>
+  <data name="ShowMessageBox_InputType" xml:space="preserve">
+    <value>入力タイプ</value>
+  </data>
+  <data name="ShowMessageBox_Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="ShowMessageBox_RoundButton" xml:space="preserve">
+    <value>ボタンデザインを丸くする</value>
+  </data>
+  <data name="ShowMessageBox_ShowCancelButton" xml:space="preserve">
+    <value>キャンセルボタンを表示</value>
+  </data>
+  <data name="ShowMessageBox_ShowClose" xml:space="preserve">
+    <value>閉じるボタンを表示</value>
+  </data>
+  <data name="ShowMessageBox_ShowConfirmButton" xml:space="preserve">
+    <value>OKボタンを表示</value>
+  </data>
+  <data name="ShowMessageBox_ShowInput" xml:space="preserve">
+    <value>入力フォームを表示</value>
+  </data>
+  <data name="ShowMessageBox_ShowMessageBox" xml:space="preserve">
+    <value>モーダル通知</value>
+  </data>
+  <data name="ShowMessageBox_text" xml:space="preserve">
+    <value>テキストボックス</value>
+  </data>
+  <data name="ShowMessageBox_textarea" xml:space="preserve">
+    <value>複数行テキストボックス</value>
+  </data>
+  <data name="ShowMessageBox_Title" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="ShowMessageBox_Type" xml:space="preserve">
+    <value>スタイルのテーマ</value>
+  </data>
+  <data name="ShowMessage_CancelButtonText_DefaultValue" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="ShowMessage_Center" xml:space="preserve">
+    <value>メッセージを中央揃え</value>
+  </data>
+  <data name="ShowMessage_ConfirmButtonText_DefaultValue" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="ShowMessage_DistinguishCancelAndClose_Description" xml:space="preserve">
+    <value>キャンセルボタンクリック時にリターンコード「cancel」を、それ以外で「close」を返します。</value>
+  </data>
+  <data name="ShowMessage_Duration" xml:space="preserve">
+    <value>表示時間（ミリ秒）</value>
+  </data>
+  <data name="ShowMessage_Duration_Description" xml:space="preserve">
+    <value>通知の表示時間です。0を指定すると、通知が自動で消えなくなります。</value>
+  </data>
+  <data name="ShowMessage_Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="ShowMessage_Message_Box_DefaultValue" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="ShowMessage_Message_DefaultValue" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="ShowMessage_Offset" xml:space="preserve">
+    <value>オフセット（ピクセル）</value>
+  </data>
+  <data name="ShowMessage_Offset_Description" xml:space="preserve">
+    <value>通知の表示位置の上側に指定分の余白を設けます。</value>
+  </data>
+  <data name="ShowMessage_ShowClose" xml:space="preserve">
+    <value>閉じるボタンを表示</value>
+  </data>
+  <data name="ShowMessage_ShowMessage" xml:space="preserve">
+    <value>メッセージ通知</value>
+  </data>
+  <data name="ShowMessage_ShowMessage_Type_DisplayList" xml:space="preserve">
+    <value>なし|成功|警告|情報|エラー</value>
+  </data>
+  <data name="ShowMessage_Title_DefaultValue" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="ShowMessage_Type" xml:space="preserve">
+    <value>スタイルのテーマ</value>
+  </data>
+  <data name="ShowNotification_Command_InitParamValues" xml:space="preserve">
+    <value>バナー通知のタイトル|バナー通知のメッセージ|バナー通知のコンテキスト</value>
+  </data>
+  <data name="ShowNotification_Duration_Description" xml:space="preserve">
+    <value>通知の表示時間です。0を指定すると、通知が自動で消えなくなります。</value>
+  </data>
+  <data name="ShowNotification_Message_DefaultValue" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="ShowNotification_Offset_Description" xml:space="preserve">
+    <value>表示位置が右上／左上なら上側に、右下／左下なら下側に、通知の表示位置に指定分の余白を設けます。</value>
+  </data>
+  <data name="ShowNotification_Title_DefaultValue" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>ステップ表示</value>
+  </data>
+  <data name="StepsCellType_alignCenter" xml:space="preserve">
+    <value>コンテンツを中央揃え</value>
+  </data>
+  <data name="StepsCellType_bindingOptions" xml:space="preserve">
+    <value>ステップ項目のデータ連結設定</value>
+  </data>
+  <data name="StepsCellType_bindingOptions_Columns" xml:space="preserve">
+    <value>値:値|タイトル:タイトル|説明:説明|アイコン:アイコン</value>
+  </data>
+  <data name="StepsCellType_CommandList" xml:space="preserve">
+    <value>コマンド</value>
+  </data>
+  <data name="StepsCellType_description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="StepsCellType_error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="StepsCellType_finish" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="StepsCellType_finishStatus" xml:space="preserve">
+    <value>完了したステップのステータス</value>
+  </data>
+  <data name="StepsCellType_icon" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="StepsCellType_options" xml:space="preserve">
+    <value>ステップ項目の設定</value>
+  </data>
+  <data name="StepsCellType_process" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="StepsCellType_processStatus" xml:space="preserve">
+    <value>現在のステップのステータス</value>
+  </data>
+  <data name="StepsCellType_simple" xml:space="preserve">
+    <value>シンプル表示</value>
+  </data>
+  <data name="StepsCellType_State" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="StepsCellType_step1" xml:space="preserve">
+    <value>ステップ1</value>
+  </data>
+  <data name="StepsCellType_step1_Description" xml:space="preserve">
+    <value>ステップ1の説明です。</value>
+  </data>
+  <data name="StepsCellType_step2" xml:space="preserve">
+    <value>ステップ2</value>
+  </data>
+  <data name="StepsCellType_step2_Description" xml:space="preserve">
+    <value>ステップ2の説明です。</value>
+  </data>
+  <data name="StepsCellType_step3" xml:space="preserve">
+    <value>ステップ3</value>
+  </data>
+  <data name="StepsCellType_step3_Description" xml:space="preserve">
+    <value>ステップ3の説明です。</value>
+  </data>
+  <data name="StepsCellType_success" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="StepsCellType_title" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="StepsCellType_UpdateProcessState" xml:space="preserve">
+    <value>現在のステップのステータスを設定</value>
+  </data>
+  <data name="StepsCellType_useBinding" xml:space="preserve">
+    <value>テーブルからデータを取得</value>
+  </data>
+  <data name="StepsCellType_value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="StepsCellType_vertical" xml:space="preserve">
+    <value>縦</value>
+  </data>
+  <data name="StepsCellType_wait" xml:space="preserve">
+    <value>待機</value>
+  </data>
+  <data name="TableCellType_HorizontalMode" xml:space="preserve">
+    <value>横</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>タイムライン表示</value>
+  </data>
+  <data name="TimelineCellType_bindingOptions" xml:space="preserve">
+    <value>タイムライン項目のデータ連結設定</value>
+  </data>
+  <data name="TimelineCellType_bottom" xml:space="preserve">
+    <value>下</value>
+  </data>
+  <data name="TimelineCellType_color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="TimelineCellType_content" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="TimelineCellType_format" xml:space="preserve">
+    <value>タイムラインのフォーマット</value>
+  </data>
+  <data name="TimelineCellType_hideTimestamp" xml:space="preserve">
+    <value>タイムスタンプを非表示</value>
+  </data>
+  <data name="TimelineCellType_icon" xml:space="preserve">
+    <value>アイコン</value>
+  </data>
+  <data name="TimelineCellType_NodeSize" xml:space="preserve">
+    <value>ノードのサイズ</value>
+  </data>
+  <data name="TimelineCellType_options" xml:space="preserve">
+    <value>タイムライン項目の設定</value>
+  </data>
+  <data name="TimelineCellType_placement" xml:space="preserve">
+    <value>タイムスタンプの表示位置</value>
+  </data>
+  <data name="TimelineCellType_Sort" xml:space="preserve">
+    <value>並び順</value>
+  </data>
+  <data name="TimelineCellType_Sort_items" xml:space="preserve">
+    <value>指定しない|タイムスタンプ昇順|タイムスタンプ降順</value>
+  </data>
+  <data name="TimelineCellType_timestamp" xml:space="preserve">
+    <value>タイムスタンプ</value>
+  </data>
+  <data name="TimelineCellType_top" xml:space="preserve">
+    <value>上</value>
+  </data>
+  <data name="TimelineCellType_useBinding" xml:space="preserve">
+    <value>テーブルからデータを取得</value>
+  </data>
+  <data name="Timeline_bindingOptions_Columns" xml:space="preserve">
+    <value>title:タイトル|timestamp:タイムスタンプ|icon:アイコン|color:色</value>
+  </data>
+  <data name="Timeline_bindingOptions_Columns_Description" xml:space="preserve">
+    <value>色は以下の文字列をサポートしています。
+　・名称指定（red、blackなど）
+　・16進数による指定（#002316など）
+　・rgbまたはrgbaによる指定（rgb(0,10,100)、rgba(0,10,100,0.5)など）</value>
+  </data>
+  <data name="Timeline_contentProperty" xml:space="preserve">
+    <value>タイトルのプロパティ名</value>
+  </data>
+  <data name="Timeline_dataSource" xml:space="preserve">
+    <value>データソース</value>
+  </data>
+  <data name="Timeline_Default1" xml:space="preserve">
+    <value>履歴1</value>
+  </data>
+  <data name="Timeline_Default2" xml:space="preserve">
+    <value>履歴2</value>
+  </data>
+  <data name="Timeline_Default3" xml:space="preserve">
+    <value>履歴3</value>
+  </data>
+  <data name="Timeline_format_ValueList" xml:space="preserve">
+    <value>yyyy|yyyy/MM|yyyy/MM/dd|yyyy/MM/dd HH:mm:ss</value>
+  </data>
+  <data name="Timeline_IsTimestampSort_Description" xml:space="preserve">
+    <value>タイムスタンプで自動的にソートされます。</value>
+  </data>
+  <data name="Timeline_NodeSize_DisplayList" xml:space="preserve">
+    <value>標準|大</value>
+  </data>
+  <data name="Timeline_SetDataSource" xml:space="preserve">
+    <value>JSONデータソースの読み込み</value>
+  </data>
+  <data name="Timeline_SetDataSource_Description" xml:space="preserve">
+    <value>以下のようなJSONデータソースを直接読み込みます。
+[
+    {"title": "履歴1", "timestamp": "2018-04-15"},
+    {"title": "履歴2", "timestamp": "2018-04-13"},
+    {"title": "履歴3", "timestamp": "2018-04-11"}
+]
+タイトルとタイムスタンプに相当するプロパティ名を［設定値］から指定できます。
+通常、JSONデータソースはHTTPリクエストコマンドかサーバーサイドコマンドから取得することを想定しています。</value>
+  </data>
+  <data name="Timeline_timestampProperty" xml:space="preserve">
+    <value>タイムスタンプのプロパティ名</value>
+  </data>
+  <data name="layout" xml:space="preserve">
+    <value>レイアウト</value>
+  </data>
+  <data name="layout_DisplayList" xml:space="preserve">
+    <value>横|縦</value>
+  </data>
+  <data name="Type_DisplayList" xml:space="preserve">
+    <value>成功|警告|情報|エラー</value>
   </data>
 </root>
