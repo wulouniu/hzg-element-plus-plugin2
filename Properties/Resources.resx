@@ -2346,7 +2346,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Format String</value>
   </data>
   <data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
-    <value>yyyy/MM/dd|HH:mm</value>
+    <value>yyyy/MM/dd|HH:mm|0.00|¥#,##0.00_)|0.00%|[DBNum2][$-804]General</value>
   </data>
   <data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
     <value>left|center|right</value>

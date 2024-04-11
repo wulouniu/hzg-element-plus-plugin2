@@ -836,7 +836,7 @@
     <value>월요일|화요일|수요알|목요일|금요일|토요일|일요일</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>yyyy년|MM월|dd일|yyyy년MM월dd일|yyyy년MM월|MM월dd일|yyyy/MM/dd HH:mm:ss</value>
+    <value>yyyy년|MM월|dd일|yyyy년MM월dd일|yyyy년MM월|MM월dd일</value>
   </data>
   <data name="DatePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>범위 설정 값 가져오기</value>

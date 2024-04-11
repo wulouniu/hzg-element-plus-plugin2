@@ -195,7 +195,7 @@ namespace ElementUI
             }
             set
             {
-                if (_bindingOptions != value)
+                if (_bindingOptions?.TableName != value?.TableName)
                 {
                     _bindingOptions = value;
                     if (value == null)

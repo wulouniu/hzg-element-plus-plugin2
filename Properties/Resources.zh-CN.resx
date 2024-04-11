@@ -1343,7 +1343,7 @@
     <value>结束日期</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>yyyy 年|yyyy年MM月DD日|yyyy/MM/DD HH:mm:ss</value>
+    <value>yyyy 年|yyyy年MM月DD日|yyyy/MM/DD HH:mm:ss|0.00|¥#,##0.00_)|0.00%|[DBNum2][$-804]General</value>
   </data>
   <data name="InputCellType_type_DisplayList" xml:space="preserve">
     <value>文本框|多行文本框|密码框</value>
@@ -2425,7 +2425,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>格式字符串</value>
   </data>
   <data name="TableCellType_ColumnFormatStringValueList" xml:space="preserve">
-    <value>yyyy年MM月dd日|yyyy/MM/dd|HH:mm</value>
+    <value>yyyy年MM月dd日|yyyy/MM/dd|HH:mm|0.00|¥#,##0.00_)|0.00%|[DBNum2][$-804]General</value>
   </data>
   <data name="TableCellType_ColumnAlignDisplayList" xml:space="preserve">
     <value>左|中|右</value>

@@ -4413,7 +4413,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   查找类似 yyyy/MM/dd|HH:mm 的本地化字符串。
+        ///   查找类似 yyyy/MM/dd|HH:mm|0.00|¥#,##0.00_)|0.00%|[DBNum2][$-804]General 的本地化字符串。
         /// </summary>
         public static string TableCellType_ColumnFormatStringValueList {
             get {
