@@ -116,10 +116,10 @@ namespace ElementUI
 
         public void PostGenerate(IBuilderContextBase builderContext)
         {
-            if (!CellType.autoGenerateColumnsByDataSource)
-            {
-                return;
-            }
+            //if (!CellType.autoGenerateColumnsByDataSource)
+            //{
+            //    return;
+            //}
 
             var columnSettings = new List<ColumnSetting>();
             if (CellType.bindingOptions?.TableName != null)
@@ -181,10 +181,41 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "selection", InitParamValues = nameof(Resources.TableCellType_Selection))]
         public object SelectionChangedCommand { get; set; }
 
+        //这里进行了改动，如果更换了数据源，则重新填充columns
+        private IBindingDataSource _bindingOptions;
+
         [BindingDataSourceProperty]
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
         [DiffTypeNameIgnore]
-        public IBindingDataSource bindingOptions { get; set; }
+        public IBindingDataSource bindingOptions
+        {
+            get
+            {
+                return _bindingOptions;
+            }
+            set
+            {
+                if (_bindingOptions != value)
+                {
+                    _bindingOptions = value;
+                    if (value == null)
+                    {
+                        columns = new List<INamedObject>();
+                    }
+                    else
+                    {
+                        var bindableFields = new List<string>();
+                        bindableFields.AddRange(bindingOptions.Columns.Select(x => x.ColumnName));
+                        columns = bindingOptions.Columns.Select(i =>
+                        new ColumnSetting()
+                        {
+                            dataColumnName = i.ColumnName,
+                            label = i.ColumnName,
+                        }).OfType<INamedObject>().ToList();
+                    }
+                }
+            }
+        }
 
         bool _autoGenerateColumnsByDataSource = true;
         [DefaultValue(true)]
@@ -446,6 +477,7 @@ namespace ElementUI
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
         [OrderWeight(1)]
+        [Description("请注意，这里和官方插件不同的是，这里无论定义多少个列，数据源中的列都会全部显示，只不过这里定义过的使用这里的配置，官方是只显示这里定义的列。")]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
@@ -482,7 +514,8 @@ namespace ElementUI
                 width = width,
                 sortable = sortable,
                 filter = filter,
-                multipleFilter = multipleFilter
+                multipleFilter = multipleFilter,
+                hide = hide
             };
         }
     }
@@ -518,7 +551,7 @@ namespace ElementUI
         [OrderWeight(5)]
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
-        public string align { get; set; } = "left";
+        public string align { get; set; } = "center";
 
         [OrderWeight(6)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
@@ -545,6 +578,11 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
         [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
+
+        [OrderWeight(12)]
+        [SRDisplayName("隐藏该列")]
+        [DefaultValue(false)]
+        public bool hide { get; set; } = false;
 
         [Browsable(false)]
         [DiffJsonIgnore]
@@ -613,6 +651,10 @@ namespace ElementUI
         [SRComboProperty(ValueList = "default|round|circle", DisplayList = nameof(Resources.TableCellType_ActionButtonShapeDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonShape))]
         public string shape { get; set; } = "default";
+
+        [SRDisplayName("显示条件")]
+        [Description("使用一个表达式来决定是否显示，可引用item.xxx来表达，例如'item.ID>3'则表示当行数据中ID>3时，按钮才显示，留空或表达式错误都会被忽略")]
+        public string showCondition { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonCommand))]
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]

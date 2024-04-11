@@ -36,6 +36,7 @@ namespace ElementCellTypes {
         Commands: Forguncy.Plugin.ICustomCommandObject;
         iconWidth: number;
         iconHeight: number;
+        showCondition: string;
     }
     interface IColumn extends IColumnBase {
         sortable: boolean;
@@ -53,6 +54,7 @@ namespace ElementCellTypes {
         headerAlign: string;
         filter: boolean;
         multipleFilter: boolean;
+        hide: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -69,9 +71,26 @@ namespace ElementCellTypes {
             const self = this;
             const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+
+            //如果开启自动列，那么就用绑定数据源的列配置，否则就合并定义列和数据源列
             if (cellType.autoGenerateColumnsByDataSource) {
+
                 cellType.columns = cellType.bindingColumns;
+
+            } else {
+                cellType.columns = cellType.bindingColumns.map(el => {
+                    var findcolumns = cellType.columns.find(item => { return item.dataColumnName == el.dataColumnName })
+                    if (findcolumns) {
+                        return findcolumns;
+                    } else {
+                        return el;
+                    }
+                });
             }
+
+
+
+
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -102,6 +121,7 @@ height="100%"
   </template>
   <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
+        v-if="!item.hide"
         :sortable="item.sortable ? 'custom' : false"
         :column-key="item.key"
         :prop="item.dataColumnName"
@@ -116,14 +136,15 @@ height="100%"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
         :label="item.label">
+        
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
   <template v-if="showActionButtons">
-       <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center">
+       <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center" align="right">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <template v-if="item.type === 'icon' && item.icon">
+                    <template v-if="item.type === 'icon' && item.icon && shouldShowButton(scope.row,item.showCondition)">
                         <el-icon
                             v-if="item.isIconSvg"
                             v-html="item.icon.props.icon"
@@ -138,7 +159,7 @@ height="100%"
                             :style="getOperateIconStyle(item)"
                             @click="handleActionClick(scope.row, item)" />
                     </template>
-                    <el-button v-else-if="item.type === 'button'"
+                    <el-button v-else-if="item.type === 'button'  && shouldShowButton(scope.row,item.showCondition)"
                         class="fgc-el-table-opr-button"
                         :round="item.shape === 'round'"
                         :circle="item.shape === 'circle'"
@@ -153,6 +174,7 @@ height="100%"
                         class="fgc-el-table-opr-link"
                         :style="getOperationLinkStyle(item)"
                         @click="handleActionClick(scope.row, item)"
+                        v-if="shouldShowButton(scope.row,item.showCondition)"
                     >{{ item.Name }}</el-link>
                 </template>
              </template>
@@ -294,6 +316,20 @@ height="100%"
                             }
                         });
                         return summary;
+                    },
+                    shouldShowButton(item, str) {
+                        // 如果没有设置 showCondition，直接显示按钮
+                        if (!str) {
+                            return true;
+                        }
+                        // 如果设置了 showCondition，尝试安全地评估这个条件
+                        try {
+                            // 使用 new Function 来避免直接使用 eval
+                            const func = new Function('item', `return ${str};`);
+                            return func(item);
+                        } catch (error) {
+                            return false;
+                        }
                     }
                 },
                 created() {
@@ -404,18 +440,41 @@ height="100%"
             if (typeof data === "string") {
                 data = JSON.parse(data);
             }
-            if (Array.isArray(data) && data.length > 0 && cellType.autoGenerateColumnsByDataSource) {
+            if (Array.isArray(data) && data.length > 0) {//&& cellType.autoGenerateColumnsByDataSource
                 const sample = data[0];
                 if (this.isPlainObject(sample)) {
-                    this.vue.columns = Object.keys(sample).map((columnName, index) => {
-                        return {
-                            key: columnName + index,
-                            label: columnName,
-                            dataColumnName: columnName,
-                            headerAlign: "center",
-                            resizable: true
-                        };
-                    });
+
+                    //这里修改为：如果开启自动列，则按照源逻辑，把数据源的列直接填充，如果关闭自动列，则使用自定义+数据源相结合的方式；
+                    if (cellType.autoGenerateColumnsByDataSource) {
+                        this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                            return {
+                                key: columnName + index,
+                                label: columnName,
+                                dataColumnName: columnName,
+                                headerAlign: "center",
+                                align: "center",
+                                resizable: true
+                            };
+                        })
+                    } else {
+                        this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                            var findcolumn = this.vue.columns.find((item) => { return columnName == item.dataColumnName })
+                            if (findcolumn) {
+                                return findcolumn
+                            } else {
+                                return {
+                                    key: columnName + index,
+                                    label: columnName,
+                                    dataColumnName: columnName,
+                                    headerAlign: "center",
+                                    align: "center",
+                                    resizable: true
+                                };
+                            }
+
+                        });
+                    }
+
                 }
             }
             this.setDataSource(data);
