@@ -161,9 +161,13 @@ namespace ElementCellTypes {
                         // Fix FORGUNCY-20241 Selector's dropdown pops up quickly and then closes when data validation failed
                         const hasErrorTooltip = $(".tooltip", self.getContainer().parent()).length;
                         if (!hasErrorTooltip) {
-                            this.filterable = false;
-                            self.validate();
-                            this.$nextTick(() => (this.filterable = true));
+                            if (this.filterable) {
+                                this.filterable = false;
+                                self.validate();
+                                this.$nextTick(() => (this.filterable = true));
+                            } else {
+                                self.validate();
+                            }
                         }
                     },
                     getValue() {
@@ -444,6 +448,7 @@ namespace ElementCellTypes {
         }
 
         public hasFocus() {
+            console.log(123, "hasFocus");
             const dom = $(".el-input__inner", this.vueContainer);
             return dom.length && document.activeElement === dom[0];
         }
