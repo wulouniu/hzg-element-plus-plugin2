@@ -78,6 +78,7 @@ namespace ElementCellTypes {
                         :indent="indent"
                         :highlightCurrent="highlightCurrent"
                         :defaultExpandAll="defaultExpandAll"
+                        :default-expanded-keys="defaultExpandedKeys"
                         :expandOnClickNode="expandOnClickNode"
                         :accordion="accordion"
                         :show-checkbox="showCheckbox"
@@ -90,6 +91,7 @@ namespace ElementCellTypes {
                     />`,
                 data() {
                     return {
+                        defaultExpandedKeys: [],
                         options,
                         value: null,
                         disabled: cellType.IsDisabled,
@@ -141,6 +143,7 @@ namespace ElementCellTypes {
                             // eslint-disable-next-line
                             const option = flatOptions.find(o => o.value == value);
                             this.value = option?.value ?? value ?? null;
+                            this.defaultExpandedKeys = this.value ? [this.value] : [];
                         }
                     },
                     disable() {
