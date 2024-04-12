@@ -478,12 +478,12 @@ namespace ElementUI
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
-        [OrderWeight(1)]
+        [OrderWeight(0)]
         [Description("请注意，这里和官方插件不同的是，这里无论定义多少个列，数据源中的列都会全部显示，只不过这里定义过的使用这里的配置，官方是只显示这里定义的列。")]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
-        [OrderWeight(7)]
+        [OrderWeight(8)]
         [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
@@ -531,7 +531,7 @@ namespace ElementUI
             key = Guid.NewGuid().ToString();
         }
 
-        [OrderWeight(0)]
+        [OrderWeight(1)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         public string label { get; set; }
 
@@ -567,33 +567,33 @@ namespace ElementUI
         [ComboProperty(ValueList = "false|left|right", DisplayList = "不固定|固定左侧|固定右侧")]
         public string colfixed { get; set; } = "false";
 
-        [OrderWeight(8)]
+        [OrderWeight(9)]
         [SRDisplayName(nameof(Resources.TableCellType_Filter))]
         [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
         [DefaultValue(false)]
         public bool filter { get; set; } = false;
 
-        [OrderWeight(9)]
+        [OrderWeight(10)]
         [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
         [DefaultValue(false)]
         public bool multipleFilter { get; set; } = false;
 
-        [OrderWeight(10)]
+        [OrderWeight(11)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
 
-        [OrderWeight(11)]
+        [OrderWeight(12)]
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
         [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
 
-        [OrderWeight(12)]
+        [OrderWeight(13)]
         [SRDisplayName("隐藏该列")]
         [DefaultValue(false)]
         public bool hide { get; set; } = false;
 
-        [OrderWeight(13)]
+        [OrderWeight(14)]
         [SRDisplayName("自动合并")]
         [DefaultValue(false)]
         public bool margin { get; set; } = false;
