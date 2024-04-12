@@ -199,7 +199,7 @@ namespace ElementUI
 
                 if (_bindingOptions?.TableName != value?.TableName)
                 {
-                   
+
                     if (value == null)
                     {
                         columns = new List<INamedObject>();
@@ -517,7 +517,9 @@ namespace ElementUI
                 sortable = sortable,
                 filter = filter,
                 multipleFilter = multipleFilter,
-                hide = hide
+                hide = hide,
+                colfixed = colfixed,
+                margin = margin,
             };
         }
     }
@@ -585,6 +587,17 @@ namespace ElementUI
         [SRDisplayName("隐藏该列")]
         [DefaultValue(false)]
         public bool hide { get; set; } = false;
+
+        [OrderWeight(13)]
+        [SRDisplayName("自动合并")]
+        [DefaultValue(false)]
+        public bool margin { get; set; } = false;
+
+
+        [OrderWeight(14)]
+        [SRDisplayName("固定方式")]
+        [ComboProperty(ValueList = "false|left|right", DisplayList = "不固定|固定左侧|固定右侧")]
+        public string colfixed { get; set; } = "false";
 
         [Browsable(false)]
         [DiffJsonIgnore]

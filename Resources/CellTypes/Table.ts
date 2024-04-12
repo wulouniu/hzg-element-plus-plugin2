@@ -55,6 +55,8 @@ namespace ElementCellTypes {
         filter: boolean;
         multipleFilter: boolean;
         hide: boolean;
+        colfixed: boolean;
+        margin: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -106,6 +108,7 @@ ref="elTable"
 :show-summary="showSummary"
 :sum-text="sumText"
 :summary-method="formatSummary"
+:span-method="columnMethod"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -114,7 +117,7 @@ height="100%"
 @selection-change="handleSelectionChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
-       <el-table-column type="index"></el-table-column>
+       <el-table-column type="index" align="center"></el-table-column>
   </template>
   <template v-if="showSelectColumn">
        <el-table-column type="selection"></el-table-column>
@@ -135,7 +138,9 @@ height="100%"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
-        :label="item.label">
+        :label="item.label"
+        :fixed="item.colfixed=='false'?false:item.colfixed"
+        >
         
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
@@ -330,6 +335,27 @@ height="100%"
                         } catch (error) {
                             return false;
                         }
+                    },
+                    columnMethod({ row, column, rowIndex, columnIndex }) {
+                        // 如果开启自动合并列，则执行逻辑
+                        if (column.columnKey && this.columns.find(x => x.key == column.columnKey).margin) {
+                            if (rowIndex === 0 || this.tableData[rowIndex - 1][column.property] !== row[column.property]) {
+                                // 当前行是第一行或当前行的值与上一行的值不同，开始新的合并
+                                let rowspan = 1;
+                                for (let i = rowIndex + 1; i < this.tableData.length; i++) {
+                                    if (this.tableData[i][column.property] === row[column.property]) {
+                                        rowspan++;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                                return [rowspan, 1];
+                            } else {
+                                // 当前行的值与上一行的值相同，不显示当前单元格（因为它已经被合并到上一行了）
+                                return [0, 0];
+                            }
+                        }
+                        return [1, 1];
                     }
                 },
                 created() {
