@@ -63,7 +63,7 @@ namespace ElementUI.WpfControls
             var grid = this.TableView;
             InitTableRowAndColumn(grid);
             var tableData = CreateTableData();
-            
+
             if (_viewModel.ShowHeader)
             {
                 int gridColumn = 0;
@@ -76,7 +76,7 @@ namespace ElementUI.WpfControls
                     gridColumn++;
                 });
             }
-            
+
             for (int row = 1; row < _viewModel.RowCount; row++)
             {
                 var rowData = tableData[row - 1];
@@ -350,21 +350,37 @@ namespace ElementUI.WpfControls
         }
     }
 
-    public class TableDrawingControlViewModel {
+    public class TableDrawingControlViewModel
+    {
 
         public Dictionary<string, Brush> ColorMapper { get; set; } = new Dictionary<string, Brush>();
 
-        public TableDrawingControlViewModel(TableCellType cellType, IDrawingHelper drawingHelper) {
+        public TableDrawingControlViewModel(TableCellType cellType, IDrawingHelper drawingHelper)
+        {
             ElementTableName = cellType.ElTableName;
             AutoGenerateColumnsByDataSource = cellType.autoGenerateColumnsByDataSource;
-            if (AutoGenerateColumnsByDataSource)
-            {
-                ColumnSettings = cellType.bindingOptions?.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
-            }
-            else
-            {
-                ColumnSettings = cellType.columns?.Select(x => x as ColumnSetting).ToList();
-            }
+
+            //原逻辑
+            //if (AutoGenerateColumnsByDataSource)
+            //{
+            //    ColumnSettings = cellType.bindingOptions?.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
+            //}
+            //else
+            //{
+            //    ColumnSettings = cellType.columns?.Select(x => x as ColumnSetting).ToList();
+            //}
+
+            //新逻辑，无论开不开启自动列，都显示所有，隐藏列除外
+
+            ColumnSettings = cellType.bindingOptions?.Columns
+    .Where(x =>
+    {
+        var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == x.ColumnName);
+        return columnSetting == null || !columnSetting.hide;
+    })
+    .Select(x => new ColumnSetting() { label = x.ColumnName })
+    .ToList();
+
             if (ColumnSettings == null)
             {
                 ColumnSettings = new List<ColumnSetting>();
