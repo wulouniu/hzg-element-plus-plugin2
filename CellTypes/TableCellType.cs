@@ -562,6 +562,11 @@ namespace ElementUI
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
 
+        [OrderWeight(7)]
+        [SRDisplayName("固定方式")]
+        [ComboProperty(ValueList = "false|left|right", DisplayList = "不固定|固定左侧|固定右侧")]
+        public string colfixed { get; set; } = "false";
+
         [OrderWeight(8)]
         [SRDisplayName(nameof(Resources.TableCellType_Filter))]
         [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
@@ -593,11 +598,6 @@ namespace ElementUI
         [DefaultValue(false)]
         public bool margin { get; set; } = false;
 
-
-        [OrderWeight(14)]
-        [SRDisplayName("固定方式")]
-        [ComboProperty(ValueList = "false|left|right", DisplayList = "不固定|固定左侧|固定右侧")]
-        public string colfixed { get; set; } = "false";
 
         [Browsable(false)]
         [DiffJsonIgnore]
