@@ -195,9 +195,11 @@ namespace ElementUI
             }
             set
             {
+                _bindingOptions = value;
+
                 if (_bindingOptions?.TableName != value?.TableName)
                 {
-                    _bindingOptions = value;
+                   
                     if (value == null)
                     {
                         columns = new List<INamedObject>();
