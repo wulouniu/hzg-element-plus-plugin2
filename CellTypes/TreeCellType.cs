@@ -369,8 +369,6 @@ public class TreeCellType : ElementCellTypeBase
     [DiffTypeNameIgnore]
     public object BindingDataSource { get; set; }
 
-
-    object _emptyText;
     /// <summary>
     /// 内容为空的时候展示的文本
     /// empty-text: string
@@ -378,21 +376,7 @@ public class TreeCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TreeCellType_EmptyText))]
     [JsonProperty(PropertyName = "emptyText")]
     [FormulaProperty]
-    public object EmptyText
-    {
-        get
-        {
-            if (_emptyText == null || Equals(string.Empty, _emptyText))
-            {
-                return Resources.TableCellType_NoData;
-            }
-            return _emptyText;
-        }
-        set
-        {
-            _emptyText = value;
-        }
-    }
+    public object EmptyText { get; set; }
 
     /// <summary>
     /// 节点支持多选
