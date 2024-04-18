@@ -108,6 +108,7 @@
                 },
                 select: {
                     loading: this.getPluginResource("loading"),
+                    noData: this.getPluginResource("noData")
                 },
                 cascader: {
                     noMatch: this.getPluginResource("noMatch"),
