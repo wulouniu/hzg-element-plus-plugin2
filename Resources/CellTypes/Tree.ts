@@ -535,6 +535,7 @@ namespace ElementCellTypes {
                 return;
             }
             if (!selectedIndexes) {
+                this.vue.$refs.treeRef.setCheckedKeys([], isLeafOnly);
                 return;
             }
             const selectedIndexArr = selectedIndexes.split(',');
