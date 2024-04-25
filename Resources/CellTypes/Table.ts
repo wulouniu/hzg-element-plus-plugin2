@@ -137,7 +137,7 @@ height="100%"
                         <el-image v-else
                             class="el-icon"
                             fit="contain"
-                            :src="item.icon.props.src"
+                            :src="item.icon.props ? item.icon.props.src : null"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
                             @click="handleActionClick(scope.row, item)" />
