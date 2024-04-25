@@ -31,6 +31,12 @@ namespace ElementCellTypes {
             this.vue?.calculateHeight();
         }
 
+        // 自定义显示文本变更后需要还原的值
+        private _originalTextFormulaValueToRestore: number;
+
+        // 是否正在更改自定义显示文本
+        private _textFormulaChanging: boolean = false;
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
@@ -83,11 +89,18 @@ namespace ElementCellTypes {
                         }
                     },
                     getValue() {
-                        return this.percentage;
+                        // 如果正在处于自定义文本变更的时候，就返回变更后需要还原的值，否则从vue上取最新的值
+                        return self._textFormulaChanging ? self._originalTextFormulaValueToRestore : this.percentage;
                     },
                     setValue(value) {
                         const numberValue = Number(value);
-                        this.percentage = isNaN(numberValue) ? value : numberValue;
+                        const result = isNaN(numberValue) ? value : numberValue;
+
+                        if (self._textFormulaChanging) {
+                            self._originalTextFormulaValueToRestore = this.percentage;
+                        } else {
+                            this.percentage = result;
+                        }
                     },
                     format(percentage) {
                         if (cellType.textFormula) {
@@ -98,6 +111,18 @@ namespace ElementCellTypes {
                 }
             };
             this.createVueApp(option);
+
+            this.onFormulaResultChanged(cellType.textFormula, () => {
+                this._originalTextFormulaValueToRestore = this.vue.percentage;
+                this.vue.percentage = this.vue.percentage + 0.1;
+                this._textFormulaChanging = true;
+
+                this.vue.$nextTick(() => {
+                    this.vue.percentage = self._originalTextFormulaValueToRestore;
+                    this._textFormulaChanging = false;
+                });
+            }, false);
+
             super.onPageLoaded(info);
         }
         protected clickable(): boolean {
