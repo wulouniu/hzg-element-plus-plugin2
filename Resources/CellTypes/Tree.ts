@@ -95,7 +95,11 @@ namespace ElementCellTypes {
                         self.commitValue();
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
-                        const { checkedKeys, halfCheckedKeys } = treeStatus;
+                        let { checkedKeys, halfCheckedKeys } = treeStatus;
+
+                        if (!this.isMultiSelection) {
+                            checkedKeys = [nodeData.value];
+                        }
 
                         if (!this.isCheckStrictly) {
                             const childValueSet = new Set<any>();
