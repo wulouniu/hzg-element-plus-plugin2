@@ -79,7 +79,7 @@ namespace ElementCellTypes {
 
                 cellType.columns = cellType.bindingColumns;
 
-            } else {
+            } else if (cellType.bindingColumns.length > 0) {
                 cellType.columns = cellType.bindingColumns.map(el => {
                     var findcolumns = cellType.columns.find(item => { return item.dataColumnName == el.dataColumnName })
                     if (findcolumns) {

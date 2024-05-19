@@ -259,6 +259,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
         [DiffTypeNameIgnore]
+        [Description("请注意，这里和官方插件不同的是，这里无论定义多少个列，数据源中的列都会全部显示，只不过这里定义过的使用这里的配置，官方是只显示这里定义的列。")]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
 
         [Browsable(false)]
@@ -479,7 +480,6 @@ namespace ElementUI
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
         [OrderWeight(0)]
-        [Description("请注意，这里和官方插件不同的是，这里无论定义多少个列，数据源中的列都会全部显示，只不过这里定义过的使用这里的配置，官方是只显示这里定义的列。")]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
