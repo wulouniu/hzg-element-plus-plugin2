@@ -90,13 +90,22 @@ namespace ElementUI
 
         public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
         {
-            if (property.Name == nameof(CellType.RowClickCommand) ||
+            if (property.Name == nameof(CellType.CellClickCommand) ||
+                property.Name == nameof(CellType.RowClickCommand) ||
                 property.Name == nameof(CellType.RowDoubleClickCommand) ||
                 property.Name == nameof(CellType.CurrentRowChangedCommand))
             {
                 var initParams = new Dictionary<string, string>();
                 var pointer = Resources.TableCellType_RowData + ".";
                 initParams.Add("dataRow", Resources.TableCellType_RowData);
+
+                //给单元格点击命令增加额外参数
+                if (property.Name == nameof(CellType.CellClickCommand))
+                {
+                    initParams.Add("column", "列名");
+                    initParams.Add("value", "单元格值");
+                }
+
                 if (CellType.bindingOptions != null)
                 {
                     var columnNames = CellType.autoGenerateColumnsByDataSource
@@ -164,6 +173,10 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
         [DefaultValue(null)]
         public string ElTableName { get; set; }
+
+        [SRDisplayName("单元格点击命令")]
+        [CustomCommandObject]
+        public object CellClickCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_RowClickCommand))]
         [CustomCommandObject]
@@ -307,7 +320,6 @@ namespace ElementUI
         [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TableCellType_tableSizeDisplayList))]
         public string size { get; set; } = "default";
 
-        [Browsable(false)]
         [DefaultValue(null)]
         [DiffJsonIgnore]
         public string emptyText { get; set; }
@@ -383,7 +395,8 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
         [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
         public void SetJsonDataSource(
-            [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))]
+        [Required]
             string dataSource)
         {
             //
@@ -483,7 +496,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
-        [OrderWeight(8)]
+        [OrderWeight(99)]
         [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
@@ -520,6 +533,10 @@ namespace ElementUI
                 hide = hide,
                 colfixed = colfixed,
                 margin = margin,
+                isClick = isClick,
+                type = type,
+                tagType = tagType,
+                imgType = imgType
             };
         }
     }
@@ -568,36 +585,56 @@ namespace ElementUI
         public string colfixed { get; set; } = "false";
 
         [OrderWeight(9)]
+        [SRDisplayName("列样式")]
+        [ComboProperty(ValueList = "Default|Tag|Img", DisplayList = "默认|标签|图片")]
+        public string type { get; set; } = "Default";
+
+        [OrderWeight(10)]
+        [SRDisplayName("标签样式")]
+        [ComboProperty(ValueList = "primary|success|info|warning|danger", DisplayList = "主要|成功|信息|警告|失败")]
+        public string tagType { get; set; } = "info";
+
+
+        [OrderWeight(11)]
+        [SRDisplayName("图片样式")]
+        [ComboProperty(ValueList = "fill|contain|cover|none|scale-down", DisplayList = "拉伸填满|等比包含|等比缩放|原始尺寸|缩小填充")]
+        public string imgType { get; set; } = "cover";
+
+        [OrderWeight(15)]
         [SRDisplayName(nameof(Resources.TableCellType_Filter))]
         [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
         [DefaultValue(false)]
         public bool filter { get; set; } = false;
 
-        [OrderWeight(10)]
+        [OrderWeight(16)]
         [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
         [DefaultValue(false)]
         public bool multipleFilter { get; set; } = false;
 
-        [OrderWeight(11)]
+        [OrderWeight(17)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
 
-        [OrderWeight(12)]
+        [OrderWeight(18)]
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
         [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
 
-        [OrderWeight(13)]
+        [OrderWeight(19)]
         [SRDisplayName("隐藏该列")]
         [DefaultValue(false)]
         public bool hide { get; set; } = false;
 
-        [OrderWeight(14)]
+        [OrderWeight(20)]
         [SRDisplayName("自动合并")]
         [DefaultValue(false)]
         public bool margin { get; set; } = false;
 
+        [OrderWeight(21)]
+        [SRDisplayName("可被点击")]
+        [DefaultValue(false)]
+        public bool isClick { get; set; } = false;
 
         [Browsable(false)]
         [DiffJsonIgnore]
@@ -608,6 +645,14 @@ namespace ElementUI
             if (propertyName == nameof(multipleFilter))
             {
                 return filter;
+            }
+            if (propertyName == nameof(tagType))
+            {
+                return type == "Tag";
+            }
+            if (propertyName == nameof(imgType))
+            {
+                return type == "Img";
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

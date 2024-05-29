@@ -2,6 +2,7 @@
 namespace ElementCellTypes {
     interface ITableCellTypeParam {
         ElTableName: string;
+        CellClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
         CurrentRowChangedCommand: Forguncy.Plugin.ICustomCommandObject;
@@ -57,6 +58,10 @@ namespace ElementCellTypes {
         hide: boolean;
         colfixed: boolean;
         margin: boolean;
+        isClick: boolean;
+        type: string;
+        imgType: string;
+        tagType: string;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -110,6 +115,7 @@ ref="elTable"
 :summary-method="formatSummary"
 :span-method="columnMethod"
 height="100%"
+@cell-click="handleCellClick"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
 @current-change="handleCurrentRowChange"
@@ -117,7 +123,7 @@ height="100%"
 @selection-change="handleSelectionChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
-       <el-table-column type="index" align="center"></el-table-column>
+       <el-table-column fixed="left" type="index" align="center"></el-table-column>
   </template>
   <template v-if="showSelectColumn">
        <el-table-column type="selection"></el-table-column>
@@ -125,7 +131,7 @@ height="100%"
   <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
         v-if="!item.hide"
-        :sortable="item.sortable ? 'custom' : false"
+        :sortable="item.sortable?(json?true:'custom'): false"
         :column-key="item.key"
         :prop="item.dataColumnName"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
@@ -205,7 +211,8 @@ height="100%"
                         sumText: cellType.sumText,
                         operationColumnName: cellType.operationColumnName,
                         operationColumnWidth: cellType.operationColumnWidth ?? 200,
-                        filters: {}
+                        filters: {},
+                        json: cellType.bindingColumns.length == 0
                     };
                 },
                 methods: {
@@ -226,6 +233,13 @@ height="100%"
                             }
                         }
                         return cellValue;
+                    },
+                    handleCellClick(row: any, column: any, cell: HTMLTableCellElement, event: Event) {
+                        var c = this.columns.find(el => el.key == column.columnKey);
+                        if (c.isClick) {
+                            this.handleCellCommand(row, column.property, cellType.CellClickCommand);
+                        }
+
                     },
                     handleRowClick(row) {
                         this.handleRowCommand(row, cellType.RowClickCommand);
@@ -248,6 +262,20 @@ height="100%"
                         if (commands) {
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
+                            if (!self.isEmpty(cellType.bindingOptions)) {
+                                this.columns.forEach((x: IColumn, index: number) => {
+                                    initParam[x.dataColumnName + index] = row[x.dataColumnName];
+                                });
+                            }
+                            self.executeCustomCommandObject(commands, initParam, eventType);
+                        }
+                    },
+                    handleCellCommand(row, column, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
+                        if (commands) {
+                            const initParam = {};
+                            initParam[commands.ParamProperties["dataRow"]] = row;
+                            initParam[commands.ParamProperties["column"]] = column;
+                            initParam[commands.ParamProperties["value"]] = row[column];
                             if (!self.isEmpty(cellType.bindingOptions)) {
                                 this.columns.forEach((x: IColumn, index: number) => {
                                     initParam[x.dataColumnName + index] = row[x.dataColumnName];
@@ -291,7 +319,7 @@ height="100%"
                         };
                     },
                     handleSortChange(data) {
-                        const { column, order } = data;
+                        const { column, prop, order } = data;
                         if (column === null || order === null) {
                             self._orderParam = null;
                         } else {
@@ -301,6 +329,7 @@ height="100%"
                             };
                         }
                         self.queryElTable();
+
                     },
                     columnFilter(value, row, column) {
                         const property = column['property'];
@@ -390,6 +419,52 @@ height="100%"
             super.onPageLoaded(info);
         }
 
+        //用于重新定义列数据渲染方式
+        public getCustomSlotByPath(slotPath: SlotPath): string {
+            let slot = super.getCustomSlotByPath(slotPath);
+            if (!slot) {
+                slot = "";
+                const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+                for (var i = 0; i < cellType.columns.length; i++) {
+                    const column = cellType.columns[i];
+                    if (column.type == "Tag") {
+                        //slot += `<template  v-if='scope.column.property=="${column.dataColumnName}"  && scope.row[scope.column.property]!=null'><el-tag type='${column.tagType}'>{{ scope.row[scope.column.property] }}</el-tag></template>`;
+
+                        slot += `<div class="tagflex" style="justify-content:center;cursor:${column.isClick ? "pointer" : "auto"}; " v-if='scope.column.property=="${column.dataColumnName}" && scope.row[scope.column.property]!=null'> <el-tag v-for="(item, index) in (scope.row[scope.column.property]!=null ? scope.row[scope.column.property].toString().split(',') : [])" :key="index" size="${cellType.size}" style="margin:3px;" type="${column.tagType}">{{item.trim()}}</el-tag></div>`;
+
+
+                    } else if (column.type == "Img") {
+                        const baseUrl = Forguncy.Helper.SpecialPath.getBaseUrl() + "Upload/";
+                        var size = "18px";
+                        switch (cellType.size) {
+                            case "small":
+                                size = "18px";
+                                break;
+                            case "default":
+                                size = "22px";
+                                break;
+                            case "large":
+                                size = "24px";
+                                break;
+                            default:
+                                size = "22px";
+                                break;
+                        }
+                        slot += `
+                        <div v-if='scope.column.property=="${column.dataColumnName}" && scope.row[scope.column.property]!=null' style="display:flex;justify-content: center;cursor-pointer:${column.isClick ? "pointer" : "auto"};">
+                        <el-image
+                        style="width: ${size}; height: ${size};border-radius:3px;" :src="scope.row[scope.column.property] ? '${baseUrl}' + scope.row[scope.column.property] + '?imageSize=1' : ''" fit="${column.imgType}" lazy><template #error><div style="width: 18px; height: 18px"></div></template>
+                        </el-image>
+                        </div>`;
+                    } else {
+                        slot += ``
+                    }
+                }
+            }
+
+            return slot;
+        }
+
         reload() {
             this.queryElTable();
         }
@@ -466,7 +541,7 @@ height="100%"
             if (typeof data === "string") {
                 data = JSON.parse(data);
             }
-            if (Array.isArray(data) && data.length > 0) {//&& cellType.autoGenerateColumnsByDataSource
+            if (Array.isArray(data) && data.length > 0) {
                 const sample = data[0];
                 if (this.isPlainObject(sample)) {
 
