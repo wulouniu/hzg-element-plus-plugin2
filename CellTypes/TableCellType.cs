@@ -666,8 +666,12 @@ namespace ElementUI
         vertical
     }
 
-    public class ActionButton : ObjectPropertyBase, INamedObject
+    public class ActionButton : ObjectPropertyBase, INamedObject, ISupportUIPermission
     {
+        [OrderWeight(99)]
+        [DisplayName("按钮权限")]
+        public List<UIPermission> UIPermissions { get; set; } = GetDefaultPermission();
+
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
         [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]
         public string type { get; set; } = "button";
@@ -720,6 +724,17 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object Commands { get; set; }
 
+
+        public static List<UIPermission> GetDefaultPermission()
+        {
+            var defaultAllowRoles = new List<string>() { "FGC_Anonymous" };
+            return new List<UIPermission>
+            {
+                new UIPermission(){ Scope = UIPermissionScope.Enable, AllowRoles = defaultAllowRoles },
+                new UIPermission(){ Scope = UIPermissionScope.Editable, AllowRoles = defaultAllowRoles },
+                new UIPermission(){ Scope = UIPermissionScope.Visible, AllowRoles = defaultAllowRoles },
+            };
+        }
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(icon))
