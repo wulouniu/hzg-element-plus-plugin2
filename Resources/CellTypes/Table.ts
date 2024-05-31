@@ -38,6 +38,7 @@ namespace ElementCellTypes {
         iconWidth: number;
         iconHeight: number;
         showCondition: string;
+        UIPermissions: Forguncy.Plugin.UIPermission[];
     }
     interface IColumn extends IColumnBase {
         sortable: boolean;
@@ -149,7 +150,7 @@ height="100%"
        <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center" align="right">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <template v-if="item.type === 'icon' && item.icon && shouldShowButton(scope.row,item.showCondition)">
+                    <template v-if="item.type === 'icon' && item.icon && shouldShowButton(scope.row,item)">
                         <el-icon
                             v-if="item.isIconSvg"
                             v-html="item.icon.props.icon"
@@ -162,15 +163,16 @@ height="100%"
                             :src="item.icon.props.src"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
+                            @click.stop="handleActionClick(scope.row, item)" />
                     </template>
-                    <el-button v-else-if="item.type === 'button'  && shouldShowButton(scope.row,item.showCondition)"
+                    <el-button v-else-if="item.type === 'button'  && shouldShowButton(scope.row,item)"
                         class="fgc-el-table-opr-button"
                         :round="item.shape === 'round'"
                         :circle="item.shape === 'circle'"
-                        @click="handleActionClick(scope.row, item)"
+                        @click.stop="handleActionClick(scope.row, item)"
                         :icon="item.icon" bg text
                         :style="getOperationButtonStyle(item)"
+                        :disabled="getDisabled(item)"
                     >
                         {{ item.Name }}
                     </el-button>
@@ -178,8 +180,9 @@ height="100%"
                         :underline="false"
                         class="fgc-el-table-opr-link"
                         :style="getOperationLinkStyle(item)"
-                        @click="handleActionClick(scope.row, item)"
-                        v-if="shouldShowButton(scope.row,item.showCondition)"
+                        @click.stop="handleActionClick(scope.row, item)"
+                        v-if="shouldShowButton(scope.row,item)"
+                        :disabled="getDisabled(item)"
                     >{{ item.Name }}</el-link>
                 </template>
              </template>
@@ -239,12 +242,22 @@ height="100%"
                         this.handleRowCommand(row, cellType.RowClickCommand);
                     },
                     handleActionClick(row, actionButton: IActionButton) {
-                        const commands = actionButton.Commands;
-                        if (commands) {
-                            const initParam = {};
-                            initParam[commands.ParamProperties["dataRow"]] = row;
-                            self.executeCustomCommandObject(commands, initParam);
+                        var authority = true;
+                        var up = actionButton.UIPermissions.find(x => { return x.Scope == 2 });
+
+                        if (up) {
+                            authority = up.AllowRoles && self.checkAuthority(2);
                         }
+
+                        if (authority) {
+                            const commands = actionButton.Commands;
+                            if (commands) {
+                                const initParam = {};
+                                initParam[commands.ParamProperties["dataRow"]] = row;
+                                self.executeCustomCommandObject(commands, initParam);
+                            }
+                        }
+
                     },
                     handleDoubleRowClick(row) {
                         this.handleRowCommand(row, cellType.RowDoubleClickCommand, "doubleClick");
@@ -345,19 +358,39 @@ height="100%"
                         });
                         return summary;
                     },
-                    shouldShowButton(item, str) {
-                        // 如果没有设置 showCondition，直接显示按钮
-                        if (!str) {
-                            return true;
-                        }
-                        // 如果设置了 showCondition，尝试安全地评估这个条件
-                        try {
-                            // 使用 new Function 来避免直接使用 eval
-                            const func = new Function('item', `return ${str};`);
-                            return func(item);
-                        } catch (error) {
+                    getDisabled(item: IActionButton) {
+                        var authority = false;
+                        var up = item.UIPermissions.find(x => { return x.Scope == 2 });
+                        if (up) {
+                            return !up.AllowRoles && self.checkAuthority(2);
+                        } else {
                             return false;
                         }
+                    },
+                    shouldShowButton(row, item: IActionButton) {
+                        // 查看是否设置了JS显示条件
+                        var authority = true;
+                        var up = item.UIPermissions.find(x => { return x.Scope == 1 });
+                        if (up) {
+                            authority = up.AllowRoles && self.checkAuthority(1);
+                        }
+                        if (authority) {
+                            var str = item.showCondition;
+                            if (!str) {
+                                return true;
+                            }
+                            // 如果设置了JS显示条件，尝试安全地评估这个条件
+                            try {
+                                // 使用 new Function 来避免直接使用 eval
+                                const func = new Function('item', `return ${str};`);
+                                return func(item);
+                            } catch (error) {
+                                return false;
+                            }
+                        } else {
+                            return false
+                        }
+
                     },
                     columnMethod({ row, column, rowIndex, columnIndex }) {
                         // 如果开启自动合并列，则执行逻辑

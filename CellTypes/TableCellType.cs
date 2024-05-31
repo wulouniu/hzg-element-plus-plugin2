@@ -734,9 +734,8 @@ namespace ElementUI
             var defaultAllowRoles = new List<string>() { "FGC_Anonymous" };
             return new List<UIPermission>
             {
-                new UIPermission(){ Scope = UIPermissionScope.Enable, AllowRoles = defaultAllowRoles },
-                new UIPermission(){ Scope = UIPermissionScope.Editable, AllowRoles = defaultAllowRoles },
-                new UIPermission(){ Scope = UIPermissionScope.Visible, AllowRoles = defaultAllowRoles },
+                new UIPermission(){ Scope = UIPermissionScope.Visible, AllowRoles = defaultAllowRoles },//可见性
+                new UIPermission(){ Scope = UIPermissionScope.Enable, AllowRoles = defaultAllowRoles },//可用性
             };
         }
         public override bool GetDesignerPropertyVisible(string propertyName)
