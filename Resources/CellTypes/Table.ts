@@ -141,7 +141,7 @@ height="100%"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
                             @click="handleActionClick(scope.row, item)" />
-                    </template>
+                    </template> 
                     <el-button v-else-if="item.type === 'button'"
                         :size="getOperationButtonSize(item)"
                         class="fgc-el-table-opr-button"

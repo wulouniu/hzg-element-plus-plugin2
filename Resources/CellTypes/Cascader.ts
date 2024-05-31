@@ -119,6 +119,7 @@ ref="elInput"
                         return value;
                     },
                     setValue(value) {
+
                         if (self.isEmpty(value)) {
                             this.value = null;
                             return;
@@ -148,7 +149,15 @@ ref="elInput"
                                     return item.children;
                                 }, this.options);
                             }
-                            this.value = values;
+
+                            const set = new Set(values);
+
+                            // fix FORGUNCY-22239 [FromCN] will scroll up when do select in Cascader dropdown
+                            // 需要判断两个Set是否一致，只有不一致的时候才需要重新赋值，
+                            // 否则的话，可能现有的值和要设置的值一样，但是数组项顺序不一样，这会导致UI重新渲染
+                            if (!this.equalsSet(new Set(this.value), set)) {
+                                this.value = Array.from(set);
+                            }
                         } else {
                             const flatOptions = TreeHelper.flat(this.options);
 
@@ -157,6 +166,17 @@ ref="elInput"
                             const option = flatOptions.find(o => o.value == value);
                             this.value = option?.value ?? value ?? null;
                         }
+                    },
+                    equalsSet(a, b) {
+                        if (a.size !== b.size) {
+                            return false;
+                        }
+                        for (let i of a) {
+                            if (!b.has(i)) {
+                                return false;
+                            }
+                        }
+                        return true;
                     },
                     disable() {
                         this.disabled = true;
