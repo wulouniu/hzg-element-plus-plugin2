@@ -81,9 +81,7 @@ namespace ElementCellTypes {
 
             //如果开启自动列，那么就用绑定数据源的列配置，否则就合并定义列和数据源列
             if (cellType.autoGenerateColumnsByDataSource) {
-
                 cellType.columns = cellType.bindingColumns;
-
             } else if (cellType.bindingColumns.length > 0) {
                 cellType.columns = cellType.bindingColumns.map(el => {
                     var findcolumns = cellType.columns.find(item => { return item.dataColumnName == el.dataColumnName })
@@ -94,9 +92,6 @@ namespace ElementCellTypes {
                     }
                 });
             }
-
-
-
 
             const option = {
                 el: "#" + this.uId,
@@ -147,7 +142,6 @@ height="100%"
         :label="item.label"
         :fixed="item.colfixed=='false'?false:item.colfixed"
         >
-        
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
@@ -428,8 +422,6 @@ height="100%"
                 for (var i = 0; i < cellType.columns.length; i++) {
                     const column = cellType.columns[i];
                     if (column.type == "Tag") {
-                        //slot += `<template  v-if='scope.column.property=="${column.dataColumnName}"  && scope.row[scope.column.property]!=null'><el-tag type='${column.tagType}'>{{ scope.row[scope.column.property] }}</el-tag></template>`;
-
                         slot += `<div class="tagflex" style="justify-content:center;cursor:${column.isClick ? "pointer" : "auto"}; " v-if='scope.column.property=="${column.dataColumnName}" && scope.row[scope.column.property]!=null'> <el-tag v-for="(item, index) in (scope.row[scope.column.property]!=null ? scope.row[scope.column.property].toString().split(',') : [])" :key="index" size="${cellType.size}" style="margin:3px;" type="${column.tagType}">{{item.trim()}}</el-tag></div>`;
 
 

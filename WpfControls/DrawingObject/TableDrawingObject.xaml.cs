@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using static ElementUI.WpfControls.VirtualizedTableDrawingControl;
 
 namespace ElementUI.WpfControls
 {
@@ -360,26 +361,24 @@ namespace ElementUI.WpfControls
             ElementTableName = cellType.ElTableName;
             AutoGenerateColumnsByDataSource = cellType.autoGenerateColumnsByDataSource;
 
-            //原逻辑
-            //if (AutoGenerateColumnsByDataSource)
-            //{
-            //    ColumnSettings = cellType.bindingOptions?.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
-            //}
-            //else
-            //{
-            //    ColumnSettings = cellType.columns?.Select(x => x as ColumnSetting).ToList();
-            //}
+            //新逻辑合并数据源和自定义列，同步新的列名和排除隐藏列
+            var columnList = new List<ColumnSetting>();
+            foreach (var item in cellType.bindingOptions?.Columns)
+            {
+                var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == item.ColumnName);
+                if (columnSetting != null)
+                {
+                    if (!columnSetting.hide)
+                        columnList.Add(new ColumnSetting() { label = columnSetting.label });
+                }
+                else
+                {
+                    columnList.Add(new ColumnSetting() { label = item.ColumnName });
+                }
 
-            //新逻辑，无论开不开启自动列，都显示所有，隐藏列除外
-
-            ColumnSettings = cellType.bindingOptions?.Columns
-    .Where(x =>
-    {
-        var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == x.ColumnName);
-        return columnSetting == null || !columnSetting.hide;
-    })
-    .Select(x => new ColumnSetting() { label = x.ColumnName })
-    .ToList();
+            };
+            ColumnSettings = columnList.ToList();
+            //新逻辑结束
 
             if (ColumnSettings == null)
             {

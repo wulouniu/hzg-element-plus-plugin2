@@ -618,8 +618,8 @@ namespace ElementUI
 
         [OrderWeight(18)]
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
-        [DefaultValue(false)]
-        public bool showOverflowTooltip { get; set; } = false;
+        [DefaultValue(true)]
+        public bool showOverflowTooltip { get; set; } = true;
 
         [OrderWeight(19)]
         [SRDisplayName("隐藏该列")]
