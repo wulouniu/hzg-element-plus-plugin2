@@ -305,9 +305,9 @@ height="100%"
                             } else {
                                 const values: any[] = data.map(x => x[column.property]);
                                 const columnSetting = this.columns.find(x => x.label === column.label);
-                                if (self.isEmpty(columnSetting?.formatStr) && values.every(x => typeof x === "number" || self.isEmpty(x))) {
-                                    const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + y, 0);
-                                    summary[index] = (isNaN(total) || total === 0) ? null : total;
+                                if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
+                                    const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + Number(y), 0);
+                                    summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.formatStr, total).text;
                                 }
                             }
                         });
@@ -346,6 +346,24 @@ height="100%"
                 this.vue.sumText = value?.toString();
             });
             super.onPageLoaded(info);
+        }
+
+        public getCustomSlotByPath(slotPath: SlotPath): string {
+            let slot = super.getCustomSlotByPath(slotPath);
+            if (!slot) {
+                slot = "";
+                const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+                for (var i = 0; i < cellType.columns.length; i++) {
+                    const column = cellType.columns[i];
+                    if (column.label == "ID") {
+                        slot += `<el-tag v-if='scope.column.property=="${column.label}"' type='warning'>{{ scope.row[scope.column.property] }}</el-tag>`;
+                    }
+                    else if (column.label == "Text") {
+                        slot += `<el-tag v-if='scope.column.property=="${column.label}"' type='error'>{{ scope.row[scope.column.property] }}</el-tag>`;
+                    }
+                }
+            }
+            return slot;
         }
 
         reload() {
