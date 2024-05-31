@@ -12,6 +12,7 @@ using ElementUI.Properties;
 using System.Windows;
 using ElementUI.WpfControls;
 using GrapeCity.Forguncy.Plugin.Attributes;
+using System.Reflection;
 
 namespace ElementUI
 {
@@ -106,18 +107,26 @@ namespace ElementUI
                     initParams.Add("value", "单元格值");
                 }
 
+                //这里修改原版逻辑为：如果绑定了数据源，则将数据源中的映射名称作为几个事件的内置参数
+                IEnumerable<string> columnNames;
+                
                 if (CellType.bindingOptions != null)
                 {
-                    var columnNames = CellType.autoGenerateColumnsByDataSource
-                        ? CellType.bindingOptions.Columns.Select(x => x.ColumnName)
-                        : CellType.columns.Select(x => x.Name);
-                    int index = 0;
-                    foreach (var columnName in columnNames)
-                    {
-                        initParams.Add(columnName + index, pointer + columnName);
-                        index++;
-                    }
+                    columnNames = CellType.bindingOptions.Columns.Select(x => x.ColumnName);
+                    
                 }
+                else
+                {
+                    columnNames= CellType.columns.Select(x => x.Name);
+                }
+
+                int index = 0;
+                foreach (var columnName in columnNames)
+                {
+                    initParams.Add(columnName + index, pointer + columnName);
+                    index++;
+                }
+
                 return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
             }
             return base.GetEditorSetting(property, builderContext);
@@ -125,11 +134,6 @@ namespace ElementUI
 
         public void PostGenerate(IBuilderContextBase builderContext)
         {
-            //if (!CellType.autoGenerateColumnsByDataSource)
-            //{
-            //    return;
-            //}
-
             var columnSettings = new List<ColumnSetting>();
             if (CellType.bindingOptions?.TableName != null)
             {
