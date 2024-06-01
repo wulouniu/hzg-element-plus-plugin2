@@ -51,6 +51,8 @@ namespace ElementCellTypes {
         headerAlign: string;
         filter: boolean;
         multipleFilter: boolean;
+        autoMerge: boolean;
+        autoMergeBasedColumnName: string;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -67,8 +69,14 @@ namespace ElementCellTypes {
             const self = this;
             const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+
             if (cellType.autoGenerateColumnsByDataSource) {
-                cellType.columns = cellType.bindingColumns;
+                if (this.isDesignerPreview) {
+                    cellType.columns = <IColumn[]>this.designerPreviewCustomArgs[1];
+                }
+                else {
+                    cellType.columns = cellType.bindingColumns;
+                }
             }
             cellType.columns.forEach(c => {
                 c.label = this.getApplicationResource(c.label);
@@ -91,6 +99,7 @@ ref="elTable"
 :show-summary="showSummary"
 :sum-text="sumText"
 :summary-method="formatSummary"
+:span-method="spanMethod"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -119,7 +128,9 @@ height="100%"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
-        :label="item.label">
+        :label="item.label"
+        :fixed="item.colfixed=='false'?false:item.colfixed"
+        >
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
@@ -312,6 +323,31 @@ height="100%"
                             }
                         });
                         return summary;
+                    },
+                    spanMethod({ row, column, rowIndex, columnIndex }) {
+                        // 如果开启自动合并列，则执行逻辑
+                        const dataColumn = this.columns.find(x => x.key == column.columnKey);
+                        if (dataColumn && dataColumn.autoMerge) {
+                            if (rowIndex === 0 || this.tableData[rowIndex - 1][column.property] !== row[column.property] || !self.isBaseColumnMerge(dataColumn, rowIndex, [column.label])) {
+                                // 当前行是第一行或当前行的值与上一行的值不同，开始新的合并
+                                let rowspan = 1;
+                                for (let i = rowIndex + 1; i < this.tableData.length; i++) {
+                                    if (this.tableData[i][column.property] === row[column.property]) {
+                                        if (!self.isBaseColumnMerge(dataColumn, i, [column.label])) {
+                                            break;
+                                        }
+                                        rowspan++;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                                return [rowspan, 1];
+                            } else {
+                                // 当前行的值与上一行的值相同，不显示当前单元格（因为它已经被合并到上一行了）
+                                return [0, 0];
+                            }
+                        }
+                        return [1, 1];
                     }
                 },
                 created() {
@@ -346,6 +382,24 @@ height="100%"
                 this.vue.sumText = value?.toString();
             });
             super.onPageLoaded(info);
+        }
+
+        public isBaseColumnMerge(dataColumn: IColumnBase, rowIndex: number, visitedColumns: string[]) {
+            if (!dataColumn.autoMerge) {
+                return true;
+            }
+            const basedColumnName = dataColumn.autoMergeBasedColumnName;
+            const basedColumn = this.vue.columns.find(x => x.label == basedColumnName);
+            if (basedColumn && basedColumn.autoMerge && !visitedColumns.includes(basedColumnName)) {
+                if (this.vue.tableData[rowIndex - 1][basedColumn.dataColumnName] !== this.vue.tableData[rowIndex][basedColumn.dataColumnName]) {
+                    return false;
+                }
+                if (basedColumn.autoMergeBasedColumnName) {
+                    return this.isBaseColumnMerge(basedColumn.autoMergeBasedColumnName, rowIndex, [...visitedColumns, basedColumnName]);
+                }
+                return true;
+            }
+            return true;
         }
 
         public getCustomSlotByPath(slotPath: SlotPath): string {
@@ -391,6 +445,10 @@ height="100%"
         }
 
         public async queryElTable() {
+            if (this.isDesignerPreview) {
+                this.setDataSource(this.designerPreviewCustomArgs[0]);
+                return;
+            }
             const tableCellType = <ITableCellTypeParam>this.CellElement.CellType;
             const query = <Forguncy.Plugin.queryDataOption>{};
             if (this._orderParam) {

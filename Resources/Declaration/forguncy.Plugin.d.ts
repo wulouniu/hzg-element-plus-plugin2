@@ -473,6 +473,25 @@ declare namespace Forguncy.Plugin {
          * <cn>查询配置。</cn>
          */
         clearBindingDataSourceValueCache(bindingDataSourceModel: any, options: queryDataOption): void;
+
+
+        /**
+         * <en>Is Designer Preview</en>
+         * <cn>是否是设计时预览</cn>
+         */
+        isDesignerPreview: boolean;
+
+        /**
+         * <en>Designer Preview Custom Params</en>
+         * <cn>设计时预览自定义参数</cn>
+         */
+        designerPreviewCustomArgs: unknown[];
+
+        /**
+         * <en>Show Designer Preview Error</en>
+         * <cn>在设计时预览里面显示错误信息</cn>
+         */
+        showDesignerPreviewError: (message: string) => void;
     }
 
     /**

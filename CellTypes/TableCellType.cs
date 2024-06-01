@@ -64,9 +64,49 @@ namespace ElementUI
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
-            var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
-            var control = new TableDrawingControl(cellStyle, CellType, drawingHelper);
-            return control;
+            return drawingHelper.GetHeadlessBrowserPreviewControl(new GetHeadlessBrowserPreviewControlOptions()
+            {
+                EffectPreviewPropertyNames = new string[]
+                {
+                        nameof(TableCellType.actionButtons),
+                        nameof(TableCellType.autoGenerateColumnsByDataSource),
+                        nameof(TableCellType.bindingColumns),
+                        nameof(TableCellType.bindingOptions),
+                        nameof(TableCellType.border),
+                        nameof(TableCellType.columns),
+                        nameof(TableCellType.fit),
+                        nameof(TableCellType.operationColumnWidth),
+                        nameof(TableCellType.showActionButtons),
+                        nameof(TableCellType.showHeader),
+                        nameof(TableCellType.showIndexColumn),
+                        nameof(TableCellType.showSelectColumn),
+                        nameof(TableCellType.showSummary),
+                        nameof(TableCellType.size),
+                        nameof(TableCellType.stripe),
+                        nameof(TableCellType.sumText)
+                },
+                GenerateCustomArgsAsync = async () =>
+                {
+                    var data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.bindingOptions);
+                    var columnSettings = new List<ColumnSetting>();
+                    if (CellType.autoGenerateColumnsByDataSource)
+                    {
+                        var firstRow = data.FirstOrDefault();
+                        if (firstRow != null)
+                        {
+                            foreach (var item in firstRow)
+                            {
+                                columnSettings.Add(new ColumnSetting()
+                                {
+                                    label = item.Key.ToString(),
+                                    dataColumnName = item.Key.ToString()
+                                });
+                            }
+                        }
+                    }
+                    return new object[] { data, columnSettings };
+                }
+            });
         }
 
         public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
@@ -431,7 +471,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
-        [OrderWeight(7)]
+        [OrderWeight(8)]
         [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
@@ -457,6 +497,9 @@ namespace ElementUI
                 key = key,
                 align = align,
                 headerAlign = headerAlign,
+                autoMerge = autoMerge,
+                autoMergeBasedColumnName = autoMergeBasedColumnName,
+                colfixed = colfixed,
                 minWidth = minWidth,
                 formatStr = formatStr,
                 showOverflowTooltip = showOverflowTooltip,
@@ -466,6 +509,15 @@ namespace ElementUI
                 filter = filter,
                 multipleFilter = multipleFilter
             };
+        }
+
+        public override bool GetDesignerPropertyVisible(string propertyName)
+        {
+            if (propertyName == nameof(autoMergeBasedColumnName))
+            {
+                return autoMerge;
+            }
+            return base.GetDesignerPropertyVisible(propertyName);
         }
     }
 
@@ -508,26 +560,43 @@ namespace ElementUI
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
 
-        [OrderWeight(8)]
+        [OrderWeight(7)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnFix))]
+        [DefaultValue("false")]
+        [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_ColumnFix_CondidateValues))]
+        public string colfixed { get; set; } = "false";
+
+        [OrderWeight(9)]
         [SRDisplayName(nameof(Resources.TableCellType_Filter))]
         [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
         [DefaultValue(false)]
         public bool filter { get; set; } = false;
 
-        [OrderWeight(9)]
+        [OrderWeight(10)]
         [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
         [DefaultValue(false)]
         public bool multipleFilter { get; set; } = false;
 
-        [OrderWeight(10)]
+        [OrderWeight(11)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
 
-        [OrderWeight(11)]
+        [OrderWeight(12)]
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
         [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
+
+        [OrderWeight(13)]
+        [SRDisplayName(nameof(Resources.TableCellType_autoMerge))]
+        [DefaultValue(false)]
+        public bool autoMerge { get; set; } = false;
+
+        [OrderWeight(14)]
+        [TextProperty]
+        [SRDisplayName(nameof(Resources.TableCellType_autoMergeBasedColumnName))]
+        [SRDescription(nameof(Resources.TableCellType_autoMergeBasedColumnName_description))]
+        public string autoMergeBasedColumnName { get; set; }
 
         [Browsable(false)]
         [DiffJsonIgnore]
