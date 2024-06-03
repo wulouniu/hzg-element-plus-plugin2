@@ -676,7 +676,7 @@ namespace ElementUI
         
         [SRDisplayName("按钮权限")]
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
-        public List<UIPermission> UIPermissions
+        public List<UIPermission> UIPermissions 
         {
             get
             {
