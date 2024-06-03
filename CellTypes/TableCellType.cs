@@ -672,9 +672,43 @@ namespace ElementUI
 
     public class ActionButton : ObjectPropertyBase, INamedObject, ISupportUIPermission
     {
-        [OrderWeight(99)]
-        [DisplayName("按钮权限")]
-        public List<UIPermission> UIPermissions { get; set; } = GetDefaultPermission();
+        List<UIPermission> _uIPermissions;
+        
+        [SRDisplayName("按钮权限")]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<UIPermission> UIPermissions
+        {
+            get
+            {
+                if (_uIPermissions == null)
+                {
+                    List<UIPermissionScope> permissions = new List<UIPermissionScope>() { UIPermissionScope.Enable, UIPermissionScope.Visible };
+                    var inputCellTypeBase = this;
+                    if (inputCellTypeBase is ISupportReadOnly)
+                    {
+                        permissions.Add(UIPermissionScope.Editable);
+                    }
+                    _uIPermissions = Utils.GetDefaultPermission(permissions.ToArray());
+                }
+                return _uIPermissions;
+            }
+            set
+            {
+                if (value != null)
+                {
+                    value = value.Where(i =>
+                    {
+                        if (i.Scope == UIPermissionScope.Editable)
+                        {
+                            var inputCellTypeBase = this;
+                            return inputCellTypeBase is ISupportReadOnly;
+                        }
+                        return true;
+                    }).ToList();
+                }
+                _uIPermissions = value;
+            }
+        }
 
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
         [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]
