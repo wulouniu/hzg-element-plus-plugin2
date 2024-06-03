@@ -363,20 +363,32 @@ namespace ElementUI.WpfControls
 
             //新逻辑合并数据源和自定义列，同步新的列名和排除隐藏列
             var columnList = new List<ColumnSetting>();
-            foreach (var item in cellType.bindingOptions?.Columns)
+            if (cellType.bindingOptions != null)
             {
-                var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == item.ColumnName);
-                if (columnSetting != null)
+                foreach (var item in cellType.bindingOptions?.Columns)
                 {
-                    if (!columnSetting.hide)
-                        columnList.Add(new ColumnSetting() { label = columnSetting.label });
-                }
-                else
-                {
-                    columnList.Add(new ColumnSetting() { label = item.ColumnName });
-                }
+                    var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == item.ColumnName);
+                    if (columnSetting != null)
+                    {
+                        if (!columnSetting.hide)
+                            columnList.Add(new ColumnSetting() { label = columnSetting.label });
+                    }
+                    else
+                    {
+                        columnList.Add(new ColumnSetting() { label = item.ColumnName });
+                    }
 
-            };
+                };
+            }
+            else
+            {
+                foreach (ColumnSetting item in cellType.columns.Cast<ColumnSetting>())
+                {
+                    if (!item.hide)
+                        columnList.Add(item);
+                };
+            }
+
             ColumnSettings = columnList.ToList();
             //新逻辑结束
 
