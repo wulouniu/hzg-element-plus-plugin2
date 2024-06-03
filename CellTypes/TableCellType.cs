@@ -109,15 +109,15 @@ namespace ElementUI
 
                 //这里修改原版逻辑为：如果绑定了数据源，则将数据源中的映射名称作为几个事件的内置参数
                 IEnumerable<string> columnNames;
-                
+
                 if (CellType.bindingOptions != null)
                 {
                     columnNames = CellType.bindingOptions.Columns.Select(x => x.ColumnName);
-                    
+
                 }
                 else
                 {
-                    columnNames= CellType.columns.Select(x => x.Name);
+                    columnNames = CellType.columns.Select(x => x.Name);
                 }
 
                 int index = 0;
@@ -540,12 +540,13 @@ namespace ElementUI
                 isClick = isClick,
                 type = type,
                 tagType = tagType,
-                imgType = imgType
+                imgType = imgType,
+                UIPermissions = UIPermissions
             };
         }
     }
 
-    public class ColumnSettingBase : ObjectPropertyBase
+    public class ColumnSettingBase : ObjectPropertyBase, ISupportUIPermission
     {
         public ColumnSettingBase()
         {
@@ -644,6 +645,32 @@ namespace ElementUI
         [DiffJsonIgnore]
         public string key { get; set; }
 
+        //增加列的权限控制
+        List<UIPermission> _uIPermissions;
+
+        [OrderWeight(99)]
+        [SRDisplayName("列权限")]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        public List<UIPermission> UIPermissions
+        {
+            get
+            {
+                if (_uIPermissions == null)
+                {
+                    List<UIPermissionScope> permissions = new List<UIPermissionScope>() { UIPermissionScope.Visible };
+                    _uIPermissions = Utils.GetDefaultPermission(permissions.ToArray());
+                }
+                return _uIPermissions;
+            }
+            set
+            {
+                if (value != null)
+                {
+                    value = value.ToList();
+                }
+                _uIPermissions = value;
+            }
+        }
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(multipleFilter))
@@ -673,21 +700,16 @@ namespace ElementUI
     public class ActionButton : ObjectPropertyBase, INamedObject, ISupportUIPermission
     {
         List<UIPermission> _uIPermissions;
-        
+
         [SRDisplayName("按钮权限")]
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
-        public List<UIPermission> UIPermissions 
+        public List<UIPermission> UIPermissions
         {
             get
             {
                 if (_uIPermissions == null)
                 {
                     List<UIPermissionScope> permissions = new List<UIPermissionScope>() { UIPermissionScope.Enable, UIPermissionScope.Visible };
-                    var ActionButtonBase = this;
-                    if (ActionButtonBase is ISupportReadOnly)
-                    {
-                        permissions.Add(UIPermissionScope.Editable);
-                    }
                     _uIPermissions = Utils.GetDefaultPermission(permissions.ToArray());
                 }
                 return _uIPermissions;
@@ -696,15 +718,7 @@ namespace ElementUI
             {
                 if (value != null)
                 {
-                    value = value.Where(i =>
-                    {
-                        if (i.Scope == UIPermissionScope.Editable)
-                        {
-                            var ActionButtonBase = this;
-                            return ActionButtonBase is ISupportReadOnly;
-                        }
-                        return true;
-                    }).ToList();
+                    value = value.ToList();
                 }
                 _uIPermissions = value;
             }
@@ -762,16 +776,6 @@ namespace ElementUI
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object Commands { get; set; }
 
-
-        public static List<UIPermission> GetDefaultPermission()
-        {
-            var defaultAllowRoles = new List<string>() { "FGC_Anonymous" };
-            return new List<UIPermission>
-            {
-                new UIPermission(){ Scope = UIPermissionScope.Visible, AllowRoles = defaultAllowRoles },//可见性
-                new UIPermission(){ Scope = UIPermissionScope.Enable, AllowRoles = defaultAllowRoles },//可用性
-            };
-        }
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(icon))

@@ -63,6 +63,7 @@ namespace ElementCellTypes {
         type: string;
         imgType: string;
         tagType: string;
+        UIPermissions: Forguncy.Plugin.UIPermission[];
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -126,7 +127,7 @@ height="100%"
   </template>
   <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
-        v-if="!item.hide"
+        v-if="getcolumnVisible(item)"
         :sortable="item.sortable?(json?true:'custom'): false"
         :column-key="item.key"
         :prop="item.dataColumnName"
@@ -156,7 +157,7 @@ height="100%"
                             v-html="item.icon.props.icon"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
+                            @click.stop="handleActionClick(scope.row, item)" />
                         <el-image v-else
                             class="el-icon"
                             fit="contain"
@@ -172,7 +173,7 @@ height="100%"
                         @click.stop="handleActionClick(scope.row, item)"
                         :icon="item.icon" bg text
                         :style="getOperationButtonStyle(item)"
-                        :disabled="getDisabled(item)"
+                        :disabled="getDisabled(item,2)"
                     >
                         {{ item.Name }}
                     </el-button>
@@ -182,7 +183,7 @@ height="100%"
                         :style="getOperationLinkStyle(item)"
                         @click.stop="handleActionClick(scope.row, item)"
                         v-if="shouldShowButton(scope.row,item)"
-                        :disabled="getDisabled(item)"
+                        :disabled="getDisabled(item,2)"
                     >{{ item.Name }}</el-link>
                 </template>
              </template>
@@ -358,23 +359,46 @@ height="100%"
                         });
                         return summary;
                     },
-                    getDisabled(item: IActionButton) {
-                        var authority = false;
+                    getDisabled(item: any, scope: Forguncy.Plugin.UIPermissionScope) {
+                        var authority = true;
                         var up = item.UIPermissions.find(x => { return x.Scope == 2 });
                         if (up) {
-                            return !up.AllowRoles && self.checkAuthority(2);
-                        } else {
-                            return false;
+                            let isEnabled = !!(up && up.Enabled);
+                            if (isEnabled) {
+                                authority = self.checkRoleAuthority(up.AllowRoles);
+                            }
                         }
+                        return !authority;
+                    },
+                    getcolumnVisible(item: IColumn) {
+                        // 查看是否设置了JS显示条件
+                        if (item.hide) {
+                            return false;
+                        } else {
+                            var authority = true;
+                            var up = item.UIPermissions.find(x => { return x.Scope == 1 });
+                            if (up) {
+                                let isEnabled = !!(up && up.Enabled);
+                                if (isEnabled) {
+                                    authority = self.checkRoleAuthority(up.AllowRoles);
+                                }
+                            }
+
+                            return authority;
+                        }
+
                     },
                     shouldShowButton(row, item: IActionButton) {
-                        // 查看是否设置了JS显示条件
                         var authority = true;
                         var up = item.UIPermissions.find(x => { return x.Scope == 1 });
                         if (up) {
-                            authority = up.AllowRoles && self.checkAuthority(1);
+                            let isEnabled = !!(up && up.Enabled);
+                            if (isEnabled) {
+                                authority = self.checkRoleAuthority(up.AllowRoles);
+                            }
                         }
                         if (authority) {
+                            // 查看是否设置了JS显示条件
                             var str = item.showCondition;
                             if (!str) {
                                 return true;
