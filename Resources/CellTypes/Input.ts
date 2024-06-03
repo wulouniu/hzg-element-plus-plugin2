@@ -5,13 +5,15 @@ namespace ElementCellTypes {
         maxlength?: object;
         showWordLimit: boolean;
         placeholder: string;
+        PrependText: object;
+        AppendText: object;
         clearable: boolean;
         IsDisabled: boolean;
         prefixIcon: Icon;
         suffixIcon: Icon;
         ReadOnly: boolean;
         resize: string;
-        IsSelectAllOnFocus:boolean;
+        IsSelectAllOnFocus: boolean;
     }
 
     export class InputCellType extends InputCellTypeBase<IInputCellTypeParam> {
@@ -23,13 +25,15 @@ namespace ElementCellTypes {
             const option = {
                 template: `
 <el-input v-model="input"
-:type="type" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
+:type="type" :rows="2" :maxlength="maxlength" :show-word-limit="showWordLimit" :readonly="readonly"
 :placeholder="placeholder" :clearable="clearable" :showPassword="showPassword" :resize="resize"
 ref="elInput"
 :disabled="disabled" :suffixIcon="suffixIcon" :prefixIcon="prefixIcon"
 @blur="handleBlur"
 @focus="handleFocus"
 @change="handleChange">
+<template #prepend v-if="PrependText">{{PrependText}}</template>
+<template #append v-if="AppendText">{{AppendText}}</template>
 </el-input>
 `,
 
@@ -40,6 +44,8 @@ ref="elInput"
                         maxlength: self.getMaxLength(),
                         showWordLimit: cellType.showWordLimit,
                         placeholder: cellType.placeholder,
+                        PrependText: self.getFormulaData('PrependText'),
+                        AppendText: self.getFormulaData('AppendText'),
                         clearable: cellType.clearable,
                         showPassword: cellType.type === "password",
                         disabled: cellType.IsDisabled,
@@ -91,7 +97,7 @@ ref="elInput"
                             inputJqel.css("height", self.getContainer().height() + "px");
                         }
                     }
-                } 
+                }
             };
 
             this.createVueApp(option);
@@ -99,6 +105,14 @@ ref="elInput"
             this.onDependenceCellValueChanged(() => {
                 if (this.isFormula(cellType.maxlength)) {
                     this.vue.maxlength = this.getMaxLength();
+                }
+
+                if (this.isFormula(cellType.PrependText)) {
+                    this.vue.PrependText = this.getFormulaData('PrependText');
+                }
+
+                if (this.isFormula(cellType.AppendText)) {
+                    this.vue.AppendText = this.getFormulaData('AppendText');
                 }
             });
             super.onPageLoaded(info);
@@ -114,8 +128,13 @@ ref="elInput"
                 return null;
             }
             return value;
-        } 
-        
+        }
+
+        public getFormulaData(name) {
+            const formula = (<IInputCellTypeParam>this.CellElement.CellType)[name];
+            return this.evaluateFormula(formula);
+        }
+
         public setFocus() {
             this.Focus();
         }

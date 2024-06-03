@@ -71,11 +71,27 @@ namespace ElementUI
         [SRComboProperty(ValueList = "top|bottom|left|right", DisplayList = nameof(Resources.TabHeaderCellType_position_DisplayList))]
         public string position { get; set; } = "top";
 
+        [SRDisplayName("背景颜色")]
+        [ColorProperty]
+        public string backgroundcolor { get; set; }
+
         [SRDisplayName(nameof(Resources.TabHeader_stretch))]
         [BoolProperty]
         public bool stretch { get; set; }
 
         public bool NeedFormatDefaultValue => false;
+
+        [SRDisplayName("自动吸附")]
+        [BoolProperty]
+        public bool autoSticky { get; set; }
+
+        [SRDisplayName(nameof(Resources.TabHeader_type))]
+        [SRComboProperty(ValueList = "top|bottom", DisplayList = "顶部|底部")]
+        public string stickyPosition { get; set; } = "top";
+
+        [SRDisplayName("吸附时的偏移量")]
+        public int offset { get; set; } = 0;
+
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TabHeader_HideItems_Display))]
@@ -108,6 +124,10 @@ namespace ElementUI
             if (propertyName == nameof(bindingOptions))
             {
                 return useBinding;
+            }
+            if (propertyName == nameof(stickyPosition) || propertyName == nameof(offset))
+            {
+                return autoSticky;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

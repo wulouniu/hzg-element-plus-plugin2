@@ -51,6 +51,17 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Input_placeholder))]
         [SearchableProperty]
         public string placeholder { get; set; }
+
+        [SRDisplayName("前缀")]
+        [SearchableProperty]
+        [FormulaProperty]
+        public object PrependText { get; set; }
+
+        [SRDisplayName("后缀")]
+        [SearchableProperty]
+        [FormulaProperty]
+        public object AppendText { get; set; }
+
         [SRDisplayName(nameof(Resources.Input_prefixIcon))]
         [IconProperty]
         public object prefixIcon
@@ -98,10 +109,10 @@ namespace ElementUI
 
         [SRDisplayName(nameof(Resources.Input_clearable))]
         public bool clearable { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.SelectAllOnFocus))]
         public bool IsSelectAllOnFocus { get; set; }
-        
+
         [SRDisplayName(nameof(Resources.Input_showPassword))]
         [Browsable(false)]
         public bool showPassword
@@ -140,6 +151,10 @@ namespace ElementUI
                 return type != "textarea";
             }
             if (propertyName == nameof(clearable))
+            {
+                return type != "textarea";
+            }
+            if (propertyName == nameof(PrependText) || propertyName == nameof(AppendText))
             {
                 return type != "textarea";
             }
