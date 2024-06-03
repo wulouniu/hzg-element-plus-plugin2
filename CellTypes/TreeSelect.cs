@@ -131,10 +131,16 @@ namespace ElementUI
                 return useBinding;
             }
 
-            if (propertyName == nameof(collapseTags) ||
-                propertyName == nameof(multipleLimit))
+            if (propertyName == nameof(collapseTags))
             {
                 return multiple;
+            }
+
+            // element's bug: multipleLimit cannot work properly while show checkbox.
+            // https://github.com/element-plus/element-plus/issues/11952
+            if (propertyName == nameof(multipleLimit))
+            {
+                return multiple && !TreeSettings.showCheckBox;
             }
 
             return base.GetDesignerPropertyVisible(propertyName);

@@ -90,6 +90,9 @@ namespace ElementCellTypes {
                         @blur="handleBlur"
                     />`,
                 data() {
+                    // element's bug: multipleLimit cannot work properly while show checkbox.
+                    // https://github.com/element-plus/element-plus/issues/11952
+                    const multipleLimit = cellType.TreeSettings.showCheckBox ? 0 : cellType.multipleLimit;
                     return {
                         defaultExpandedKeys: [],
                         options,
@@ -106,7 +109,7 @@ namespace ElementCellTypes {
                         expandOnClickNode: !!cellType.TreeSettings.expandOnClickNode,
                         accordion: cellType.TreeSettings.accordion,
                         showCheckbox: cellType.TreeSettings.showCheckBox,
-                        multipleLimit: cellType.multipleLimit,
+                        multipleLimit,
                         checkStrictly: cellType.checkStrictly,
                     }
                 },
