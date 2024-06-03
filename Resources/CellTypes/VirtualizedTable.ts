@@ -752,12 +752,12 @@ namespace ElementCellTypes {
             }
             const data = dataSource.map(i => <IItem>{
                 ...i,
-                fgc_row_key: i[valueProperty],
+                fgc_row_key: TreeHelper.getUid(i[valueProperty], i[parentValue]),
                 value: i[valueProperty],
                 parentValue: i[parentValue],
             });
 
-            const tree = Forguncy.TreeHelper.buildTree(data, "value", "parentValue");
+            const tree = TreeHelper.build(data);
             this.setDataSource(tree, true);
         }
 
@@ -806,8 +806,8 @@ namespace ElementCellTypes {
             } else {
                 this.getBindingDataSourceValue(this.cellType.BindingTreeTableOptions, query, dataSource => {
 
-                    const cloneDataSource = dataSource.map(i => ({fgc_row_key: i?.value, ...i}));
-                    const tree = Forguncy.TreeHelper.buildTree(cloneDataSource, "value", "parentValue");
+                    const cloneDataSource = dataSource.map(i => ({ fgc_row_key: TreeHelper.getUid(i?.value, i?.parentValue), ...i }));
+                    const tree = TreeHelper.build(cloneDataSource);
                     this.setDataSource(tree, true);
                 });
             }

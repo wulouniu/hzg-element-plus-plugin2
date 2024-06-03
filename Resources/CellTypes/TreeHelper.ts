@@ -66,7 +66,7 @@
             return uniqueRoots;
         }
 
-        private static getUid(id: string, pid: string) {
+        public static getUid(id: string, pid: string) {
             return (id ?? "") + "_%_" + (pid ?? "");
         }
 
