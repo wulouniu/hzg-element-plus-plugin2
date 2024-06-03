@@ -53,6 +53,52 @@ namespace ElementCellTypes {
         multipleFilter: boolean;
         autoMerge: boolean;
         autoMergeBasedColumnName: string;
+        cellType: "default" | "checkBox" | "image" | "progress" | "rate" | "tag";
+        cellTypeSettings: any;
+    }
+    interface CheckBoxSettings {
+        size: "large" | "default" | "small";
+        showIndeterminate: boolean;
+    }
+    interface ImageSettings {
+        fit: "fill" | "contain" | "cover" | "none" | "scale-down";
+        height: number;
+        showPreviewWhenClick; bool;
+    }
+    enum ProgressStatus {
+        none,
+        success,
+        exception,
+        warning,
+    }
+    interface ProgressSettings {
+        strokeWidth: number;
+        status: ProgressStatus;
+        color: "Accent 1";
+        showText: boolean;
+        textInside: boolean;
+    }
+    interface RateSettings {
+        max: number;
+    }
+    interface TagItem {
+        label: string;
+        color: string;
+        border: string;
+        background: string;
+        itemSpace: number;
+        cursor: string;
+        onClick: () => void;
+    }
+    interface TagSettings {
+        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
+        ColorList: { color: string }[];
+        separator: ",|/|>";
+        size: "large" | "default" | "small";
+        effect: "dark" | "light" | "plain";
+        itemSpace: number;
+        distinct: boolean;
+        hit: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -348,6 +394,126 @@ height="100%"
                             }
                         }
                         return [1, 1];
+                    },
+                    getChecked(value) {
+                        if (self.isEmpty(value)) {
+                            return undefined;
+                        }
+                        return !!value;
+                    },
+                    getIndeterminate(value) {
+                        return self.isEmpty(value);
+                    },
+                    getImageSrc(value) {
+                        if (self.isEmpty(value)) {
+                            return null;
+                        }
+                        let src = "";
+                        self.getIcon(value, (result) => {
+                            src = result.icon;
+                        });
+                        return src;
+                    },
+                    getImageSrcList(value) {
+                        let src = "";
+                        self.getIcon(value, (result) => {
+                            src = result.icon;
+                        });
+                        if (src) {
+                            return [src];
+                        }
+                        return [];
+                    },
+                    getPercentage(value) {
+                        const numberValue = Number(value);
+                        return isNaN(numberValue) ? value : numberValue;
+                    },
+                    getRateValue(value, max) {
+                        return Math.min(value, max);
+                    },
+                    getTagItems(value, columnName: string) {
+                        const column = cellType.columns.find(x => x.label == columnName);
+                        if (!column) {
+                            return [];
+                        }
+                        const settings = <TagSettings>column.cellTypeSettings;
+                        if (value || value === 0) {
+                            let strItems = (value + "").split(settings.separator).filter(i => i !== "");
+                            if (settings.distinct) {
+                                strItems = this.distinct(strItems);
+                            }
+                            const colorList = settings.ColorList;
+                            return strItems.map((value, index, array) => <TagItem>{
+                                key: settings.distinct ? value : index,
+                                label: value,
+                                background: this.getBackground(colorList[index % colorList.length].color, settings.effect),
+                                color: this.getColor(colorList[index % colorList.length].color, settings.effect),
+                                border: this.getBorder(colorList[index % colorList.length].color, settings.effect, settings.hit),
+                                itemSpace: index !== array.length - 1 ? settings.itemSpace : 0,
+                                cursor: settings.ClickCommand?.Commands?.length ? "pointer" : "",
+                                onClick: () => {
+                                    if (settings.ClickCommand?.Commands?.length) {
+                                        const initValue = {};
+                                        initValue[settings.ClickCommand.ParamProperties["itemName"]] = value;
+                                        self.executeCustomCommandObject(settings.ClickCommand, initValue);
+                                    }
+                                }
+                            });
+                        }
+                        else {
+                            return [];
+                        }
+                    },
+                    distinct(arr): any[] {
+                        const result = [];
+                        const obj = {};
+                        for (const i of arr) {
+                            if (obj[i]) {
+                                continue;
+                            }
+                            obj[i] = true;
+                            result.push(i);
+                        }
+                        return result;
+                    },
+                    getBorder(color: string, effect: string, hit: boolean) {
+                        color = Forguncy.ConvertToCssColor(color);
+                        if (hit) {
+                            return color;
+                        }
+                        switch (effect) {
+                            case "dark":
+                                return color;
+                            case "light":
+                                return Forguncy.ColorHelper.UpdateTint(color, 0.8, 255);
+                            case "plain":
+                                return Forguncy.ColorHelper.UpdateTint(color, 0.6, 255);
+                            default:
+                        }
+                    },
+                    getColor(color: string, effect: string) {
+                        color = Forguncy.ConvertToCssColor(color);
+                        switch (effect) {
+                            case "dark":
+                                return "#fff";
+                            case "light":
+                                return color;
+                            case "plain":
+                                return color;
+                            default:
+                        }
+                    },
+                    getBackground(color: string, effect: string) {
+                        color = Forguncy.ConvertToCssColor(color);
+                        switch (effect) {
+                            case "dark":
+                                return color;
+                            case "light":
+                                return Forguncy.ColorHelper.UpdateTint(color, 0.9, 255);
+                            case "plain":
+                                return "#fff";
+                            default:
+                        }
                     }
                 },
                 created() {
@@ -409,17 +575,94 @@ height="100%"
                 const cellType = <ITableCellTypeParam>this.CellElement.CellType;
                 for (var i = 0; i < cellType.columns.length; i++) {
                     const column = cellType.columns[i];
-                    if (column.label == "ID") {
-                        slot += `<el-tag v-if='scope.column.property=="${column.label}"' type='warning'>{{ scope.row[scope.column.property] }}</el-tag>`;
+                    if (column.cellType === "checkBox") {
+                        slot += this.getCheckboxTemplate(column);
                     }
-                    else if (column.label == "Text") {
-                        slot += `<el-tag v-if='scope.column.property=="${column.label}"' type='error'>{{ scope.row[scope.column.property] }}</el-tag>`;
+                    else if (column.cellType === "image") {
+                        slot += this.getImageTemplate(column);
+                    }
+                    else if (column.cellType === "progress") {
+                        slot += this.getProgressTemplate(column);
+                    }
+                    else if (column.cellType === "rate") {
+                        slot += this.getRateTemplate(column);
+                    }
+                    else if (column.cellType === "tag") {
+                        slot += this.getTagTemplate(column);
                     }
                 }
             }
             return slot;
         }
 
+        public getCheckboxTemplate(column: IColumn) {
+            const settings = <CheckBoxSettings>column.cellTypeSettings;
+            return `
+<el-checkbox v-if='scope.column.property=="${column.label}"' 
+             disabled
+             label="${settings.Label ?? ""}"
+             ${settings.showIndeterminate ? ":indeterminate='this.getIndeterminate(scope.row[scope.column.property])'" : ""}
+             :model-value='this.getChecked(scope.row[scope.column.property])'/>`;
+        }
+        public getImageTemplate(column: IColumn) {
+            const settings = <ImageSettings>column.cellTypeSettings;
+            let styleStr = "";
+            if (settings.height) {
+                styleStr = `style='display:flex;height:${settings.height}px'`
+            }
+            let previewStr = "";
+            if (settings.showPreviewWhenClick) {
+                previewStr = `:preview-teleported="true"
+:preview-src-list="this.getImageSrcList(scope.row[scope.column.property])"`
+            }
+            return `
+<el-image v-if='scope.column.property=="${column.label}"'
+            ${styleStr} ${previewStr}
+            fit='${settings.fit ?? "contain"}'
+            :src='this.getImageSrc(scope.row[scope.column.property])'/>`;
+        }
+        public getProgressTemplate(column: IColumn) {
+            const settings = <ProgressSettings>column.cellTypeSettings;
+            const status = settings.status === ProgressStatus.none ? null : ProgressStatus[settings.status];
+            const color = settings.status === ProgressStatus.none ? Forguncy.ConvertToCssColor(settings.color) : null;
+            const statusStr = status == null ? "" : "status='" + status + "'";
+            const colorStr = color == null ? "" : "color='" + color + "'";
+            return `
+<el-progress v-if='scope.column.property=="${column.label}"'
+             ${statusStr} ${colorStr}
+             :stroke-width="${settings.strokeWidth}"
+             :text-inside="${!!settings.textInside}"
+             :show-text="${!!settings.showText}"
+             :percentage='this.getPercentage(scope.row[scope.column.property])'/>`;
+        }
+
+        public getRateTemplate(column: IColumn) {
+            const settings = <RateSettings>column.cellTypeSettings;
+            return `
+<el-rate v-if='scope.column.property=="${column.label}"'
+             :max="${settings.max}"
+             disabled
+             :model-value='this.getRateValue(scope.row[scope.column.property],${settings.max})'/>`;
+        }
+        public getTagTemplate(column: IColumn) {
+            const settings = <TagSettings>column.cellTypeSettings;
+            return `
+<div class="fgc-tag-container" v-if='scope.column.property=="${column.label}"'>
+    <el-tag
+        v-for="item in this.getTagItems(scope.row[scope.column.property],scope.column.property)"
+        :key="item.key"
+        size="${settings.size ?? "default"}"
+        effect="${settings.effect ?? "light"}"
+        ${settings.hit ? "hit" : null}
+        disableTransitions
+        :color="item.background"
+        :style="{marginRight:item.itemSpace+'px',cursor:item.cursor, borderColor:item.border, color: item.color}"
+        @click="item.onClick"
+        >
+                {{ item.label }}
+    </el-tag>
+</div>`;
+        }
         reload() {
             this.queryElTable();
         }

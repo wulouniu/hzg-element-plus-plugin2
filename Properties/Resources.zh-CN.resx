@@ -2768,5 +2768,31 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
     <value>当前分页单元格类型所指定的表格{0}不应该开启删除行功能</value>
   </data>
-
+	<data name="Table_Column_CellType" xml:space="preserve">
+        <value>单元格类型</value>
+      </data>
+	<data name="Table_Column_CellType_DisplayList" xml:space="preserve">
+        <value>默认|复选框|图片|进度条|评分|标签</value>
+      </data>
+	<data name="Table_Column_CellTypeSettings" xml:space="preserve">
+        <value>单元格类型设置</value>
+      </data>
+	<data name="Table_CheckBoxSetting_Label" xml:space="preserve">
+        <value>文本</value>
+      </data>
+	<data name="Table_CheckBoxSetting_showIndeterminate" xml:space="preserve">
+        <value>值为空时是否显示中间状态</value>
+      </data>
+	<data name="Table_ImageSettings_fit" xml:space="preserve">
+        <value>填充方式</value>
+      </data>
+	<data name="Table_ImageSettings_fit_DisplayList" xml:space="preserve">
+        <value>填充|包含|覆盖|原始|紧缩小</value>
+      </data>
+	<data name="Table_ImageSettings_height" xml:space="preserve">
+        <value>高度</value>
+      </data>
+	<data name="Table_ImageSettings_showPreviewWhenClick" xml:space="preserve">
+        <value>点击时显示大图预览</value>
+      </data>
 </root>

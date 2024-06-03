@@ -4278,6 +4278,87 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Label 的本地化字符串。
+        /// </summary>
+        public static string Table_CheckBoxSetting_Label {
+            get {
+                return ResourceManager.GetString("Table_CheckBoxSetting_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Show indeterminate status when value empty 的本地化字符串。
+        /// </summary>
+        public static string Table_CheckBoxSetting_showIndeterminate {
+            get {
+                return ResourceManager.GetString("Table_CheckBoxSetting_showIndeterminate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cell Type 的本地化字符串。
+        /// </summary>
+        public static string Table_Column_CellType {
+            get {
+                return ResourceManager.GetString("Table_Column_CellType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 default|checkBox|image|progress|rate|tag 的本地化字符串。
+        /// </summary>
+        public static string Table_Column_CellType_DisplayList {
+            get {
+                return ResourceManager.GetString("Table_Column_CellType_DisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Cell Type Setting 的本地化字符串。
+        /// </summary>
+        public static string Table_Column_CellTypeSettings {
+            get {
+                return ResourceManager.GetString("Table_Column_CellTypeSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Fit 的本地化字符串。
+        /// </summary>
+        public static string Table_ImageSettings_fit {
+            get {
+                return ResourceManager.GetString("Table_ImageSettings_fit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 fill|contain|cover|none|scale-down 的本地化字符串。
+        /// </summary>
+        public static string Table_ImageSettings_fit_DisplayList {
+            get {
+                return ResourceManager.GetString("Table_ImageSettings_fit_DisplayList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 height 的本地化字符串。
+        /// </summary>
+        public static string Table_ImageSettings_height {
+            get {
+                return ResourceManager.GetString("Table_ImageSettings_height", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Show preview when click 的本地化字符串。
+        /// </summary>
+        public static string Table_ImageSettings_showPreviewWhenClick {
+            get {
+                return ResourceManager.GetString("Table_ImageSettings_showPreviewWhenClick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Edit Command 的本地化字符串。
         /// </summary>
         public static string TableCellType_ActionButtonCommand {
@@ -6716,7 +6797,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Set Data Source By Obj Tree 的本地化字符串。
+        ///   查找类似 Set Data Source By ObjTree 的本地化字符串。
         /// </summary>
         public static string VirtualizedTableSetDataSourceByObjTree {
             get {

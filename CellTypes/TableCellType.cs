@@ -462,6 +462,47 @@ namespace ElementUI
             }
             return base.GetEditorSetting(property, contextBase);
         }
+
+        public override void OnPropertyEditorChanged(string propertyName, object propertyValue, Dictionary<string, IEditorSettingsDataContext> properties)
+        {
+            if (propertyName == nameof(ColumnSettingBase.cellType))
+            {
+                var cellTypeSettingProperty = properties["cellTypeSettings"];
+                switch (propertyValue)
+                {
+                    case "default":
+                        cellTypeSettingProperty.Value = null;
+                        break;
+                    case "checkBox":
+                        cellTypeSettingProperty.Value = new CheckBoxSettings();
+                        break;
+                    case "image":
+                        cellTypeSettingProperty.Value = new ImageSettings();
+                        break;
+                    case "progress":
+                        cellTypeSettingProperty.Value = new ProgressSettings();
+                        break;
+                    case "rate":
+                        cellTypeSettingProperty.Value = new RateSettings();
+                        break;
+                    case "tag":
+                        var tagSettings = new TagSettings();
+                        for (int i = 0; i < 6; i++)
+                        {
+                            tagSettings.ColorList.Add(new ColorItem()
+                            {
+                                color = "Accent " + (i + 1),
+                            });
+                        }
+                        cellTypeSettingProperty.Value = tagSettings;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
+        }
+
     }
 
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
@@ -471,7 +512,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
         public string dataColumnName { get; set; }
 
-        [OrderWeight(8)]
+        [OrderWeight(10)]
         [SRDisplayName(nameof(Resources.TableCellType_Sortable))]
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
@@ -486,29 +527,6 @@ namespace ElementUI
             {
                 label = value;
             }
-        }
-
-        public override object Clone()
-        {
-            return new ColumnSetting()
-            {
-                label = label,
-                resizable = resizable,
-                key = key,
-                align = align,
-                headerAlign = headerAlign,
-                autoMerge = autoMerge,
-                autoMergeBasedColumnName = autoMergeBasedColumnName,
-                colfixed = colfixed,
-                minWidth = minWidth,
-                formatStr = formatStr,
-                showOverflowTooltip = showOverflowTooltip,
-                dataColumnName = dataColumnName,
-                width = width,
-                sortable = sortable,
-                filter = filter,
-                multipleFilter = multipleFilter
-            };
         }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
@@ -566,33 +584,43 @@ namespace ElementUI
         [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_ColumnFix_CondidateValues))]
         public string colfixed { get; set; } = "false";
 
+        [OrderWeight(8)]
+        [SRDisplayName(nameof(Resources.Table_Column_CellType))]
+        [SRComboProperty(ValueList = "default|checkBox|image|progress|rate|tag", DisplayList = nameof(Resources.Table_Column_CellType_DisplayList))]
+        public string cellType { get; set; } = "default";
+
         [OrderWeight(9)]
+        [SRDisplayName(nameof(Resources.Table_Column_CellTypeSettings))]
+        [ObjectProperty(ObjType = typeof(CellTypeSettings))]
+        public CellTypeSettings cellTypeSettings { get; set; }
+
+        [OrderWeight(11)]
         [SRDisplayName(nameof(Resources.TableCellType_Filter))]
         [SRDescription(nameof(Resources.TableCellType_FilterDescription))]
         [DefaultValue(false)]
         public bool filter { get; set; } = false;
 
-        [OrderWeight(10)]
+        [OrderWeight(12)]
         [SRDisplayName(nameof(Resources.TableCellType_MultipleFilter))]
         [DefaultValue(false)]
         public bool multipleFilter { get; set; } = false;
 
-        [OrderWeight(11)]
+        [OrderWeight(13)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnResizable))]
         [DefaultValue(true)]
         public bool resizable { get; set; } = true;
 
-        [OrderWeight(12)]
+        [OrderWeight(14)]
         [SRDisplayName(nameof(Resources.TableCellType_ShowColumnOverflowTooltip))]
         [DefaultValue(false)]
         public bool showOverflowTooltip { get; set; } = false;
 
-        [OrderWeight(13)]
+        [OrderWeight(15)]
         [SRDisplayName(nameof(Resources.TableCellType_autoMerge))]
         [DefaultValue(false)]
         public bool autoMerge { get; set; } = false;
 
-        [OrderWeight(14)]
+        [OrderWeight(16)]
         [TextProperty]
         [SRDisplayName(nameof(Resources.TableCellType_autoMergeBasedColumnName))]
         [SRDescription(nameof(Resources.TableCellType_autoMergeBasedColumnName_description))]
@@ -604,6 +632,10 @@ namespace ElementUI
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
+            if (propertyName == nameof(cellTypeSettings))
+            {
+                return cellType != "default";
+            }
             if (propertyName == nameof(multipleFilter))
             {
                 return filter;
@@ -691,5 +723,111 @@ namespace ElementUI
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }
+    }
+
+    public class CellTypeSettings : ObjectPropertyBase
+    {
+
+    }
+
+    public class CheckBoxSettings : CellTypeSettings
+    {
+        [SRDisplayName(nameof(Resources.Table_CheckBoxSetting_Label))]
+        public string Label { get; set; }
+        [SRDisplayName(nameof(Resources.Table_CheckBoxSetting_showIndeterminate))]
+        public bool showIndeterminate { get; set; }
+    }
+    public class ImageSettings : CellTypeSettings
+    {
+        [SRComboProperty(ValueList = "fill|contain|cover|none|scale-down", DisplayList = nameof(Resources.Table_ImageSettings_fit_DisplayList))]
+        [DefaultValue("contain")]
+        [SRDisplayName(nameof(Resources.Table_ImageSettings_fit))]
+        public string fit { get; set; } = "contain";
+
+        [DoubleProperty(AllowNull = true, Watermark = "auto", Min = 1)]
+        [SRDisplayName(nameof(Resources.Table_ImageSettings_height))]
+        public double? height { get; set; } = null;
+
+        [DefaultValue(true)]
+        [SRDisplayName(nameof(Resources.Table_ImageSettings_showPreviewWhenClick))]
+        public bool showPreviewWhenClick { get; set; } = true;
+    }
+    public class ProgressSettings : CellTypeSettings
+    {
+        [SRDisplayName(nameof(Resources.ProgressCellType_strokeWidth))]
+        [DefaultValue(6d)]
+        [DoubleProperty(Min = 6)]
+        public double strokeWidth { get; set; } = 6;
+
+        [SRDisplayName(nameof(Resources.ProgressCellType_status))]
+        [DiffDefaultValueInclude]
+        public ProgressStatus status { get; set; } = ProgressStatus.none;
+
+        [SRDisplayName(nameof(Resources.ProgressCellType_color))]
+        [ColorProperty]
+        public string color { get; set; } = "Accent 1";
+
+        [SRDisplayName(nameof(Resources.ProgressCellType_showText))]
+        [DefaultValue(false)]
+        public bool showText { get; set; }
+
+        [SRDisplayName(nameof(Resources.ProgressCellType_textInside))]
+        public bool textInside { get; set; }
+
+        public override bool GetDesignerPropertyVisible(string propertyName)
+        {
+            if (propertyName == nameof(textInside))
+            {
+                return showText;
+            }
+            if (propertyName == nameof(color) || propertyName == nameof(showText))
+            {
+                return status == ProgressStatus.none;
+            }
+            return base.GetDesignerPropertyVisible(propertyName);
+        }
+    }
+    public class RateSettings : CellTypeSettings
+    {
+        [SRDisplayName(nameof(Resources.RateCellType_max))]
+        [DefaultValue(5)]
+        public int max { get; set; } = 5;
+    }
+    public class TagSettings : CellTypeSettings
+    {
+        [SRDisplayName(nameof(Resources.Tag_ClickCommand))]
+        [SRCustomCommandObject(InitParamProperties = "itemName", InitParamValues = nameof(Resources.TagCellType_ClickCommand_InitParamValues))]
+        public object ClickCommand { get; set; }
+
+        [SRDisplayName(nameof(Resources.Tag_ColorList))]
+        [ListProperty(MinCount = 1)]
+        [SRDescription(nameof(Resources.TagCellType_ColorList_Description))]
+        public List<ColorItem> ColorList { get; set; } = new List<ColorItem>();
+
+        [SRDisplayName(nameof(Resources.Tag_separator))]
+        [ComboProperty(ValueList = ",|/|>", IsSelectOnly = false)]
+        public string separator { get; set; } = ",";
+
+        [SRDisplayName(nameof(Resources.Tag_size))]
+        [SRComboProperty(ValueList = "large|default|small", DisplayList = nameof(Resources.TagCellType_size_DisplayList))]
+        public string size { get; set; } = "default";
+
+        [SRDisplayName(nameof(Resources.Tag_effect))]
+        [SRComboProperty(ValueList = "dark|light|plain", DisplayList = nameof(Resources.TagCellType_effect_DisplayList))]
+        public string effect { get; set; } = "light";
+
+        [SRDisplayName(nameof(Resources.Tag_itemSpace))]
+        [IntProperty(Min = 0)]
+        [DefaultValue(10)]
+        public int itemSpace { get; set; } = 10;
+
+        [SRCategoryHeader(nameof(Resources.Category_Options))]
+        [SRDisplayName(nameof(Resources.Tag_distinct))]
+        [SRDescription(nameof(Resources.TagCellType_distinct_Description))]
+        [DefaultValue(true)]
+        public bool distinct { get; set; } = true;
+
+        [SRDisplayName(nameof(Resources.Tag_hit))]
+        public bool hit { get; set; }
     }
 }

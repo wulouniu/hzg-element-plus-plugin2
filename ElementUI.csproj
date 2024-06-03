@@ -7,7 +7,6 @@
 		<SccAuxPath>SAK</SccAuxPath>
 		<SccProvider>SAK</SccProvider>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 		<UseWindowsForms>true</UseWindowsForms>
 		<UseWPF>true</UseWPF>
 		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
@@ -30,8 +29,8 @@
 		<Content Include="tsconfig.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
-        <None Remove="Resources\images\VirtualizedTable.png" />
-        <Resource Include="Resources\images\VirtualizedTable.png" />
+		<None Remove="Resources\images\VirtualizedTable.png" />
+		<Resource Include="Resources\images\VirtualizedTable.png" />
 	</ItemGroup>
 	<ItemGroup>
 		<None Update="PluginConfig.json">
@@ -129,11 +128,11 @@
 		</EmbeddedResource>
 	</ItemGroup>
 	<ItemGroup>
-	  <Page Update="WpfControls\DrawingObject\VirtualizedTableDrawingObject.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	    <XamlRuntime>Wpf</XamlRuntime>
-	    <SubType>Designer</SubType>
-	  </Page>
+		<Page Update="WpfControls\DrawingObject\VirtualizedTableDrawingObject.xaml">
+			<Generator>MSBuild:Compile</Generator>
+			<XamlRuntime>Wpf</XamlRuntime>
+			<SubType>Designer</SubType>
+		</Page>
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Exec Command="&quot;$(ProjectDir)\PackageTool\ForguncyPluginPackageTool.exe&quot; &quot;$(ProjectDir).&quot; &quot;$(ProjectDir)$(OutputPath)$(AssemblyName).dll&quot; $(ConfigurationName)" />

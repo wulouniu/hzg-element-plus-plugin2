@@ -2655,9 +2655,6 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="VirtualizedTableSetDataSourceByObjTree" xml:space="preserve">
     <value>Set Data Source By ObjTree</value>
   </data>
-	<data name="VirtualizedTableSetDataSourceByObjTree" xml:space="preserve">
-    <value>Set Data Source By Obj Tree</value>
-  </data>
 	<data name="VirtualizedTableSetDataSourceByIdPidTable" xml:space="preserve">
     <value>Set Data Source By Id Pid Table</value>
   </data>
@@ -2687,4 +2684,31 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>The target listview "{0}" should not have the 'Show Delete Icon' option, checked.</value>
     <comment>ok. edited. (VS) - As per JP</comment>
   </data>
+	<data name="Table_Column_CellType" xml:space="preserve">
+        <value>Cell Type</value>
+      </data>
+	<data name="Table_Column_CellType_DisplayList" xml:space="preserve">
+        <value>default|checkBox|image|progress|rate|tag</value>
+      </data>
+	<data name="Table_Column_CellTypeSettings" xml:space="preserve">
+        <value>Cell Type Setting</value>
+      </data>
+	<data name="Table_CheckBoxSetting_Label" xml:space="preserve">
+        <value>Label</value>
+      </data>
+	<data name="Table_CheckBoxSetting_showIndeterminate" xml:space="preserve">
+        <value>Show indeterminate status when value empty</value>
+      </data>
+	<data name="Table_ImageSettings_fit" xml:space="preserve">
+        <value>Fit</value>
+      </data>
+	<data name="Table_ImageSettings_fit_DisplayList" xml:space="preserve">
+        <value>fill|contain|cover|none|scale-down</value>
+      </data>
+	<data name="Table_ImageSettings_height" xml:space="preserve">
+        <value>height</value>
+      </data>
+	<data name="Table_ImageSettings_showPreviewWhenClick" xml:space="preserve">
+        <value>Show preview when click</value>
+      </data>
 </root>
