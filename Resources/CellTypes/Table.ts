@@ -360,8 +360,8 @@ height="100%"
                         return summary;
                     },
                     getDisabled(item: any, scope: Forguncy.Plugin.UIPermissionScope) {
-                        var authority = true;
-                        var up = item.UIPermissions.find(x => { return x.Scope == 2 });
+                        var authority = item.UIPermissions ?? true;
+                        var up = item.UIPermissions?.find(x => { return x.Scope == 2 });
                         if (up) {
                             let isEnabled = !!(up && up.Enabled);
                             if (isEnabled) {
@@ -375,8 +375,8 @@ height="100%"
                         if (item.hide) {
                             return false;
                         } else {
-                            var authority = true;
-                            var up = item.UIPermissions.find(x => { return x.Scope == 1 });
+                            var authority = item.UIPermissions ?? true;
+                            var up = item.UIPermissions?.find(x => { return x.Scope == 1 });
                             if (up) {
                                 let isEnabled = !!(up && up.Enabled);
                                 if (isEnabled) {
@@ -389,8 +389,8 @@ height="100%"
 
                     },
                     shouldShowButton(row, item: IActionButton) {
-                        var authority = true;
-                        var up = item.UIPermissions.find(x => { return x.Scope == 1 });
+                        var authority = item.UIPermissions ?? true;
+                        var up = item.UIPermissions?.find(x => { return x.Scope == 1 });
                         if (up) {
                             let isEnabled = !!(up && up.Enabled);
                             if (isEnabled) {
@@ -407,7 +407,7 @@ height="100%"
                             try {
                                 // 使用 new Function 来避免直接使用 eval
                                 const func = new Function('item', `return ${str};`);
-                                return func(item);
+                                return !!func(item);
                             } catch (error) {
                                 return false;
                             }
