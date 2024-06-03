@@ -683,8 +683,8 @@ namespace ElementUI
                 if (_uIPermissions == null)
                 {
                     List<UIPermissionScope> permissions = new List<UIPermissionScope>() { UIPermissionScope.Enable, UIPermissionScope.Visible };
-                    var inputCellTypeBase = this;
-                    if (inputCellTypeBase is ISupportReadOnly)
+                    var ActionButtonBase = this;
+                    if (ActionButtonBase is ISupportReadOnly)
                     {
                         permissions.Add(UIPermissionScope.Editable);
                     }
@@ -700,8 +700,8 @@ namespace ElementUI
                     {
                         if (i.Scope == UIPermissionScope.Editable)
                         {
-                            var inputCellTypeBase = this;
-                            return inputCellTypeBase is ISupportReadOnly;
+                            var ActionButtonBase = this;
+                            return ActionButtonBase is ISupportReadOnly;
                         }
                         return true;
                     }).ToList();
