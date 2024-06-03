@@ -780,7 +780,7 @@ namespace ElementUI
             {
                 return showText;
             }
-            if (propertyName == nameof(color) || propertyName == nameof(showText))
+            if (propertyName == nameof(color))
             {
                 return status == ProgressStatus.none;
             }

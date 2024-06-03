@@ -58,6 +58,7 @@ namespace ElementCellTypes {
     }
     interface CheckBoxSettings {
         size: "large" | "default" | "small";
+        Label: string;
         showIndeterminate: boolean;
     }
     interface ImageSettings {
@@ -431,8 +432,8 @@ height="100%"
                     getRateValue(value, max) {
                         return Math.min(value, max);
                     },
-                    getTagItems(value, columnName: string) {
-                        const column = cellType.columns.find(x => x.label == columnName);
+                    getTagItems(value, dataColumnName: string, label: string) {
+                        const column = cellType.columns.find(x => x.label === label && x.dataColumnName === dataColumnName);
                         if (!column) {
                             return [];
                         }
@@ -598,7 +599,7 @@ height="100%"
         public getCheckboxTemplate(column: IColumn) {
             const settings = <CheckBoxSettings>column.cellTypeSettings;
             return `
-<el-checkbox v-if='scope.column.property=="${column.label}"' 
+<el-checkbox v-if='scope.column.property=="${column.dataColumnName}" && scope.column.label=="${column.label}"' 
              disabled
              label="${settings.Label ?? ""}"
              ${settings.showIndeterminate ? ":indeterminate='this.getIndeterminate(scope.row[scope.column.property])'" : ""}
@@ -616,7 +617,7 @@ height="100%"
 :preview-src-list="this.getImageSrcList(scope.row[scope.column.property])"`
             }
             return `
-<el-image v-if='scope.column.property=="${column.label}"'
+<el-image v-if='scope.column.property=="${column.dataColumnName}" && scope.column.label=="${column.label}"'
             ${styleStr} ${previewStr}
             fit='${settings.fit ?? "contain"}'
             :src='this.getImageSrc(scope.row[scope.column.property])'/>`;
@@ -628,7 +629,7 @@ height="100%"
             const statusStr = status == null ? "" : "status='" + status + "'";
             const colorStr = color == null ? "" : "color='" + color + "'";
             return `
-<el-progress v-if='scope.column.property=="${column.label}"'
+<el-progress v-if='scope.column.property=="${column.dataColumnName}" && scope.column.label=="${column.label}"'
              ${statusStr} ${colorStr}
              :stroke-width="${settings.strokeWidth}"
              :text-inside="${!!settings.textInside}"
@@ -639,7 +640,7 @@ height="100%"
         public getRateTemplate(column: IColumn) {
             const settings = <RateSettings>column.cellTypeSettings;
             return `
-<el-rate v-if='scope.column.property=="${column.label}"'
+<el-rate v-if='scope.column.property=="${column.dataColumnName}" && scope.column.label=="${column.label}"'
              :max="${settings.max}"
              disabled
              :model-value='this.getRateValue(scope.row[scope.column.property],${settings.max})'/>`;
@@ -647,9 +648,9 @@ height="100%"
         public getTagTemplate(column: IColumn) {
             const settings = <TagSettings>column.cellTypeSettings;
             return `
-<div class="fgc-tag-container" v-if='scope.column.property=="${column.label}"'>
+<div class="fgc-tag-container" v-if='scope.column.property=="${column.dataColumnName}" && scope.column.label=="${column.label}"'>
     <el-tag
-        v-for="item in this.getTagItems(scope.row[scope.column.property],scope.column.property)"
+        v-for="item in this.getTagItems(scope.row[scope.column.property],scope.column.property,scope.column.label)"
         :key="item.key"
         size="${settings.size ?? "default"}"
         effect="${settings.effect ?? "light"}"
