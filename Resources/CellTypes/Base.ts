@@ -360,8 +360,11 @@
                 }
             });
         }
-
         public getIcon(icon: Icon, callback: (result: IconResult) => void): void {
+            ElementCellTypeBase.getIcon(icon, callback);
+        }
+
+        public static getIcon(icon: Icon, callback: (result: IconResult) => void): void {
             if (icon) {
                 if (typeof (icon) === "string") {
                     let src = <string>icon;
@@ -423,7 +426,7 @@
             }
         }
 
-        public isAttachment(src: string): boolean {
+        static isAttachment(src: string): boolean {
             if (typeof src !== "string") {
                 return false;
             }

@@ -349,6 +349,13 @@ height="100%"
                             }
                         }
                         return [1, 1];
+                    },
+                    tagItemClick(settings, item) {
+                        if (settings.ClickCommand?.Commands?.length) {
+                            const initValue = {};
+                            initValue[settings.ClickCommand.ParamProperties["itemName"]] = item;
+                            self.executeCustomCommandObject(settings.ClickCommand, initValue);
+                        }
                     }
                 },
                 created() {
@@ -368,10 +375,15 @@ height="100%"
                         });
                         return result;
                     }
-                }
+                },
+                components: {
+                    "fgcEl-table-checkBox": TableCheckBoxCellType,
+                    "fgcEl-table-image": TableImageCellType,
+                    "fgcEl-table-progress": TableProgressCellType,
+                    "fgcEl-table-rate": TableRateCellType,
+                    "fgcEl-table-tag": TableTagCellType
+                },
             };
-
-            Object.assign(option.methods, { ...TableCellTypeHelper.getCellTypeHelpMethod(this, cellType.columns) });
 
             this.createVueApp(option);
 

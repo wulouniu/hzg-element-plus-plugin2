@@ -27,7 +27,7 @@ namespace ElementCellTypes {
         originalDataKey?: string;
         title?: string;
         headerCellRenderer?: () => any;
-        cellRenderer?: (data: { rowIndex: number, rowData: { fgc_checked: boolean } }) => any;
+        cellRenderer?: (data: { cellData: any; rowIndex: number, rowData: { fgc_checked: boolean } }) => any;
         fgc_checked?: boolean;
     }
 
@@ -260,7 +260,7 @@ namespace ElementCellTypes {
         }
 
         public convertColumnDataModelToColumn(item: IColumnDataModel): IColumn {
-            return {
+            return <IColumn>{
                 key: item.Label,
                 dataKey: item.Label,
                 originalDataKey: item.DataColumnName,
@@ -275,7 +275,7 @@ namespace ElementCellTypes {
                         align: item.HeaderAlign
                     });
                 },
-
+                cellRenderer: TableCellTypeHelper.getCellRenderer(item, this)
             };
         }
 
