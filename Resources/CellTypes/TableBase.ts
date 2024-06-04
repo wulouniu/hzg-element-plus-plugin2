@@ -45,12 +45,6 @@ namespace ElementCellTypes {
         hit: boolean;
     }
     export interface ICellTypeColumn {
-        dataColumnName: string;
-        label: string;
-        // 历史遗留问题，虚拟表格是大写，表格是小写
-        Label: string;
-        // 历史遗留问题，虚拟表格是大写，表格是小写
-        DataColumnName: string;
         cellType: "default" | "checkBox" | "image" | "progress" | "rate" | "tag";
         cellTypeSettings: any;
     }
@@ -300,30 +294,13 @@ namespace ElementCellTypes {
     };
 
     export class TableCellTypeHelper {
-        static getVifString(column: ICellTypeColumn) {
-            return `v-if='scope.column.property=="${column.dataColumnName ?? column.DataColumnName}" && scope.column.label=="${column.label ?? column.Label}"'`;
-        }
-
         public static getCellTypeSlot(columns: ICellTypeColumn[]) {
             let slot = "";
-            for (var i = 0; i < columns.length; i++) {
-                const column = columns[i];
-                if (column.cellType === "checkBox") {
-                    slot += this.getCheckboxTemplate(column);
-                }
-                else if (column.cellType === "image") {
-                    slot += this.getImageTemplate(column);
-                }
-                else if (column.cellType === "progress") {
-                    slot += this.getProgressTemplate(column);
-                }
-                else if (column.cellType === "rate") {
-                    slot += this.getRateTemplate(column);
-                }
-                else if (column.cellType === "tag") {
-                    slot += this.getTagTemplate(column);
-                }
-            }
+            slot += this.getCheckboxTemplate();
+            slot += this.getImageTemplate();
+            slot += this.getProgressTemplate();
+            slot += this.getRateTemplate();
+            slot += this.getTagTemplate();
             return slot;
         }
 
@@ -361,38 +338,37 @@ namespace ElementCellTypes {
             }
         }
 
-        static getCheckboxTemplate(column: ICellTypeColumn) {
+        static getCheckboxTemplate() {
             return `
-<fgcEl-table-checkBox ${this.getVifString(column)}
+<fgcEl-table-checkBox v-if="item.cellType == 'checkBox'"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;
         }
-        static getImageTemplate(column: ICellTypeColumn) {
+        static getImageTemplate() {
             return `
-<fgcEl-table-image ${this.getVifString(column)}
+<fgcEl-table-image v-if="item.cellType == 'image'"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;
         }
-        static getProgressTemplate(column: ICellTypeColumn) {
+        static getProgressTemplate() {
             return `
-<fgcEl-table-progress ${this.getVifString(column)}
+<fgcEl-table-progress  v-if="item.cellType == 'progress'"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;
         }
-        static getRateTemplate(column: ICellTypeColumn) {
-            const settings = <RateSettings>column.cellTypeSettings;
+        static getRateTemplate() {
             return `
-<fgcEl-table-rate ${this.getVifString(column)}
+<fgcEl-table-rate v-if="item.cellType == 'rate'"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;
         }
-        static getTagTemplate(column: ICellTypeColumn) {
+        static getTagTemplate() {
             return `
-<fgcEl-table-tag ${this.getVifString(column)}
+<fgcEl-table-tag v-if="item.cellType == 'tag'"
     @tag-click= "tagItemClick"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"

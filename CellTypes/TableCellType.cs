@@ -509,7 +509,6 @@ namespace ElementUI
         }
     }
 
-    [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
     {
         [OrderWeight(1)]
@@ -542,7 +541,7 @@ namespace ElementUI
             return base.GetDesignerPropertyVisible(propertyName);
         }
     }
-
+    [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
     public class ColumnSettingBase : ObjectPropertyBase
     {
         public ColumnSettingBase()

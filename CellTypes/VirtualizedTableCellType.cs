@@ -368,6 +368,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     }
 }
 
+[Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
 public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
 {
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
@@ -423,7 +424,6 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     }
 }
 
-[Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
 public class VirtualizedTableColumnSetting : VirtualizedTableColumnSettingBase, INamedObject
 {
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.DataColumnName)]
