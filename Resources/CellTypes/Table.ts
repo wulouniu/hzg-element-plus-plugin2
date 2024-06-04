@@ -397,6 +397,7 @@ height="100%"
                                 authority = self.checkRoleAuthority(up.AllowRoles);
                             }
                         }
+
                         if (authority) {
                             // 查看是否设置了JS显示条件
                             var str = item.showCondition;
@@ -405,16 +406,16 @@ height="100%"
                             }
                             // 如果设置了JS显示条件，尝试安全地评估这个条件
                             try {
-                                // 使用 new Function 来避免直接使用 eval
+
                                 const func = new Function('item', `return ${str};`);
-                                return !!func(item);
+                                authority = !!func(row);
                             } catch (error) {
-                                return false;
+                                authority = false;
                             }
-                        } else {
-                            return false
                         }
 
+                        console.log(item.Name, row['异常信息']);
+                        return authority;
                     },
                     columnMethod({ row, column, rowIndex, columnIndex }) {
                         // 如果开启自动合并列，则执行逻辑
