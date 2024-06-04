@@ -87,7 +87,7 @@ namespace ElementUI
                 },
                 GenerateCustomArgsAsync = async () =>
                 {
-                    var data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.bindingOptions);
+                    var data = CellType.bindingOptions != null ? await drawingHelper.GetDataByBindingDataSourceAsync(CellType.bindingOptions) : new List<Dictionary<object, object>>();
                     var columnSettings = new List<ColumnSetting>();
                     if (CellType.autoGenerateColumnsByDataSource)
                     {
@@ -198,6 +198,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]
     [OrderWeight((int)Utils.OrderWeight.Table)]
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
+    [SupportRefreshPreview]
     public class TableCellType : ElementCellTypeBase
     {
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
@@ -465,6 +466,11 @@ namespace ElementUI
 
         public override void OnPropertyEditorChanged(string propertyName, object propertyValue, Dictionary<string, IEditorSettingsDataContext> properties)
         {
+            InitCellTypeSettings(propertyName, propertyValue, properties);
+            base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
+        }
+        public static void InitCellTypeSettings(string propertyName, object propertyValue, Dictionary<string, IEditorSettingsDataContext> properties)
+        {
             if (propertyName == nameof(ColumnSettingBase.cellType))
             {
                 var cellTypeSettingProperty = properties["cellTypeSettings"];
@@ -500,9 +506,7 @@ namespace ElementUI
                         break;
                 }
             }
-            base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
         }
-
     }
 
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
@@ -568,6 +572,12 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
         public int? minWidth { get; set; }
 
+        [OrderWeight(7)]
+        [SRDisplayName(nameof(Resources.TableCellType_Fixed))]
+        [DefaultValue("false")]
+        [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_Fixed_Display))]
+        public string colfixed { get; set; } = "false";
+
         [OrderWeight(5)]
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
@@ -577,12 +587,6 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         public string headerAlign { get; set; } = "center";
-
-        [OrderWeight(7)]
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnFix))]
-        [DefaultValue("false")]
-        [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_ColumnFix_CondidateValues))]
-        public string colfixed { get; set; } = "false";
 
         [OrderWeight(8)]
         [SRDisplayName(nameof(Resources.Table_Column_CellType))]

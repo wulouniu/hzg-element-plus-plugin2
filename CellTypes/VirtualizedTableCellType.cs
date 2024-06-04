@@ -17,6 +17,7 @@ namespace ElementUI;
 [Icon("pack://application:,,,/ElementUI;component/Resources/Images/VirtualizedTable.png")]
 [OrderWeight((int)Utils.OrderWeight.VirtualizedTable)]
 [Designer("ElementUI.VirtualizedTableCellTypeDesigner, ElementUI")]
+[SupportRefreshPreview]
 public class VirtualizedTableCellType : ElementCellTypeBase
 {
     private string _dataType = "table";
@@ -189,7 +190,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TableCellType_LineNumberColumnSetting))]
     [ObjectProperty(IndentLevel = 2, ObjType = typeof(ExtraColumnSettings))]
     public ExtraColumnSettings LineNumberColumnSetting { get; set; } = new();
-    
+
     [SRDisplayName(nameof(Resources.TableCellType_ShowSelectColumn))]
     [BoolProperty]
     [DefaultValue(false)]
@@ -267,7 +268,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
     [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
     public void SetJsonDataSource(
-        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required] string dataSource)
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))][Required] string dataSource)
     {
         //
     }
@@ -357,7 +358,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         {
             return !IsTreeTable;
         }
-        
+
         return base.GetRunTimeMethodVisible(name);
     }
 
@@ -401,6 +402,25 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     [SRComboProperty(ValueList = "left|center|right",
         DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
     public string HeaderAlign { get; set; } = "left";
+
+    [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.CellType)]
+    [SRDisplayName(nameof(Resources.Table_Column_CellType))]
+    [SRComboProperty(ValueList = "default|checkBox|image|progress|rate|tag", DisplayList = nameof(Resources.Table_Column_CellType_DisplayList))]
+    public string cellType { get; set; } = "default";
+
+    [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.CellTypeSettings)]
+    [SRDisplayName(nameof(Resources.Table_Column_CellTypeSettings))]
+    [ObjectProperty(ObjType = typeof(CellTypeSettings))]
+    public CellTypeSettings cellTypeSettings { get; set; }
+
+    public override bool GetDesignerPropertyVisible(string propertyName)
+    {
+        if (propertyName == nameof(cellTypeSettings))
+        {
+            return cellType != "default";
+        }
+        return base.GetDesignerPropertyVisible(propertyName);
+    }
 }
 
 [Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
@@ -414,20 +434,6 @@ public class VirtualizedTableColumnSetting : VirtualizedTableColumnSettingBase, 
     {
         get => Label;
         set => Label = value;
-    }
-
-    public override object Clone()
-    {
-        return new VirtualizedTableColumnSetting()
-        {
-            Label = Label,
-            FormatStr = FormatStr,
-            Width = Width,
-            Fixed = Fixed,
-            Align = Align,
-            HeaderAlign = HeaderAlign,
-            DataColumnName = DataColumnName,
-        };
     }
 }
 
@@ -457,6 +463,11 @@ public class VirtualizedTableColumnSettingDesigner : ObjectDesigner
         }
 
         return base.GetEditorSetting(property, contextBase);
+    }
+    public override void OnPropertyEditorChanged(string propertyName, object propertyValue, Dictionary<string, IEditorSettingsDataContext> properties)
+    {
+        ColumnSettingDesigner.InitCellTypeSettings(propertyName, propertyValue, properties);
+        base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
     }
 }
 
@@ -489,7 +500,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             HeaderAlign = "center",
             Label = Resources.TableCellType_Operations
         };
-        
+
         CellType.OperationColumnSettings.ActionButtons.Add(new VirtualizedTableActionButton()
         {
             Name = Resources.TableCellType_Edit,
@@ -498,7 +509,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             IconWidth = 18,
             IconHeight = 18
         });
-        
+
         CellType.OperationColumnSettings.ActionButtons.Add(new VirtualizedTableActionButton()
         {
             Name = Resources.TableCellType_Delete,
@@ -514,9 +525,65 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
     {
-        var cellStyle = StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper);
-        var control = new VirtualizedTableDrawingControl(cellStyle, CellType, drawingHelper);
-        return control;
+        return drawingHelper.GetHeadlessBrowserPreviewControl(new GetHeadlessBrowserPreviewControlOptions()
+        {
+            EffectPreviewPropertyNames = new string[]
+            {
+                  nameof(VirtualizedTableCellType.AutoGenerateColumnsByDataSource),
+                  nameof(VirtualizedTableCellType.BindingTableOptions),
+                  nameof(VirtualizedTableCellType.BindingTreeTableOptions),
+                  nameof(VirtualizedTableCellType.Columns),
+                  nameof(VirtualizedTableCellType.DataType),
+                  nameof(VirtualizedTableCellType.DefaultExpansion),
+                  nameof(VirtualizedTableCellType.ExpandToSpecifiedLevel),
+                  nameof(VirtualizedTableCellType.LineNumberColumnSetting),
+                  nameof(VirtualizedTableCellType.OperationColumnSettings),
+                  nameof(VirtualizedTableCellType.SelectColumnSettings),
+                  nameof(VirtualizedTableCellType.ShowLineNumberColumn),
+                  nameof(VirtualizedTableCellType.ShowOperationColumn),
+                  nameof(VirtualizedTableCellType.ShowSelectionColumn)
+            },
+            GenerateCustomArgsAsync = async () =>
+            {
+                List<Dictionary<object, object>> data = new List<Dictionary<object, object>>();
+                if (this.CellType.IsTreeTable)
+                {
+                    if (CellType.BindingTreeTableOptions != null)
+                    {
+                        data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.BindingTreeTableOptions);
+                    }
+                }
+                else
+                {
+                    if (CellType.BindingTableOptions != null)
+                    {
+                        data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.BindingTableOptions);
+                    }
+                }
+                var columnSettings = new List<VirtualizedTableColumnSetting>();
+                if (CellType.AutoGenerateColumnsByDataSource)
+                {
+                    var firstRow = data.FirstOrDefault();
+                    if (firstRow != null)
+                    {
+                        foreach (var item in firstRow)
+                        {
+                            if (CellType.IsTreeTable && (item.Key.Equals("value") || item.Key.Equals("parentValue")))
+                            {
+                                continue;
+                            }
+
+                            columnSettings.Add(new VirtualizedTableColumnSetting()
+                            {
+                                Label = item.Key.ToString(),
+                                DataColumnName = item.Key.ToString()
+                            });
+                        }
+                    }
+                }
+                return new object[] { data, columnSettings };
+            }
+        });
     }
 
     public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContext builderContext)
@@ -544,15 +611,15 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 {
                     initParams.Add(columnName + index, pointer + columnName);
                     index++;
-                }    
+                }
             }
-            
+
             return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
         }
 
         return base.GetEditorSetting(property, builderContext);
     }
-    
+
     public void PostGenerate(IBuilderContextBase builderContext)
     {
         if (!CellType.AutoGenerateColumnsByDataSource)
@@ -624,7 +691,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             }
         }
     }
-    
+
     public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
     {
         if (string.IsNullOrEmpty(CellType.TableName))
@@ -759,7 +826,7 @@ public class ExtraColumnSettings : ObjectPropertyBase
 
 public class SelectColumnSettings : ExtraColumnSettings
 {
-    [Browsable(false)] [JsonIgnore] public override string Label { get; set; }
+    [Browsable(false)][JsonIgnore] public override string Label { get; set; }
 }
 
 public class OperationColumnSettings : ExtraColumnSettings
@@ -793,5 +860,7 @@ public enum VirtualizedTableColumnSettingOrderWeight
     HeaderAlign,
     Sortable,
     Filter,
-    MultipleFilter
+    MultipleFilter,
+    CellType,
+    CellTypeSettings
 }

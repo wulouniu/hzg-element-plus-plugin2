@@ -2376,12 +2376,6 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>If you set the automatic merging of reference columns, the columns will be merged only when the reference columns are also merged. 
 This can achieve the effect of hierarchical merging. The referenced columns should also be merged.</value>
   </data>
-	<data name="TableCellType_ColumnFix_CondidateValues" xml:space="preserve">
-    <value>none|left|right</value>
-  </data>
-	<data name="TableCellType_ColumnFix" xml:space="preserve">
-    <value>Column Frezze</value>
-  </data>
 	<data name="TableCellType_ColumnResizable" xml:space="preserve">
     <value>Column Resizable</value>
   </data>

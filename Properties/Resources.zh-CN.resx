@@ -2462,12 +2462,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_autoMergeBasedColumnName_description" xml:space="preserve">
     <value>如果设置了自动合并参考列，则必须参考列也合并时才本列才会合并，可以实现分级合并的效果，被参考的列也应该是合并的</value>
   </data>
-	<data name="TableCellType_ColumnFix_CondidateValues" xml:space="preserve">
-    <value>不固定|固定左侧|固定右侧</value>
-  </data>
-	<data name="TableCellType_ColumnFix" xml:space="preserve">
-    <value>固定方式</value>
-  </data>
 	<data name="TableCellType_ColumnResizable" xml:space="preserve">
     <value>可以通过拖动改变宽度</value>
   </data>

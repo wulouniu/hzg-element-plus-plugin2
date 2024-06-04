@@ -4558,24 +4558,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Column Frezze 的本地化字符串。
-        /// </summary>
-        public static string TableCellType_ColumnFix {
-            get {
-                return ResourceManager.GetString("TableCellType_ColumnFix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 none|left|right 的本地化字符串。
-        /// </summary>
-        public static string TableCellType_ColumnFix_CondidateValues {
-            get {
-                return ResourceManager.GetString("TableCellType_ColumnFix_CondidateValues", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Format String 的本地化字符串。
         /// </summary>
         public static string TableCellType_ColumnFormatString {

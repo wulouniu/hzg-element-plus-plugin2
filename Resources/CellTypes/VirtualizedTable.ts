@@ -1,6 +1,7 @@
 ﻿/// <reference path = "Base.ts" />
+/// <reference path = "TableBase.ts" />
 namespace ElementCellTypes {
-    interface IColumnDataModel {
+    interface IColumnDataModel extends ICellTypeColumn {
         Label: string;
         DataColumnName: string;
         FormatStr?: string;
@@ -305,7 +306,7 @@ namespace ElementCellTypes {
                     width: this.cellType.LineNumberColumnSetting.Width,
                     align: parseAlign(this.cellType.LineNumberColumnSetting.Align),
                     fixed: parseFixed(this.cellType.LineNumberColumnSetting.Fixed),
-                    cellRenderer: ({rowIndex}) => rowIndex + 1,
+                    cellRenderer: ({ rowIndex }) => rowIndex + 1,
                     headerCellRenderer: () => {
                         return Vue.h(HeaderCell, {
                             label: this.getApplicationResource(this.cellType.LineNumberColumnSetting.Label),
@@ -415,7 +416,12 @@ namespace ElementCellTypes {
             } else if (this.cellType.BindingTableOptions) {
                 isLoading = true;
             }
-
+            if (this.isDesignerPreview) {
+                const designerColumns = <IColumnDataModel[]>this.designerPreviewCustomArgs[1];
+                if (designerColumns && designerColumns.length) {
+                    this.cellType.Columns = designerColumns;
+                }
+            }
             const columns: IColumn[] = this.getColumns(this.cellType.Columns);
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
@@ -470,14 +476,14 @@ namespace ElementCellTypes {
                         actionButtons: self.cellType.OperationColumnSettings.ActionButtons,
                         rowEventHandlers: {
                             onClick: (e) => {
-                                const {target} = e.event;
+                                const { target } = e.event;
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
                                 }
                                 this.handleRowCommand(this.convertRowData(e.rowData), self.cellType.RowClickCommand, "click");
                             },
                             onDblclick: (e) => {
-                                const {target} = e.event;
+                                const { target } = e.event;
                                 if (target.tagName === "svg" || target.parentElement.tagName === "svg") {
                                     return;
                                 }
@@ -499,7 +505,7 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     convertRowData(item) {
-                        const data = {...item};
+                        const data = { ...item };
                         delete data.fgc_row_key;
                         delete data.fgc_checked;
                         this.columns.forEach((column) => {
@@ -633,7 +639,7 @@ namespace ElementCellTypes {
             }
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
             const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
-            return allElPagerCells.some(({cellType}) => cellType.cellType.ElementTableName === this.cellType.TableName);
+            return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === this.cellType.TableName);
         }
 
         ClearSelection() {
@@ -763,7 +769,7 @@ namespace ElementCellTypes {
 
         private queryElTableTotalRecords(): Promise<any> {
             const tableCellType = <IVirtualizedTableCellTypeParam>this.cellType;
-            const option = <Forguncy.Plugin.queryDataOption>{queryValueType: Forguncy.Plugin.TableValueType.Count};
+            const option = <Forguncy.Plugin.queryDataOption>{ queryValueType: Forguncy.Plugin.TableValueType.Count };
 
             return new Promise(resolve => {
                 this.getBindingDataSourceValue(this.isTreeTable ? tableCellType.BindingTreeTableOptions : tableCellType.BindingTableOptions, option, resolve);
@@ -771,6 +777,19 @@ namespace ElementCellTypes {
         }
 
         async queryElTable() {
+            if (this.isDesignerPreview) {
+                const dataSource = <IItem[]>this.designerPreviewCustomArgs[0];
+                if (dataSource) {
+                    if (this.cellType.DataType === "table") {
+                        this.setDataSource(dataSource);
+                    } else {
+                        const cloneDataSource = dataSource.map(i => ({ fgc_row_key: TreeHelper.getUid(i?.value, i?.parentValue), ...i }));
+                        const tree = TreeHelper.build(cloneDataSource);
+                        this.setDataSource(tree, true);
+                    }
+                }
+                return;
+            }
             let offset = 0;
             let top = 0;
 

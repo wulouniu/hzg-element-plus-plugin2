@@ -1,4 +1,5 @@
 ﻿/// <reference path = "Base.ts" />
+/// <reference path = "TableBase.ts" />
 namespace ElementCellTypes {
     interface ITableCellTypeParam {
         ElTableName: string;
@@ -39,7 +40,7 @@ namespace ElementCellTypes {
         sortable: boolean;
         dataColumnName: string;
     }
-    interface IColumnBase {
+    interface IColumnBase extends ICellTypeColumn {
         key: string;
         label: string;
         width: string;
@@ -53,53 +54,6 @@ namespace ElementCellTypes {
         multipleFilter: boolean;
         autoMerge: boolean;
         autoMergeBasedColumnName: string;
-        cellType: "default" | "checkBox" | "image" | "progress" | "rate" | "tag";
-        cellTypeSettings: any;
-    }
-    interface CheckBoxSettings {
-        size: "large" | "default" | "small";
-        Label: string;
-        showIndeterminate: boolean;
-    }
-    interface ImageSettings {
-        fit: "fill" | "contain" | "cover" | "none" | "scale-down";
-        height: number;
-        showPreviewWhenClick; bool;
-    }
-    enum ProgressStatus {
-        none,
-        success,
-        exception,
-        warning,
-    }
-    interface ProgressSettings {
-        strokeWidth: number;
-        status: ProgressStatus;
-        color: "Accent 1";
-        showText: boolean;
-        textInside: boolean;
-    }
-    interface RateSettings {
-        max: number;
-    }
-    interface TagItem {
-        label: string;
-        color: string;
-        border: string;
-        background: string;
-        itemSpace: number;
-        cursor: string;
-        onClick: () => void;
-    }
-    interface TagSettings {
-        ClickCommand: Forguncy.Plugin.ICustomCommandObject;
-        ColorList: { color: string }[];
-        separator: ",|/|>";
-        size: "large" | "default" | "small";
-        effect: "dark" | "light" | "plain";
-        itemSpace: number;
-        distinct: boolean;
-        hit: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -395,126 +349,6 @@ height="100%"
                             }
                         }
                         return [1, 1];
-                    },
-                    getChecked(value) {
-                        if (self.isEmpty(value)) {
-                            return undefined;
-                        }
-                        return !!value;
-                    },
-                    getIndeterminate(value) {
-                        return self.isEmpty(value);
-                    },
-                    getImageSrc(value) {
-                        if (self.isEmpty(value)) {
-                            return null;
-                        }
-                        let src = "";
-                        self.getIcon(value, (result) => {
-                            src = result.icon;
-                        });
-                        return src;
-                    },
-                    getImageSrcList(value) {
-                        let src = "";
-                        self.getIcon(value, (result) => {
-                            src = result.icon;
-                        });
-                        if (src) {
-                            return [src];
-                        }
-                        return [];
-                    },
-                    getPercentage(value) {
-                        const numberValue = Number(value);
-                        return isNaN(numberValue) ? value : numberValue;
-                    },
-                    getRateValue(value, max) {
-                        return Math.min(value, max);
-                    },
-                    getTagItems(value, dataColumnName: string, label: string) {
-                        const column = cellType.columns.find(x => x.label === label && x.dataColumnName === dataColumnName);
-                        if (!column) {
-                            return [];
-                        }
-                        const settings = <TagSettings>column.cellTypeSettings;
-                        if (value || value === 0) {
-                            let strItems = (value + "").split(settings.separator).filter(i => i !== "");
-                            if (settings.distinct) {
-                                strItems = this.distinct(strItems);
-                            }
-                            const colorList = settings.ColorList;
-                            return strItems.map((value, index, array) => <TagItem>{
-                                key: settings.distinct ? value : index,
-                                label: value,
-                                background: this.getBackground(colorList[index % colorList.length].color, settings.effect),
-                                color: this.getColor(colorList[index % colorList.length].color, settings.effect),
-                                border: this.getBorder(colorList[index % colorList.length].color, settings.effect, settings.hit),
-                                itemSpace: index !== array.length - 1 ? settings.itemSpace : 0,
-                                cursor: settings.ClickCommand?.Commands?.length ? "pointer" : "",
-                                onClick: () => {
-                                    if (settings.ClickCommand?.Commands?.length) {
-                                        const initValue = {};
-                                        initValue[settings.ClickCommand.ParamProperties["itemName"]] = value;
-                                        self.executeCustomCommandObject(settings.ClickCommand, initValue);
-                                    }
-                                }
-                            });
-                        }
-                        else {
-                            return [];
-                        }
-                    },
-                    distinct(arr): any[] {
-                        const result = [];
-                        const obj = {};
-                        for (const i of arr) {
-                            if (obj[i]) {
-                                continue;
-                            }
-                            obj[i] = true;
-                            result.push(i);
-                        }
-                        return result;
-                    },
-                    getBorder(color: string, effect: string, hit: boolean) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        if (hit) {
-                            return color;
-                        }
-                        switch (effect) {
-                            case "dark":
-                                return color;
-                            case "light":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.8, 255);
-                            case "plain":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.6, 255);
-                            default:
-                        }
-                    },
-                    getColor(color: string, effect: string) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        switch (effect) {
-                            case "dark":
-                                return "#fff";
-                            case "light":
-                                return color;
-                            case "plain":
-                                return color;
-                            default:
-                        }
-                    },
-                    getBackground(color: string, effect: string) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        switch (effect) {
-                            case "dark":
-                                return color;
-                            case "light":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.9, 255);
-                            case "plain":
-                                return "#fff";
-                            default:
-                        }
                     }
                 },
                 created() {
@@ -536,6 +370,9 @@ height="100%"
                     }
                 }
             };
+
+            Object.assign(option.methods, { ...TableCellTypeHelper.getCellTypeHelpMethod(this, cellType.columns) });
+
             this.createVueApp(option);
 
             this.onDependenceCellValueChanged(() => {
@@ -571,28 +408,11 @@ height="100%"
 
         public getCustomSlotByPath(slotPath: SlotPath): string {
             let slot = super.getCustomSlotByPath(slotPath);
-            if (!slot) {
+            if (this.isEmpty(slot)) {
                 slot = "";
-                const cellType = <ITableCellTypeParam>this.CellElement.CellType;
-                for (var i = 0; i < cellType.columns.length; i++) {
-                    const column = cellType.columns[i];
-                    if (column.cellType === "checkBox") {
-                        slot += this.getCheckboxTemplate(column);
-                    }
-                    else if (column.cellType === "image") {
-                        slot += this.getImageTemplate(column);
-                    }
-                    else if (column.cellType === "progress") {
-                        slot += this.getProgressTemplate(column);
-                    }
-                    else if (column.cellType === "rate") {
-                        slot += this.getRateTemplate(column);
-                    }
-                    else if (column.cellType === "tag") {
-                        slot += this.getTagTemplate(column);
-                    }
-                }
             }
+            const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+            slot += TableCellTypeHelper.getCellTypeSlot(cellType.columns);
             return slot;
         }
 
