@@ -33,7 +33,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     /// </summary>
     private void GenerateColumnsByDataSources()
     {
-        if (!IsTreeTable && AutoGenerateColumnsByDataSource)
+        if (AutoGenerateColumnsByDataSource)
         {
             return;
         }
@@ -98,7 +98,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         {
             _dataType = value;
 
-            if (!AutoGenerateColumnsByDataSource || IsTreeTable)
+            if (!AutoGenerateColumnsByDataSource)
             {
                 GenerateColumnsByDataSources();
             }
@@ -145,7 +145,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     [SRDisplayName(nameof(Resources.TableCellType_AutoGenerateColumnByDataSource))]
     [DefaultValue(true)]
-    [BoolProperty]
     public bool AutoGenerateColumnsByDataSource
     {
         get => _autoGenerateColumnsByDataSource;
@@ -168,7 +167,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
     [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
     [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn),
-        ItemType = typeof(VirtualizedTableColumnSetting))]
+        ItemType = typeof(VirtualizedTableColumnSetting), IndentLevel = 1)]
     [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
 
@@ -211,7 +210,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
 
     public override bool GetDesignerPropertyVisible(string propertyName)
     {
-        if (propertyName is nameof(BindingTableOptions) or nameof(AutoGenerateColumnsByDataSource))
+        if (propertyName is nameof(BindingTableOptions))
         {
             return !IsTreeTable;
         }
@@ -221,7 +220,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase
             return IsTreeTable;
         }
 
-        if (propertyName == nameof(Columns) && !IsTreeTable)
+        if (propertyName == nameof(Columns))
         {
             return !AutoGenerateColumnsByDataSource;
         }
@@ -660,8 +659,8 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         }
 
         var columnSettings = new List<VirtualizedTableColumnSetting>();
-
-        if (!CellType.IsTreeTable && CellType.BindingTableOptions?.TableName != null)
+        var bindingOptions = CellType.IsTreeTable ? CellType.BindingTreeTableOptions : CellType.BindingTableOptions;
+        if (bindingOptions?.TableName != null)
         {
             var tables = new Dictionary<string, ITableInfo>();
 
@@ -670,7 +669,13 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 tables[item.TableName] = item;
             }
 
-            foreach (var item in CellType.BindingTableOptions.Columns)
+            var columns = bindingOptions.Columns;
+            if (CellType.IsTreeTable)
+            {
+                columns = columns.Where(i=> bindingOptions.CustomColumns?.Contains(i.ColumnName) == true).ToList();
+            }
+
+            foreach (var item in columns)
             {
                 var columnSetting = new VirtualizedTableColumnSetting
                 {

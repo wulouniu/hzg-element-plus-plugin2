@@ -720,6 +720,16 @@ namespace ElementCellTypes {
                 dataSource = JSON.parse(dataSource);
             }
 
+            this.AutoGenerateColumn(dataSource, columnDic, []);
+
+            if (this.pager != null) {
+                this.pager.total = dataSource.length;
+            }
+            this.jsonDataSource = dataSource;
+            this.queryElTable();
+        }
+
+        AutoGenerateColumn(dataSource, columnDic, ignoreColumns: string[]) {
             if (Array.isArray(dataSource) && dataSource.length > 0 && this.cellType.AutoGenerateColumnsByDataSource) {
                 const sample = dataSource[0];
                 if (this.isPlainObject(sample)) {
@@ -736,17 +746,12 @@ namespace ElementCellTypes {
                             HeaderAlign: "left",
                             Fixed: "none",
                         }
-                    }).filter(i => !i.Hide);;
+                    }).filter(i => !i.Hide && !ignoreColumns.includes(i.DataColumnName));;
 
                     this.vue.columns = this.getColumns(data as IColumnDataModel[]);
                     this.vue.calculateColumnLayout();
                 }
             }
-            if (this.pager != null) {
-                this.pager.total = dataSource.length;
-            }
-            this.jsonDataSource = dataSource;
-            this.queryElTable();
         }
 
         SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty, columnsObj) {
@@ -767,6 +772,8 @@ namespace ElementCellTypes {
                 valueProperty = valueProperty.split('|');
             }
 
+            this.AutoGenerateColumn(dataSource, columnDic, childrenProperty);
+
             const source = this.buildTree(dataSource, valueProperty, childrenProperty);
             this.setDataSource(source, true);
         }
@@ -782,6 +789,8 @@ namespace ElementCellTypes {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
+            this.AutoGenerateColumn(dataSource, columnDic, [valueProperty, childrenProperty]);
+
             const data = dataSource.map(i => <IItem>{
                 ...i,
                 fgc_row_key: TreeHelper.getUid(i[valueProperty], i[parentValue]),
