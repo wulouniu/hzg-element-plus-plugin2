@@ -570,7 +570,15 @@ height="100%"
         }
 
         // RunTimeMethods
-        SetJsonDataSource(json) {
+        SetJsonDataSource(json, columnsObj) {
+            const columns = <IColumn[]>columnsObj?.$values;
+            const columnDic = {};
+            if (columns) {
+                for (var i = 0; i < columns.length; i++) {
+                    columnDic[columns[i].dataColumnName] = columns[i];
+                }
+            }
+
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
             let data = this.evaluateFormula(json);
             if (typeof data === "string") {
@@ -580,6 +588,12 @@ height="100%"
                 const sample = data[0];
                 if (this.isPlainObject(sample)) {
                     this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                        if (columnDic[columnName]) {
+                            return {
+                                key: columnName + index,
+                                ...columnDic[columnName]
+                            }
+                        }
                         return {
                             key: columnName + index,
                             label: columnName,
@@ -587,7 +601,7 @@ height="100%"
                             headerAlign: "center",
                             resizable: true
                         };
-                    });
+                    }).filter(i => !i.hide);
                 }
             }
             this.setDataSource(data);

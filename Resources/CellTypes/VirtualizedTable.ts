@@ -708,7 +708,14 @@ namespace ElementCellTypes {
             }
         }
 
-        SetJsonDataSource(dataSource: any) {
+        SetJsonDataSource(dataSource: any, columnsObj) {
+            const columns = <IColumnDataModel[]>columnsObj?.$values;
+            const columnDic = {};
+            if (columns) {
+                for (var i = 0; i < columns.length; i++) {
+                    columnDic[columns[i].DataColumnName] = columns[i];
+                }
+            }
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -717,6 +724,11 @@ namespace ElementCellTypes {
                 const sample = dataSource[0];
                 if (this.isPlainObject(sample)) {
                     const data = Object.keys(sample).map((columnName, index) => {
+                        if (columnDic[columnName]) {
+                            return {
+                                ...columnDic[columnName]
+                            }
+                        }
                         return {
                             Label: columnName,
                             DataColumnName: columnName,
@@ -724,7 +736,7 @@ namespace ElementCellTypes {
                             HeaderAlign: "left",
                             Fixed: "none",
                         }
-                    });
+                    }).filter(i => !i.Hide);;
 
                     this.vue.columns = this.getColumns(data as IColumnDataModel[]);
                     this.vue.calculateColumnLayout();
@@ -737,7 +749,14 @@ namespace ElementCellTypes {
             this.queryElTable();
         }
 
-        SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty) {
+        SetDataSourceByObjTree(dataSource: any[], valueProperty, childrenProperty, columnsObj) {
+            const columns = <IColumnDataModel[]>columnsObj?.$values;
+            const columnDic = {};
+            if (columns) {
+                for (var i = 0; i < columns.length; i++) {
+                    columnDic[columns[i].DataColumnName] = columns[i];
+                }
+            }
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
@@ -752,7 +771,14 @@ namespace ElementCellTypes {
             this.setDataSource(source, true);
         }
 
-        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, parentValue) {
+        SetDataSourceByIdPidTable(dataSource: any[], valueProperty, parentValue, columnsObj) {
+            const columns = <IColumnDataModel[]>columnsObj?.$values;
+            const columnDic = {};
+            if (columns) {
+                for (var i = 0; i < columns.length; i++) {
+                    columnDic[columns[i].DataColumnName] = columns[i];
+                }
+            }
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }

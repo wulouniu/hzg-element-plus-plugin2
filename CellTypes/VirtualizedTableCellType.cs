@@ -268,7 +268,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
     [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
     public void SetJsonDataSource(
-        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))][Required] string dataSource)
+        [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))][Required] string dataSource,
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson))]
+        List<INamedObject> columns)
     {
         //
     }
@@ -289,7 +293,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         [SRItemDisplayName(nameof(Resources.CascaderCellType_childrenProperty))]
         [SRDescription(nameof(Resources.CascaderCellType_childrenProperty_Description))]
         [Required]
-        string childrenProperty = "children")
+        string childrenProperty = "children",
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson))]
+        List<INamedObject> columns = null)
     {
     }
 
@@ -305,7 +313,11 @@ public class VirtualizedTableCellType : ElementCellTypeBase
         string valueProperty = "value",
         [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_parentValue))] [Required]
-        string parentValue = "parentValue")
+        string parentValue = "parentValue",
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson))]
+        List<INamedObject> columns = null)
     {
     }
 
@@ -374,7 +386,7 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
     [TextProperty(CanSelectResource = true)]
-    public string Label { get; set; }
+    public virtual string Label { get; set; }
 
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.FormatStr)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
@@ -421,6 +433,26 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
             return cellType != "default";
         }
         return base.GetDesignerPropertyVisible(propertyName);
+    }
+}
+
+public class VirtualizedTableColumnSettingForJson : VirtualizedTableColumnSettingBase, INamedObject
+{
+    [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
+    [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+    public string DataColumnName { get; set; }
+
+    [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.DataColumnName)] // 和DataColumnName换顺序
+    public override string Label { get => base.Label; set => base.Label = value; }
+
+    [SRDisplayName(nameof(Resources.Table_Hide))]
+    [OrderWeight(20)]
+    public bool Hide { get; set; }
+
+    string INamedObject.Name
+    {
+        get => DataColumnName;
+        set => DataColumnName = value;
     }
 }
 

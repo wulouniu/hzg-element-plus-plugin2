@@ -2789,4 +2789,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="Table_ImageSettings_showPreviewWhenClick" xml:space="preserve">
         <value>点击时显示大图预览</value>
       </data>
+	<data name="Table_Hide" xml:space="preserve">
+        <value>隐藏</value>
+      </data>
 </root>

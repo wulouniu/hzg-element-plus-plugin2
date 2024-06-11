@@ -2705,4 +2705,7 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="Table_ImageSettings_showPreviewWhenClick" xml:space="preserve">
         <value>Show preview when click</value>
       </data>
+	<data name="Table_Hide" xml:space="preserve">
+        <value>Hide</value>
+      </data>
 </root>

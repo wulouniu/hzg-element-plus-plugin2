@@ -4323,6 +4323,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   查找类似 Hide 的本地化字符串。
+        /// </summary>
+        public static string Table_Hide {
+            get {
+                return ResourceManager.GetString("Table_Hide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Fit 的本地化字符串。
         /// </summary>
         public static string Table_ImageSettings_fit {

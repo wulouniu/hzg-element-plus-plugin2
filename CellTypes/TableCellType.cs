@@ -384,7 +384,11 @@ namespace ElementUI
         public void SetJsonDataSource(
             [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
-            string dataSource)
+            string dataSource,
+            [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+            [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
+            [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSettingForJsonCommand))]
+            List<INamedObject> columns)
         {
             //
         }
@@ -509,7 +513,7 @@ namespace ElementUI
         }
     }
 
-    sealed public class ColumnSetting : ColumnSettingBase, INamedObject, ICloneable
+    sealed public class ColumnSetting : ColumnSettingBase, INamedObject
     {
         [OrderWeight(1)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
@@ -531,16 +535,34 @@ namespace ElementUI
                 label = value;
             }
         }
+    }
 
-        public override bool GetDesignerPropertyVisible(string propertyName)
+    sealed public class ColumnSettingForJsonCommand : ColumnSettingBase, INamedObject
+    {
+        [OrderWeight(0)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+        public string dataColumnName { get; set; }
+
+        [OrderWeight(1)]
+        public override string label { get => base.label; set => base.label = value; }
+
+        [SRDisplayName(nameof(Resources.Table_Hide))]
+        [OrderWeight(20)]
+        public bool hide { get; set; }
+
+        string INamedObject.Name
         {
-            if (propertyName == nameof(autoMergeBasedColumnName))
+            get
             {
-                return autoMerge;
+                return dataColumnName;
             }
-            return base.GetDesignerPropertyVisible(propertyName);
+            set
+            {
+                dataColumnName = value;
+            }
         }
     }
+
     [Designer("ElementUI.ColumnSettingDesigner, ElementUI")]
     public class ColumnSettingBase : ObjectPropertyBase
     {
@@ -552,7 +574,7 @@ namespace ElementUI
         [OrderWeight(0)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         [TextProperty(CanSelectResource = true)]
-        public string label { get; set; }
+        public virtual string label { get; set; }
 
         [OrderWeight(2)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
@@ -642,6 +664,10 @@ namespace ElementUI
             if (propertyName == nameof(multipleFilter))
             {
                 return filter;
+            }
+            if (propertyName == nameof(autoMergeBasedColumnName))
+            {
+                return autoMerge;
             }
             return base.GetDesignerPropertyVisible(propertyName);
         }

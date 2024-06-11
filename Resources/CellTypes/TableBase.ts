@@ -87,6 +87,7 @@ namespace ElementCellTypes {
 <el-image
     :style="{
         display: 'flex',
+        flex: 1,
         height: this.getHeight()
     }"
     :preview-teleported="true"
