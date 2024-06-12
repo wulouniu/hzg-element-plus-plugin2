@@ -762,6 +762,7 @@ namespace ElementUI
     public class CheckBoxSettings : CellTypeSettings
     {
         [SRDisplayName(nameof(Resources.Table_CheckBoxSetting_Label))]
+        [TextProperty(CanSelectResource = true)]
         public string Label { get; set; }
         [SRDisplayName(nameof(Resources.Table_CheckBoxSetting_showIndeterminate))]
         public bool showIndeterminate { get; set; }

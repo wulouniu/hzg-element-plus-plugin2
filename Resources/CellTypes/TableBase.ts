@@ -56,7 +56,7 @@ namespace ElementCellTypes {
         name: "fgcEl-table-checkBox",
         template: `
 <el-checkbox disabled
-             :label="settings.Label ?? ''"
+             :label="this.getLabel()"
              :indeterminate='this.getCheckBoxCellIndeterminate()'
              :model-value='this.getCheckBoxCellChecked()'/>`,
         props: {
@@ -78,6 +78,9 @@ namespace ElementCellTypes {
                 }
                 return isEmpty(value);
             },
+            getLabel() {
+                return (<any>Forguncy.Plugin).LocalizationResourceHelper.getApplicationResource(this.settings.Label);
+            }
         }
     };
 
