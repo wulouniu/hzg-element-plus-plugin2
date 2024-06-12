@@ -145,8 +145,8 @@ namespace ElementCellTypes {
              :status= "this.getSatus()"
              :color= "this.getColor()"
              :stroke-width= "settings.strokeWidth"
-             :text-inside= "settings.textInside"
-             :show-text= "settings.showText"
+             :text-inside= "!!settings.textInside && !!settings.showText"
+             :show-text= "!!settings.showText"
              :percentage='this.getProgressCellPercentage()'/>`,
         props: {
             settings: Object,
