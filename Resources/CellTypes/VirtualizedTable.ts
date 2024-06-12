@@ -789,7 +789,7 @@ namespace ElementCellTypes {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
             }
-            this.AutoGenerateColumn(dataSource, columnDic, [valueProperty, childrenProperty]);
+            this.AutoGenerateColumn(dataSource, columnDic, [valueProperty, parentValue]);
 
             const data = dataSource.map(i => <IItem>{
                 ...i,
