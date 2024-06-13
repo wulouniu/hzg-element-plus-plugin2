@@ -656,6 +656,7 @@ namespace ElementUI
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [RoleSelectorProperty]
         [OrderWeight(30)]
+        [SRDisplayName(nameof(Resources.Permission))]
         public List<string> allowRoles
         {
             get; set;
