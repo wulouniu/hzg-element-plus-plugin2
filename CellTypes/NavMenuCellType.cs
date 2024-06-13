@@ -469,7 +469,7 @@ namespace ElementUI
         private List<string> _canVisitRoleList;
 
         [PageMetadataJsonIgnore]
-        [SRDisplayName(nameof(Resources.NavMenuCellType_Permission))]
+        [SRDisplayName(nameof(Resources.Permission))]
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [DiffRoleList]
         public List<string> CanVisitRoleList

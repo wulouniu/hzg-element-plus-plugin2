@@ -35,7 +35,10 @@ namespace ElementCellTypes {
         Commands: Forguncy.Plugin.ICustomCommandObject;
         iconWidth: number;
         iconHeight: number;
+        UIPermissions: string[];
+        hide: boolean;
     }
+
     interface IColumn extends IColumnBase {
         sortable: boolean;
         dataColumnName: string;
@@ -54,6 +57,7 @@ namespace ElementCellTypes {
         multipleFilter: boolean;
         autoMerge: boolean;
         autoMergeBasedColumnName: string;
+        hide: boolean;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -71,6 +75,15 @@ namespace ElementCellTypes {
             const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
 
+            const uiPermission = this.getUIPermission(Forguncy.Plugin.UIPermissionScope.Visible);
+            const permissionDic = {};
+            if (!this.isDesignerPreview && uiPermission?.Children) {
+                for (var i = 0; i < uiPermission.Children.length; i++) {
+                    var permission = uiPermission.Children[i];
+                    permissionDic[permission.Name] = permission.AllowRoles;
+                }
+            }
+
             if (cellType.autoGenerateColumnsByDataSource) {
                 if (this.isDesignerPreview) {
                     cellType.columns = <IColumn[]>this.designerPreviewCustomArgs[1];
@@ -80,11 +93,20 @@ namespace ElementCellTypes {
                 }
             }
             cellType.columns.forEach(c => {
+                if (permissionDic[c.label]) {
+                    c.hide = !this.checkRoleAuthority(permissionDic[c.label]);
+                }
                 c.label = this.getApplicationResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
+                if (permissionDic[b.Name]) {
+                    b.hide = !this.checkRoleAuthority(permissionDic[b.Name]);
+                }
                 b.Name = this.getApplicationResource(b.Name);
             });
+            cellType.showActionButtons = cellType.showActionButtons && !!cellType.actionButtons.length;
+            cellType.actionButtons = cellType.actionButtons.filter(i => !i.hide);
+            cellType.columns = cellType.columns.filter(i => !i.hide);
             const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
                 el: "#" + this.uId,
@@ -139,39 +161,41 @@ height="100%"
        <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <template v-if="item.type === 'icon' && item.icon">
-                        <el-icon
-                            v-if="item.isIconSvg"
-                            v-html="item.icon.props.icon"
-                            :title="item.Name"
-                            :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
-                        <el-image v-else
-                            class="el-icon"
-                            fit="contain"
-                            :src="item.icon.props ? item.icon.props.src : null"
-                            :title="item.Name"
-                            :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
-                    </template> 
-                    <el-button v-else-if="item.type === 'button'"
-                        :size="getOperationButtonSize(item)"
-                        class="fgc-el-table-opr-button"
-                        :round="item.shape === 'round'"
-                        :circle="item.shape === 'circle'"
-                        @click="handleActionClick(scope.row, item)"
-                        :icon="item.icon" bg text
-                        :style="getOperationButtonStyle(item)"
-                    >
-                        {{ item.Name }}
-                    </el-button>
-                    <el-link v-else
-                        :underline="false"
-                        class="fgc-el-table-opr-link"
-                        :style="getOperationLinkStyle(item)"
-                        @click="handleActionClick(scope.row, item)"
-                    >{{ item.Name }}</el-link>
-                </template>
+                    <template v-if = "!item.hide">
+                        <template v-if="item.type === 'icon' && item.icon">
+                            <el-icon
+                                v-if="item.isIconSvg"
+                                v-html="item.icon.props.icon"
+                                :title="item.Name"
+                                :style="getOperateIconStyle(item)"
+                                @click="handleActionClick(scope.row, item)" />
+                            <el-image v-else
+                                class="el-icon"
+                                fit="contain"
+                                :src="item.icon.props ? item.icon.props.src : null"
+                                :title="item.Name"
+                                :style="getOperateIconStyle(item)"
+                                @click="handleActionClick(scope.row, item)" />
+                        </template> 
+                        <el-button v-else-if="item.type === 'button'"
+                            :size="getOperationButtonSize(item)"
+                            class="fgc-el-table-opr-button"
+                            :round="item.shape === 'round'"
+                            :circle="item.shape === 'circle'"
+                            @click="handleActionClick(scope.row, item)"
+                            :icon="item.icon" bg text
+                            :style="getOperationButtonStyle(item)"
+                        >
+                            {{ item.Name }}
+                        </el-button>
+                        <el-link v-else
+                            :underline="false"
+                            class="fgc-el-table-opr-link"
+                            :style="getOperationLinkStyle(item)"
+                            @click="handleActionClick(scope.row, item)"
+                        >{{ item.Name }}</el-link>
+                        </template>
+                   </template>
              </template>
        </el-table-column>
   </template>
@@ -601,7 +625,7 @@ height="100%"
                             headerAlign: "center",
                             resizable: true
                         };
-                    }).filter(i => !i.hide);
+                    }).filter(i => !i.hide && this.checkRoleAuthority(i.allowRoles));
                 }
             }
             this.setDataSource(data);

@@ -2201,8 +2201,8 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="Children_Diff" xml:space="preserve">
     <value>Children</value>
   </data>
-	<data name="NavMenuCellType_Permission" xml:space="preserve">
-    <value>UI Permission</value>
+	<data name="Permission" xml:space="preserve">
+    <value>Permission</value>
   </data>
 	<data name="MenuItemsEditor_Anonymous" xml:space="preserve">
     <value>Anonymous</value>

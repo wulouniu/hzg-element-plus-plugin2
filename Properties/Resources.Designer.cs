@@ -1898,15 +1898,6 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   查找类似 UI Permission 的本地化字符串。
-        /// </summary>
-        public static string NavMenuCellType_Permission {
-            get {
-                return ResourceManager.GetString("NavMenuCellType_Permission", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Edit Selection Command 的本地化字符串。
         /// </summary>
         public static string NavMenuCellType_SelectCommand {
@@ -2479,6 +2470,15 @@ namespace ElementUI.Properties {
         public static string PaginationPreview_TotalPart {
             get {
                 return ResourceManager.GetString("PaginationPreview_TotalPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Permission 的本地化字符串。
+        /// </summary>
+        public static string Permission {
+            get {
+                return ResourceManager.GetString("Permission", resourceCulture);
             }
         }
         

@@ -199,7 +199,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Table)]
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
     [SupportRefreshPreview]
-    public class TableCellType : ElementCellTypeBase
+    public class TableCellType : ElementCellTypeBase, ISupportUIPermission
     {
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
         [DefaultValue(null)]
@@ -342,6 +342,100 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_HighlightCurrentRow))]
         [DefaultValue(false)]
         public bool highlightCurrentRow { get; set; } = false;
+
+        [Browsable(false)]
+        [JsonIgnore]
+        public List<UIPermission> UIPermissions
+        {
+            get
+            {
+                var permission = new UIPermission()
+                {
+                    Scope = UIPermissionScope.Visible,
+                    Enabled = true,
+                    Ignore = true,
+                    AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                    Children = GetSubUIPermisison()
+                };
+
+                return new List<UIPermission>() { permission };
+            }
+            set
+            {
+                //When get server ui permissions will set values
+                var visiblePermission = value?.FirstOrDefault(item => item.Scope == UIPermissionScope.Visible);
+                if (visiblePermission == null)
+                {
+                    return;
+                }
+                SetSubUIPermission(visiblePermission.Children);
+            }
+        }
+
+        private void SetSubUIPermission(List<SubUIPermission> children)
+        {
+            var dic = new Dictionary<string, SubUIPermission>();
+            foreach (var child in children)
+            {
+                dic[child.Name] = child;
+            }
+
+            if (this.columns != null)
+            {
+                foreach (var item in this.columns.OfType<ColumnSetting>())
+                {
+                    if (dic.TryGetValue(item.label, out var permission))
+                    {
+                        item.allowRoles = permission.AllowRoles;
+                    }
+                }
+            }
+            if (this.actionButtons != null)
+            {
+                foreach (var item in this.actionButtons.OfType<ActionButton>())
+                {
+                    if (dic.TryGetValue(item.Name, out var permission))
+                    {
+                        item.allowRoles = permission.AllowRoles;
+                    }
+                }
+            }
+        }
+
+        private List<SubUIPermission> GetSubUIPermisison()
+        {
+            var subUIPermissions = new List<SubUIPermission>();
+            if (!this.autoGenerateColumnsByDataSource && columns?.Count > 0)
+            {
+                subUIPermissions = subUIPermissions.Union(columns.OfType<ColumnSetting>().Select(i => new SubUIPermission()
+                {
+                    Name = i.label,
+                    AllowRoles = i.allowRoles
+                })).ToList();
+            }
+            if (this.showActionButtons && this.actionButtons?.Count > 0)
+            {
+                subUIPermissions = subUIPermissions.Union(actionButtons.OfType<ActionButton>().Select(i => new SubUIPermission()
+                {
+                    Name = i.Name,
+                    AllowRoles = i.allowRoles
+                })).ToList();
+            }
+            var hashSet = new HashSet<string>();
+            return subUIPermissions.Where(i =>
+            {
+                if (string.IsNullOrEmpty(i.Name))
+                {
+                    return false;
+                }
+                if (hashSet.Contains(i.Name))
+                {
+                    return false;
+                }
+                hashSet.Add(i.Name);
+                return true;
+            }).ToList();
+        }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
@@ -524,6 +618,15 @@ namespace ElementUI
         [DefaultValue(false)]
         public bool sortable { get; set; } = false;
 
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [RoleSelectorProperty]
+        [OrderWeight(30)]
+        [SRDisplayName(nameof(Resources.Permission))]
+        public List<string> allowRoles
+        {
+            get; set;
+        } = new List<string>() { "FGC_Anonymous" };
+
         string INamedObject.Name
         {
             get
@@ -549,6 +652,14 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Table_Hide))]
         [OrderWeight(20)]
         public bool hide { get; set; }
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [RoleSelectorProperty]
+        [OrderWeight(30)]
+        public List<string> allowRoles
+        {
+            get; set;
+        } = new List<string>() { "FGC_Anonymous" };
 
         string INamedObject.Name
         {
@@ -731,6 +842,14 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonCommand))]
         [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
         public object Commands { get; set; }
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [RoleSelectorProperty]
+        [SRDisplayName(nameof(Resources.Permission))]
+        public List<string> allowRoles
+        {
+            get; set;
+        } = new List<string>() { "FGC_Anonymous" };
 
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
