@@ -611,6 +611,7 @@ namespace ElementUI
     {
         [OrderWeight(1)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+        [Required]
         public string dataColumnName { get; set; }
 
         [OrderWeight(10)]
@@ -644,6 +645,7 @@ namespace ElementUI
     {
         [OrderWeight(0)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+        [Required]
         public string dataColumnName { get; set; }
 
         [OrderWeight(1)]
@@ -686,6 +688,7 @@ namespace ElementUI
         [OrderWeight(0)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
         [TextProperty(CanSelectResource = true)]
+        [Required]
         public virtual string label { get; set; }
 
         [OrderWeight(2)]

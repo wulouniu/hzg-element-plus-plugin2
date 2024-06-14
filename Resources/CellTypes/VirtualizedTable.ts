@@ -9,6 +9,7 @@ namespace ElementCellTypes {
         Align: "left" | "center" | "right";
         Fixed: "none" | "left" | "right";
         HeaderAlign: "left" | "center" | "right";
+        hide: boolean;
     }
 
     enum FixedDir {
@@ -41,6 +42,7 @@ namespace ElementCellTypes {
         Commands: Forguncy.Plugin.ICustomCommandObject;
         IconWidth: number;
         IconHeight: number;
+        hide: boolean;
     }
 
     interface IExtraColumnSettings {
@@ -409,6 +411,15 @@ namespace ElementCellTypes {
             const self = this;
             let isLoading = false;
 
+            const uiPermission = this.getUIPermission(Forguncy.Plugin.UIPermissionScope.Visible);
+            const permissionDic = {};
+            if (!this.isDesignerPreview && uiPermission?.Children) {
+                for (var i = 0; i < uiPermission.Children.length; i++) {
+                    var permission = uiPermission.Children[i];
+                    permissionDic[permission.Name] = permission.AllowRoles;
+                }
+            }
+
             if (this.isTreeTable) {
                 if (this.cellType.BindingTreeTableOptions) {
                     isLoading = true;
@@ -422,13 +433,27 @@ namespace ElementCellTypes {
                     this.cellType.Columns = designerColumns;
                 }
             }
-            const columns: IColumn[] = this.getColumns(this.cellType.Columns);
+
+            this.cellType.Columns.forEach(c => {
+                if (permissionDic[c.Label]) {
+                    c.hide = !this.checkRoleAuthority(permissionDic[c.Label]);
+                }
+            });
+            this.cellType.Columns = this.cellType.Columns.filter(i => !i.hide);
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
+                if (permissionDic[button.Name]) {
+                    button.hide = !this.checkRoleAuthority(permissionDic[button.Name]);
+                }
+
                 button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
                 button.Name = this.getApplicationResource(button.Name);
             });
 
+            this.cellType.OperationColumnSettings.ActionButtons = this.cellType.OperationColumnSettings.ActionButtons.filter(i => !i.hide);
+            this.cellType.ShowOperationColumn = this.cellType.ShowOperationColumn && !!this.cellType.OperationColumnSettings.ActionButtons.length;
+
+            const columns: IColumn[] = this.getColumns(this.cellType.Columns);
 
             const option = {
                 el: "#" + this.uId,
@@ -746,7 +771,7 @@ namespace ElementCellTypes {
                             HeaderAlign: "left",
                             Fixed: "none",
                         }
-                    }).filter(i => !i.Hide && !ignoreColumns.includes(i.DataColumnName));;
+                    }).filter(i => !i.hide && !ignoreColumns.includes(i.DataColumnName) && (!i.allowRoles || this.checkRoleAuthority(i.allowRoles)));;
 
                     this.vue.columns = this.getColumns(data as IColumnDataModel[]);
                     this.vue.calculateColumnLayout();

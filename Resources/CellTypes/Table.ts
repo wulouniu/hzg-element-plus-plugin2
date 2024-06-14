@@ -35,7 +35,6 @@ namespace ElementCellTypes {
         Commands: Forguncy.Plugin.ICustomCommandObject;
         iconWidth: number;
         iconHeight: number;
-        UIPermissions: string[];
         hide: boolean;
     }
 
@@ -625,7 +624,7 @@ height="100%"
                             headerAlign: "center",
                             resizable: true
                         };
-                    }).filter(i => !i.hide && this.checkRoleAuthority(i.allowRoles));
+                    }).filter(i => !i.hide && (!i.allowRoles || this.checkRoleAuthority(i.allowRoles)));
                 }
             }
             this.setDataSource(data);

@@ -18,7 +18,7 @@ namespace ElementUI;
 [OrderWeight((int)Utils.OrderWeight.VirtualizedTable)]
 [Designer("ElementUI.VirtualizedTableCellTypeDesigner, ElementUI")]
 [SupportRefreshPreview]
-public class VirtualizedTableCellType : ElementCellTypeBase
+public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermission
 {
     private string _dataType = "table";
 
@@ -377,6 +377,100 @@ public class VirtualizedTableCellType : ElementCellTypeBase
     {
         return Resources.TVirtualizedableCellType_DisplayName;
     }
+
+    [Browsable(false)]
+    [JsonIgnore]
+    public List<UIPermission> UIPermissions
+    {
+        get
+        {
+            var permission = new UIPermission()
+            {
+                Scope = UIPermissionScope.Visible,
+                Enabled = true,
+                Ignore = true,
+                AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                Children = GetSubUIPermisison()
+            };
+
+            return new List<UIPermission>() { permission };
+        }
+        set
+        {
+            //When get server ui permissions will set values
+            var visiblePermission = value?.FirstOrDefault(item => item.Scope == UIPermissionScope.Visible);
+            if (visiblePermission == null)
+            {
+                return;
+            }
+            SetSubUIPermission(visiblePermission.Children);
+        }
+    }
+
+    private void SetSubUIPermission(List<SubUIPermission> children)
+    {
+        var dic = new Dictionary<string, SubUIPermission>();
+        foreach (var child in children)
+        {
+            dic[child.Name] = child;
+        }
+
+        if (this.Columns != null)
+        {
+            foreach (var item in this.Columns.OfType<VirtualizedTableColumnSetting>())
+            {
+                if (dic.TryGetValue(item.Label, out var permission))
+                {
+                    item.allowRoles = permission.AllowRoles;
+                }
+            }
+        }
+        if (this.OperationColumnSettings?.ActionButtons != null)
+        {
+            foreach (var item in this.OperationColumnSettings.ActionButtons.OfType<VirtualizedTableActionButton>())
+            {
+                if (dic.TryGetValue(item.Name, out var permission))
+                {
+                    item.allowRoles = permission.AllowRoles;
+                }
+            }
+        }
+    }
+
+    private List<SubUIPermission> GetSubUIPermisison()
+    {
+        var subUIPermissions = new List<SubUIPermission>();
+        if (!this.AutoGenerateColumnsByDataSource && Columns?.Count > 0)
+        {
+            subUIPermissions = subUIPermissions.Union(Columns.OfType<VirtualizedTableColumnSetting>().Select(i => new SubUIPermission()
+            {
+                Name = i.Label,
+                AllowRoles = i.allowRoles
+            })).ToList();
+        }
+        if (this.ShowOperationColumn && this.OperationColumnSettings?.ActionButtons?.Count > 0)
+        {
+            subUIPermissions = subUIPermissions.Union(this.OperationColumnSettings.ActionButtons.OfType<VirtualizedTableActionButton>().Select(i => new SubUIPermission()
+            {
+                Name = i.Name,
+                AllowRoles = i.allowRoles
+            })).ToList();
+        }
+        var hashSet = new HashSet<string>();
+        return subUIPermissions.Where(i =>
+        {
+            if (string.IsNullOrEmpty(i.Name))
+            {
+                return false;
+            }
+            if (hashSet.Contains(i.Name))
+            {
+                return false;
+            }
+            hashSet.Add(i.Name);
+            return true;
+        }).ToList();
+    }
 }
 
 [Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
@@ -385,6 +479,7 @@ public class VirtualizedTableColumnSettingBase : ObjectPropertyBase
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnName))]
     [TextProperty(CanSelectResource = true)]
+    [Required]
     public virtual string Label { get; set; }
 
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.FormatStr)]
@@ -439,6 +534,7 @@ public class VirtualizedTableColumnSettingForJson : VirtualizedTableColumnSettin
 {
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.Label)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+    [Required]
     public string DataColumnName { get; set; }
 
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.DataColumnName)] // 和DataColumnName换顺序
@@ -446,7 +542,16 @@ public class VirtualizedTableColumnSettingForJson : VirtualizedTableColumnSettin
 
     [SRDisplayName(nameof(Resources.Table_Hide))]
     [OrderWeight(20)]
-    public bool Hide { get; set; }
+    public bool hide { get; set; }
+
+    [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+    [RoleSelectorProperty]
+    [OrderWeight(30)]
+    [SRDisplayName(nameof(Resources.Permission))]
+    public List<string> allowRoles
+    {
+        get; set;
+    } = new List<string>() { "FGC_Anonymous" };
 
     string INamedObject.Name
     {
@@ -459,7 +564,17 @@ public class VirtualizedTableColumnSetting : VirtualizedTableColumnSettingBase, 
 {
     [OrderWeight((int)VirtualizedTableColumnSettingOrderWeight.DataColumnName)]
     [SRDisplayName(nameof(Resources.TableCellType_ColumnNameFromDataSource))]
+    [Required]
     public string DataColumnName { get; set; }
+
+    [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+    [RoleSelectorProperty]
+    [OrderWeight(30)]
+    [SRDisplayName(nameof(Resources.Permission))]
+    public List<string> allowRoles
+    {
+        get; set;
+    } = new List<string>() { "FGC_Anonymous" };
 
     string INamedObject.Name
     {
@@ -672,7 +787,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             var columns = bindingOptions.Columns;
             if (CellType.IsTreeTable)
             {
-                columns = columns.Where(i=> bindingOptions.CustomColumns?.Contains(i.ColumnName) == true).ToList();
+                columns = columns.Where(i => bindingOptions.CustomColumns?.Contains(i.ColumnName) == true).ToList();
             }
 
             foreach (var item in columns)
@@ -803,6 +918,14 @@ public class VirtualizedTableActionButton : ObjectPropertyBase, INamedObject
     [SRCustomCommandObject(InitParamProperties = "dataRow", InitParamValues = nameof(Resources.TableCellType_RowData))]
     public object Commands { get; set; }
 
+    [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+    [RoleSelectorProperty]
+    [SRDisplayName(nameof(Resources.Permission))]
+    public List<string> allowRoles
+    {
+        get; set;
+    } = new List<string>() { "FGC_Anonymous" };
+
     public override bool GetDesignerPropertyVisible(string propertyName)
     {
         if (propertyName == nameof(Icon))
@@ -899,5 +1022,6 @@ public enum VirtualizedTableColumnSettingOrderWeight
     Filter,
     MultipleFilter,
     CellType,
-    CellTypeSettings
+    CellTypeSettings,
+    Permission,
 }
