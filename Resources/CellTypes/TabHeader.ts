@@ -14,6 +14,10 @@ namespace ElementCellTypes {
         Tabs: TabItem[];
         useBinding: boolean;
         bindingOptions: any;
+        autoSticky: boolean;
+        stickyPosition: "top" | "bottom";
+        backgroundcolor: string;
+        offset: number;
     }
 
     const transitionDuration = 0.3;
@@ -50,11 +54,21 @@ namespace ElementCellTypes {
             const activeName = (cellType.DefaultIndex - 1).toString();
             const classStr = "fgc-" + cellType.type;
             const option = {
-                template: `<el-tabs v-model="activeName" class="${classStr}" :type="type" :stretch="stretch" :tab-position="position" @tab-click="ItemClick">
+                template: `
+                <el-affix :position="stickyPosition" :offset="autoSticky?offset:-300">
+                <el-tabs
+                v-model="activeName"
+                class="${classStr}" 
+                :type="type" 
+                :stretch="stretch" 
+                :tab-position="position" 
+                @tab-click="ItemClick" 
+                :style="{backgroundColor: backgroundcolor}">
 <template v-for="(tab,index) in displayedTabs">
   <el-tab-pane :name="tab.ValueStr" :label="tab.Name"></el-tab-pane>
 </template>
-</el-tabs>`,
+</el-tabs>
+</el-affix>`,
                 data() {
                     return {
                         tabs,
@@ -63,7 +77,11 @@ namespace ElementCellTypes {
                         value: null,
                         type: cellType.type === "default" ? undefined : cellType.type,
                         position: cellType.position,
-                        stretch: cellType.stretch
+                        stretch: cellType.stretch,
+                        autoSticky: cellType.autoSticky,
+                        stickyPosition: cellType.stickyPosition,
+                        backgroundcolor: Forguncy.ConvertToCssColor(cellType.backgroundcolor) ?? "transparent",
+                        offset: cellType.offset
                     };
                 },
                 methods: {

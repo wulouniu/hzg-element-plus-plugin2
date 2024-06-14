@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using static ElementUI.WpfControls.VirtualizedTableDrawingControl;
 
 namespace ElementUI.WpfControls
 {
@@ -63,7 +64,7 @@ namespace ElementUI.WpfControls
             var grid = this.TableView;
             InitTableRowAndColumn(grid);
             var tableData = CreateTableData();
-            
+
             if (_viewModel.ShowHeader)
             {
                 int gridColumn = 0;
@@ -76,7 +77,7 @@ namespace ElementUI.WpfControls
                     gridColumn++;
                 });
             }
-            
+
             for (int row = 1; row < _viewModel.RowCount; row++)
             {
                 var rowData = tableData[row - 1];
@@ -350,21 +351,47 @@ namespace ElementUI.WpfControls
         }
     }
 
-    public class TableDrawingControlViewModel {
+    public class TableDrawingControlViewModel
+    {
 
         public Dictionary<string, Brush> ColorMapper { get; set; } = new Dictionary<string, Brush>();
 
-        public TableDrawingControlViewModel(TableCellType cellType, IDrawingHelper drawingHelper) {
+        public TableDrawingControlViewModel(TableCellType cellType, IDrawingHelper drawingHelper)
+        {
             ElementTableName = cellType.ElTableName;
             AutoGenerateColumnsByDataSource = cellType.autoGenerateColumnsByDataSource;
-            if (AutoGenerateColumnsByDataSource)
+
+            //新逻辑合并数据源和自定义列，同步新的列名和排除隐藏列
+            var columnList = new List<ColumnSetting>();
+            if (cellType.bindingOptions != null)
             {
-                ColumnSettings = cellType.bindingOptions?.Columns.Select(x => new ColumnSetting() { label = x.ColumnName }).ToList();
+                foreach (var item in cellType.bindingOptions?.Columns)
+                {
+                    var columnSetting = cellType.columns.OfType<ColumnSetting>().FirstOrDefault(c => c.dataColumnName == item.ColumnName);
+                    if (columnSetting != null)
+                    {
+                        if (!columnSetting.hide)
+                            columnList.Add(new ColumnSetting() { label = columnSetting.label });
+                    }
+                    else
+                    {
+                        columnList.Add(new ColumnSetting() { label = item.ColumnName });
+                    }
+
+                };
             }
             else
             {
-                ColumnSettings = cellType.columns?.Select(x => x as ColumnSetting).ToList();
+                foreach (ColumnSetting item in cellType.columns.Cast<ColumnSetting>())
+                {
+                    if (!item.hide)
+                        columnList.Add(item);
+                };
             }
+
+            ColumnSettings = columnList.ToList();
+            //新逻辑结束
+
             if (ColumnSettings == null)
             {
                 ColumnSettings = new List<ColumnSetting>();

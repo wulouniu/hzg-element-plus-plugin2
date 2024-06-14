@@ -836,7 +836,7 @@
     <value>월요일|화요일|수요알|목요일|금요일|토요일|일요일</value>
   </data>
   <data name="DatePickerCellType_format_ValueList" xml:space="preserve">
-    <value>yyyy년|MM월|dd일|yyyy년MM월dd일|yyyy년MM월|MM월dd일|yyyy/MM/dd HH:mm:ss</value>
+    <value>yyyy년|MM월|dd일|yyyy년MM월dd일|yyyy년MM월|MM월dd일</value>
   </data>
   <data name="DatePickerCellType_GetSelectedRange" xml:space="preserve">
     <value>범위 설정 값 가져오기</value>
@@ -1163,19 +1163,22 @@
   <data name="PaginationCellType_layoutItem_DisplayList" xml:space="preserve">
     <value>페이지당 표시 개수|이전|페이지 링크|다음|바로가기|공백|총 페이지</value>
   </data>
-	<data name="HideItems_Display" xml:space="preserve">
+  <data name="HideItems_Display" xml:space="preserve">
     <value>메뉴 항목 숨기기</value>
   </data>
-	<data name="HideItemsParam_Items" xml:space="preserve">
+  <data name="HideItemsParam_Items" xml:space="preserve">
     <value>메뉴 아이템</value>
   </data>
-	<data name="HideItemsParam_ItemsDescription" xml:space="preserve">
+  <data name="HideItemsParam_ItemsDescription" xml:space="preserve">
     <value>「메뉴1, 메뉴2, 메뉴3...」 등과 같이 여러 항목 사용 시 쉼표로 구분하여 사용하실 수 있습니다.</value>
   </data>
-	<data name="GetDisplayText" xml:space="preserve">
+  <data name="GetDisplayText" xml:space="preserve">
     <value>표시 텍스트 가져오기</value>
   </data>
-	<data name="DisplayText" xml:space="preserve">
+  <data name="DisplayText" xml:space="preserve">
     <value>텍스트 표시</value>
+  </data>
+  <data name="TableCellType_GetSourceData" xml:space="preserve">
+    <value>Get TableData</value>
   </data>
 </root>

@@ -2,6 +2,7 @@
 namespace ElementCellTypes {
     interface ITableCellTypeParam {
         ElTableName: string;
+        CellClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowClickCommand: Forguncy.Plugin.ICustomCommandObject;
         RowDoubleClickCommand: Forguncy.Plugin.ICustomCommandObject;
         CurrentRowChangedCommand: Forguncy.Plugin.ICustomCommandObject;
@@ -36,6 +37,8 @@ namespace ElementCellTypes {
         Commands: Forguncy.Plugin.ICustomCommandObject;
         iconWidth: number;
         iconHeight: number;
+        showCondition: string;
+        UIPermissions: Forguncy.Plugin.UIPermission[];
     }
     interface IColumn extends IColumnBase {
         sortable: boolean;
@@ -53,6 +56,14 @@ namespace ElementCellTypes {
         headerAlign: string;
         filter: boolean;
         multipleFilter: boolean;
+        hide: boolean;
+        colfixed: boolean;
+        margin: boolean;
+        isClick: boolean;
+        type: string;
+        imgType: string;
+        tagType: string;
+        UIPermissions: Forguncy.Plugin.UIPermission[];
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -69,9 +80,21 @@ namespace ElementCellTypes {
             const self = this;
             const columnSlot = this.getCustomSlotByPath(SlotPath.tableColumnContent);
             const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+
+            //如果开启自动列，那么就用绑定数据源的列配置，否则就合并定义列和数据源列
             if (cellType.autoGenerateColumnsByDataSource) {
                 cellType.columns = cellType.bindingColumns;
+            } else if (cellType.bindingColumns.length > 0) {
+                cellType.columns = cellType.bindingColumns.map(el => {
+                    var findcolumns = cellType.columns.find(item => { return item.dataColumnName == el.dataColumnName })
+                    if (findcolumns) {
+                        return findcolumns;
+                    } else {
+                        return el;
+                    }
+                });
             }
+
             const option = {
                 el: "#" + this.uId,
                 template: `
@@ -87,7 +110,9 @@ ref="elTable"
 :show-summary="showSummary"
 :sum-text="sumText"
 :summary-method="formatSummary"
+:span-method="columnMethod"
 height="100%"
+@cell-click="handleCellClick"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
 @current-change="handleCurrentRowChange"
@@ -95,14 +120,15 @@ height="100%"
 @selection-change="handleSelectionChange"
 :size="size" style="width: 100%;">
   <template v-if="showIndexColumn">
-       <el-table-column type="index"></el-table-column>
+       <el-table-column fixed="left" type="index" align="center"></el-table-column>
   </template>
   <template v-if="showSelectColumn">
        <el-table-column type="selection"></el-table-column>
   </template>
   <template :key="item.key" v-for="(item,index) in columns">
       <el-table-column
-        :sortable="item.sortable ? 'custom' : false"
+        v-if="getcolumnVisible(item)"
+        :sortable="item.sortable?(json?true:'custom'): false"
         :column-key="item.key"
         :prop="item.dataColumnName"
         :show-overflow-tooltip="!!item.showOverflowTooltip"
@@ -115,36 +141,39 @@ height="100%"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
         :headerAlign="item.headerAlign"
-        :label="item.label">
+        :label="item.label"
+        :fixed="item.colfixed=='false'?false:item.colfixed"
+        >
         <template #default="scope">${columnSlot}</template>
       </el-table-column>
   </template>
   <template v-if="showActionButtons">
-       <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center">
+       <el-table-column fixed="right" :label="operationColumnName" :width="operationColumnWidth" headerAlign="center" align="right">
              <template #default="scope">
                 <template v-for="(item,index) in actionButtons">
-                    <template v-if="item.type === 'icon' && item.icon">
+                    <template v-if="item.type === 'icon' && item.icon && shouldShowButton(scope.row,item)">
                         <el-icon
                             v-if="item.isIconSvg"
                             v-html="item.icon.props.icon"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
+                            @click.stop="handleActionClick(scope.row, item)" />
                         <el-image v-else
                             class="el-icon"
                             fit="contain"
                             :src="item.icon.props.src"
                             :title="item.Name"
                             :style="getOperateIconStyle(item)"
-                            @click="handleActionClick(scope.row, item)" />
+                            @click.stop="handleActionClick(scope.row, item)" />
                     </template>
-                    <el-button v-else-if="item.type === 'button'"
+                    <el-button v-else-if="item.type === 'button'  && shouldShowButton(scope.row,item)"
                         class="fgc-el-table-opr-button"
                         :round="item.shape === 'round'"
                         :circle="item.shape === 'circle'"
-                        @click="handleActionClick(scope.row, item)"
+                        @click.stop="handleActionClick(scope.row, item)"
                         :icon="item.icon" bg text
                         :style="getOperationButtonStyle(item)"
+                        :disabled="getDisabled(item,2)"
                     >
                         {{ item.Name }}
                     </el-button>
@@ -152,7 +181,9 @@ height="100%"
                         :underline="false"
                         class="fgc-el-table-opr-link"
                         :style="getOperationLinkStyle(item)"
-                        @click="handleActionClick(scope.row, item)"
+                        @click.stop="handleActionClick(scope.row, item)"
+                        v-if="shouldShowButton(scope.row,item)"
+                        :disabled="getDisabled(item,2)"
                     >{{ item.Name }}</el-link>
                 </template>
              </template>
@@ -178,7 +209,8 @@ height="100%"
                         sumText: cellType.sumText,
                         operationColumnName: cellType.operationColumnName,
                         operationColumnWidth: cellType.operationColumnWidth ?? 200,
-                        filters: {}
+                        filters: {},
+                        json: cellType.bindingColumns.length == 0
                     };
                 },
                 methods: {
@@ -200,16 +232,38 @@ height="100%"
                         }
                         return cellValue;
                     },
+                    handleCellClick(row: any, column: any, cell: HTMLTableCellElement, event: Event) {
+
+                        //判断是否是有效列，如果是选择列之类的就跳过
+                        if (column.columnKey) {
+                            var c = this.columns.find(el => el.key == column.columnKey);
+                            if (c.isClick) {
+                                this.handleCellCommand(row, column.property, cellType.CellClickCommand);
+                            }
+                        }
+                        
+
+                    },
                     handleRowClick(row) {
                         this.handleRowCommand(row, cellType.RowClickCommand);
                     },
                     handleActionClick(row, actionButton: IActionButton) {
-                        const commands = actionButton.Commands;
-                        if (commands) {
-                            const initParam = {};
-                            initParam[commands.ParamProperties["dataRow"]] = row;
-                            self.executeCustomCommandObject(commands, initParam);
+                        var authority = true;
+                        var up = actionButton.UIPermissions.find(x => { return x.Scope == 2 });
+
+                        if (up) {
+                            authority = up.AllowRoles && self.checkAuthority(2);
                         }
+
+                        if (authority) {
+                            const commands = actionButton.Commands;
+                            if (commands) {
+                                const initParam = {};
+                                initParam[commands.ParamProperties["dataRow"]] = row;
+                                self.executeCustomCommandObject(commands, initParam);
+                            }
+                        }
+
                     },
                     handleDoubleRowClick(row) {
                         this.handleRowCommand(row, cellType.RowDoubleClickCommand, "doubleClick");
@@ -221,6 +275,20 @@ height="100%"
                         if (commands) {
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
+                            if (!self.isEmpty(cellType.bindingOptions)) {
+                                this.columns.forEach((x: IColumn, index: number) => {
+                                    initParam[x.dataColumnName + index] = row[x.dataColumnName];
+                                });
+                            }
+                            self.executeCustomCommandObject(commands, initParam, eventType);
+                        }
+                    },
+                    handleCellCommand(row, column, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
+                        if (commands) {
+                            const initParam = {};
+                            initParam[commands.ParamProperties["dataRow"]] = row;
+                            initParam[commands.ParamProperties["column"]] = column;
+                            initParam[commands.ParamProperties["value"]] = row[column];
                             if (!self.isEmpty(cellType.bindingOptions)) {
                                 this.columns.forEach((x: IColumn, index: number) => {
                                     initParam[x.dataColumnName + index] = row[x.dataColumnName];
@@ -264,7 +332,7 @@ height="100%"
                         };
                     },
                     handleSortChange(data) {
-                        const { column, order } = data;
+                        const { column, prop, order } = data;
                         if (column === null || order === null) {
                             self._orderParam = null;
                         } else {
@@ -274,6 +342,7 @@ height="100%"
                             };
                         }
                         self.queryElTable();
+
                     },
                     columnFilter(value, row, column) {
                         const property = column['property'];
@@ -294,6 +363,85 @@ height="100%"
                             }
                         });
                         return summary;
+                    },
+                    getDisabled(item: any, scope: Forguncy.Plugin.UIPermissionScope) {
+                        var authority = item.UIPermissions ?? true;
+                        var up = item.UIPermissions?.find(x => { return x.Scope == 2 });
+                        if (up) {
+                            let isEnabled = !!(up && up.Enabled);
+                            if (isEnabled) {
+                                authority = self.checkRoleAuthority(up.AllowRoles);
+                            }
+                        }
+                        return !authority;
+                    },
+                    getcolumnVisible(item: IColumn) {
+                        // 查看是否设置了JS显示条件
+                        if (item.hide) {
+                            return false;
+                        } else {
+                            var authority = item.UIPermissions ?? true;
+                            var up = item.UIPermissions?.find(x => { return x.Scope == 1 });
+                            if (up) {
+                                let isEnabled = !!(up && up.Enabled);
+                                if (isEnabled) {
+                                    authority = self.checkRoleAuthority(up.AllowRoles);
+                                }
+                            }
+
+                            return authority;
+                        }
+
+                    },
+                    shouldShowButton(row, item: IActionButton) {
+                        var authority = item.UIPermissions ?? true;
+                        var up = item.UIPermissions?.find(x => { return x.Scope == 1 });
+                        if (up) {
+                            let isEnabled = !!(up && up.Enabled);
+                            if (isEnabled) {
+                                authority = self.checkRoleAuthority(up.AllowRoles);
+                            }
+                        }
+
+                        if (authority) {
+                            // 查看是否设置了JS显示条件
+                            var str = item.showCondition;
+                            if (!str) {
+                                return true;
+                            }
+                            // 如果设置了JS显示条件，尝试安全地评估这个条件
+                            try {
+
+                                const func = new Function('item', `return ${str};`);
+                                authority = !!func(row);
+                            } catch (error) {
+                                authority = false;
+                            }
+                        }
+
+                        console.log(item.Name, row['异常信息']);
+                        return authority;
+                    },
+                    columnMethod({ row, column, rowIndex, columnIndex }) {
+                        // 如果开启自动合并列，则执行逻辑
+                        if (column.columnKey && this.columns.find(x => x.key == column.columnKey).margin) {
+                            if (rowIndex === 0 || this.tableData[rowIndex - 1][column.property] !== row[column.property]) {
+                                // 当前行是第一行或当前行的值与上一行的值不同，开始新的合并
+                                let rowspan = 1;
+                                for (let i = rowIndex + 1; i < this.tableData.length; i++) {
+                                    if (this.tableData[i][column.property] === row[column.property]) {
+                                        rowspan++;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                                return [rowspan, 1];
+                            } else {
+                                // 当前行的值与上一行的值相同，不显示当前单元格（因为它已经被合并到上一行了）
+                                return [0, 0];
+                            }
+                        }
+                        return [1, 1];
                     }
                 },
                 created() {
@@ -326,6 +474,50 @@ height="100%"
             }
 
             super.onPageLoaded(info);
+        }
+
+        //用于重新定义列数据渲染方式
+        public getCustomSlotByPath(slotPath: SlotPath): string {
+            let slot = super.getCustomSlotByPath(slotPath);
+            if (!slot) {
+                slot = "";
+                const cellType = <ITableCellTypeParam>this.CellElement.CellType;
+                for (var i = 0; i < cellType.columns.length; i++) {
+                    const column = cellType.columns[i];
+                    if (column.type == "Tag") {
+                        slot += `<div class="tagflex" style="justify-content:center;cursor:${column.isClick ? "pointer" : "auto"}; " v-if='scope.column.property=="${column.dataColumnName}" && scope.row[scope.column.property]!=null'> <el-tag v-for="(item, index) in (scope.row[scope.column.property]!=null ? scope.row[scope.column.property].toString().split(',') : [])" :key="index" size="${cellType.size}" style="margin:3px;" type="${column.tagType}">{{item.trim()}}</el-tag></div>`;
+
+
+                    } else if (column.type == "Img") {
+                        const baseUrl = Forguncy.Helper.SpecialPath.getBaseUrl() + "Upload/";
+                        var size = "18px";
+                        switch (cellType.size) {
+                            case "small":
+                                size = "18px";
+                                break;
+                            case "default":
+                                size = "22px";
+                                break;
+                            case "large":
+                                size = "24px";
+                                break;
+                            default:
+                                size = "22px";
+                                break;
+                        }
+                        slot += `
+                        <div v-if='scope.column.property=="${column.dataColumnName}" && scope.row[scope.column.property]!=null' style="display:flex;justify-content: center;cursor-pointer:${column.isClick ? "pointer" : "auto"};">
+                        <el-image
+                        style="width: ${size}; height: ${size};border-radius:3px;" :src="scope.row[scope.column.property] ? '${baseUrl}' + scope.row[scope.column.property] + '?imageSize=1' : ''" fit="${column.imgType}" lazy><template #error><div style="width: 18px; height: 18px"></div></template>
+                        </el-image>
+                        </div>`;
+                    } else {
+                        slot += ``
+                    }
+                }
+            }
+
+            return slot;
         }
 
         reload() {
@@ -404,24 +596,46 @@ height="100%"
             if (typeof data === "string") {
                 data = JSON.parse(data);
             }
-            if (Array.isArray(data) && data.length > 0 && cellType.autoGenerateColumnsByDataSource) {
+            if (Array.isArray(data) && data.length > 0) {
                 const sample = data[0];
                 if (this.isPlainObject(sample)) {
-                    this.vue.columns = Object.keys(sample).map((columnName, index) => {
-                        return {
-                            key: columnName + index,
-                            label: columnName,
-                            dataColumnName: columnName,
-                            headerAlign: "center",
-                            resizable: true
-                        };
-                    });
+
+                    //这里修改为：如果开启自动列，则按照源逻辑，把数据源的列直接填充，如果关闭自动列，则使用自定义+数据源相结合的方式；
+                    if (cellType.autoGenerateColumnsByDataSource) {
+                        this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                            return {
+                                key: columnName + index,
+                                label: columnName,
+                                dataColumnName: columnName,
+                                headerAlign: "center",
+                                align: "center",
+                                resizable: true
+                            };
+                        })
+                    } else {
+                        this.vue.columns = Object.keys(sample).map((columnName, index) => {
+                            var findcolumn = this.vue.columns.find((item) => { return columnName == item.dataColumnName })
+                            if (findcolumn) {
+                                return findcolumn
+                            } else {
+                                return {
+                                    key: columnName + index,
+                                    label: columnName,
+                                    dataColumnName: columnName,
+                                    headerAlign: "center",
+                                    align: "center",
+                                    resizable: true
+                                };
+                            }
+
+                        });
+                    }
+
                 }
             }
             this.setDataSource(data);
             this.SetColumnFilters(data);
         }
-
         SetTableColumnSetting(name: string, columnSetting: IColumnBase) {
             const index = this.vue.columns.findIndex(x => x.dataColumnName === name);
             if (index !== -1) {
@@ -429,7 +643,6 @@ height="100%"
                 this.vue.columns[index] = { ...this.vue.columns[index], ...columnSetting };
             }
         }
-
         ClearSelection() {
             this.vue.$refs["elTable"].clearSelection();
         }
@@ -448,18 +661,25 @@ height="100%"
                 SelectedRow: this.vue.$refs["elTable"].getSelectionRows()
             };
         }
+        GetSourceData() {
+            return {
+                SourceData: this.vue.tableData
+            };
+        }
         ResetTable(clearSort: boolean, clearFilter: boolean) {
             if (clearSort) {
                 if (this._orderParam !== null) {
                     this.vue.$refs["elTable"].clearSort();
                     this._orderParam = null;
-                    this.queryElTable();
                 }
             }
             if (clearFilter) {
                 this.vue.$refs["elTable"].clearFilter();
             }
+
+            this.queryElTable();
         }
+
     }
 }
 

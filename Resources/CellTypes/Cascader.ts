@@ -160,6 +160,9 @@ ref="elInput"
                         } else {
                             this.options = [];
                         }
+                    },
+                    getOptions() {
+                        return this.options;
                     }
                 },
                 mounted() {
