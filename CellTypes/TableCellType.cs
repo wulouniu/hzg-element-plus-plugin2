@@ -13,6 +13,7 @@ using System.Windows;
 using ElementUI.WpfControls;
 using GrapeCity.Forguncy.Plugin.Attributes;
 using System.Reflection;
+using System.Windows.Navigation;
 
 namespace ElementUI
 {
@@ -546,7 +547,7 @@ namespace ElementUI
         }
     }
 
-    public class ColumnSettingBase : ObjectPropertyBase, ISupportUIPermission
+    public class ColumnSettingBase : ObjectPropertyBase, ISupportServerUIPermission
     {
         public ColumnSettingBase()
         {
@@ -671,6 +672,10 @@ namespace ElementUI
                 _uIPermissions = value;
             }
         }
+
+        public string PageName { get; set; }
+        public string CellName { get; set; }
+
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(multipleFilter))
@@ -697,7 +702,7 @@ namespace ElementUI
         vertical
     }
 
-    public class ActionButton : ObjectPropertyBase, INamedObject, ISupportUIPermission
+    public class ActionButton : ObjectPropertyBase, INamedObject, ISupportServerUIPermission
     {
         List<UIPermission> _uIPermissions;
 
@@ -723,6 +728,9 @@ namespace ElementUI
                 _uIPermissions = value;
             }
         }
+
+        public string PageName { get; set; }
+        public string CellName { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
         [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]

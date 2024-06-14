@@ -233,10 +233,15 @@ height="100%"
                         return cellValue;
                     },
                     handleCellClick(row: any, column: any, cell: HTMLTableCellElement, event: Event) {
-                        var c = this.columns.find(el => el.key == column.columnKey);
-                        if (c.isClick) {
-                            this.handleCellCommand(row, column.property, cellType.CellClickCommand);
+
+                        //判断是否是有效列，如果是选择列之类的就跳过
+                        if (column.columnKey) {
+                            var c = this.columns.find(el => el.key == column.columnKey);
+                            if (c.isClick) {
+                                this.handleCellCommand(row, column.property, cellType.CellClickCommand);
+                            }
                         }
+                        
 
                     },
                     handleRowClick(row) {
