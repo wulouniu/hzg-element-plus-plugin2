@@ -14,6 +14,7 @@ using ElementUI.WpfControls;
 using GrapeCity.Forguncy.Plugin.Attributes;
 using System.Reflection;
 using System.Windows.Navigation;
+using System.Reflection.Emit;
 
 namespace ElementUI
 {
@@ -547,7 +548,7 @@ namespace ElementUI
         }
     }
 
-    public class ColumnSettingBase : ObjectPropertyBase, ISupportServerUIPermission
+    public class ColumnSettingBase : ObjectPropertyBase, ISupportUIPermission
     {
         public ColumnSettingBase()
         {
@@ -673,7 +674,10 @@ namespace ElementUI
             }
         }
 
+        [Browsable(false)]
         public string PageName { get; set; }
+
+        [Browsable(false)]
         public string CellName { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)
@@ -702,7 +706,7 @@ namespace ElementUI
         vertical
     }
 
-    public class ActionButton : ObjectPropertyBase, INamedObject, ISupportServerUIPermission
+    public class ActionButton : ObjectPropertyBase, INamedObject, ISupportUIPermission
     {
         List<UIPermission> _uIPermissions;
 
@@ -728,9 +732,6 @@ namespace ElementUI
                 _uIPermissions = value;
             }
         }
-
-        public string PageName { get; set; }
-        public string CellName { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
         [SRComboProperty(ValueList = "button|link|icon", DisplayList = nameof(Resources.TableCellType_ActionButtonTypeDisplayList))]
