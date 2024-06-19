@@ -2678,6 +2678,9 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>The target listview "{0}" should not have the 'Show Delete Icon' option, checked.</value>
     <comment>ok. edited. (VS) - As per JP</comment>
   </data>
+	<data name="PageNavigateCell_TargetListviewIsUnbound" xml:space="preserve">
+    <value>The target listview "{0}" don't set data source.</value>
+  </data>
 	<data name="Table_Column_CellType" xml:space="preserve">
         <value>Cell Type</value>
       </data>
