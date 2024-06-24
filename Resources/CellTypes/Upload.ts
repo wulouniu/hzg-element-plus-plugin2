@@ -9,6 +9,7 @@ namespace ElementCellTypes {
         listType: UploadListType;
         buttonText: string;
         tipText: string;
+        uploadFolder: string;
     }
 
     enum UploadListType {
@@ -89,6 +90,7 @@ namespace ElementCellTypes {
                         limit: cellType.limit,
                         accept: cellType.accept,
                         sizeLimit: cellType.sizeLimit,
+                        uploadFolder: cellType.uploadFolder,
                         buttonText: undefined,
                         tipText: undefined,
                         tipDisplay: cellType.tipText ? "" : "none",
@@ -168,6 +170,7 @@ namespace ElementCellTypes {
                         const formData = new FormData();
                         formData.append("file", data.file);
                         formData.append("uploadLimitId", self.CellElement.ServerPropertiesId.UploadLimit);
+                        formData.append("uploadFolder", self.evaluateFormula(self.cellType.uploadFolder) ?? "");
                         $.ajax({
                             url: uploadPath, //Server script to process data
                             type: 'POST',

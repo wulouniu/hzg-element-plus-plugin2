@@ -99,6 +99,11 @@ namespace ElementUI
         [FormulaProperty]
         public object tipText { get; set; }
 
+        [SRDisplayName(nameof(Resources.UploadCellType_UploadFolder))]
+        [SRDescription(nameof(Resources.UploadCellType_UploadFolder_Description))]
+        [FormulaProperty(CanSelectResource = false)]
+        public object uploadFolder { get; set; }
+
         [SRCategoryHeader(nameof(Resources.Other))]
         [SRDisplayName(nameof(Resources.UploadCellType_multiple))]
         [DefaultValue(true)]

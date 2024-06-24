@@ -2711,4 +2711,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="Table_Hide" xml:space="preserve">
         <value>Hide</value>
       </data>
+  <data name="UploadCellType_UploadFolder" xml:space="preserve">
+    <value>Folder Path</value>
+  </data>
+  <data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
+    <value>By default, there is UploadFolder folder to store all attachment files.</value>
+  </data>
 </root>
