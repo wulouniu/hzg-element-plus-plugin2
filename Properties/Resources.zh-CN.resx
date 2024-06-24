@@ -2748,7 +2748,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>展开到指定层级</value>
   </data>
 	<data name="PaginationErrorBindingStatisticColumn" xml:space="preserve">
-  <value>当前分页单元格类型所指定的表格{0}不应该包含统计列</value>
+  <value>当前分页单元格类型所指定的表格“{0}”不应该包含统计列</value>
 </data>
 	<data name="NumberFormualValidMsg" xml:space="preserve">
   <value>{0} 输入的值无效，请输入一个数字。</value>
@@ -2757,10 +2757,13 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
   <value>{0} 输入的值无效，请输入一个大于或等于0的数字。</value>
 </data>
 	<data name="PageNavigateCell_TargetListviewNameShouldCloseAddNewRow" xml:space="preserve">
-    <value>当前分页单元格类型所指定的表格{0}不应该开启新增行功能</value>
+    <value>当前分页单元格类型所指定的表格“{0}”不应该开启新增行功能</value>
   </data>
 	<data name="PageNavigateCell_TargetListviewNameShouldCloseDeleteRow" xml:space="preserve">
-    <value>当前分页单元格类型所指定的表格{0}不应该开启删除行功能</value>
+    <value>当前分页单元格类型所指定的表格“{0}”不应该开启删除行功能</value>
+  </data>
+	<data name="PageNavigateCell_TargetListviewIsUnbound" xml:space="preserve">
+    <value>当前分页单元格类型所指定的表格“{0}”没有设置数据源</value>
   </data>
 	<data name="Table_Column_CellType" xml:space="preserve">
         <value>单元格类型</value>
@@ -2792,4 +2795,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="Table_Hide" xml:space="preserve">
         <value>隐藏</value>
       </data>
+	<data name="UploadCellType_UploadFolder" xml:space="preserve">
+      <value>上传文件路径</value>
+    </data>
+	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
+      <value>默认情况下，Upload文件夹用于存储所有附件文件。</value>
+    </data>
 </root>

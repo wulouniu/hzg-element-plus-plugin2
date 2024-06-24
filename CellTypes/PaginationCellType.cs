@@ -122,36 +122,49 @@ namespace ElementUI.CellTypes
 
                 if (listview is not null)
                 {
-                    if (listview.AllowAddNewRow)
+                    if (listview.BindingTableName == null || listview.BindingTableName.Length == 0)
                     {
                         result.Add(new ForguncyErrorInfo()
                         {
                             ErrorType = ForguncyErrorType.Warning,
                             Message = string.Format(
-                                Resources.PageNavigateCell_TargetListviewNameShouldCloseAddNewRow,
-                                CellType.ListviewName)
+                                    Resources.PageNavigateCell_TargetListviewIsUnbound,
+                                    CellType.ListviewName)
                         });
                     }
-
-                    if (listview.AllowDeleteRow)
+                    else
                     {
-                        result.Add(new ForguncyErrorInfo()
+                        if (listview.AllowAddNewRow)
                         {
-                            ErrorType = ForguncyErrorType.Warning,
-                            Message = string.Format(
-                                Properties.Resources.PageNavigateCell_TargetListviewNameShouldCloseDeleteRow,
-                                this.CellType.ListviewName)
-                        });
-                    }
+                            result.Add(new ForguncyErrorInfo()
+                            {
+                                ErrorType = ForguncyErrorType.Warning,
+                                Message = string.Format(
+                                    Resources.PageNavigateCell_TargetListviewNameShouldCloseAddNewRow,
+                                    CellType.ListviewName)
+                            });
+                        }
 
-                    if (listview.HasBindingStatisticColumn())
-                    {
-                        result.Add(new ForguncyErrorInfo()
+                        if (listview.AllowDeleteRow)
                         {
-                            ErrorType = ForguncyErrorType.Warning,
-                            Message = string.Format(Resources.PaginationErrorBindingStatisticColumn,
-                                listview.ListViewName)
-                        });
+                            result.Add(new ForguncyErrorInfo()
+                            {
+                                ErrorType = ForguncyErrorType.Warning,
+                                Message = string.Format(
+                                    Properties.Resources.PageNavigateCell_TargetListviewNameShouldCloseDeleteRow,
+                                    this.CellType.ListviewName)
+                            });
+                        }
+
+                        if (listview.HasBindingStatisticColumn())
+                        {
+                            result.Add(new ForguncyErrorInfo()
+                            {
+                                ErrorType = ForguncyErrorType.Warning,
+                                Message = string.Format(Resources.PaginationErrorBindingStatisticColumn,
+                                    listview.ListViewName)
+                            });
+                        }
                     }
                 }
             }
