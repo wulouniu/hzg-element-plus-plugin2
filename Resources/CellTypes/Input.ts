@@ -112,6 +112,22 @@ ref="elInput"
             super.getIconComponent(cellType.suffixIcon, icon => this.vue.suffixIcon = icon);
         }
 
+        onWindowResized() {
+            const refs = this.vue.$refs?.elInput?.$refs;
+            const input = refs?.input ?? refs?.textarea;
+
+            if (input) {
+                const inputJqel = $(input);
+
+                if (this.vue.type === "textarea") {
+                    const containerHeight = this.getContainer().height();
+                    if (containerHeight) {
+                        inputJqel.css("height", containerHeight + "px");
+                    }
+                }
+            }
+        }
+
         public getMaxLength(value: any) {
             value = Number(value);
             if (isNaN(value) || value < 1) {
