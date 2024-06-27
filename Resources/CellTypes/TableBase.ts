@@ -56,6 +56,7 @@ namespace ElementCellTypes {
         name: "fgcEl-table-checkBox",
         template: `
 <el-checkbox disabled
+             class="fgc-el-table-checkBox"
              :label="this.getLabel()"
              :indeterminate='this.getCheckBoxCellIndeterminate()'
              :model-value='this.getCheckBoxCellChecked()'/>`,
@@ -67,7 +68,7 @@ namespace ElementCellTypes {
             getCheckBoxCellChecked() {
                 const value = this.data.value;
                 if (isEmpty(value)) {
-                    return undefined;
+                    return "";
                 }
                 return !!value;
             },
