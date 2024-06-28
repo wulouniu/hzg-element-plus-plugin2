@@ -120,8 +120,12 @@ namespace ElementCellTypes {
                             const values = value.split("|");
                             const fileList = [];
                             values.forEach(i => {
-                                if (i && i.length > 37 && i.charAt(36) === "_") {
-                                    const fileName = i.substring(37);
+                                if (i && i.includes("<")) {
+                                    return;
+                                }
+                                var fullName = UploadCellType.getFileName(i);
+                                if (fullName && fullName.length > 37 && fullName.charAt(36) === "_") {
+                                    const fileName = fullName.substring(37);
                                     fileList.push({
                                         isBoundData: true,
                                         name: fileName,
@@ -177,7 +181,10 @@ namespace ElementCellTypes {
                             success: (responseData) => {
                                 data.onSuccess(responseData);
                             },
-                            error: () => {
+                            error: (response) => {
+                                if (response.status === 400 && response.responseText) {
+                                    alert(response.responseText);
+                                }
                                 data.onError();
                             },
                             data: formData,  // Form data
@@ -248,6 +255,12 @@ namespace ElementCellTypes {
                 }
             }
             return false;
+        }
+
+        static getFileName(path: string) {
+            const normalizedPath = path.replace(/\//g, '\\');
+            const parts = normalizedPath.split('\\');
+            return parts[parts.length - 1];
         }
     }
 }
