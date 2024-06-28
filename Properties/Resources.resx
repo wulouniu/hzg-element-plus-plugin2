@@ -2319,7 +2319,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Table</value>
   </data>
 	<data name="TVirtualizedableCellType_DisplayName" xml:space="preserve">
-    <value>EL-VirtualizedTable</value>
+    <value>VirtualizedTable</value>
   </data>
 	<data name="TableCellType_ColumnName" xml:space="preserve">
     <value>Column Name</value>
@@ -2358,7 +2358,7 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
     <value>Fixed Column</value>
   </data>
 	<data name="TableCellType_Fixed_Display" xml:space="preserve">
-    <value>none|lef|right</value>
+    <value>none|left|right</value>
   </data>
 	<data name="TableCellType_ShowOperationColumn" xml:space="preserve">
     <value>Show Operation Column</value>
@@ -2711,10 +2711,10 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="Table_Hide" xml:space="preserve">
         <value>Hide</value>
       </data>
-  <data name="UploadCellType_UploadFolder" xml:space="preserve">
+	<data name="UploadCellType_UploadFolder" xml:space="preserve">
     <value>Folder Path</value>
   </data>
-  <data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
+	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
     <value>By default, there is UploadFolder folder to store all attachment files.</value>
   </data>
 </root>

@@ -13,6 +13,7 @@ using System.Windows;
 using ElementUI.Properties;
 using GrapeCity.Forguncy.Plugin.Attributes;
 using System.Diagnostics.CodeAnalysis;
+using System.Drawing;
 
 namespace ElementUI
 {
@@ -46,7 +47,7 @@ namespace ElementUI
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/DatePicker.png")]
     [Designer("ElementUI.DatePickerCellTypeDesigner, ElementUI")]
     [OrderWeight((int)Utils.OrderWeight.DatePicker)]
-    public class DatePickerCellType : InputCellTypeBase, ISupportReadOnly
+    public class DatePickerCellType : InputCellTypeBase, ISupportReadOnly, IExportCellTypeAsync
     {
         #region Override基类属性，仅仅是为了确保属性顺序
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
@@ -186,6 +187,73 @@ namespace ElementUI
             }
 
             return result;
+        }
+        public bool ExportPicture
+        {
+            get
+            {
+                return false;
+            }
+        }
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            ExportResultInfo result = new ExportResultInfo();
+            var formatString = format;
+            if (string.IsNullOrEmpty(formatString))
+            {
+                switch (type)
+                {
+                    case "year":
+                        formatString = "yyyy";
+                        break;
+                    case "month":
+                        formatString = "yyyy-MM";
+                        break;
+                    case "date":
+                        formatString = "yyyy-MM-dd";
+                        break;
+                    case "datetime":
+                        formatString = "yyyy-MM-dd hh:mm:ss";
+                        break;
+                    case "week":
+                        break;
+                    case "monthrange":
+                        break;
+                    case "daterange":
+                        break;
+                    case "datetimerange":
+                        break;
+                    default:
+                        break;
+                }
+            }
+            result.ExportStyleInfos.Add(StylePropertyName.Formatter, new ExportFormatter(formatString));
+            return await Task.FromResult(result);
+        }
+    }
+    public class ExportFormatter : IGeneralForguncyFormatter
+    {
+        string _formatterStr;
+        public ExportFormatter(string formatterStr)
+        {
+            _formatterStr = formatterStr;
+        }
+        public string FormatString => _formatterStr;
+
+        public string Format(object obj, out Color? conditionalForeColor)
+        {
+            conditionalForeColor = null;
+            return null;
+        }
+
+        public string Format(object value)
+        {
+            return null;
+        }
+
+        public IForguncyFormatter GetPreferredEditingFormatter(object value)
+        {
+            return null;
         }
     }
 }
