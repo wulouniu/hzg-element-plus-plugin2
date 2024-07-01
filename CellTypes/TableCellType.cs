@@ -475,6 +475,7 @@ namespace ElementUI
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
         [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
+        [RunTimeMethodDesigner(typeof(SetJsonDataSourceMethodDesigner))]
         public void SetJsonDataSource(
             [FormulaProperty(CanSelectResource = false)]
             [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]

@@ -266,6 +266,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.TableCellType_SetJsonDataSource))]
     [SRDescription(nameof(Resources.TableCellType_SetJsonDataSource_Description))]
+    [RunTimeMethodDesigner(typeof(SetJsonDataSourceMethodDesigner))]
     public void SetJsonDataSource(
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))][Required] string dataSource,
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
@@ -279,6 +280,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByObjTree))]
     [SRDescription(nameof(Resources.VirtualizedTableCellType_SetDataSourceByObjTree_Description))]
+    [RunTimeMethodDesigner(typeof(SetJsonDataSourceMethodDesigner))]
     public void SetDataSourceByObjTree(
         [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
@@ -303,6 +305,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
     [RunTimeMethod]
     [SRDisplayName(nameof(Resources.VirtualizedTableSetDataSourceByIdPidTable))]
     [SRDescription(nameof(Resources.CascaderCellType_SetDataSourceByIdPidTable_Description))]
+    [RunTimeMethodDesigner(typeof(SetJsonDataSourceMethodDesigner))]
     public void SetDataSourceByIdPidTable(
         [FormulaProperty(CanSelectResource = false)]
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))] [Required]
@@ -485,6 +488,31 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
             SupportAutoGenerateColumnsForTree = true;
             _autoGenerateColumnsByDataSource = false;
         }
+    }
+}
+
+public class SetJsonDataSourceMethodDesigner : RunTimeMethodDesigner
+{
+    public override bool GetDesignerParameterVisible(IRuntimeMethodDesignerContext context, string parameterName)
+    {
+        if (parameterName == "columns")
+        {
+            if (context.Target is TableCellType tableCellType)
+            {
+                if (!tableCellType.autoGenerateColumnsByDataSource)
+                {
+                    return false;
+                }
+            }
+            if (context.Target is VirtualizedTableCellType virtualizedTable)
+            {
+                if (!virtualizedTable.AutoGenerateColumnsByDataSource)
+                {
+                    return false;
+                }
+            }
+        }
+        return base.GetDesignerParameterVisible(context, parameterName);
     }
 }
 
