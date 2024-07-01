@@ -2407,7 +2407,7 @@ This can achieve the effect of hierarchical merging. The referenced columns shou
     <value>Icon Height</value>
   </data>
 	<data name="TableCellType_ActionButtonStyle" xml:space="preserve">
-    <value>Style</value>
+    <value>Color</value>
   </data>
 	<data name="TableCellType_ActionButtonShape" xml:space="preserve">
     <value>Shape</value>

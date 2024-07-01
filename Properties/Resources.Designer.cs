@@ -4431,7 +4431,7 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Style 的本地化字符串。
+        ///   查找类似 Color 的本地化字符串。
         /// </summary>
         public static string TableCellType_ActionButtonStyle {
             get {
