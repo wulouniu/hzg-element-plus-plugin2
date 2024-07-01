@@ -18,7 +18,7 @@ namespace ElementUI;
 [OrderWeight((int)Utils.OrderWeight.VirtualizedTable)]
 [Designer("ElementUI.VirtualizedTableCellTypeDesigner, ElementUI")]
 [SupportRefreshPreview]
-public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermission
+public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermission, ISupportUpgrade
 {
     private string _dataType = "table";
 
@@ -471,6 +471,21 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
             return true;
         }).ToList();
     }
+
+    [DefaultValue(false)]
+    [Browsable(false)]
+    [DiffJsonIgnore]
+    [PageMetadataJsonIgnore]
+    public bool SupportAutoGenerateColumnsForTree { get; set; }
+
+    public void Upgrade(ISupportUpgradeContext context)
+    {
+        if (SupportAutoGenerateColumnsForTree == false)
+        {
+            SupportAutoGenerateColumnsForTree = true;
+            _autoGenerateColumnsByDataSource = false;
+        }
+    }
 }
 
 [Designer("ElementUI.VirtualizedTableColumnSettingDesigner, ElementUI")]
@@ -667,6 +682,8 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         });
 
         CellType.TableName = GetUniqueDefaultTableName(context);
+
+        CellType.SupportAutoGenerateColumnsForTree = true;
     }
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
