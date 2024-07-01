@@ -175,7 +175,9 @@ namespace ElementCellTypes {
                 mounted() {
 
                     if (fontSize) {
-                        $(`.${popperClass} .el-select-dropdown__item`).css("font-size", fontSize);
+                        const style = $("<style>");
+                        style.text(`.el-select-dropdown__item { font-size: ${fontSize}px }`);
+                        $(`.${popperClass}`).append(style);
                     }
                 }
             }
