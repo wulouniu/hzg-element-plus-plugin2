@@ -28,183 +28,29 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
     {
-        var items = CellType.ConfigTreeNodeOptions;
-        var treeView = new TreeView()
+        return drawingHelper.GetHeadlessBrowserPreviewControl(new GetHeadlessBrowserPreviewControlOptions()
         {
-            IsHitTestVisible = false,
-        };
-        ScrollViewer.SetHorizontalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
-        ScrollViewer.SetVerticalScrollBarVisibility(treeView, ScrollBarVisibility.Disabled);
-
-        var itemControls = new List<ElTreeViewItem>();
-        GenerateTreeViewItemControlsRecursively(items, drawingHelper, cellInfo, new HashSet<ITreeNode>(), itemControls);
-        itemControls.ForEach(p => treeView.Items.Add(p));
-
-        treeView.Background = !string.IsNullOrWhiteSpace(cellInfo.BackgroundStr)
-                ? drawingHelper.GetBrush(cellInfo.BackgroundStr)
-                : Brushes.Transparent;
-
-        treeView.BorderThickness = new Thickness(0);
-        return treeView;
-    }
-
-    private void GenerateTreeViewItemControlsRecursively(
-        List<ITreeNode> items,
-        IDrawingHelper drawingHelper,
-        ICellInfo cellInfo,
-        HashSet<ITreeNode> parentSet,
-        List<ElTreeViewItem> result)
-    {
-        if (items == null || !items.Any())
-        {
-            return;
-        }
-
-        foreach (var item in items)
-        {
-            if (item is not TreeCellTypeNode treeNode)
+            EffectPreviewPropertyNames = new string[]
             {
-                continue;
-            }
-            if (treeNode.value == null || string.IsNullOrWhiteSpace(treeNode.value) || parentSet.Contains(item))
+                        nameof(TreeCellType.BindingDataSource),
+                        nameof(TreeCellType.ConfigTreeNodeOptions),
+                        nameof(TreeCellType.EmptyText),
+                        nameof(TreeCellType.IsExpandAllNodes),
+                        nameof(TreeCellType.IsHighlightCurrent),
+                        nameof(TreeCellType.IsMultiSelection),
+                        nameof(TreeCellType.IsOnlyExpandOneLevel),
+                        nameof(TreeCellType.IsTreeNodeGeneratedFromDb)
+            },
+            GenerateCustomArgsAsync = async () =>
             {
-                continue;
-            }
-
-            var textBlock = new TextBlock
-            {
-                Text = this.GetApplicationResource(treeNode.label),
-                FontSize = 14,
-                Foreground = _styleColor,
-            };
-            var treeViewItem = new ElTreeViewItem()
-            {
-                Header = textBlock,
-                IsExpanded = CellType.IsExpandAllNodes,
-            };
-
-            FrameworkElement arrowIcon = null;
-            FrameworkElement icon = null;
-
-            if (treeNode.children != null && treeNode.children.Any())
-            {
-                // 展开箭头
-                arrowIcon = GenerateIconControl(drawingHelper, new ImageValue()
+                if (CellType.IsTreeNodeGeneratedFromDb && CellType.BindingDataSource is IBindingDataSource dataSource)
                 {
-                    Name = CellType.IsExpandAllNodes ? "ExpandCollapse/475_expand_3.svg" : "ExpandCollapse/476_collapse_3.svg",
-                    BuiltIn = true,
-                    UseCellTypeForeColor = true,
-                    Color = "Background 1 -25"
-                }, cellInfo);
+                    var data = await drawingHelper.GetDataByBindingDataSourceAsync(dataSource);
+                    return new object[] { data };
+                }
+                return new object[1] { null };
             }
-
-            if (treeNode.Icon != null)
-            {
-                // 节点图标
-                icon = GenerateIconControl(drawingHelper, treeNode.Icon, cellInfo);
-            }
-
-            BuildElTreeViewItem(treeViewItem, textBlock, arrowIcon, icon);
-
-            if (treeNode.children != null && treeNode.children.Any())
-            {
-                var newParent = new HashSet<ITreeNode>(parentSet) { item };
-                var childResult = new List<ElTreeViewItem>();
-                GenerateTreeViewItemControlsRecursively(
-                    treeNode.children.OfType<ITreeNode>().ToList(),
-                    drawingHelper,
-                    cellInfo,
-                    newParent,
-                    childResult);
-                childResult.ForEach(p => treeViewItem.Items.Add(p));
-            }
-
-            result.Add(treeViewItem);
-        }
-    }
-
-    private void BuildElTreeViewItem(
-        ElTreeViewItem treeViewItem,
-        TextBlock textBlock,
-        FrameworkElement arrowIcon,
-        FrameworkElement icon)
-    {
-        textBlock.Measure(new Size(PositiveInfinity, PositiveInfinity));
-        textBlock.Arrange(new Rect(textBlock.DesiredSize));
-
-        var gridPanel = new Grid
-        {
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-
-        var row1 = new RowDefinition();
-
-        var gridLengthConverter = new GridLengthConverter();
-        row1.Height = (GridLength)gridLengthConverter.ConvertFrom(textBlock.ActualHeight * 1.5)!;
-        gridPanel.RowDefinitions.Add(row1);
-
-        var column1 = new ColumnDefinition();
-        var column2 = new ColumnDefinition();
-        var column3 = new ColumnDefinition();
-
-        gridPanel.ColumnDefinitions.Add(column1);
-        gridPanel.ColumnDefinitions.Add(column2);
-        gridPanel.ColumnDefinitions.Add(column3);
-
-        treeViewItem.Header = null;
-        if (CellType.IsMultiSelection)
-        {
-            var checkbox = new CheckBox
-            {
-                BorderBrush = _styleColor,
-                BorderThickness = new Thickness(1),
-                Margin = new Thickness(3, 1, 3, 0)
-            };
-
-            gridPanel.Children.Add(checkbox);
-            Grid.SetColumn(checkbox, 0);
-        }
-
-        if (icon != null)
-        {
-            icon.Height = 14;
-            icon.Width = 14;
-            icon.Margin = new Thickness(3, 0, 3, 0);
-            gridPanel.Children.Add(icon);
-            Grid.SetColumn(icon, 1);
-        }
-
-        textBlock.Margin = new Thickness(3, 4, 0, 0);
-        gridPanel.Children.Add(textBlock);
-        Grid.SetColumn(textBlock, 2);
-        treeViewItem.Header = gridPanel;
-
-        if (arrowIcon != null)
-        {
-            arrowIcon.Width = 8;
-            arrowIcon.Height = 8;
-            treeViewItem.ArrowIcon = arrowIcon;
-        }
-    }
-
-    private FrameworkElement GenerateIconControl(IDrawingHelper drawingHelper, ImageValue icon, ICellInfo cellInfo)
-    {
-        if (icon == null || string.IsNullOrWhiteSpace(icon.Name))
-        {
-            return null;
-        }
-
-        try
-        {
-            var iconColor = icon.UseCellTypeForeColor ? cellInfo.ForegroundStr ?? "black" : icon.Color;
-            return drawingHelper.GetForguncyImageControl(drawingHelper.GetForguncyImageFullFileName(icon.Name, icon.BuiltIn), iconColor);
-        }
-        catch (Exception)
-        {
-            // do nothing
-            return null;
-        }
+        });
     }
 }
 
@@ -270,6 +116,7 @@ public class TreeCellTypeNode : TreeNodeBase<TreeCellTypeNode>
 [Icon("pack://application:,,,/ElementUI;component/Resources/images/Tree.png")]
 [OrderWeight((int)Utils.OrderWeight.Tree)]
 [Designer("ElementUI.TreeCellTypeDesigner, ElementUI")]
+[SupportRefreshPreview]
 public class TreeCellType : ElementCellTypeBase
 {
     /// <summary>

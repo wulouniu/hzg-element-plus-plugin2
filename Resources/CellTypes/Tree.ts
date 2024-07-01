@@ -474,8 +474,12 @@ namespace ElementCellTypes {
             if (!this.cellType.isTreeNodeFromDb) {
                 return;
             }
-
-            SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+            if (this.isDesignerPreview) {
+                this.setArrayDataSource(this.designerPreviewCustomArgs[0]);
+            }
+            else {
+                SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+            }
         }
 
         public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, iconProperty: string, childrenProperty: string): void {
@@ -601,8 +605,12 @@ namespace ElementCellTypes {
             if (!this.cellType.isTreeNodeFromDb) {
                 return;
             }
-
-            SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+            if (this.isDesignerPreview) {
+                this.setArrayDataSource(this.designerPreviewCustomArgs[0]);
+            }
+            else {
+                SupportDataSourceCellType.refreshData(this, this.cellType.bindingDataSource, dataSource => this.setArrayDataSource(dataSource));
+            }
         }
 
         public DisableAllCheckbox(isDisable: boolean): void {
