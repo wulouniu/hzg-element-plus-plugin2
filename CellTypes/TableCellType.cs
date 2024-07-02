@@ -698,13 +698,13 @@ namespace ElementUI
         [Browsable(false)]
         public string formatStr { get; set; }
 
-        [OrderWeight(3)]
+        [OrderWeight(5)]
         [DefaultValue(null)]
         [IntProperty(Min = 1, AllowNull = true)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnWidth))]
         public int? width { get; set; }
 
-        [OrderWeight(4)]
+        [OrderWeight(6)]
         [DefaultValue(null)]
         [IntProperty(Min = 1, AllowNull = true)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnMinWidth))]
@@ -716,12 +716,11 @@ namespace ElementUI
         [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_Fixed_Display))]
         public string colfixed { get; set; } = "false";
 
-
         ForguncyStyleInfo _colStyle;
         [CellFormatSetting(
             FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Number | PluginFormatDialogTabType.Font,
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
-        [OrderWeight(5)]
+        [OrderWeight(3)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnStyle))]
         public ForguncyStyleInfo colStyle
         {
@@ -761,18 +760,11 @@ namespace ElementUI
             }
         }
 
-        [OrderWeight(5)]
-        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
-        [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
-        [DefaultValue(null)]
-        [Browsable(false)]
-        public string align { get; set; }
-
         ForguncyStyleInfo _colHeaderStyle;
         [CellFormatSetting(
             FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Font,
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
-        [OrderWeight(6)]
+        [OrderWeight(4)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderStyle))]
         public ForguncyStyleInfo colHeaderStyle
         {
@@ -806,6 +798,13 @@ namespace ElementUI
                 _colHeaderStyle = value;
             }
         }
+
+        [OrderWeight(5)]
+        [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
+        [DefaultValue(null)]
+        [Browsable(false)]
+        public string align { get; set; }
 
         [OrderWeight(6)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]

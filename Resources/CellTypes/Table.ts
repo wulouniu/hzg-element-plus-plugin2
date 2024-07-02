@@ -387,25 +387,17 @@ height="100%"
                     getCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
                         const columnData = this.columns[args.columnIndex];
                         if (columnData.colStyle) {
-                            return self.createStyle(columnData.colStyle);
+                            return TableStyleHelper.createStyle(columnData.colStyle);
                         }
                     },
                     getHeaderCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
                         const columnData = this.columns[args.columnIndex];
                         if (columnData.colHeaderStyle) {
-                            return self.createStyle(columnData.colHeaderStyle);
+                            return TableStyleHelper.createStyle(columnData.colHeaderStyle);
                         }
                     },
-                    getAlignment(align: ForguncyCellHorizontalAlignment) {
-                        if (align === ForguncyCellHorizontalAlignment.Center) {
-                            return "center";
-                        }
-                        else if (align === ForguncyCellHorizontalAlignment.Right) {
-                            return "right";
-                        }
-                        else {
-                            return "left";
-                        }
+                    getAlignment(align: ForguncyCellHorizontalAlignment): string {
+                        return TableStyleHelper.getAlignment(align);
                     }
                 },
                 created() {
@@ -449,38 +441,7 @@ height="100%"
             });
             super.onPageLoaded(info);
         }
-        createStyle(colStyle: any): CSSProperties {
-            const style = <CSSProperties>{};
-            if (colStyle.FontSize) {
-                style.fontSize = colStyle.FontSize + "px";
-            }
-            if (colStyle.BackgroundStr) {
-                style.backgroundColor = Forguncy.ConvertToCssColor(colStyle.BackgroundStr);
-            }
-            if (colStyle.FontFamily) {
-                style.fontFamily = colStyle.FontFamily;
-            }
-            if (colStyle.FontWeight === "Bold") {
-                style.fontWeight = "bold";
-            }
-            if (colStyle.ForegroundStr) {
-                style.color = Forguncy.ConvertToCssColor(colStyle.ForegroundStr);
-            }
-            const textDecoration = [];
-            if (colStyle.Strikethrough) {
-                textDecoration.push("line-through");
-            }
-            if (colStyle.Underline) {
-                textDecoration.push("underline");
-            }
-            if (textDecoration.length) {
-                style.textDecoration = textDecoration.join(" ");
-            }
-            if (colStyle.FontStyle === "Italic") {
-                style.fontStyle = "italic";
-            }
-            return style;
-        }
+
         public isBaseColumnMerge(dataColumn: IColumnBase, rowIndex: number, visitedColumns: string[]) {
             if (!dataColumn.autoMerge) {
                 return true;
@@ -735,12 +696,7 @@ height="100%"
             this.queryElTable();
         }
     }
-    enum ForguncyCellHorizontalAlignment {
-        Left,
-        Center,
-        Right,
-        General
-    }
+
 }
 
 Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.TableCellType, ElementUI", ElementCellTypes.TableCellType);

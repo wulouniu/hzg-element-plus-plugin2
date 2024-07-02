@@ -386,4 +386,56 @@ namespace ElementCellTypes {
 />`;
         }
     }
+
+    export class TableStyleHelper {
+        public static getAlignment(align: ForguncyCellHorizontalAlignment) {
+            if (align === ForguncyCellHorizontalAlignment.Center) {
+                return "center";
+            }
+            else if (align === ForguncyCellHorizontalAlignment.Right) {
+                return "right";
+            }
+            else {
+                return "left";
+            }
+        }
+        public static createStyle(colStyle: any): CSSProperties {
+            const style = <CSSProperties>{};
+            if (colStyle.FontSize && colStyle.FontSize > 0) {
+                style.fontSize = colStyle.FontSize + "px";
+            }
+            if (colStyle.BackgroundStr) {
+                style.backgroundColor = Forguncy.ConvertToCssColor(colStyle.BackgroundStr);
+            }
+            if (colStyle.FontFamily) {
+                style.fontFamily = colStyle.FontFamily;
+            }
+            if (colStyle.FontWeight === "Bold") {
+                style.fontWeight = "bold";
+            }
+            if (colStyle.ForegroundStr) {
+                style.color = Forguncy.ConvertToCssColor(colStyle.ForegroundStr);
+            }
+            const textDecoration = [];
+            if (colStyle.Strikethrough) {
+                textDecoration.push("line-through");
+            }
+            if (colStyle.Underline) {
+                textDecoration.push("underline");
+            }
+            if (textDecoration.length) {
+                style.textDecoration = textDecoration.join(" ");
+            }
+            if (colStyle.FontStyle === "Italic") {
+                style.fontStyle = "italic";
+            }
+            return style;
+        }
+    }
+    export enum ForguncyCellHorizontalAlignment {
+        Left,
+        Center,
+        Right,
+        General
+    }
 }
