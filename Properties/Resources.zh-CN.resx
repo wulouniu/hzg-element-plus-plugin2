@@ -2585,6 +2585,12 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_DefaultTableName" xml:space="preserve">
     <value>EL表格{0}</value>
   </data>
+	<data name="TableCellType_ColumnStyle" xml:space="preserve">
+      <value>列样式</value>
+    </data>
+	<data name="TableCellType_ColumnHeaderStyle" xml:space="preserve">
+      <value>列头样式</value>
+    </data>
 	<data name="VirtualizedTableCellType_DefaultTableName" xml:space="preserve">
     <value>EL虚拟表格{0}</value>
   </data>

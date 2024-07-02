@@ -4603,6 +4603,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   查找类似 ColumnHeaderStyle 的本地化字符串。
+        /// </summary>
+        public static string TableCellType_ColumnHeaderStyle {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnHeaderStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Column Min Width(Pixel) 的本地化字符串。
         /// </summary>
         public static string TableCellType_ColumnMinWidth {
@@ -4635,6 +4644,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_ColumnResizable {
             get {
                 return ResourceManager.GetString("TableCellType_ColumnResizable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ColumnStyle 的本地化字符串。
+        /// </summary>
+        public static string TableCellType_ColumnStyle {
+            get {
+                return ResourceManager.GetString("TableCellType_ColumnStyle", resourceCulture);
             }
         }
         

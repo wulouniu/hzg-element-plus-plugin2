@@ -695,6 +695,7 @@ namespace ElementUI
         [OrderWeight(2)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnFormatString))]
         [SRComboProperty(ValueList = nameof(Resources.TableCellType_ColumnFormatStringValueList), IsSelectOnly = false)]
+        [Browsable(false)]
         public string formatStr { get; set; }
 
         [OrderWeight(3)]
@@ -715,15 +716,103 @@ namespace ElementUI
         [SRComboProperty(ValueList = "false|left|right", DisplayList = nameof(Resources.TableCellType_Fixed_Display))]
         public string colfixed { get; set; } = "false";
 
+
+        ForguncyStyleInfo _colStyle;
+        [CellFormatSetting(
+            FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Number | PluginFormatDialogTabType.Font,
+            AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
+        [OrderWeight(5)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnStyle))]
+        public ForguncyStyleInfo colStyle
+        {
+            get
+            {
+                if (_colStyle == null)
+                {
+                    _colStyle = new ForguncyStyleInfo();
+                    _colStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Left;
+                }
+                if (align != null)
+                {
+                    switch (align)
+                    {
+                        case "left":
+                            _colStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Left;
+                            break;
+                        case "right":
+                            _colStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Right;
+                            break;
+                        default:
+                            _colStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+                            break;
+                    }
+                    align = null;
+                }
+                if (formatStr != null)
+                {
+                    _colStyle.FormatString = formatStr;
+                    formatStr = null;
+                }
+                return _colStyle;
+            }
+            set
+            {
+                _colStyle = value;
+            }
+        }
+
         [OrderWeight(5)]
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnAlign))]
-        public string align { get; set; } = "left";
+        [DefaultValue(null)]
+        [Browsable(false)]
+        public string align { get; set; }
+
+        ForguncyStyleInfo _colHeaderStyle;
+        [CellFormatSetting(
+            FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Font,
+            AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
+        [OrderWeight(6)]
+        [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderStyle))]
+        public ForguncyStyleInfo colHeaderStyle
+        {
+            get
+            {
+                if (_colHeaderStyle == null)
+                {
+                    _colHeaderStyle = new ForguncyStyleInfo();
+                    _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+                }
+                if (headerAlign != null)
+                {
+                    switch (headerAlign)
+                    {
+                        case "left":
+                            _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Left;
+                            break;
+                        case "right":
+                            _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Right;
+                            break;
+                        default:
+                            _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+                            break;
+                    }
+                    headerAlign = null;
+                }
+                return _colHeaderStyle;
+            }
+            set
+            {
+                _colHeaderStyle = value;
+            }
+        }
 
         [OrderWeight(6)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderAlign))]
         [SRComboProperty(ValueList = "left|center|right", DisplayList = nameof(Resources.TableCellType_ColumnAlignDisplayList))]
-        public string headerAlign { get; set; } = "center";
+        [DefaultValue(null)]
+        [Browsable(false)]
+        public string headerAlign { get; set; }
 
         [OrderWeight(8)]
         [SRDisplayName(nameof(Resources.Table_Column_CellType))]

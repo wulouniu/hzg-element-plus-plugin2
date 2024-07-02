@@ -2499,6 +2499,12 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="TableCellType_DefaultTableName" xml:space="preserve">
     <value>EL Table {0}</value>
   </data>
+	<data name="TableCellType_ColumnStyle" xml:space="preserve">
+    <value>ColumnStyle</value>
+  </data>
+	<data name="TableCellType_ColumnHeaderStyle" xml:space="preserve">
+    <value>ColumnHeaderStyle</value>
+  </data>
 	<data name="VirtualizedTableCellType_DefaultTableName" xml:space="preserve">
     <value>EL Virtualized Table {0}</value>
   </data>

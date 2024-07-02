@@ -57,6 +57,8 @@ namespace ElementCellTypes {
         autoMerge: boolean;
         autoMergeBasedColumnName: string;
         hide: boolean;
+        colStyle: any;
+        colHeaderStyle: any;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -115,6 +117,8 @@ ref="elTable"
 :data="tableData"
 :stripe="stripe"
 :border="border"
+:cell-style="getCellStyle"
+:header-cell-style="getHeaderCellStyle"
 :fit="fit"
 :show-header="showHeader"
 :highlight-current-row="highlightCurrentRow"
@@ -144,12 +148,12 @@ height="100%"
         :width="item.width"
         :minWidth="item.minWidth"
         :resizable="!!item.resizable"
-        :align="item.align"
+        :align="getAlignment(item.colStyle.HorizontalAlignment)"
         :formatter="handleFormatter"
         :filters="!!item.filter ? filters[item.dataColumnName] : undefined"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
-        :headerAlign="item.headerAlign"
+        :headerAlign="getAlignment(item.colHeaderStyle.HorizontalAlignment)"
         :label="item.label"
         :fixed="item.colfixed=='false'?false:item.colfixed"
         >
@@ -231,8 +235,8 @@ height="100%"
                         this.tableData = options;
                     },
                     handleFormatter(row, column, cellValue, index) {
-                        if (column.columnKey && this.columnCache[column.columnKey] && this.columnCache[column.columnKey]?.formatStr) {
-                            const result = Forguncy.FormatHelper.format(this.columnCache[column.columnKey]?.formatStr, cellValue);
+                        if (column.columnKey && this.columnCache[column.columnKey] && this.columnCache[column.columnKey]?.colStyle?.FormatString) {
+                            const result = Forguncy.FormatHelper.format(this.columnCache[column.columnKey]?.colStyle?.FormatString, cellValue);
                             if (result) {
                                 return result.text;
                             }
@@ -342,7 +346,7 @@ height="100%"
                                 const columnSetting = this.columns.find(x => x.label === column.label);
                                 if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
                                     const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + Number(y), 0);
-                                    summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.formatStr, total).text;
+                                    summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.colStyle?.FormatString, total).text;
                                 }
                             }
                         });
@@ -378,6 +382,29 @@ height="100%"
                             const initValue = {};
                             initValue[settings.ClickCommand.ParamProperties["itemName"]] = item;
                             self.executeCustomCommandObject(settings.ClickCommand, initValue);
+                        }
+                    },
+                    getCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
+                        const columnData = this.columns[args.columnIndex];
+                        if (columnData.colStyle) {
+                            return self.createStyle(columnData.colStyle);
+                        }
+                    },
+                    getHeaderCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
+                        const columnData = this.columns[args.columnIndex];
+                        if (columnData.colHeaderStyle) {
+                            return self.createStyle(columnData.colHeaderStyle);
+                        }
+                    },
+                    getAlignment(align: ForguncyCellHorizontalAlignment) {
+                        if (align === ForguncyCellHorizontalAlignment.Center) {
+                            return "center";
+                        }
+                        else if (align === ForguncyCellHorizontalAlignment.Right) {
+                            return "right";
+                        }
+                        else {
+                            return "left";
                         }
                     }
                 },
@@ -422,7 +449,38 @@ height="100%"
             });
             super.onPageLoaded(info);
         }
-
+        createStyle(colStyle: any): CSSProperties {
+            const style = <CSSProperties>{};
+            if (colStyle.FontSize) {
+                style.fontSize = colStyle.FontSize + "px";
+            }
+            if (colStyle.BackgroundStr) {
+                style.backgroundColor = Forguncy.ConvertToCssColor(colStyle.BackgroundStr);
+            }
+            if (colStyle.FontFamily) {
+                style.fontFamily = colStyle.FontFamily;
+            }
+            if (colStyle.FontWeight === "Bold") {
+                style.fontWeight = "bold";
+            }
+            if (colStyle.ForegroundStr) {
+                style.color = Forguncy.ConvertToCssColor(colStyle.ForegroundStr);
+            }
+            const textDecoration = [];
+            if (colStyle.Strikethrough) {
+                textDecoration.push("line-through");
+            }
+            if (colStyle.Underline) {
+                textDecoration.push("underline");
+            }
+            if (textDecoration.length) {
+                style.textDecoration = textDecoration.join(" ");
+            }
+            if (colStyle.FontStyle === "Italic") {
+                style.fontStyle = "italic";
+            }
+            return style;
+        }
         public isBaseColumnMerge(dataColumn: IColumnBase, rowIndex: number, visitedColumns: string[]) {
             if (!dataColumn.autoMerge) {
                 return true;
@@ -581,8 +639,8 @@ height="100%"
                     })
                     .map(ca => {
                         let text = ca;
-                        if (!this.isEmpty(column.formatStr)) {
-                            const result = Forguncy.FormatHelper.format(column.formatStr, ca);
+                        if (!this.isEmpty(column.colStyle?.FormatString)) {
+                            const result = Forguncy.FormatHelper.format(column.colStyle.FormatString, ca);
                             if (result) {
                                 text = result.text;
                             }
@@ -621,7 +679,12 @@ height="100%"
                             key: columnName + index,
                             label: columnName,
                             dataColumnName: columnName,
-                            headerAlign: "center",
+                            colStyle: {
+                                HorizontalAlignment: ForguncyCellHorizontalAlignment.Left
+                            },
+                            colHeaderStyle: {
+                                HorizontalAlignment: ForguncyCellHorizontalAlignment.Center
+                            },
                             resizable: true
                         };
                     }).filter(i => !i.hide && (!i.allowRoles || this.checkRoleAuthority(i.allowRoles)));
@@ -671,6 +734,12 @@ height="100%"
 
             this.queryElTable();
         }
+    }
+    enum ForguncyCellHorizontalAlignment {
+        Left,
+        Center,
+        Right,
+        General
     }
 }
 
