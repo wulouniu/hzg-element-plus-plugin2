@@ -57,12 +57,14 @@ namespace ElementCellTypes {
         template: `
 <el-checkbox disabled
              class="fgc-el-table-checkBox"
+             :style="this.getStyle()"
              :label="this.getLabel()"
              :indeterminate='this.getCheckBoxCellIndeterminate()'
              :model-value='this.getCheckBoxCellChecked()'/>`,
         props: {
             settings: Object,
             data: Object,
+            style: Object,
         },
         methods: {
             getCheckBoxCellChecked() {
@@ -81,6 +83,14 @@ namespace ElementCellTypes {
             },
             getLabel() {
                 return (<any>Forguncy.Plugin).LocalizationResourceHelper.getApplicationResource(this.settings.Label);
+            },
+            getStyle() {
+                if (this.style) {
+                    var colStyle = TableStyleHelper.createStyle(this.style) ?? {};
+                    colStyle.backgroundColor = undefined;
+                    return colStyle;
+                }
+                return {};
             }
         }
     };
@@ -151,7 +161,8 @@ namespace ElementCellTypes {
         name: "fgcEl-table-progress",
         template: `
 
-<el-progress style = "width:100%"
+<el-progress class="fgc-el-table-progress"
+             :style = "this.getStyle()"
              :status= "this.getSatus()"
              :color= "this.getColor()"
              :stroke-width= "settings.strokeWidth"
@@ -161,6 +172,7 @@ namespace ElementCellTypes {
         props: {
             settings: Object,
             data: Object,
+            style: Object,
         },
         methods: {
             getProgressCellPercentage() {
@@ -173,6 +185,19 @@ namespace ElementCellTypes {
             },
             getColor() {
                 return this.settings.status === ProgressStatus.none ? Forguncy.ConvertToCssColor(this.settings.color) : undefined;
+            },
+            getStyle() {
+                let resultStyle = <any>{
+                    width: "100%"
+                }
+                if (this.style) {
+                    const colStyle = TableStyleHelper.createStyle(this.style);
+                    colStyle.backgroundColor = undefined;
+                    if (colStyle) {
+                        resultStyle = { ...resultStyle, ...colStyle };
+                    }
+                }
+                return resultStyle;
             }
         }
     };
@@ -199,7 +224,7 @@ namespace ElementCellTypes {
     export const TableTagCellType = {
         name: "fgcEl-table-tag",
         template: `
-<div class="fgc-tag-container">
+<div :style="this.getContainerStyle()" class="fgc-tag-container">
     <el-tag
         v-for="item in this.getTagCellItems()"
         :key="item.key"
@@ -300,6 +325,11 @@ namespace ElementCellTypes {
                         return "#fff";
                     default:
                 }
+            },
+            getContainerStyle() {
+                return {
+                    display: "inline-flex"
+                }
             }
         }
     };
@@ -353,6 +383,7 @@ namespace ElementCellTypes {
             return `
 <fgcEl-table-checkBox v-if="item.cellType == 'checkBox'"
     :settings = "item.cellTypeSettings"
+    :style = "item.colStyle"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;
         }
@@ -366,6 +397,7 @@ namespace ElementCellTypes {
         static getProgressTemplate() {
             return `
 <fgcEl-table-progress  v-if="item.cellType == 'progress'"
+    :style = "item.colStyle"
     :settings = "item.cellTypeSettings"
     :data = "{ value: scope.row[scope.column.property]}"
 />`;

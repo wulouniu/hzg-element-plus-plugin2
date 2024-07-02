@@ -415,12 +415,20 @@
 
 
 /* -------------------------TableCellType Start-------------------------*/
+.fgc-el-table-progress > * {
+    font-size: inherit !important;
+}
+
 .fgc-el-table-checkBox {
     cursor: default !important;
 }
 
+    .fgc-el-table-checkBox > * {
+        color: inherit !important;
+        font-size: inherit;
+    }
+
     .fgc-el-table-checkBox > .el-checkbox__input.is-disabled + span.el-checkbox__label {
-        color: var(--el-checkbox-text-color);
         cursor: default;
     }
 
