@@ -57,8 +57,8 @@ namespace ElementCellTypes {
         autoMerge: boolean;
         autoMergeBasedColumnName: string;
         hide: boolean;
-        colStyle: any;
-        colHeaderStyle: any;
+        colStyle: Forguncy.Plugin.ForguncyStyleInfo;
+        colHeaderStyle: Forguncy.Plugin.ForguncyStyleInfo;
     }
 
     export class TableCellType extends ElementCellTypeBase {
@@ -148,12 +148,12 @@ height="100%"
         :width="item.width"
         :minWidth="item.minWidth"
         :resizable="!!item.resizable"
-        :align="getAlignment(item.colStyle.HorizontalAlignment)"
+        :align="getAlignment(item.colStyle.horizontalAlignment)"
         :formatter="handleFormatter"
         :filters="!!item.filter ? filters[item.dataColumnName] : undefined"
         :filter-method="!!item.filter ? columnFilter : undefined"
         :filter-multiple="!!item.filter && !!item.multipleFilter"
-        :headerAlign="getAlignment(item.colHeaderStyle.HorizontalAlignment)"
+        :headerAlign="getAlignment(item.colHeaderStyle.horizontalAlignment)"
         :label="item.label"
         :fixed="item.colfixed=='false'?false:item.colfixed"
         >
@@ -235,8 +235,8 @@ height="100%"
                         this.tableData = options;
                     },
                     handleFormatter(row, column, cellValue, index) {
-                        if (column.columnKey && this.columnCache[column.columnKey] && this.columnCache[column.columnKey]?.colStyle?.FormatString) {
-                            const result = Forguncy.FormatHelper.format(this.columnCache[column.columnKey]?.colStyle?.FormatString, cellValue);
+                        if (column.columnKey && this.columnCache[column.columnKey] && this.columnCache[column.columnKey]?.colStyle?.formatString) {
+                            const result = Forguncy.FormatHelper.format(this.columnCache[column.columnKey]?.colStyle?.formatString, cellValue);
                             if (result) {
                                 return result.text;
                             }
@@ -346,7 +346,7 @@ height="100%"
                                 const columnSetting = this.columns.find(x => x.label === column.label);
                                 if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
                                     const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + Number(y), 0);
-                                    summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.colStyle?.FormatString, total).text;
+                                    summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.colStyle?.formatString, total).text;
                                 }
                             }
                         });
@@ -600,8 +600,8 @@ height="100%"
                     })
                     .map(ca => {
                         let text = ca;
-                        if (!this.isEmpty(column.colStyle?.FormatString)) {
-                            const result = Forguncy.FormatHelper.format(column.colStyle.FormatString, ca);
+                        if (!this.isEmpty(column.colStyle?.formatString)) {
+                            const result = Forguncy.FormatHelper.format(column.colStyle.formatString, ca);
                             if (result) {
                                 text = result.text;
                             }
@@ -641,10 +641,10 @@ height="100%"
                             label: columnName,
                             dataColumnName: columnName,
                             colStyle: {
-                                HorizontalAlignment: ForguncyCellHorizontalAlignment.Left
+                                horizontalAlignment: Forguncy.Plugin.CellHorizontalAlignment.Left
                             },
                             colHeaderStyle: {
-                                HorizontalAlignment: ForguncyCellHorizontalAlignment.Center
+                                horizontalAlignment: Forguncy.Plugin.CellHorizontalAlignment.Center
                             },
                             resizable: true
                         };

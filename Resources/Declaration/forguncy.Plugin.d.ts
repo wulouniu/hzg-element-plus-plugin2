@@ -826,6 +826,159 @@ declare namespace Forguncy.Plugin {
         static registerCommand(commandType: string, command: any): void;
     }
 
+    /**
+     * <cn>设置样式</cn>
+     */
+    interface ForguncyStyleInfo {
+        /**
+         * <cn>背景色</cn>
+         */
+        backgroundStr: string;
+
+        /**
+         * <cn>左边框</cn>
+         */
+        borderLeft: ForguncyBorderLine;
+
+        /**
+         * <cn>上边框</cn>
+         */
+        borderTop: ForguncyBorderLine;
+
+        /**
+         * <cn>右边框</cn>
+         */
+        borderRight: ForguncyBorderLine;
+
+        /**
+         * <cn>下边框</cn>
+         */
+        borderBottom: ForguncyBorderLine;
+
+        /**
+         * <cn>字体</cn>
+         */
+        fontFamily: string;
+
+        /**
+         * <cn>字号</cn>
+         */
+        fontSize: number;
+
+        /**
+         * <cn>字体倾斜</cn>
+         */
+        fontStyle: string;
+
+        /**
+         * <cn>字体加粗</cn>
+         */
+        fontWeight: string;
+
+        /**
+         * <cn>字体颜色</cn>
+         */
+        foregroundStr: string;
+
+        /**
+         * <cn>格式设置</cn>
+         */
+        formatString: string;
+
+        /**
+         * <cn>是否有删除线</cn>
+         */
+        strikethrough: boolean;
+
+        /**
+         * <cn>缩进</cn>
+         */
+        textIndent: number;
+
+        /**
+         * <cn>是否有下划线</cn>
+         */
+        underline: boolean;
+
+        /**
+         * <cn>是否可换行</cn>
+         */
+        wordWrap: boolean;
+
+        /**
+         * <cn>缩小字体填充</cn>
+         */
+        shrinkToFit: boolean;
+
+        /**
+         * <cn>超出的文本显示省略号</cn>
+         */
+        ellipsis: boolean;
+
+        /**
+         * <cn>水平对齐方式</cn>
+         */
+        horizontalAlignment: ForguncyCellHorizontalAlignment;
+
+        /**
+         * <cn>垂直对齐方式</cn>
+         */
+        verticalAlignment: ForguncyCellVerticalAlignment;
+    }
+
+    /**
+     * <cn>设置边框</cn>
+     */
+    interface ForguncyBorderLine {
+        /**
+         * <cn>边框颜色</cn>
+         */
+        colorStr: string;
+
+        /**
+         * <cn>边框线型</cn>
+         */
+        style: ForguncyBorderLineStyle;
+    }
+
+    /**
+     * <cn>边框线型样式设置</cn>
+     */
+    const enum ForguncyBorderLineStyle {
+        /**
+         * <cn>无</cn>
+         */
+        None = 0,
+        /**
+         * <cn>单线型（较细）</cn>
+         */
+        Thin = 1,
+        /**
+         * <cn>单线型（中等粗细）</cn>
+         */
+        Medium = 2,
+        /**
+         * <cn>虚线（较细）</cn>
+         */
+        Dashed = 3,
+        /**
+         * <cn>斑点线</cn>
+         */
+        Dotted = 4,
+        /**
+         * <cn>粗线型</cn>
+         */
+        Thick = 5,
+        /**
+         * <cn>双线型</cn>
+         */
+        Double = 6,
+        /**
+         * <cn>虚线（中等粗细）</cn>
+         */
+        MediumDashed = 8,
+    }
+
 }
 
 declare namespace Forguncy {

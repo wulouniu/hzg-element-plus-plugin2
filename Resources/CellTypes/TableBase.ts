@@ -420,54 +420,48 @@ namespace ElementCellTypes {
     }
 
     export class TableStyleHelper {
-        public static getAlignment(align: ForguncyCellHorizontalAlignment) {
-            if (align === ForguncyCellHorizontalAlignment.Center) {
+        public static getAlignment(align: Forguncy.Plugin.CellHorizontalAlignment) {
+            if (align === Forguncy.Plugin.CellHorizontalAlignment.Center) {
                 return "center";
             }
-            else if (align === ForguncyCellHorizontalAlignment.Right) {
+            else if (align === Forguncy.Plugin.CellHorizontalAlignment.Right) {
                 return "right";
             }
             else {
                 return "left";
             }
         }
-        public static createStyle(colStyle: any): CSSProperties {
+        public static createStyle(colStyle: Forguncy.Plugin.ForguncyStyleInfo): CSSProperties {
             const style = <CSSProperties>{};
-            if (colStyle.FontSize && colStyle.FontSize > 0) {
-                style.fontSize = colStyle.FontSize + "px";
+            if (colStyle.fontSize && colStyle.fontSize > 0) {
+                style.fontSize = colStyle.fontSize + "px";
             }
-            if (colStyle.BackgroundStr) {
-                style.backgroundColor = Forguncy.ConvertToCssColor(colStyle.BackgroundStr);
+            if (colStyle.backgroundStr) {
+                style.backgroundColor = Forguncy.ConvertToCssColor(colStyle.backgroundStr);
             }
-            if (colStyle.FontFamily) {
-                style.fontFamily = colStyle.FontFamily;
+            if (colStyle.fontFamily) {
+                style.fontFamily = colStyle.fontFamily;
             }
-            if (colStyle.FontWeight === "Bold") {
+            if (colStyle.fontWeight === "Bold") {
                 style.fontWeight = "bold";
             }
-            if (colStyle.ForegroundStr) {
-                style.color = Forguncy.ConvertToCssColor(colStyle.ForegroundStr);
+            if (colStyle.foregroundStr) {
+                style.color = Forguncy.ConvertToCssColor(colStyle.foregroundStr);
             }
             const textDecoration = [];
-            if (colStyle.Strikethrough) {
+            if (colStyle.strikethrough) {
                 textDecoration.push("line-through");
             }
-            if (colStyle.Underline) {
+            if (colStyle.underline) {
                 textDecoration.push("underline");
             }
             if (textDecoration.length) {
                 style.textDecoration = textDecoration.join(" ");
             }
-            if (colStyle.FontStyle === "Italic") {
+            if (colStyle.fontStyle === "Italic") {
                 style.fontStyle = "italic";
             }
             return style;
         }
-    }
-    export enum ForguncyCellHorizontalAlignment {
-        Left,
-        Center,
-        Right,
-        General
     }
 }
