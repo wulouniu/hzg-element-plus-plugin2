@@ -2,6 +2,7 @@
 using GrapeCity.Forguncy.Plugin;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -70,6 +71,41 @@ namespace ElementUI.WpfControls
                     viewModel.PrefixIcon = IconHelper.GetIcon((ImageValue)dataPicker.prefixIcon, drawingHelper) ?? IconHelper.GetBuiltInIcon("date", drawingHelper, "#c0c4cc");
                     viewModel.SuffixIcon = dataPicker.clearable ? IconHelper.GetBuiltInIcon("close", drawingHelper, "#c0c4cc") : null;
                     viewModel.PlaceHolder = dataPicker.placeholder?.ToString();
+                    try
+                    {
+                        if (DateTime.TryParse(viewModel.Text, out DateTime dateTime))
+                        {
+                            switch (dataPicker.type)
+                            {
+                                case "year":
+                                    viewModel.Text = dateTime.ToString("yyyy");
+                                    break;
+                                case "month":
+                                    viewModel.Text = dateTime.ToString("yyyy-MM");
+                                    break;
+                                case "date":
+                                    viewModel.Text = dateTime.ToString("yyyy-MM-dd");
+                                    break;
+                                case "week":
+                                    var weekText = dataPicker.DefautWeekFormat;
+                                    var calendar = CultureInfo.InvariantCulture.Calendar;
+                                    CalendarWeekRule rule = CalendarWeekRule.FirstFourDayWeek;
+                                    DayOfWeek firstDayOfWeek = (DayOfWeek)(dataPicker.firstDayOfWeek % 7);
+                                    int year = dateTime.Year;
+                                    int weekNum = calendar.GetWeekOfYear(dateTime, rule, firstDayOfWeek);
+                                    weekText = weekText.Replace("yyyy", year.ToString()).Replace("WW", weekNum.ToString());
+                                    viewModel.Text = weekText;
+                                    break;
+                                case "datatime":
+                                    viewModel.Text = dateTime.ToString("yyyy-MM-dd hh:mm:ss");
+                                    break;
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // Do nothing
+                    }
                     break;
                 case TimePickerCellType timePicker:
                     var prefixIcon = IconHelper.GetIcon(timePicker.prefixIcon, drawingHelper);

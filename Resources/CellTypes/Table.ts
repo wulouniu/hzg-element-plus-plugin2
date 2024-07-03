@@ -396,7 +396,7 @@ height="100%"
                             return TableStyleHelper.createStyle(columnData.colHeaderStyle);
                         }
                     },
-                    getAlignment(align: ForguncyCellHorizontalAlignment): string {
+                    getAlignment(align: Forguncy.Plugin.CellHorizontalAlignment): string {
                         return TableStyleHelper.getAlignment(align);
                     }
                 },

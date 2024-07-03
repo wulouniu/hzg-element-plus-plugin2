@@ -918,12 +918,12 @@ declare namespace Forguncy.Plugin {
         /**
          * <cn>水平对齐方式</cn>
          */
-        horizontalAlignment: ForguncyCellHorizontalAlignment;
+        horizontalAlignment: CellHorizontalAlignment;
 
         /**
          * <cn>垂直对齐方式</cn>
          */
-        verticalAlignment: ForguncyCellVerticalAlignment;
+        verticalAlignment: CellVerticalAlignment;
     }
 
     /**
