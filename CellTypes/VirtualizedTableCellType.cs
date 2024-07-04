@@ -702,7 +702,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         CellType.OperationColumnSettings.ActionButtons.Add(new VirtualizedTableActionButton()
         {
             Name = Resources.TableCellType_Delete,
-            StyleType = "Accent 5",
+            StyleType = "Accent 5 0",
             Type = "button",
             Shape = "default",
             IconWidth = 18,

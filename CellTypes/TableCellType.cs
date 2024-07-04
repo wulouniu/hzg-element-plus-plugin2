@@ -30,7 +30,7 @@ namespace ElementUI
             this.CellType.actionButtons.Add(new ActionButton()
             {
                 Name = Resources.TableCellType_Delete,
-                styleType = "Accent 5",
+                styleType = "Accent 5 0",
                 type = "button",
                 shape = "default",
                 iconWidth = 18,
