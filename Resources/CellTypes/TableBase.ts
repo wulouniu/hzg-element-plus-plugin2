@@ -442,7 +442,7 @@ namespace ElementCellTypes {
             if (colStyle.fontFamily) {
                 style.fontFamily = colStyle.fontFamily;
             }
-            if (colStyle.fontWeight === "Bold") {
+            if (colStyle.fontWeight === "bold") {
                 style.fontWeight = "bold";
             }
             if (colStyle.foregroundStr) {
@@ -458,7 +458,7 @@ namespace ElementCellTypes {
             if (textDecoration.length) {
                 style.textDecoration = textDecoration.join(" ");
             }
-            if (colStyle.fontStyle === "Italic") {
+            if (colStyle.fontStyle === "italic") {
                 style.fontStyle = "italic";
             }
             return style;
