@@ -74,7 +74,7 @@ namespace ElementCellTypes {
             const self = this;
 
             const styleInfo = this._cellStyle ?? {};
-
+            this.fontSelector = [".el-select__wrapper"];
             const fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
 
             const cellType = this.cellType;
