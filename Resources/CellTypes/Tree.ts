@@ -428,7 +428,7 @@ namespace ElementCellTypes {
         }
 
         private setArrayDataSource(dataSource) {
-            const treeNodes = TreeHelper.build(dataSource) ?? [];
+            const treeNodes = TreeHelper.build(dataSource, true) ?? [];
             this.setDataSource(treeNodes);
         }
 
