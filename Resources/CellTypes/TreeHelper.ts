@@ -21,13 +21,16 @@
 
     export class TreeHelper {
 
-        public static build(nodes: IItem[]) {
+        public static build(nodes: IItem[], ignoreEmpty: boolean = false) {
             if (!nodes) {
                 return undefined;
             }
-            const allDataNodes = nodes.map(item => <INode>{
+            let allDataNodes = nodes.map(item => <INode>{
                 ...item
             });
+            if (ignoreEmpty) {
+                allDataNodes = allDataNodes.filter(item => item.value != null);
+            }
             for (const node of allDataNodes) {
                 node.uId = this.getUid(node.value, node.parentValue);
             }
