@@ -50,7 +50,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-calendar-custom");
             const template = `
             <el-calendar v-model="value">
-                <template #dateCell="{ data }">
+                <template #date-cell="{ data }">
                      ${dateCellStr || self.getDefaultDateCellSlot()}
                 </template>
                 ${calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : ""}
