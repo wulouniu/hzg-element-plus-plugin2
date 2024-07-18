@@ -95,7 +95,7 @@ namespace ElementUI.CellTypes
         {
             var result = new List<ForguncyErrorInfo>();
 
-            if (CellType.ElementTableName != null)
+            if (CellType.ElementTableName != null && CellType.AttachElementTable)
             {
                 var virtualizedTableCellType = context.EnumAllCellTypes(context.PageName)
                     .Where(cell => cell.GetType() == typeof(VirtualizedTableCellType))
@@ -115,7 +115,7 @@ namespace ElementUI.CellTypes
                 }
             }
 
-            if (CellType.ListviewName != null)
+            if (CellType.ListviewName != null && !CellType.AttachElementTable)
             {
                 var listview = context.EnumAllListViewInfos(context.PageName)
                     .FirstOrDefault(i => i.ListViewName == CellType.ListviewName);
