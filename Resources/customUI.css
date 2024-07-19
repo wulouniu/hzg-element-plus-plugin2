@@ -66,10 +66,6 @@
     text-overflow: ellipsis !important;
 }
 
-.el-select__wrapper {
-    height: 100%;
-}
-
 /* -------------------------Selec End-------------------------*/
 
 /* -------------------------Cascader Start-------------------------*/

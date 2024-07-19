@@ -55,7 +55,7 @@ namespace ElementCellTypes {
                 /**
                  * Element Plus 不接受一个null,会报 warning
                  */
-                cloneDataSource.unshift({ value: "d17b7d19-ef3b-4b0e-83b0-dd8cc707d5b3", label });
+                cloneDataSource.unshift({ value: "", label });
             }
             return this.vue.setOptions(cloneDataSource);
         }
@@ -201,9 +201,6 @@ namespace ElementCellTypes {
                             if (loadNotMathItems) {
                                 this.queryNotMatchItemsFromServer(notMatchItems);
                             }
-                        }
-                        else if (self.cellType.AllowAddEmptyItem) {
-                            this.value = "d17b7d19-ef3b-4b0e-83b0-dd8cc707d5b3";
                         }
                         else {
                             this.value = "";
