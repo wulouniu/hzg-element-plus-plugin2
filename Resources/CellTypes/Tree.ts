@@ -550,6 +550,7 @@ namespace ElementCellTypes {
             if (!selectedIndexArr) {
                 return;
             }
+            this.vue.value.add(...selectedIndexArr);
             this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
         }
 
