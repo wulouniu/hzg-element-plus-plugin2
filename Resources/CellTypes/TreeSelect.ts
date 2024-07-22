@@ -62,7 +62,7 @@ namespace ElementCellTypes {
             const { CssClassName } = this.CellElement;
             const popperClass = CssClassName ? `${CssClassName}-popper` : `${this.ID}-popper`;
 
-            this.fontSelector = [".el-select__wrapper"];
+            this.fontSelector = [".el-input__wrapper"];
             const styleInfo = this._cellStyle ?? {};
             const fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
 
