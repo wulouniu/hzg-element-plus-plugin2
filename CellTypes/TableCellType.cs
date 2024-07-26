@@ -270,6 +270,7 @@ namespace ElementUI
 
         [Browsable(false)]
         [SaveJsonIgnore]
+        [NonExtractableResource]
         public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
         internal string GetDefaultFormat(ForguncyTableColumnType columnType)
