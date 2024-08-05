@@ -2721,6 +2721,8 @@ Usually, the data source can be obtained from a web service through an HTTP requ
     <value>Folder Path</value>
   </data>
 	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
-    <value>By default, there is UploadFolder folder to store all attachment files.</value>
+    <value>By default, there is UploadFolder folder to store all attachment files.
+If folder path is blank, means attachment files will upload on default path.
+If folder patn is not blank such as =today(), means when upload attachment files, it will be stored on today's folder.</value>
   </data>
 </root>

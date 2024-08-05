@@ -2805,6 +2805,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
       <value>上传文件路径</value>
     </data>
 	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
-      <value>默认情况下，Upload文件夹用于存储所有附件文件。</value>
+      <value>默认情况下，有upload文件夹来存储所有附件文件。
+如果文件夹路径为空，则表示附件文件将在默认路径上上传。
+如果文件夹路径不是空白，例如= today()，则表示上传附件文件时，它将存储在日期为今天的文件夹上。</value>
     </data>
 </root>
