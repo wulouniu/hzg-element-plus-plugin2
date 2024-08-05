@@ -90,7 +90,7 @@ namespace ElementCellTypes {
                             // 单选模式不会触发 handleCurrentChange 事件，会导致 this.value 不被修改
                             // 因此需要额外处理一遍 value
                             this.value = new Set();
-                            this.value.add(nodeData.value);
+                            this.value.add(nodeData.value.toString());
                         }
                         self.commitValue();
                     },
@@ -105,18 +105,18 @@ namespace ElementCellTypes {
                             const childValueSet = new Set<any>();
                             this.flatNodesRecursively(nodeData, childValueSet);
                             if (checkedKeys.includes(nodeData.value)) {
-                                childValueSet.forEach((v) => this.value.add(v));
+                                childValueSet.forEach((v) => this.value.add(v.toString()));
                             } else {
-                                childValueSet.forEach((v) => this.value.delete(v));
+                                childValueSet.forEach((v) => this.value.delete(v.toString()));
                             }
                         } else {
                             if (!checkedKeys.includes(nodeData.value)) {
-                                this.value.delete(nodeData.value);
+                                this.value.delete(nodeData.value.toString());
                             }
                         }
 
-                        checkedKeys?.forEach((v) => this.value.add(v));
-                        halfCheckedKeys?.forEach((v) => this.value.delete(v));
+                        checkedKeys?.forEach((v) => this.value.add(v.toString()));
+                        halfCheckedKeys?.forEach((v) => this.value.delete(v.toString()));
 
                         this.isFromClick = true;
                         self.commitValue();
@@ -126,7 +126,7 @@ namespace ElementCellTypes {
                             return;
                         }
 
-                        result.add(nodeData.value);
+                        result.add(nodeData.value.toString());
                         if (nodeData.children) {
                             for (const child of nodeData.children) {
                                 this.flatNodesRecursively(child, result);
@@ -276,7 +276,7 @@ namespace ElementCellTypes {
                                 this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
                                 if (treeNodeInfos.length) {
                                     self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
-                                    treeNodeInfos.forEach(v => this.value.add(v.cur.value));
+                                    treeNodeInfos.forEach(v => this.value.add(v.cur.value.toString()));
                                 } else {
                                     // 说明 新值 全部都不合法
                                     if (oldValueSet.size) {
