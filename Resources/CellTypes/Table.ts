@@ -385,19 +385,22 @@ height="100%"
                         }
                     },
                     getCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
-                        const columnData = this.columns[args.columnIndex];
-                        if (columnData.colStyle) {
+                        const columnData = this.getColumn(args.column);
+                        if (columnData?.colStyle) {
                             return TableStyleHelper.createStyle(columnData.colStyle);
                         }
                     },
                     getHeaderCellStyle(args: { row, column, rowIndex, columnIndex }): CSSProperties {
-                        const columnData = this.columns[args.columnIndex];
-                        if (columnData.colHeaderStyle) {
+                        const columnData = this.getColumn(args.column);
+                        if (columnData?.colHeaderStyle) {
                             return TableStyleHelper.createStyle(columnData.colHeaderStyle);
                         }
                     },
                     getAlignment(align: Forguncy.Plugin.CellHorizontalAlignment): string {
                         return TableStyleHelper.getAlignment(align);
+                    },
+                    getColumn(column) {
+                        return this.columns.find(i => i.key === column.columnKey);
                     }
                 },
                 created() {
