@@ -2807,6 +2807,6 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
       <value>存储附件的文件夹路径
 如果路径为空，即默认情况下，上传附件的存储路径为Upload
-如果路径不为空，例如=today()，那么上传附件将存储在日期为今天的文件夹中</value>
+如果路径不为空，例如=TEXT(TODAY(),"yyyymmdd")，那么上传附件将存储在日期为今天的文件夹中</value>
     </data>
 </root>

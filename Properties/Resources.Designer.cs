@@ -6728,7 +6728,7 @@ namespace ElementUI.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Store the folder path of the attachment.
         ///If the path is empty, that is, by default, the storage path of the attachment is Upload.
-        ///If the path is not empty, such as =today(), the upload attachment will be stored in today&apos;s folder..
+        ///If the path is not empty, such as =TEXT(TODAY(),&quot;yyyymmdd&quot;), the upload attachment will be stored in today&apos;s folder..
         /// </summary>
         public static string UploadCellType_UploadFolder_Description {
             get {
