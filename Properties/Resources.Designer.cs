@@ -6726,9 +6726,9 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to By default, there is UploadFolder folder to store all attachment files.
-        ///If folder path is blank, means attachment files will upload on default path.
-        ///If folder patn is not blank such as =today(), means when upload attachment files, it will be stored on today&apos;s folder..
+        ///   Looks up a localized string similar to Store the folder path of the attachment.
+        ///If the path is empty, that is, by default, the storage path of the attachment is Upload.
+        ///If the path is not empty, such as =today(), the upload attachment will be stored in today&apos;s folder..
         /// </summary>
         public static string UploadCellType_UploadFolder_Description {
             get {
