@@ -518,7 +518,7 @@
     <value>进度条背景色</value>
   </data>
 	<data name="ProgressCellType_showText" xml:space="preserve">
-    <value>显示进度条文字内容</value>
+    <value>显示进度条内容</value>
   </data>
 	<data name="ProgressCellType_textInside" xml:space="preserve">
     <value>进度条显示文字内置在进度条内</value>
