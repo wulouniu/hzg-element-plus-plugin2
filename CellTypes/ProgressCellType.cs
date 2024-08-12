@@ -116,7 +116,11 @@ namespace ElementUI
         {
             if (propertyName == nameof(textFormula))
             {
-                return showText;
+                if (showText)
+                {
+                    return status == ProgressStatus.none || textInside;
+                }
+                return false;
             }
             if (propertyName == nameof(textInside))
             {
