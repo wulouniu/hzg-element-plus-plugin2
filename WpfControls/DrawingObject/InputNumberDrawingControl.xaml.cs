@@ -29,6 +29,8 @@ namespace ElementUI.WpfControls
             viewModel.CellStyle = cellStyle;
             viewModel.Text = drawingHelper.GetHelpTextForPage() ?? text;
             viewModel.PlaceHolder = cellType.GetApplicationResource(cellType.placeholder?.ToString());
+            viewModel.PlaceholderCellStyle = (CellTypeViewModelStyle)cellStyle.Clone();
+            viewModel.PlaceholderCellStyle.Foreground = ColorHelper.BorderColorLightest;
             viewModel.IsEnabled = !cellType.IsDisabled;
             viewModel.ShowControl = cellType.controls;
             viewModel.ShowControlRight = cellType.controlsPosition;
@@ -81,6 +83,24 @@ namespace ElementUI.WpfControls
                 if (_placeHolder != value)
                 {
                     this._placeHolder = value;
+                    this.OnPropertyChanged();
+                }
+            }
+        }
+
+        private CellTypeViewModelStyle _placeholderCellStyle;
+
+        public CellTypeViewModelStyle PlaceholderCellStyle
+        {
+            get
+            {
+                return this._placeholderCellStyle;
+            }
+            set
+            {
+                if (_placeholderCellStyle != value)
+                {
+                    this._placeholderCellStyle = value;
                     this.OnPropertyChanged();
                 }
             }

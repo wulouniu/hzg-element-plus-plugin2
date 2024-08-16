@@ -31,7 +31,7 @@
                     <ContentControl Style="{StaticResource PlusMinusIcon}" Content="{Binding minusIcon}"></ContentControl>
                 </Border>
                 <local:CellStyleTextBlock Margin="4,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Text="{Binding Text}" CellStyle="{Binding CellStyle}" ></local:CellStyleTextBlock>
-                <TextBlock Margin="4,0" Foreground="#C0C4CC"  HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Text="{Binding PlaceHolder}" FontSize="14" Visibility="{Binding PlaceHolderVisibility}"></TextBlock>
+                <local:CellStyleTextBlock Margin="4,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Text="{Binding PlaceHolder}" CellStyle="{Binding PlaceholderCellStyle}" Visibility="{Binding PlaceHolderVisibility}"></local:CellStyleTextBlock>
                 <Border BorderBrush="#dcdfe6" BorderThickness="1,0,0,0"  Width="40" CornerRadius="0,4,4,0" Background="#f5f7fa" Grid.Column="2" Visibility="{Binding PlusMinusIconVisibility}">
                     <ContentControl Style="{StaticResource PlusMinusIcon}" Content="{Binding plusIcon}"></ContentControl>
                 </Border>
