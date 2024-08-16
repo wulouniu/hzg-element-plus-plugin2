@@ -285,7 +285,8 @@ namespace ElementUI
             {
                 return useBinding;
             }
-            if (propertyName == nameof(collapse))
+            if (propertyName == nameof(collapse) ||
+                propertyName == nameof(uniqueOpened))
             {
                 return mode == "vertical";
             }

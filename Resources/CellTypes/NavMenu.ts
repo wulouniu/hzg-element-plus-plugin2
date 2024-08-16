@@ -210,7 +210,7 @@ namespace ElementCellTypes {
                         hideOptionValues: new Set(),
                         mode: cellType.mode,
                         collapse: isVertical && !!cellType.collapse,
-                        uniqueOpened: cellType.uniqueOpened,
+                        uniqueOpened: cellType.uniqueOpened || cellType.mode === "horizontal",
                         menuTrigger: cellType.menuTrigger,
                         collapseTransition: !!cellType.collapseTransition,
                         backgroundColor: Forguncy.ConvertToCssColor(cellType.backgroundColor) ?? "transparent",
