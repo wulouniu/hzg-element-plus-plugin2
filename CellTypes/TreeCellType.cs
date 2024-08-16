@@ -198,7 +198,6 @@ public class TreeCellType : ElementCellTypeBase
         NodeType = typeof(TreeCellTypeNode),
         DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
     [JsonProperty(PropertyName = "configTreeNodeOptions")]
-    [DiffTypeNameIgnore]
     public List<ITreeNode> ConfigTreeNodeOptions { get; set; }
 
     /// <summary>
@@ -213,7 +212,6 @@ public class TreeCellType : ElementCellTypeBase
         TreePidColumnName = "parentValue",
         AllowAddCustomColumns = true)]
     [JsonProperty(PropertyName = "bindingDataSource")]
-    [DiffTypeNameIgnore]
     public object BindingDataSource { get; set; }
 
     /// <summary>

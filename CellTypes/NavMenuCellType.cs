@@ -75,7 +75,6 @@ namespace ElementUI
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(MenuNode), DefaultNodeName = nameof(Resources.NavMenuCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.NavMenuCellType_options))]
-        [DiffTypeNameIgnore]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
         [SRBindingDataSourceProperty(
@@ -86,7 +85,6 @@ namespace ElementUI
             TreePidColumnName = "parentValue",
             AllowAddCustomColumns = true)]
         [SRDisplayName(nameof(Resources.NavMenuCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.NavMenuCellType_mode))]

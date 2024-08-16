@@ -66,7 +66,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.StepsCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.StepsCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.StepsCellType_processStatus))]

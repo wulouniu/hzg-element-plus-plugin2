@@ -68,7 +68,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.Timeline_bindingOptions_Columns), ColumnsDescription = nameof(Resources.Timeline_bindingOptions_Columns_Description), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.TimelineCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.TimelineCellType_Sort))]

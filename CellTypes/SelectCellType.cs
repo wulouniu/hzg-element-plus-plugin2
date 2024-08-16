@@ -69,7 +69,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.SelectCellType_bindingOptions_Columns), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.SelectCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.Select_AllowAddEmptyItem))]

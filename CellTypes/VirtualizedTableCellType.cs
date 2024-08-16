@@ -168,7 +168,6 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
     [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
     [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn),
         ItemType = typeof(VirtualizedTableColumnSetting), IndentLevel = 1)]
-    [DiffTypeNameIgnore]
     public List<INamedObject> Columns { get; set; } = new();
 
     [SRDisplayName(nameof(Resources.VirtualizedTable_TreeTableDefaultExpansion))]
@@ -1040,7 +1039,6 @@ public class OperationColumnSettings : ExtraColumnSettings
     [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_Button),
         ItemType = typeof(VirtualizedTableActionButton))]
     [SRDisplayName(nameof(Resources.TableCellType_ConfigActionButtons))]
-    [DiffTypeNameIgnore]
     public List<INamedObject> ActionButtons { get; set; } = new();
 }
 

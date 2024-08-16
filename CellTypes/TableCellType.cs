@@ -15,7 +15,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate
+    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate, ICellTypePasted
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -193,6 +193,11 @@ namespace ElementUI
             }
             CellType.bindingColumns = columnSettings;
         }
+
+        public void Pasted(IBuilderContext context)
+        {
+            CellType.ElTableName = GetUniqueDefaultTableName(context);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]
@@ -223,7 +228,6 @@ namespace ElementUI
 
         [BindingDataSourceProperty]
         [SRDisplayName(nameof(Resources.TableCellType_DataSource))]
-        [DiffTypeNameIgnore]
         public IBindingDataSource bindingOptions { get; set; }
 
         bool _autoGenerateColumnsByDataSource = true;
@@ -265,7 +269,6 @@ namespace ElementUI
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [SRDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSetting), IndentLevel = 1)]
-        [DiffTypeNameIgnore]
         public List<INamedObject> columns { get; set; } = new List<INamedObject>();
 
         [Browsable(false)]
@@ -293,7 +296,6 @@ namespace ElementUI
 
         [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_Button), ItemType = typeof(ActionButton), IndentLevel = 1)]
         [SRDisplayName(nameof(Resources.TableCellType_ConfigActionButtons))]
-        [DiffTypeNameIgnore]
         public List<INamedObject> actionButtons { get; set; } = new List<INamedObject>();
 
         [IntProperty(Min = 0, AllowNull = true)]

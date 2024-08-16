@@ -69,7 +69,6 @@ namespace ElementUI
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.CalendarCellType_bindingOptions_Columns))]
         [SRDisplayName(nameof(Resources.CalendarCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
 
         [SRDisplayName(nameof(Resources.CalendarCellType_firstDayOfWeek))]

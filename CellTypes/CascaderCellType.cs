@@ -55,12 +55,10 @@ namespace ElementUI
 
         [SRTreeProperty(IndentLevel = 1, NodeType = typeof(TreeNode), DefaultNodeName = nameof(Resources.CascaderCellType_options_DefaultNodeName))]
         [SRDisplayName(nameof(Resources.CascaderCellType_options))]
-        [DiffTypeNameIgnore]
         public List<ITreeNode> options { get; set; } = new List<ITreeNode>();
 
         [SRBindingDataSourceProperty(Columns = nameof(Resources.CascaderCellType_bindingOptions_Columns), IndentLevel = 1, IsIdPidStructure = true, TreeIdColumnName = "value", TreePidColumnName = "parentValue")]
         [SRDisplayName(nameof(Resources.CascaderCellType_bindingOptions))]
-        [DiffTypeNameIgnore]
         public object bindingOptions { get; set; }
         [SRDisplayName(nameof(Resources.CascaderCellType_expandTrigger))]
         [DiffDefaultValueInclude]
