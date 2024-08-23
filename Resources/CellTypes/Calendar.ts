@@ -50,7 +50,7 @@ namespace ElementCellTypes {
             this.addCustomClass("el-calendar-custom");
             const template = `
             <el-calendar v-model="value">
-                <template #dateCell="{ data }">
+                <template #date-cell="{ data }">
                      ${dateCellStr || self.getDefaultDateCellSlot()}
                 </template>
                 ${calendarHeaderStr ? "<template #header='data'>" + calendarHeaderStr + "</template>" : ""}
@@ -74,7 +74,7 @@ namespace ElementCellTypes {
                     $(".el-calendar-table > tbody", $(self.getContainer())).on("dblclick", (e) => {
                         if (e.target.classList.contains("el-calendar-day")) {
                             const date = new Date(Number($(".calendar-container", $(e.target))[0].getAttribute("data-date")));
-                            this.handleDoubleClick(<IDateCell>{date});
+                            this.handleDoubleClick(<IDateCell>{ date });
                         }
                     });
                 },
