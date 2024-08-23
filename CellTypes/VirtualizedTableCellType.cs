@@ -485,7 +485,10 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
         if (SupportAutoGenerateColumnsForTree == false)
         {
             SupportAutoGenerateColumnsForTree = true;
-            _autoGenerateColumnsByDataSource = false;
+            if (DataType == "treeTable")
+            {
+                _autoGenerateColumnsByDataSource = false;
+            }
         }
     }
 }
