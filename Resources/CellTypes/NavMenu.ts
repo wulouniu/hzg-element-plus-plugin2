@@ -131,6 +131,7 @@ namespace ElementCellTypes {
                 `,
                 props: {
                     item: Object,
+                    collapse: Boolean
                 },
             };
 
@@ -191,7 +192,7 @@ namespace ElementCellTypes {
         <template v-for="item in options" >
             <template v-if="item.display != false">
                 <sub-menu v-if="item && item.children && item.children.length" :item="item" @handleClick="handleClick" />
-                <menu-item v-else :item="item"/>
+                <menu-item v-else :item="item" :collapse="collapse"/>
             </template>
         </template>
     </el-menu>
@@ -498,9 +499,10 @@ namespace ElementCellTypes {
             return `
             <el-icon  v-if="item.svgIcon" v-html="item.svgIcon" />
             <el-image v-if="item.iconSrc" class="el-icon" fit="contain" :src="item.iconSrc" />
+            <el-badge v-if="collapse" :value="item.notice" class="fgc-menu-badge-item" />
             <template #title>
                 <span class="fgc-el-menu-transparent">{{item.label}}</span>
-                <el-badge :value="item.notice" class="fgc-menu-badge-item" />
+                <el-badge v-if="!collapse" :value="item.notice" class="fgc-menu-badge-item" />
             </template>`;
         }
 
