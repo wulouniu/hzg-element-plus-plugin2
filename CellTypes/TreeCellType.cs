@@ -24,6 +24,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     {
         var initDataList = JsonConvert.DeserializeObject<List<TreeCellTypeNode>>(Resources.TreeCellType_DefaultDataSource);
         CellType.ConfigTreeNodeOptions = initDataList?.OfType<ITreeNode>()?.ToList() ?? new List<ITreeNode>(0);
+        CellType.EmptyText = Resources.TableCellType_NoData;
     }
 
     public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
