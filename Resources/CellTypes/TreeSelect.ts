@@ -63,8 +63,6 @@ namespace ElementCellTypes {
             const popperClass = CssClassName ? `${CssClassName}-popper` : `${this.ID}-popper`;
 
             this.fontSelector = [".el-select__wrapper"];
-            const styleInfo = this._cellStyle ?? {};
-            const fontSize = styleInfo.FontSize && styleInfo.FontSize > 0 ? styleInfo.FontSize : "";
 
             const option = {
                 template: `
@@ -170,14 +168,6 @@ namespace ElementCellTypes {
                         } else {
                             this.options = [];
                         }
-                    }
-                },
-                mounted() {
-
-                    if (fontSize) {
-                        const style = $("<style>");
-                        style.text(`.el-select-dropdown__item { font-size: ${fontSize}px }`);
-                        $(`.${popperClass}`).append(style);
                     }
                 }
             }
