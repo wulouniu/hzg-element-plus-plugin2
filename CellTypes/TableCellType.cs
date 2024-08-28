@@ -204,7 +204,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Table)]
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
     [SupportRefreshPreview]
-    public class TableCellType : ElementCellTypeBase, ISupportUIPermission, IGetNonExtractableResourceAttributes
+    public class TableCellType : ElementCellTypeBase, ISupportUIPermission, IResourceExtractionFilter
     {
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
         [DefaultValue(null)]
@@ -535,7 +535,7 @@ namespace ElementUI
             //
         }
 
-        public IEnumerable<string> GetNonExtractableResourceAttributes()
+        public IEnumerable<string> GetNonExtractableResourceProps()
         {
             yield return nameof(bindingColumns);
         }
