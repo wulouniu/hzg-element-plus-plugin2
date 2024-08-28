@@ -204,7 +204,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Table)]
     [Designer("ElementUI.TableCellTypeDesigner, ElementUI")]
     [SupportRefreshPreview]
-    public class TableCellType : ElementCellTypeBase, ISupportUIPermission
+    public class TableCellType : ElementCellTypeBase, ISupportUIPermission, IGetNonExtractableResourceAttributes
     {
         [SRDisplayName(nameof(Resources.TableCellType_TableName))]
         [DefaultValue(null)]
@@ -273,7 +273,6 @@ namespace ElementUI
 
         [Browsable(false)]
         [SaveJsonIgnore]
-        [NonExtractableResource]
         public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
         internal string GetDefaultFormat(ForguncyTableColumnType columnType)
@@ -534,6 +533,11 @@ namespace ElementUI
         )
         {
             //
+        }
+
+        public IEnumerable<string> GetNonExtractableResourceAttributes()
+        {
+            yield return nameof(bindingColumns);
         }
     }
 
