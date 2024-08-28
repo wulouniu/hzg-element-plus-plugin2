@@ -199,17 +199,17 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.placeholder, value => {
+            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
-            this.onFormulaResultChanged(cellType.startPlaceholder, value => {
+            this.watchOnFormulaResultChanged(cellType.startPlaceholder, value => {
                 this.vue.startPlaceholder = value?.toString();
             });
-            this.onFormulaResultChanged(cellType.endPlaceholder, value => {
+            this.watchOnFormulaResultChanged(cellType.endPlaceholder, value => {
                 this.vue.endPlaceholder = value?.toString();
             });
             if (!separaterStr) {
-                this.onFormulaResultChanged(cellType.rangeSeparator, value => {
+                this.watchOnFormulaResultChanged(cellType.rangeSeparator, value => {
                     this.vue.rangeSeparator = value?.toString();
                 });
             }

@@ -118,13 +118,13 @@ namespace ElementCellTypes {
 
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.min, value => {
+            this.watchOnFormulaResultChanged(cellType.min, value => {
                 this.vue.min = this.toNumber(value);
             });
-            this.onFormulaResultChanged(cellType.max, value => {
+            this.watchOnFormulaResultChanged(cellType.max, value => {
                 this.vue.max = this.toNumber(value);
             });
-            this.onFormulaResultChanged(cellType.step, value => {
+            this.watchOnFormulaResultChanged(cellType.step, value => {
                 this.vue.step = this.toNumber(value);
             });
 

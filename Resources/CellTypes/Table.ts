@@ -439,7 +439,7 @@ height="100%"
             if (!this.IsElTablePaging()) {
                 this.queryElTable();
             }
-            this.onFormulaResultChanged(cellType.sumText, value => {
+            this.watchOnFormulaResultChanged(cellType.sumText, value => {
                 this.vue.sumText = value?.toString();
             });
             super.onPageLoaded(info);

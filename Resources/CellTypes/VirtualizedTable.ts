@@ -293,7 +293,7 @@ namespace ElementCellTypes {
         }
 
         public onWindowResized() {
-            this.vue.calculateColumnLayout();
+            this.vue?.calculateColumnLayout();
         }
 
         private getColumns(items: IColumnDataModel[]) {

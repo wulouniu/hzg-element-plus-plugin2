@@ -31,6 +31,8 @@
         private _styleContainerIdSet: Set<string> = new Set<string>();
         public vueContainer: JQuery;
         public cellType: T = <any>this.CellElement.CellType;
+        private _vueInstanceCreatedPromiseResolve: () => void;
+        private _vueInstanceBeforeCreatePromise = new Promise<void>(resolve => (this._vueInstanceCreatedPromiseResolve = resolve));
 
         public get fontDom() {
             return this._fontDom;
@@ -145,6 +147,7 @@
             }
         }
 
+
         public createVueApp(option: any) {
             const self = this;
 
@@ -154,10 +157,12 @@
                 option.beforeCreate = function () {
                     self.vue = this;
                     beforeCreate();
+                    self._vueInstanceCreatedPromiseResolve();
                 };
             } else {
                 option.beforeCreate = function () {
                     self.vue = this;
+                    self._vueInstanceCreatedPromiseResolve();
                 };
             }
 
@@ -170,6 +175,13 @@
             });
             vueApp.mount(`#${this.uId}`);
             this._vueApp = vueApp;
+        }
+
+        public watchOnFormulaResultChanged(formula: any, callback: (value: any) => void, calcImmediately?: boolean) {
+            if (formula === undefined || formula === null) {
+                return;
+            }
+            this._vueInstanceBeforeCreatePromise.then(() => (this.onFormulaResultChanged(formula, callback, calcImmediately)));
         }
 
         protected _cellStyle: Forguncy.Plugin.StyleMetaData = {};

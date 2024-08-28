@@ -99,10 +99,10 @@ ref="elInput"
 
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.maxlength, value => {
+            this.watchOnFormulaResultChanged(cellType.maxlength, value => {
                 this.vue.maxlength = this.getMaxLength(value);
             });
-            this.onFormulaResultChanged(cellType.placeholder, value => {
+            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = value?.toString();
             });
 
@@ -113,6 +113,9 @@ ref="elInput"
         }
 
         onWindowResized() {
+            if (!this.vue) {
+                return;
+            }
             const refs = this.vue.$refs?.elInput?.$refs;
             const input = refs?.input ?? refs?.textarea;
 

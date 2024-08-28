@@ -289,13 +289,13 @@ namespace ElementCellTypes {
             };
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.addButtonSettings.text, value => {
+            this.watchOnFormulaResultChanged(cellType.addButtonSettings.text, value => {
                 this.vue.addButtonText = value?.toString() ?? "";
             });
-            this.onFormulaResultChanged(cellType.addButtonSettings.InputPlaceHolder, value => {
+            this.watchOnFormulaResultChanged(cellType.addButtonSettings.InputPlaceHolder, value => {
                 this.vue.placeholder = value?.toString() ?? "";
             });
-            this.onFormulaResultChanged(cellType.addButtonSettings.InputMaxLength, value => {
+            this.watchOnFormulaResultChanged(cellType.addButtonSettings.InputMaxLength, value => {
                 this.vue.maxlength = self.toNumber(value);
             });
             super.onPageLoaded(info);

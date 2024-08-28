@@ -232,11 +232,11 @@ namespace ElementCellTypes {
 
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.buttonText, value => {
+            this.watchOnFormulaResultChanged(cellType.buttonText, value => {
                 this.vue.buttonText = value?.toString();
             });
 
-            this.onFormulaResultChanged(cellType.tipText, value => {
+            this.watchOnFormulaResultChanged(cellType.tipText, value => {
                 this.vue.tipText = value?.toString();
             });
             super.onPageLoaded(info);

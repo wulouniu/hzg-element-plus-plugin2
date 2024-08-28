@@ -112,7 +112,7 @@ namespace ElementCellTypes {
             };
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.textFormula, () => {
+            this.watchOnFormulaResultChanged(cellType.textFormula, () => {
                 this._originalTextFormulaValueToRestore = this.vue.percentage;
                 this.vue.percentage = this.vue.percentage + 0.1;
                 this._textFormulaChanging = true;

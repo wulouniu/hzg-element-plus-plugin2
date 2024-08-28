@@ -171,10 +171,10 @@ namespace ElementCellTypes {
             };
             this.createVueApp(option);
 
-            this.onFormulaResultChanged(cellType.prevText, value => {
+            this.watchOnFormulaResultChanged(cellType.prevText, value => {
                 this.vue.prevText = value?.toString();
             });
-            this.onFormulaResultChanged(cellType.nextText, value => {
+            this.watchOnFormulaResultChanged(cellType.nextText, value => {
                 this.vue.nextText = value?.toString();
             });
 

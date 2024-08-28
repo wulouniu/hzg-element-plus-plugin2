@@ -177,7 +177,7 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 self.ReloadBindingItems();
             }
-            this.onFormulaResultChanged(cellType.placeholder, value => {
+            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
             });
             super.onPageLoaded(info);
