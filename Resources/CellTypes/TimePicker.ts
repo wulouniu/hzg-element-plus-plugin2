@@ -239,13 +239,13 @@ popper-class="${popperClass}"
             this.createVueApp(option);
 
             this.watchOnFormulaResultChanged(cellType.placeholder, value => {
-                this.vue.placeholder = value?.toString();
+                this.vue.placeholder = value?.toString() ?? "";
             });
             this.watchOnFormulaResultChanged(cellType.startPlaceholder, value => {
-                this.vue.startPlaceholder = value?.toString();
+                this.vue.startPlaceholder = value?.toString() ?? "";
             });
             this.watchOnFormulaResultChanged(cellType.endPlaceholder, value => {
-                this.vue.endPlaceholder = value?.toString();
+                this.vue.endPlaceholder = value?.toString() ?? "";
             });
             this.watchOnFormulaResultChanged(cellType.rangeSeparator, value => {
                 this.vue.rangeSeparator = value?.toString();
