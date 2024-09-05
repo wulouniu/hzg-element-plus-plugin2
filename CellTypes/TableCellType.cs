@@ -768,7 +768,7 @@ namespace ElementUI
         }
 
         ForguncyStyleInfo _colHeaderStyle;
-        [CellFormatSetting(
+        [ColumnHeaderCellFormatSetting(
             FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Font,
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
         [OrderWeight(4)]
@@ -779,8 +779,7 @@ namespace ElementUI
             {
                 if (_colHeaderStyle == null)
                 {
-                    _colHeaderStyle = new ForguncyStyleInfo();
-                    _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+                    _colHeaderStyle = CreateDefaultColumnHeaderStyle();
                 }
                 if (headerAlign != null)
                 {
@@ -804,6 +803,13 @@ namespace ElementUI
             {
                 _colHeaderStyle = value;
             }
+        }
+
+        internal static ForguncyStyleInfo CreateDefaultColumnHeaderStyle()
+        {
+            var style = new ForguncyStyleInfo();
+            style.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+            return style;
         }
 
         [OrderWeight(5)]
@@ -881,6 +887,24 @@ namespace ElementUI
                 return autoMerge;
             }
             return base.GetDesignerPropertyVisible(propertyName);
+        }
+    }
+
+    public class ColumnHeaderCellFormatSettingAttribute : CellFormatSettingAttribute
+    {
+        public ColumnHeaderCellFormatSettingAttribute()
+        {
+            IsValueEmptyFunc = o =>
+            {
+                if (o is ForguncyStyleInfo styleInfo)
+                {
+                    styleInfo.FormatString = null;
+                    var setting = new JsonSerializerSettings() { DefaultValueHandling = DefaultValueHandling.Ignore };
+                    return JsonConvert.SerializeObject(styleInfo, setting) == JsonConvert.SerializeObject(ColumnSettingBase.CreateDefaultColumnHeaderStyle(), setting);
+
+                }
+                return false;
+            };
         }
     }
 
