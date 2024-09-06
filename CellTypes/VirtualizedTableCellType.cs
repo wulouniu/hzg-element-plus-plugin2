@@ -739,10 +739,12 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             GenerateCustomArgsAsync = async () =>
             {
                 List<Dictionary<object, object>> data = new List<Dictionary<object, object>>();
+                IBindingDataSource dataSource = null;
                 if (this.CellType.IsTreeTable)
                 {
                     if (CellType.BindingTreeTableOptions != null)
                     {
+                        dataSource = CellType.BindingTreeTableOptions;
                         data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.BindingTreeTableOptions);
                     }
                 }
@@ -750,6 +752,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 {
                     if (CellType.BindingTableOptions != null)
                     {
+                        dataSource = CellType.BindingTableOptions;
                         data = await drawingHelper.GetDataByBindingDataSourceAsync(CellType.BindingTableOptions);
                     }
                 }
@@ -759,6 +762,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                     var firstRow = data.FirstOrDefault();
                     if (firstRow != null)
                     {
+                        var columnDic = TableCellTypeDesigner.GetPreviewColumnDic(dataSource);
                         foreach (var item in firstRow)
                         {
                             if (CellType.IsTreeTable && (item.Key.Equals("value") || item.Key.Equals("parentValue")))
@@ -769,7 +773,8 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                             columnSettings.Add(new VirtualizedTableColumnSetting()
                             {
                                 Label = item.Key.ToString(),
-                                DataColumnName = item.Key.ToString()
+                                DataColumnName = item.Key.ToString(),
+                                FormatStr = TableCellTypeDesigner.GetPreviewColumnStyle(columnDic, item.Key, drawingHelper)?.FormatString
                             });
                         }
                     }
@@ -849,15 +854,9 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 {
                     var column =
                         tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                    if (column != null)
+                    if (column != null && item.BindingInfo.GetExtendColumnName() == null)
                     {
                         columnSetting.FormatStr = VirtualizedTableCellType.GetDefaultFormat(column.ColumnType);
-                    }
-                    else if (item.BindingInfo.ColumnName == "FGC_CreateDate" &&
-                             item.BindingInfo.GetExtendColumnName() == null)
-                    {
-                        columnSetting.FormatStr =
-                            VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
                     }
                 }
 

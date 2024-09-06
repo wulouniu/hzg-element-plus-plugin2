@@ -94,12 +94,14 @@ namespace ElementUI
                         var firstRow = data.FirstOrDefault();
                         if (firstRow != null)
                         {
+                            var columnDic = GetPreviewColumnDic(CellType.bindingOptions);
                             foreach (var item in firstRow)
                             {
                                 columnSettings.Add(new ColumnSetting()
                                 {
                                     label = item.Key.ToString(),
-                                    dataColumnName = item.Key.ToString()
+                                    dataColumnName = item.Key.ToString(),
+                                    colStyle = GetPreviewColumnStyle(columnDic, item.Key, drawingHelper)
                                 });
                             }
                         }
@@ -107,6 +109,49 @@ namespace ElementUI
                     return new object[] { data, columnSettings };
                 }
             });
+        }
+
+        public static Dictionary<string, IBindingColumnDataSource> GetPreviewColumnDic(IBindingDataSource bindingOptions)
+        {
+            var columnsDic = new Dictionary<string, IBindingColumnDataSource>();
+
+            foreach (var column in bindingOptions.Columns)
+            {
+                columnsDic[column.ColumnName] = column;
+            }
+
+            return columnsDic;
+        }
+
+        public static ForguncyStyleInfo GetPreviewColumnStyle(Dictionary<string, IBindingColumnDataSource> columnDic, object key, IDrawingHelper drawingHelper)
+        {
+            if (key == null)
+            {
+                return null;
+            }
+            if (!columnDic.TryGetValue(key.ToString(), out var columnBinding))
+            {
+                return null;
+            }
+            if (columnBinding != null && columnBinding.BindingInfo != null && columnBinding.BindingInfo.GetExtendColumnName() == null)
+            {
+                var tableName = columnBinding.BindingInfo.GetLastTableName();
+                var columnName = columnBinding.BindingInfo.GetLastColumnName();
+
+                var columnInfo = drawingHelper.TryGetColumnInfo(tableName, columnName);
+                if (columnInfo != null)
+                {
+                    if (columnInfo.ColumnType == ForguncyTableColumnType.DateTime ||
+                        columnInfo.ColumnType == ForguncyTableColumnType.Time)
+                    {
+                        return new ForguncyStyleInfo()
+                        {
+                            FormatString = TableCellType.GetDefaultFormat(columnInfo.ColumnType)
+                        };
+                    }
+                }
+            }
+            return null;
         }
 
         public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
@@ -177,15 +222,9 @@ namespace ElementUI
                     if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
                     {
                         var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                        if (column != null)
+                        if (column != null && item.BindingInfo.GetExtendColumnName() == null)
                         {
-                            columnSetting.formatStr = CellType.GetDefaultFormat(column.ColumnType);
-                        }
-                        else if (item.BindingInfo.ColumnName == "FGC_CreateDate" &&
-                                 item.BindingInfo.GetExtendColumnName() == null)
-                        {
-                            columnSetting.formatStr =
-                                VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                            columnSetting.formatStr = TableCellType.GetDefaultFormat(column.ColumnType);
                         }
                     }
                     columnSettings.Add(columnSetting);
@@ -275,7 +314,7 @@ namespace ElementUI
         [SaveJsonIgnore]
         public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
-        internal string GetDefaultFormat(ForguncyTableColumnType columnType)
+        internal static string GetDefaultFormat(ForguncyTableColumnType columnType)
         {
             switch (columnType)
             {
