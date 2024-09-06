@@ -1017,7 +1017,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Table_ImageSettings_fit))]
         public string fit { get; set; } = "contain";
 
-        [DoubleProperty(AllowNull = true, Watermark = "auto", Min = 1)]
+        [SRDoubleProperty(AllowNull = true, Watermark = nameof(Resources.ImageSettings_auto), Min = 1)]
         [SRDisplayName(nameof(Resources.Table_ImageSettings_height))]
         public double? height { get; set; } = null;
 

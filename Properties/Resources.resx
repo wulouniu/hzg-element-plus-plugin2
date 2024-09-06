@@ -2720,9 +2720,12 @@ Usually, the data source can be obtained from a web service through an HTTP requ
 	<data name="UploadCellType_UploadFolder" xml:space="preserve">
     <value>Folder Path</value>
   </data>
-  <data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
+	<data name="UploadCellType_UploadFolder_Description" xml:space="preserve">
     <value>Store the folder path of the attachment.
 If the path is empty, that is, by default, the storage path of the attachment is Upload.
 If the path is not empty, such as =TEXT(TODAY(),"yyyymmdd"), the upload attachment will be stored in today's folder.</value>
+  </data>
+	<data name="ImageSettings_auto" xml:space="preserve">
+    <value>auto</value>
   </data>
 </root>
