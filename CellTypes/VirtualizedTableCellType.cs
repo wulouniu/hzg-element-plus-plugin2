@@ -795,24 +795,23 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
 
             var dataSource = CellType.IsTreeTable ? CellType.BindingTreeTableOptions : CellType.BindingTableOptions;
 
-            var fromBindingDataSource = CellType.IsTreeTable || CellType.AutoGenerateColumnsByDataSource;
-
-            var columnNames = fromBindingDataSource
-                ? dataSource?.Columns.Select(x => x.ColumnName)
-                : CellType.Columns.Select(x => x.Name);
-
-            var index = 0;
-
-            if (columnNames != null)
+            if(dataSource != null)
             {
-                foreach (var columnName in columnNames)
-                {
-                    initParams.Add(columnName + index, pointer + columnName);
-                    index++;
-                }
-            }
+                var columnNames = dataSource?.Columns.Select(x => x.ColumnName);
 
-            return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                var index = 0;
+
+                if (columnNames != null)
+                {
+                    foreach (var columnName in columnNames)
+                    {
+                        initParams.Add(columnName + index, pointer + columnName);
+                        index++;
+                    }
+                }
+
+                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+            }
         }
 
         return base.GetEditorSetting(property, builderContext);
@@ -913,6 +912,45 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
     }
 }
 
+public class VirtualizedTableActionButtonDesigner : ObjectDesigner
+{
+    public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+    {
+        if (property.Name == nameof(VirtualizedTableActionButton.Commands))
+        {
+            if (contextBase is IBuilderContext builderContext &&
+                builderContext.Owner is VirtualizedTableCellType tableCellType)
+            {
+                var initParams = new Dictionary<string, string>();
+                var pointer = Resources.TableCellType_RowData + ".";
+                initParams.Add("dataRow", Resources.TableCellType_RowData);
+
+                var dataSource = tableCellType.IsTreeTable ? tableCellType.BindingTreeTableOptions : tableCellType.BindingTableOptions;
+
+                if (dataSource != null)
+                {
+                    var columnNames = dataSource?.Columns.Select(x => x.ColumnName);
+
+                    var index = 0;
+
+                    if (columnNames != null)
+                    {
+                        foreach (var columnName in columnNames)
+                        {
+                            initParams.Add(columnName + index, pointer + columnName);
+                            index++;
+                        }
+                    }
+
+                    return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                }
+            }
+        }
+        return base.GetEditorSetting(property, contextBase);
+    }
+}
+
+[Designer("ElementUI.VirtualizedTableActionButtonDesigner, ElementUI")]
 public class VirtualizedTableActionButton : ObjectPropertyBase, INamedObject
 {
     [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]

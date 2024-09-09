@@ -183,9 +183,7 @@ namespace ElementUI
                 initParams.Add("dataRow", Resources.TableCellType_RowData);
                 if (CellType.bindingOptions != null)
                 {
-                    var columnNames = CellType.autoGenerateColumnsByDataSource
-                        ? CellType.bindingOptions.Columns.Select(x => x.ColumnName)
-                        : CellType.columns.Select(x => x.Name);
+                    var columnNames = CellType.bindingOptions.Columns.Select(x => x.ColumnName);
                     int index = 0;
                     foreach (var columnName in columnNames)
                     {
@@ -654,6 +652,36 @@ namespace ElementUI
         }
     }
 
+    public class ActionButtonDesigner : ObjectDesigner
+    {
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+        {
+            if (property.Name == nameof(ActionButton.Commands))
+            {
+                var initParams = new Dictionary<string, string>();
+                var pointer = Resources.TableCellType_RowData + ".";
+                initParams.Add("dataRow", Resources.TableCellType_RowData);
+                
+                if(contextBase is IBuilderContext builderContext &&
+                    builderContext.Owner is TableCellType tableCellType)
+                {
+                    if (tableCellType.bindingOptions != null)
+                    {
+                        var columnNames = tableCellType.bindingOptions.Columns.Select(x => x.ColumnName);
+                        int index = 0;
+                        foreach (var columnName in columnNames)
+                        {
+                            initParams.Add(columnName + index, pointer + columnName);
+                            index++;
+                        }
+                    }
+                    return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                }
+            }
+            return base.GetEditorSetting(property, contextBase);
+        }
+    }
+
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject
     {
         [OrderWeight(1)]
@@ -955,6 +983,7 @@ namespace ElementUI
         vertical
     }
 
+    [Designer("ElementUI.ActionButtonDesigner, ElementUI")]
     public class ActionButton : ObjectPropertyBase, INamedObject
     {
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
