@@ -334,7 +334,11 @@ height="100%"
                     },
                     columnFilter(value, row, column) {
                         const property = column['property'];
-                        return row[property] === value;
+                        const rowValue = row[property];
+                        if (self.isEmpty(rowValue) && self.isEmpty(value)) {
+                            return true;
+                        }
+                        return rowValue === value;
                     },
                     formatSummary({ columns, data }) {
                         const summary = [];
