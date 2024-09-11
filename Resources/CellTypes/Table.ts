@@ -348,7 +348,10 @@ height="100%"
                             } else {
                                 const values: any[] = data.map(x => x[column.property]);
                                 const columnSetting = this.columns.find(x => x.label === column.label);
-                                if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
+                                if ((<any>Forguncy.FormatHelper)?.isDateOrTimeFormat((<IColumn>columnSetting)?.colStyle?.formatString)) {
+                                    summary[index] = undefined;
+                                }
+                                else if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
                                     const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + Number(y), 0);
                                     summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.colStyle?.formatString, total).text;
                                 }
