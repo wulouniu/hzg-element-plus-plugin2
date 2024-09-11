@@ -262,6 +262,9 @@ height="100%"
                     },
                     handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
                         if (commands) {
+                            if (row === null || row === undefined) {
+                                row = {};
+                            }
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
                             if (!self.isEmpty(cellType.bindingOptions)) {
