@@ -270,7 +270,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
         [SRItemDisplayName(nameof(Resources.CascaderCellType_dataSource))][Required] string dataSource,
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson), AllowRemoveAllItems = true)]
         List<INamedObject> columns)
     {
         //
@@ -296,7 +296,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
         string childrenProperty = "children",
         [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson))]
+        [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(VirtualizedTableColumnSettingForJson), AllowRemoveAllItems = true)]
         List<INamedObject> columns = null)
     {
     }

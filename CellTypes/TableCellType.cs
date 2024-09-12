@@ -521,7 +521,7 @@ namespace ElementUI
             string dataSource,
             [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
             [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-            [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSettingForJsonCommand))]
+            [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSettingForJsonCommand), AllowRemoveAllItems = true)]
             List<INamedObject> columns)
         {
             //
