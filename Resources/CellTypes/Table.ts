@@ -126,6 +126,7 @@ ref="elTable"
 :sum-text="sumText"
 :summary-method="formatSummary"
 :span-method="spanMethod"
+:cell-class-name="getCellClassName"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -225,6 +226,9 @@ height="100%"
                     };
                 },
                 methods: {
+                    getCellClassName(obj) {
+                        return `fgc-auto-test-c${obj.columnIndex}`;
+                    },
                     GetUniqueKey(key: string): string {
                         if (this.columns.some(x => x.key === key)) {
                             return this.GetUniqueKey(key + "0");
