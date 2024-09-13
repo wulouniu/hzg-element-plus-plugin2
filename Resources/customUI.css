@@ -406,6 +406,15 @@
     flex-direction: column;
     justify-content: center;
 }
+.el-progress--circle {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.el-progress-circle {
+    width: 100% !important;
+    height: 100% !important;
+}
 /* -------------------------Progress End-------------------------*/
 
 /* -------------------------Steps Start-------------------------*/

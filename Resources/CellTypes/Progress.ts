@@ -27,9 +27,6 @@ namespace ElementCellTypes {
     }
 
     export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
-        onWindowResized() {
-            this.vue?.calculateHeight();
-        }
 
         // 自定义显示文本变更后需要还原的值
         private _originalTextFormulaValueToRestore: number;
@@ -40,7 +37,6 @@ namespace ElementCellTypes {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
-            const containerId = `${this.uId}`;
 
             const alignItems = cellType.type === ProgressType.line ? "" : "align-items:center";
             const option = {
@@ -48,7 +44,6 @@ namespace ElementCellTypes {
                               <el-progress
                                   :percentage="percentage"
                                   :stroke-width="strokeWidth"
-                                  :width="width"
                                   :type="type"
                                   :text-inside="textInside"
                                   :status="status"
@@ -71,23 +66,9 @@ namespace ElementCellTypes {
                     };
                 },
                 mounted() {
-                    this.calculateHeight();
                     self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
                 },
                 methods: {
-                    calculateHeight() {
-                        const container: HTMLElement = document.getElementById(containerId);
-
-                        if (!container) {
-                            return;
-                        }
-
-                        const { offsetHeight: height, offsetWidth: width } = container;
-
-                        if (this.type !== ProgressType[ProgressType.line]) {
-                            this.width = Math.min(width, height);
-                        }
-                    },
                     getValue() {
                         // 如果正在处于自定义文本变更的时候，就返回变更后需要还原的值，否则从vue上取最新的值
                         return self._textFormulaChanging ? self._originalTextFormulaValueToRestore : this.percentage;
