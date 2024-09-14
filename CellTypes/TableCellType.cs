@@ -796,6 +796,7 @@ namespace ElementUI
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
         [OrderWeight(3)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnStyle))]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public ForguncyStyleInfo colStyle
         {
             get
@@ -840,6 +841,7 @@ namespace ElementUI
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
         [OrderWeight(4)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderStyle))]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public ForguncyStyleInfo colHeaderStyle
         {
             get
