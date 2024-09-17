@@ -94,12 +94,14 @@ namespace ElementUI
                         var firstRow = data.FirstOrDefault();
                         if (firstRow != null)
                         {
+                            var columnDic = GetPreviewColumnDic(CellType.bindingOptions);
                             foreach (var item in firstRow)
                             {
                                 columnSettings.Add(new ColumnSetting()
                                 {
                                     label = item.Key.ToString(),
-                                    dataColumnName = item.Key.ToString()
+                                    dataColumnName = item.Key.ToString(),
+                                    colStyle = GetPreviewColumnStyle(columnDic, item.Key, drawingHelper)
                                 });
                             }
                         }
@@ -107,6 +109,49 @@ namespace ElementUI
                     return new object[] { data, columnSettings };
                 }
             });
+        }
+
+        public static Dictionary<string, IBindingColumnDataSource> GetPreviewColumnDic(IBindingDataSource bindingOptions)
+        {
+            var columnsDic = new Dictionary<string, IBindingColumnDataSource>();
+
+            foreach (var column in bindingOptions.Columns)
+            {
+                columnsDic[column.ColumnName] = column;
+            }
+
+            return columnsDic;
+        }
+
+        public static ForguncyStyleInfo GetPreviewColumnStyle(Dictionary<string, IBindingColumnDataSource> columnDic, object key, IDrawingHelper drawingHelper)
+        {
+            if (key == null)
+            {
+                return null;
+            }
+            if (!columnDic.TryGetValue(key.ToString(), out var columnBinding))
+            {
+                return null;
+            }
+            if (columnBinding != null && columnBinding.BindingInfo != null && columnBinding.BindingInfo.GetExtendColumnName() == null)
+            {
+                var tableName = columnBinding.BindingInfo.GetLastTableName();
+                var columnName = columnBinding.BindingInfo.GetLastColumnName();
+
+                var columnInfo = drawingHelper.TryGetColumnInfo(tableName, columnName);
+                if (columnInfo != null)
+                {
+                    if (columnInfo.ColumnType == ForguncyTableColumnType.DateTime ||
+                        columnInfo.ColumnType == ForguncyTableColumnType.Time)
+                    {
+                        return new ForguncyStyleInfo()
+                        {
+                            FormatString = TableCellType.GetDefaultFormat(columnInfo.ColumnType)
+                        };
+                    }
+                }
+            }
+            return null;
         }
 
         public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
@@ -138,9 +183,7 @@ namespace ElementUI
                 initParams.Add("dataRow", Resources.TableCellType_RowData);
                 if (CellType.bindingOptions != null)
                 {
-                    var columnNames = CellType.autoGenerateColumnsByDataSource
-                        ? CellType.bindingOptions.Columns.Select(x => x.ColumnName)
-                        : CellType.columns.Select(x => x.Name);
+                    var columnNames = CellType.bindingOptions.Columns.Select(x => x.ColumnName);
                     int index = 0;
                     foreach (var columnName in columnNames)
                     {
@@ -177,15 +220,9 @@ namespace ElementUI
                     if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
                     {
                         var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                        if (column != null)
+                        if (column != null && item.BindingInfo.GetExtendColumnName() == null)
                         {
-                            columnSetting.formatStr = CellType.GetDefaultFormat(column.ColumnType);
-                        }
-                        else if (item.BindingInfo.ColumnName == "FGC_CreateDate" &&
-                                 item.BindingInfo.GetExtendColumnName() == null)
-                        {
-                            columnSetting.formatStr =
-                                VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                            columnSetting.formatStr = TableCellType.GetDefaultFormat(column.ColumnType);
                         }
                     }
                     columnSettings.Add(columnSetting);
@@ -275,7 +312,7 @@ namespace ElementUI
         [SaveJsonIgnore]
         public IEnumerable<ColumnSetting> bindingColumns { get; set; }
 
-        internal string GetDefaultFormat(ForguncyTableColumnType columnType)
+        internal static string GetDefaultFormat(ForguncyTableColumnType columnType)
         {
             switch (columnType)
             {
@@ -484,7 +521,7 @@ namespace ElementUI
             string dataSource,
             [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
             [SRItemDisplayName(nameof(Resources.TableCellType_GenerateColumnManually))]
-            [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSettingForJsonCommand))]
+            [SRObjectListProperty(DefaultName = nameof(Resources.TableCellType_TableColumn), ItemType = typeof(ColumnSettingForJsonCommand), AllowRemoveAllItems = true)]
             List<INamedObject> columns)
         {
             //
@@ -615,6 +652,36 @@ namespace ElementUI
         }
     }
 
+    public class ActionButtonDesigner : ObjectDesigner
+    {
+        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+        {
+            if (property.Name == nameof(ActionButton.Commands))
+            {
+                var initParams = new Dictionary<string, string>();
+                var pointer = Resources.TableCellType_RowData + ".";
+                initParams.Add("dataRow", Resources.TableCellType_RowData);
+                
+                if(contextBase is IBuilderContext builderContext &&
+                    builderContext.Owner is TableCellType tableCellType)
+                {
+                    if (tableCellType.bindingOptions != null)
+                    {
+                        var columnNames = tableCellType.bindingOptions.Columns.Select(x => x.ColumnName);
+                        int index = 0;
+                        foreach (var columnName in columnNames)
+                        {
+                            initParams.Add(columnName + index, pointer + columnName);
+                            index++;
+                        }
+                    }
+                    return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                }
+            }
+            return base.GetEditorSetting(property, contextBase);
+        }
+    }
+
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject
     {
         [OrderWeight(1)]
@@ -729,6 +796,7 @@ namespace ElementUI
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
         [OrderWeight(3)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnStyle))]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public ForguncyStyleInfo colStyle
         {
             get
@@ -768,19 +836,19 @@ namespace ElementUI
         }
 
         ForguncyStyleInfo _colHeaderStyle;
-        [CellFormatSetting(
+        [ColumnHeaderCellFormatSetting(
             FormatTabType = PluginFormatDialogTabType.Fill | PluginFormatDialogTabType.Alignment | PluginFormatDialogTabType.Font,
             AlignmentFormatOptions = PluginAlignmentFormatOptions.HorizontalAlignment)]
         [OrderWeight(4)]
         [SRDisplayName(nameof(Resources.TableCellType_ColumnHeaderStyle))]
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public ForguncyStyleInfo colHeaderStyle
         {
             get
             {
                 if (_colHeaderStyle == null)
                 {
-                    _colHeaderStyle = new ForguncyStyleInfo();
-                    _colHeaderStyle.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+                    _colHeaderStyle = CreateDefaultColumnHeaderStyle();
                 }
                 if (headerAlign != null)
                 {
@@ -804,6 +872,13 @@ namespace ElementUI
             {
                 _colHeaderStyle = value;
             }
+        }
+
+        internal static ForguncyStyleInfo CreateDefaultColumnHeaderStyle()
+        {
+            var style = new ForguncyStyleInfo();
+            style.HorizontalAlignment = ForguncyCellHorizontalAlignment.Center;
+            return style;
         }
 
         [OrderWeight(5)]
@@ -884,6 +959,24 @@ namespace ElementUI
         }
     }
 
+    public class ColumnHeaderCellFormatSettingAttribute : CellFormatSettingAttribute
+    {
+        public ColumnHeaderCellFormatSettingAttribute()
+        {
+            IsValueEmptyFunc = o =>
+            {
+                if (o is ForguncyStyleInfo styleInfo)
+                {
+                    styleInfo.FormatString = null;
+                    var setting = new JsonSerializerSettings() { DefaultValueHandling = DefaultValueHandling.Ignore };
+                    return JsonConvert.SerializeObject(styleInfo, setting) == JsonConvert.SerializeObject(ColumnSettingBase.CreateDefaultColumnHeaderStyle(), setting);
+
+                }
+                return false;
+            };
+        }
+    }
+
     public enum TableMode
     {
         [SRDescription(nameof(Resources.TableCellType_HorizontalMode))]
@@ -892,6 +985,7 @@ namespace ElementUI
         vertical
     }
 
+    [Designer("ElementUI.ActionButtonDesigner, ElementUI")]
     public class ActionButton : ObjectPropertyBase, INamedObject
     {
         [SRDisplayName(nameof(Resources.TableCellType_ActionButtonType))]
@@ -993,7 +1087,7 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Table_ImageSettings_fit))]
         public string fit { get; set; } = "contain";
 
-        [DoubleProperty(AllowNull = true, Watermark = "auto", Min = 1)]
+        [SRDoubleProperty(AllowNull = true, Watermark = nameof(Resources.ImageSettings_auto), Min = 1)]
         [SRDisplayName(nameof(Resources.Table_ImageSettings_height))]
         public double? height { get; set; } = null;
 

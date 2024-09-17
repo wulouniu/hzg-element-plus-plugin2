@@ -126,6 +126,7 @@ ref="elTable"
 :sum-text="sumText"
 :summary-method="formatSummary"
 :span-method="spanMethod"
+:cell-class-name="getCellClassName"
 height="100%"
 @row-click="handleRowClick"
 @row-dblclick="handleDoubleRowClick"
@@ -225,6 +226,9 @@ height="100%"
                     };
                 },
                 methods: {
+                    getCellClassName(obj) {
+                        return `fgc-auto-test-c${obj.columnIndex}`;
+                    },
                     GetUniqueKey(key: string): string {
                         if (this.columns.some(x => x.key === key)) {
                             return this.GetUniqueKey(key + "0");
@@ -262,6 +266,9 @@ height="100%"
                     },
                     handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
                         if (commands) {
+                            if (row === null || row === undefined) {
+                                row = {};
+                            }
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
                             if (!self.isEmpty(cellType.bindingOptions)) {
@@ -334,7 +341,11 @@ height="100%"
                     },
                     columnFilter(value, row, column) {
                         const property = column['property'];
-                        return row[property] === value;
+                        const rowValue = row[property];
+                        if (self.isEmpty(rowValue) && self.isEmpty(value)) {
+                            return true;
+                        }
+                        return rowValue === value;
                     },
                     formatSummary({ columns, data }) {
                         const summary = [];
@@ -344,7 +355,10 @@ height="100%"
                             } else {
                                 const values: any[] = data.map(x => x[column.property]);
                                 const columnSetting = this.columns.find(x => x.label === column.label);
-                                if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
+                                if ((<any>Forguncy.FormatHelper)?.isDateOrTimeFormat((<IColumn>columnSetting)?.colStyle?.formatString)) {
+                                    summary[index] = undefined;
+                                }
+                                else if (values.every(x => typeof x === "number" || self.isEmpty(x))) {
                                     const total = values.reduce((x, y) => self.isEmpty(y) ? x : x + Number(y), 0);
                                     summary[index] = (isNaN(total) || total === 0) ? null : Forguncy.FormatHelper.format(columnSetting?.colStyle?.formatString, total).text;
                                 }

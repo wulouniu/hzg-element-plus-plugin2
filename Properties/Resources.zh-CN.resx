@@ -2809,4 +2809,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 如果路径为空，即默认情况下，上传附件的存储路径为Upload
 如果路径不为空，例如=TEXT(TODAY(),"yyyymmdd")，那么上传附件将存储在日期为今天的文件夹中</value>
     </data>
+	<data name="ImageSettings_auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
 </root>

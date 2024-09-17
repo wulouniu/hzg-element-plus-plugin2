@@ -178,9 +178,6 @@
         }
 
         public watchOnFormulaResultChanged(formula: any, callback: (value: any) => void, calcImmediately?: boolean) {
-            if (formula === undefined || formula === null) {
-                return;
-            }
             this._vueInstanceBeforeCreatePromise.then(() => (this.onFormulaResultChanged(formula, callback, calcImmediately)));
         }
 

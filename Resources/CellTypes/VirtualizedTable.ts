@@ -540,6 +540,9 @@ namespace ElementCellTypes {
                     },
                     handleRowCommand(row, commands: Forguncy.Plugin.ICustomCommandObject, eventType: string) {
                         if (commands) {
+                            if (row === null || row === undefined) {
+                                row = {};
+                            }
                             const initParam = {};
                             initParam[commands.ParamProperties["dataRow"]] = row;
                             self.executeCustomCommandObject(commands, initParam, eventType);
