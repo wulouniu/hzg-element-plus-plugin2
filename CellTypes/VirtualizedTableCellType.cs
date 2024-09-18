@@ -853,7 +853,15 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 {
                     var column =
                         tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                    if (column != null && item.BindingInfo.GetExtendColumnName() == null)
+                    if (column == null)
+                    {
+                        if (item.BindingInfo.GetExtendColumnName() == null
+                            && (item.BindingInfo.ColumnName == "FGC_CreateDate" || item.BindingInfo.ColumnName == "FGC_LastModifyDate"))
+                        {
+                            columnSetting.FormatStr = VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                        }
+                    }
+                    else
                     {
                         columnSetting.FormatStr = VirtualizedTableCellType.GetDefaultFormat(column.ColumnType);
                     }

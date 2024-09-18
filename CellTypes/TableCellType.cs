@@ -220,9 +220,17 @@ namespace ElementUI
                     if (item.BindingInfo != null && tables.TryGetValue(item.BindingInfo.GetLastTableName(), out var tableInfo))
                     {
                         var column = tableInfo.Columns.FirstOrDefault(i => i.ColumnName == item.BindingInfo.GetLastColumnName());
-                        if (column != null && item.BindingInfo.GetExtendColumnName() == null)
+                        if (column == null)
                         {
-                            columnSetting.formatStr = TableCellType.GetDefaultFormat(column.ColumnType);
+                            if (item.BindingInfo.GetExtendColumnName() == null
+                                && (item.BindingInfo.ColumnName == "FGC_CreateDate" || item.BindingInfo.ColumnName == "FGC_LastModifyDate"))
+                            {
+                                columnSetting.formatStr = VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                            }
+                        }
+                        else
+                        {
+                            columnSetting.formatStr = VirtualizedTableCellType.GetDefaultFormat(column.ColumnType);
                         }
                     }
                     columnSettings.Add(columnSetting);
