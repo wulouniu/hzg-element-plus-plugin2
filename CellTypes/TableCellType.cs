@@ -225,12 +225,12 @@ namespace ElementUI
                             if (item.BindingInfo.GetExtendColumnName() == null
                                 && (item.BindingInfo.ColumnName == "FGC_CreateDate" || item.BindingInfo.ColumnName == "FGC_LastModifyDate"))
                             {
-                                columnSetting.formatStr = VirtualizedTableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
+                                columnSetting.formatStr = TableCellType.GetDefaultFormat(ForguncyTableColumnType.DateTime);
                             }
                         }
                         else
                         {
-                            columnSetting.formatStr = VirtualizedTableCellType.GetDefaultFormat(column.ColumnType);
+                            columnSetting.formatStr = TableCellType.GetDefaultFormat(column.ColumnType);
                         }
                     }
                     columnSettings.Add(columnSetting);
