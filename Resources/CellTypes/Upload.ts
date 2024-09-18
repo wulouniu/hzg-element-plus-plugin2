@@ -239,6 +239,18 @@ namespace ElementCellTypes {
             this.watchOnFormulaResultChanged(cellType.tipText, value => {
                 this.vue.tipText = value?.toString();
             });
+
+            this.onFormulaResultChanged(cellType.uploadFolder, (newValue) => {
+                let fileList = this.vue.fileList;
+                if (this.vue.updatingFileList) {
+                    fileList = this.vue.updatingFileList;
+                }
+                fileList.forEach((item, index) => {
+                    fileList[index].fgc_fileName = UploadCellType.getFilePath(newValue, UploadCellType.getFileName(item.fgc_fileName));
+                });
+                this.commitValue();
+                this.validate();
+            });
             super.onPageLoaded(info);
         }
 
@@ -258,10 +270,28 @@ namespace ElementCellTypes {
         }
 
         static getFileName(path: string) {
-            const normalizedPath = path.replace(/\//g, '\\');
-            const parts = normalizedPath.split('\\');
+            const normalizedPath = this.convertToRealPath(path);
+            const parts = normalizedPath.split('/');
             return parts[parts.length - 1];
         }
+
+        static getFilePath(folder: string, fileName: string): string {
+            if (!folder) {
+                return fileName;
+            }
+            folder = this.convertToRealPath(folder);
+            if (folder.endsWith('/')) {
+                return folder + fileName;
+            }
+            else {
+                return folder + '/' + fileName;
+            }
+        }
+
+        static convertToRealPath(path: string) {
+            return path ? path.replace(/[\\/]/g, '/') : path;
+        }
+
     }
 }
 
