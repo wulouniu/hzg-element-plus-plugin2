@@ -2460,7 +2460,8 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <value>自动合并参考列列名</value>
   </data>
 	<data name="TableCellType_autoMergeBasedColumnName_description" xml:space="preserve">
-    <value>如果设置了自动合并参考列，则必须参考列也合并时本列才会合并，可以实现分级合并的效果，被参考的列也应该是合并的</value>
+    <value>当参考列开启自动合并时，本列的合并结果依赖于参考列的合并状态，当参考列合并时本列进行合并，实现分级合并的效果。
+当参考列未开启自动合并时，本列的合并结果不受参考列影响，仅以本列数据进行合并。</value>
   </data>
 	<data name="TableCellType_ColumnResizable" xml:space="preserve">
     <value>可以通过拖动改变宽度</value>
