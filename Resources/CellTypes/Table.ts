@@ -105,8 +105,8 @@ namespace ElementCellTypes {
                 }
                 b.Name = this.getApplicationResource(b.Name);
             });
-            cellType.showActionButtons = cellType.showActionButtons && !!cellType.actionButtons.length;
             cellType.actionButtons = cellType.actionButtons.filter(i => !i.hide);
+            cellType.showActionButtons = cellType.showActionButtons && !!cellType.actionButtons.length;
             cellType.columns = cellType.columns.filter(i => !i.hide);
             const operationColumnName = this.getPluginResource("TableCellType_Operations");
             const option = {
