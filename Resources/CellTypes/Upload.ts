@@ -159,7 +159,6 @@ namespace ElementCellTypes {
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
-                        self._updateValueUseNewFolder(self.evaluateFormula(self.cellType.uploadFolder) ?? "");
                         self.commitValue();
                     },
                     handleExceed(files, fileList) {
@@ -242,9 +241,19 @@ namespace ElementCellTypes {
             });
 
             this.onFormulaResultChanged(cellType.uploadFolder, (newValue) => {
+                newValue = this._convertToRealUploadFolder(newValue ?? "");
                 this._updateValueUseNewFolder(newValue);
             });
             super.onPageLoaded(info);
+        }
+
+        private _convertToRealUploadFolder(uploadFolder: string): string {
+            // 如果uploadFolder中包含了|，就不带有文件夹
+            if (uploadFolder.includes("|")) {
+                console.error(this.getPluginResource("AttachmentCell_UploadFolderError"));
+                return "";
+            }
+            return uploadFolder;
         }
 
         public _updateValueUseNewFolder(newFolder: string) {
@@ -256,7 +265,6 @@ namespace ElementCellTypes {
                 fileList[index].fgc_fileName = UploadCellType.getFilePath(newFolder, UploadCellType.getFileName(item.fgc_fileName));
             });
             this.commitValue();
-            this.validate();
         }
 
         static getFileUrl(fileName: string) {

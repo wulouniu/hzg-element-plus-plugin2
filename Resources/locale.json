@@ -407,6 +407,12 @@
     "ja": "The uploaded file is malformed",
     "kr": "업로드 요청하신 파일의 형식이 올바르지 않습니다"
   },
+  "AttachmentCell_UploadFolderError": {
+    "en": "The upload of the folder contains '|', and the file will be uploaded to the root path.",
+    "cn": "上传文件夹中包含'|'，文件将上传至根路径。",
+    "ja": "The upload of the folder contains '|', and the file will be uploaded to the root path.",
+    "kr": "The upload of the folder contains '|', and the file will be uploaded to the root path."
+  },
   //preview
   "CalendarCellType_DefaultFormatString": {
     "en": "yyyy MM",
