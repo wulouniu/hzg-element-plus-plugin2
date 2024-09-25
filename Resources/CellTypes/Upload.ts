@@ -159,6 +159,7 @@ namespace ElementCellTypes {
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
+                        self._updateValueUseNewFolder(self.evaluateFormula(self.cellType.uploadFolder) ?? "");
                         self.commitValue();
                     },
                     handleExceed(files, fileList) {
@@ -241,17 +242,21 @@ namespace ElementCellTypes {
             });
 
             this.onFormulaResultChanged(cellType.uploadFolder, (newValue) => {
-                let fileList = this.vue.fileList;
-                if (this.vue.updatingFileList) {
-                    fileList = this.vue.updatingFileList;
-                }
-                fileList.forEach((item, index) => {
-                    fileList[index].fgc_fileName = UploadCellType.getFilePath(newValue, UploadCellType.getFileName(item.fgc_fileName));
-                });
-                this.commitValue();
-                this.validate();
+                this._updateValueUseNewFolder(newValue);
             });
             super.onPageLoaded(info);
+        }
+
+        public _updateValueUseNewFolder(newFolder: string) {
+            let fileList = this.vue.fileList;
+            if (this.vue.updatingFileList) {
+                fileList = this.vue.updatingFileList;
+            }
+            fileList.forEach((item, index) => {
+                fileList[index].fgc_fileName = UploadCellType.getFilePath(newFolder, UploadCellType.getFileName(item.fgc_fileName));
+            });
+            this.commitValue();
+            this.validate();
         }
 
         static getFileUrl(fileName: string) {
