@@ -224,6 +224,15 @@ namespace ElementCellTypes {
             this._elementTable.queryElTable();
         }
 
+        public override getDebugValue() {
+            const count = (this.vue.total % this.vue.pageSize) + 1;
+            const current = this.vue.currentPage;
+            return {
+                [Forguncy.RS.CellValue]: super.getDebugValue(),
+                [Forguncy.RS.PagingInfo]: `${current}/${count}`
+            };
+        }
+
         // RunTimeMethods
         SetPageSize(pageSize) {
             pageSize = Number(pageSize);

@@ -306,6 +306,17 @@ declare namespace Forguncy.Plugin {
          */
         getDefaultValue(): ICellTypeDefaultValue;
         /**
+         * <en>Get the cell's debug value, displays at debugger -> widgets -> value</en>
+         * <cn>获取该单元格在“调试：页面元素”中的值。</cn>
+         * <jp></jp>
+         * <kr></kr>
+         * @returns <en>The debug value.</en>
+         * <cn>调试值</cn>
+         * <jp></jp>
+         * <kr></kr>
+         */
+        getDebugValue(): any;
+        /**
          * <cn>执行一组命令。当需要在子类中执行命令时调用此方法。</cn>
          * <cn>一组命令的信息。</cn>
          */
