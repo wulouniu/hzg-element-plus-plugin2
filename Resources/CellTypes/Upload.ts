@@ -240,10 +240,10 @@ namespace ElementCellTypes {
                 this.vue.tipText = value?.toString();
             });
 
-            this.onFormulaResultChanged(cellType.uploadFolder, (newValue) => {
+            this.watchOnFormulaResultChanged(cellType.uploadFolder, (newValue) => {
                 newValue = this._convertToRealUploadFolder(newValue ?? "");
                 this._updateValueUseNewFolder(newValue);
-            });
+            }, false);
             super.onPageLoaded(info);
         }
 
