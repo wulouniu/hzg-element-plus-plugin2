@@ -245,6 +245,12 @@ height="100%"
                                 return result.text;
                             }
                         }
+                        if (cellValue === true) {
+                            return "true";
+                        }
+                        if (cellValue === false) {
+                            return "false";
+                        }
                         return cellValue;
                     },
                     handleRowClick(row) {
