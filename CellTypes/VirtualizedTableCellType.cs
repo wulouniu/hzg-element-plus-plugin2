@@ -663,7 +663,7 @@ public class VirtualizedTableColumnSettingDesigner : ObjectDesigner
 }
 
 public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTableCellType>, ISupportPropertyInitialize,
-    ICellTypeChecker, IPostGenerate
+    ICellTypeChecker, IPostGenerate, ICellTypePasted
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
@@ -917,6 +917,11 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                 ErrorType = ForguncyErrorType.Error
             };
         }
+    }
+
+    public void Pasted(IBuilderContext context)
+    {
+        CellType.TableName = GetUniqueDefaultTableName(context);
     }
 }
 
