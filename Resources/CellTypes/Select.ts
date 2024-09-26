@@ -49,7 +49,7 @@ namespace ElementCellTypes {
                 const label = this.getApplicationResource(this.cellType.EmptyItemLabel) ?? "";
 
                 if (!label) {
-                    this.vue.placeholder = null;
+                    this.vue.placeholder = this.isEmpty(this.cellType.placeholder) ? " " : this.cellType.placeholder;
                 }
 
                 /**
