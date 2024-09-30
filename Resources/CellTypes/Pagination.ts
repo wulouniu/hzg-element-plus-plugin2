@@ -225,12 +225,16 @@ namespace ElementCellTypes {
         }
 
         public override getDebugValue() {
-            const count = (this.vue.total % this.vue.pageSize) + 1;
-            const current = this.vue.currentPage;
-            return {
-                [Forguncy.RS.CellValue]: super.getDebugValue(),
-                [Forguncy.RS.PagingInfo]: `${current}/${count}`
-            };
+            if (this.vue.pageSize > 0) {
+                const count = Math.ceil(this.vue.total / this.vue.pageSize);
+                const current = this.vue.currentPage;
+                return {
+                    [Forguncy.RS.CellValue]: super.getDebugValue(),
+                    [Forguncy.RS.PagingInfo]: `${current}/${count}`
+                };
+            }
+            
+            return super.getDebugValue();
         }
 
         // RunTimeMethods
