@@ -159,7 +159,7 @@ namespace ElementCellTypes {
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
-                        self._updateValueUseNewFolder(self.evaluateFormula(self.cellType.uploadFolder) ?? "");
+                        self._updateValueUseNewFolder(self.evaluateFormula(self.cellType.uploadFolder)?.toString() ?? "");
                         self.commitValue();
                     },
                     handleExceed(files, fileList) {
@@ -175,7 +175,7 @@ namespace ElementCellTypes {
                         const formData = new FormData();
                         formData.append("file", data.file);
                         formData.append("uploadLimitId", self.CellElement.ServerPropertiesId.UploadLimit);
-                        formData.append("uploadFolder", self.evaluateFormula(self.cellType.uploadFolder) ?? "");
+                        formData.append("uploadFolder", self.evaluateFormula(self.cellType.uploadFolder)?.toString() ?? "");
                         $.ajax({
                             url: uploadPath, //Server script to process data
                             type: 'POST',
