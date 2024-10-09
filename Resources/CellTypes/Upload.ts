@@ -159,6 +159,7 @@ namespace ElementCellTypes {
                         file.fgc_fileName = response;
                         file.url = UploadCellType.getFileUrl(response);
                         this.updatingFileList = fileList;
+                        self._updateValueUseNewFolder(self.evaluateFormula(self.cellType.uploadFolder) ?? "");
                         self.commitValue();
                     },
                     handleExceed(files, fileList) {
