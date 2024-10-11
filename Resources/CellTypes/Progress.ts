@@ -27,9 +27,7 @@ namespace ElementCellTypes {
     }
 
     export class ProgressCellType extends ElementCellTypeBase<IProgressCellTypeParam> {
-        onWindowResized() {
-            this.vue?.calculateHeight();
-        }
+        private _sizeObserver: ResizeObserver;
 
         // 自定义显示文本变更后需要还原的值
         private _originalTextFormulaValueToRestore: number;
@@ -71,8 +69,16 @@ namespace ElementCellTypes {
                     };
                 },
                 mounted() {
-                    this.calculateHeight();
                     self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
+                    this.calculateHeight();
+                    if ("ResizeObserver" in window) {
+                        const container: HTMLElement = document.getElementById(containerId);
+                        self._sizeObserver = new ResizeObserver(this.calculateHeight);
+                        self._sizeObserver.observe(container);
+                    }
+                },
+                beforeDestroy() {
+                    self._sizeObserver?.disconnect();
                 },
                 methods: {
                     calculateHeight() {
