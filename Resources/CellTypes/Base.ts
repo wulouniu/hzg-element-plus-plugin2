@@ -379,7 +379,11 @@
                     let src = <string>icon;
 
                     if (this.isAttachment(src)) {
-                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + encodeURIComponent(src);
+                        // 文件支持folder，所以这里需要对路径以及文件名进行编码
+                        src = this.convertToRealPath(src);
+                        const splitFileName = src.split("/").map(item => encodeURIComponent(item));
+                        src = splitFileName.join("/");
+                        src = Forguncy.Helper.SpecialPath.getUploadImageFolderPathInServer() + src;
                     }
                     if (src.endsWith(".svg")) {
                         Forguncy.ImageHelper.requestSvg(src, (svgNode) => {
@@ -443,6 +447,7 @@
             if (src.indexOf("http") === 0) {
                 return false;
             }
+            src = this.getFileName(src);
             if (src.length < 37 || src[36] !== "_") {
                 return false;
             }
@@ -452,6 +457,18 @@
             //}
             // ---------------------
             return true;
+        }
+
+        static convertToRealPath(path: string) {
+            return path ? path.replace(/[\\/]/g, '/') : path;
+        }
+
+        static getFileName(path: string): string {
+            if (path && typeof path === 'string') {
+                const parts = this.convertToRealPath(path).split('/');
+                return parts[parts.length - 1];
+            }
+            return path;
         }
 
         public isEmpty(v: any) {
