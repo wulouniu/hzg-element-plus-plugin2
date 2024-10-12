@@ -258,12 +258,14 @@ namespace ElementCellTypes {
         }
 
         public _updateValueUseNewFolder(newFolder: string) {
-            let fileList = this.vue.fileList;
-            if (this.vue.updatingFileList) {
-                fileList = this.vue.updatingFileList;
+            const fileList = this.vue.updatingFileList;
+            if (!fileList) {
+                return;
             }
             fileList.forEach((item, index) => {
-                fileList[index].fgc_fileName = UploadCellType.getFilePath(newFolder, UploadCellType.getFileName(item.fgc_fileName));
+                if (fileList[index].fgc_fileName) {
+                    fileList[index].fgc_fileName = UploadCellType.getFilePath(newFolder, UploadCellType.getFileName(item.fgc_fileName));
+                }
             });
             this.commitValue();
         }
