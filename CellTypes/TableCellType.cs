@@ -156,18 +156,21 @@ namespace ElementUI
 
         public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
         {
-            var columns = CellType.columns.OfType<ColumnSetting>();
-            var autoMergedColumn = columns.FirstOrDefault(c => c.autoMerge);
-            if (autoMergedColumn != null)
+            if (!CellType.autoGenerateColumnsByDataSource)
             {
-                var filteredColumn = columns.FirstOrDefault(c => c.filter);
-                if (filteredColumn != null)
+                var columns = CellType.columns.OfType<ColumnSetting>();
+                var autoMergedColumn = columns.FirstOrDefault(c => c.autoMerge);
+                if (autoMergedColumn != null)
                 {
-                    yield return new ForguncyErrorInfo()
+                    var filteredColumn = columns.FirstOrDefault(c => c.filter);
+                    if (filteredColumn != null)
                     {
-                        Message = string.Format(Resources.Table_ColumnSetting_Validate, autoMergedColumn.label, filteredColumn.label),
-                        ErrorType = ForguncyErrorType.Error
-                    };
+                        yield return new ForguncyErrorInfo()
+                        {
+                            Message = string.Format(Resources.Table_ColumnSetting_Validate, autoMergedColumn.label, filteredColumn.label),
+                            ErrorType = ForguncyErrorType.Error
+                        };
+                    }
                 }
             }
             if (string.IsNullOrEmpty(CellType.ElTableName))
@@ -633,6 +636,15 @@ namespace ElementUI
         {
             InitCellTypeSettings(propertyName, propertyValue, properties);
             base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
+        }
+        public override string Validate()
+        {
+            if (Obj is ColumnSettingBase setting && setting.autoMerge && setting.filter)
+            {
+                return Resources.Table_ConfigColumnSetting_Validate;
+            }
+
+            return null;
         }
         public static void InitCellTypeSettings(string propertyName, object propertyValue, Dictionary<string, IEditorSettingsDataContext> properties)
         {

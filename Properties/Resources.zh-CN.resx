@@ -2816,4 +2816,7 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="Table_ColumnSetting_Validate" xml:space="preserve">
     <value>检测到列“{0}”设置了自动合并，而列“{1}”设置了数据过滤，这会导致自动合并功能不可用，请勿在同一个表中同时使用这两个功能。</value>
   </data>
+    <data name="Table_ConfigColumnSetting_Validate" xml:space="preserve">
+    <value>在设置自动合并后，无法再设置数据过滤，这会导致自动合并功能不可用，请勿同时使用这两个功能。</value>
+  </data>
 </root>

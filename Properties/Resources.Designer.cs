@@ -4350,6 +4350,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot set the column filterable because it may cause &apos;auto merge&apos; works in a weird way, try not to use them both..
+        /// </summary>
+        public static string Table_ConfigColumnSetting_Validate {
+            get {
+                return ResourceManager.GetString("Table_ConfigColumnSetting_Validate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hide.
         /// </summary>
         public static string Table_Hide {
