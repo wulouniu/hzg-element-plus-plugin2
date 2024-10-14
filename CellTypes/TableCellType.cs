@@ -156,6 +156,20 @@ namespace ElementUI
 
         public IEnumerable<ForguncyErrorInfo> CheckCellTypeErrors(IBuilderContext context)
         {
+            var columns = CellType.columns.OfType<ColumnSetting>();
+            var autoMergedColumn = columns.FirstOrDefault(c => c.autoMerge);
+            if (autoMergedColumn != null)
+            {
+                var filteredColumn = columns.FirstOrDefault(c => c.filter);
+                if (filteredColumn != null)
+                {
+                    yield return new ForguncyErrorInfo()
+                    {
+                        Message = string.Format(Resources.Table_ColumnSetting_Validate, autoMergedColumn.label, filteredColumn.label),
+                        ErrorType = ForguncyErrorType.Error
+                    };
+                }
+            }
             if (string.IsNullOrEmpty(CellType.ElTableName))
             {
                 yield break;

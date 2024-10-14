@@ -2728,4 +2728,7 @@ If the path is not empty, such as =TEXT(TODAY(),"yyyymmdd"), the upload attachme
 	<data name="ImageSettings_auto" xml:space="preserve">
     <value>auto</value>
   </data>
+    <data name="Table_ColumnSetting_Validate" xml:space="preserve">
+    <value>Detected that column '{0}' was set to be able to auto merge, yet column '{1}' was set to be filterable which may cause 'auto merge' works in a weird way, try not to use them both.</value>
+  </data>
 </root>
