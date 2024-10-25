@@ -61,6 +61,22 @@ namespace ElementCellTypes {
         colHeaderStyle: Forguncy.Plugin.ForguncyStyleInfo;
     }
 
+    export interface ListViewValue {
+        DebugTokenType: DebugTokenType;
+        Columns: ColumnHeader[];
+        Records: any[][];
+    }
+
+    export interface ColumnHeader {
+        Name: string;
+    }
+
+    export enum DebugTokenType {
+        Normal,
+        Widget,
+        ListViewValue
+    }
+
     export class TableCellType extends ElementCellTypeBase {
 
         public pager: any;
@@ -632,6 +648,24 @@ height="100%"
                         return { text, value: ca };
                     });
             });
+        }
+
+        public override getDebugValue() {
+            const iColumns = this.isEmpty(this.vue.columns) ? [] : this.vue.columns;
+            const columns: ColumnHeader[] = iColumns.map((c: IColumn) => ({ Name: c.label }));
+            const tableData = this.isEmpty(this.vue.tableData) ? [] : this.vue.tableData;
+            const records = tableData.map(row => {
+                const result = [];
+                for (let { Name } of columns) {
+                    result.push(row[Name])
+                }
+                return result;
+            });
+            return <ListViewValue>{
+                DebugTokenType: DebugTokenType.ListViewValue,
+                Columns: columns,
+                Records: records
+            };
         }
 
         // RunTimeMethods

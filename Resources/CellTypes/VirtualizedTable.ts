@@ -252,6 +252,24 @@ namespace ElementCellTypes {
 
         private originalDataSource: any[] = [];
 
+        public override getDebugValue() {
+            const iColumns = this.isEmpty(this.vue.columns) ? [] : this.vue.columns;
+            const columns: ColumnHeader[] = iColumns.map((c: IColumn) => ({ Name: c.title }));
+            const tableData = this.isEmpty(this.vue.data) ? [] : this.vue.data;
+            const records = tableData.map(row => {
+                const result = [];
+                for (let { Name } of columns) {
+                    result.push(row[Name])
+                }
+                return result;
+            });
+            return <ListViewValue>{
+                DebugTokenType: DebugTokenType.ListViewValue,
+                Columns: columns,
+                Records: records
+            };
+        }
+
         get isTreeTable() {
             return this.cellType.DataType === "treeTable";
         }
