@@ -101,7 +101,6 @@ namespace ElementCellTypes {
                     onCurrentChanged() {
                         this.updatePage();
                         this.executeCommand();
-                        self.commitValue();
                     },
                     executeCommand() {
                         if (cellType.PagingChangeCommands?.Commands?.length) {
@@ -166,6 +165,9 @@ namespace ElementCellTypes {
                     },
                     total() {
                         this.calcJumpInputWidth();
+                    },
+                    currentPage() {
+                        self.commitValue();
                     }
                 }
             };
