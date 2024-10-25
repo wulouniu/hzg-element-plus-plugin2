@@ -2819,4 +2819,10 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
     <data name="Table_ConfigColumnSetting_Validate" xml:space="preserve">
     <value>在设置自动合并后，无法再设置数据过滤，这会导致自动合并功能不可用，请勿同时使用这两个功能。</value>
   </data>
+	<data name="CellValue" xml:space="preserve">
+    <value>单元格值</value>
+  </data>
+	<data name="PagingInfo" xml:space="preserve">
+    <value>分页信息</value>
+  </data>
 </root>

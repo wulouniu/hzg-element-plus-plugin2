@@ -231,8 +231,8 @@ namespace ElementCellTypes {
                 const count = Math.ceil(this.vue.total / this.vue.pageSize);
                 const current = this.vue.currentPage;
                 return {
-                    [Forguncy.RS.CellValue]: super.getDebugValue(),
-                    [Forguncy.RS.PagingInfo]: `${current}/${count}`
+                    [this.getPluginResource("CellValue")]: super.getDebugValue(),
+                    [this.getPluginResource("PagingInfo")]: `${current}/${count}`
                 };
             }
             

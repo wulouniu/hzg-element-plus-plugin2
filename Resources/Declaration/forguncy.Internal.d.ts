@@ -52,8 +52,6 @@
 
     class RS {
         static Culture: ForguncySupportCultures;
-        static CellValue: string;
-        static PagingInfo: string;
     }
 
     class ImageDataHelper {

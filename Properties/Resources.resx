@@ -90,6 +90,7 @@
 							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
 							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
 							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute name="frontEndAvailable" type="xsd:string" msdata:Ordinal="5"/>
 							<xsd:attribute ref="xml:space" />
 						</xsd:complexType>
 					</xsd:element>
@@ -2733,5 +2734,11 @@ If the path is not empty, such as =TEXT(TODAY(),"yyyymmdd"), the upload attachme
   </data>
     <data name="Table_ConfigColumnSetting_Validate" xml:space="preserve">
     <value>Cannot set the column filterable because it may cause 'auto merge' works in a weird way, try not to use them both.</value>
+  </data>
+	<data name="CellValue" frontEndAvailable="true" xml:space="preserve">
+    <value>Cell value</value>
+  </data>
+	<data name="PagingInfo" frontEndAvailable="true" xml:space="preserve">
+    <value>Paging Information</value>
   </data>
 </root>

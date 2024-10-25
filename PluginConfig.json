@@ -27,5 +27,10 @@
   "version": "10.0.102.0",
   "dependenceVersion": "10.0.102.0",
   "bundleJavaScript": false,
-  "bundleCSS": true
+  "bundleCSS": true,
+  "frontEndLocalization": {
+    "extractFromResourceFile": {
+      "enable":  true
+    }
+  }
 }

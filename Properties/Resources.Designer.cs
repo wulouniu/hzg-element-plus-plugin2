@@ -890,6 +890,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cell value.
+        /// </summary>
+        public static string CellValue {
+            get {
+                return ResourceManager.GetString("CellValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Children.
         /// </summary>
         public static string Children_Diff {
@@ -2488,6 +2497,15 @@ namespace ElementUI.Properties {
         public static string PaginationPreview_TotalPart {
             get {
                 return ResourceManager.GetString("PaginationPreview_TotalPart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paging Information.
+        /// </summary>
+        public static string PagingInfo {
+            get {
+                return ResourceManager.GetString("PagingInfo", resourceCulture);
             }
         }
         
