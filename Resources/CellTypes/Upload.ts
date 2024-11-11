@@ -19,6 +19,11 @@ namespace ElementCellTypes {
     }
 
     export class UploadCellType extends InputCellTypeBase<IUploadCellTypeParam> {
+
+        public isAttachmentCell() {
+            return true;
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
 

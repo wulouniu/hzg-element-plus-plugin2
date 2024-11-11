@@ -111,6 +111,8 @@ declare namespace Forguncy.Plugin {
         onWindowResized(): void;
         getValueFromDataModel(): any;
         shouldEnableTabIndex(): boolean;
+
+        isAttachmentCell(): boolean;
     }
     interface CellTypeInfo {
         value: any;

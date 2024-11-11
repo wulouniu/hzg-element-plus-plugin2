@@ -485,7 +485,6 @@ declare namespace Forguncy.Plugin {
          */
         clearBindingDataSourceValueCache(bindingDataSourceModel: any, options: queryDataOption): void;
 
-
         /**
          * <en>Is Designer Preview</en>
          * <cn>是否是设计时预览</cn>
