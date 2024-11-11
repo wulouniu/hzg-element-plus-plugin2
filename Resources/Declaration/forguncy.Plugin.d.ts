@@ -485,7 +485,6 @@ declare namespace Forguncy.Plugin {
          */
         clearBindingDataSourceValueCache(bindingDataSourceModel: any, options: queryDataOption): void;
 
-
         /**
          * <en>Is Designer Preview</en>
          * <cn>是否是设计时预览</cn>
@@ -503,6 +502,12 @@ declare namespace Forguncy.Plugin {
          * <cn>在设计时预览里面显示错误信息</cn>
          */
         showDesignerPreviewError: (message: string) => void;
+
+        /**
+         * <en>Is Attachment Cell </en>
+         * <cn>是否是附件单元格</cn>
+         */
+        isAttachmentCell(): boolean;
     }
 
     /**
