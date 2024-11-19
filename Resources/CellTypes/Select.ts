@@ -332,6 +332,9 @@ namespace ElementCellTypes {
                         if (this.options.some(op => self.isEmpty(op.value))) {
                             this.emptyValues = [null, undefined];
                         }
+                        else {
+                            this.emptyValues = undefined;
+                        }
                     }
                 },
                 mounted() {
