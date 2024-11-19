@@ -80,12 +80,15 @@ namespace ElementCellTypes {
             const cellType = this.cellType;
             this.addCustomClass("el-select-custom");
             let options = [];
+            let emptyValues = undefined;
             if (cellType.options && !cellType.useBinding) {
                 options = cellType.options.map(o => {
-                    this._labelWithValueDict.set(o.value, o.label);
+                    this._labelWithValueDict.set(o.value ?? "", o.label);
                     return self.convertOption(o);
                 });
-
+                if (options.some(op => this.isEmpty(op.value))) {
+                    emptyValues = [null, undefined];
+                }
             }
             let remoteFilterBinding = '';
             if (cellType.useBinding && cellType.filterInServer) {
@@ -96,8 +99,8 @@ namespace ElementCellTypes {
             const option = {
                 template: `
 <el-select
-    :title="title"
     v-model="value"
+    :empty-values="emptyValues"
     :placeholder="placeholder"
     :disabled = "disabled"
     :clearable= "clearable"
@@ -137,6 +140,7 @@ namespace ElementCellTypes {
                         disabled: cellType.IsDisabled,
                         value: "",
                         options: options,
+                        emptyValues: emptyValues,
                         placeholder: undefined,
                         clearable: cellType.clearable,
                         collapseTags: cellType.collapseTags,
@@ -318,17 +322,16 @@ namespace ElementCellTypes {
                     setOptions(options) {
                         if (options) {
                             this.options = options.map(o => {
-                                self._labelWithValueDict.set(o.value, o.label);
+                                self._labelWithValueDict.set(o.value ?? "", o.label);
                                 return self.convertOption(o);
                             });
                         } else {
                             this.options = [];
                         }
-                    }
-                },
-                computed: {
-                    title() {
-                        return self.getSelectedText();
+
+                        if (this.options.some(op => self.isEmpty(op.value))) {
+                            this.emptyValues = [null, undefined];
+                        }
                     }
                 },
                 mounted() {
