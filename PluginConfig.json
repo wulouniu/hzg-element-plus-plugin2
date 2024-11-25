@@ -25,7 +25,7 @@
   "locale": "Resources/locale.json",
   "guid": "2CCB2F02-D923-491E-94E4-72C9BD8C5ABE",
   "version": "10.0.103.0",
-  "dependenceVersion": "10.0.103.0",
+  "dependenceVersion": "10.0.102.0",
   "bundleJavaScript": false,
   "bundleCSS": true
 }
