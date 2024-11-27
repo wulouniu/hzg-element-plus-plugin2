@@ -609,7 +609,7 @@ namespace ElementCellTypes {
                         this.data = loop(data);
                     },
                     calculateColumnLayout() {
-                        let availableWidth = self.getContainer().width();
+                        let availableWidth = self.getContainer().width() - 6; // need check after upgrading
                         const columns = [...this.columns] as IColumn[];
 
                         const needCalcColumns: IColumn[] = [];
