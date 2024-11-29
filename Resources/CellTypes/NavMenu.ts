@@ -148,7 +148,7 @@ namespace ElementCellTypes {
                     
                         <template v-for="subItem in item.children">
                             <template v-if="subItem.display != false">
-                                <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem"  @click.stop="handleClick(subItem.index)"/>
+                                <sub-menu  v-if="subItem && subItem.children && subItem.children.length" :item="subItem" @handleClick="handleClick" />
                                 <menu-item v-else :item="subItem"/>
                             </template>
                         </template>
