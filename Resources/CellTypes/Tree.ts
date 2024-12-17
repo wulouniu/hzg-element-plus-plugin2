@@ -218,6 +218,9 @@ namespace ElementCellTypes {
                         return Array.from(this.value).join(",");
                     },
                     setValue(value) {
+                        if (this.getValue() === value) {
+                            return;
+                        }
                         if (!this.isMultiSelection) {
                             // 优先处理单选模式
                             if (!value) {
@@ -550,8 +553,10 @@ namespace ElementCellTypes {
             if (!selectedIndexArr) {
                 return;
             }
-            this.vue.value.add(...selectedIndexArr);
             this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
+            const values: string[] = this.vue.$refs.treeRef.getCheckedNodes(false, false).map(p => p.value);
+            this.vue.value = new Set(values);
+            this.commitValue();
         }
 
         public GetCurrentNode(): any {
@@ -600,6 +605,9 @@ namespace ElementCellTypes {
                 return;
             }
             this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
+            const values: string[] = this.vue.$refs.treeRef.getCheckedNodes(false, false).map(p => p.value);
+            this.vue.value = new Set(values);
+            this.commitValue();
         }
 
         public ReloadBinding() {
