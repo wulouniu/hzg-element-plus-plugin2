@@ -23,6 +23,11 @@ namespace ElementUI
             var control = new CalendarCellTypeDrawingControl(drawingHelper, this.CellType);
             return control;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(820, 600);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Calendar.png")]

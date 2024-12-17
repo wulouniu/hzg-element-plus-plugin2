@@ -34,6 +34,12 @@ namespace ElementUI
             this.CellType.backgroundColor = "#ffffff";
             this.CellType.HideBorder = true;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 400);
+        }
+
     }
 
     public class MenuNodeDesigner : ObjectDesigner

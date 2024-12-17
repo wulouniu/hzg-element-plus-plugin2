@@ -31,6 +31,11 @@ namespace ElementUI
             this.CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
             this.CellType.separator = "/";
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Cascader.png")]

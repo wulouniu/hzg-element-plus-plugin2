@@ -31,6 +31,11 @@ namespace ElementUI
             this.CellType.addButtonSettings.text = Resources.TagCellType_addButtonText_DefaultValue;
             this.CellType.separator = ",";
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(820, 40);
+        }
     }
 
 

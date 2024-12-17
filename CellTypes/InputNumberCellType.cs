@@ -29,6 +29,10 @@ namespace ElementUI
             this.CellType.max = 100;
             this.CellType.step = 1;
         }
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(180, 40);
+        }
     }
 
 

@@ -27,6 +27,11 @@ namespace ElementUI
             this.CellType.max = 100;
             this.CellType.step = 1;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(580, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Slider.png")]

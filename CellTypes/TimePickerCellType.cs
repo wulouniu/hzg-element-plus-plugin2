@@ -42,6 +42,11 @@ namespace ElementUI
             this.CellType.EndTime = new TimeSpan(18, 0, 0);
             this.CellType.step = new TimeSpan(0, 15, 0);
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TimePicker.png")]

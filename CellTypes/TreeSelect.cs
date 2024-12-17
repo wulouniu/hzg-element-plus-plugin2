@@ -28,6 +28,11 @@ namespace ElementUI
             CellType.options = list.OfType<ITreeNode>().ToList();
             CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]

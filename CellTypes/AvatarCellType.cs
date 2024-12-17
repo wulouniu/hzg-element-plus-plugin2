@@ -18,6 +18,11 @@ namespace ElementUI
             var control = new AvatarDrawingObject(cellInfo, drawingHelper, this.CellType);
             return control;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(40, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Avatar.png")]

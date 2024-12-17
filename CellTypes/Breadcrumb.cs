@@ -27,6 +27,11 @@ namespace ElementUI
             }
             this.CellType.separator = "/";
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(820, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Breadcrumb.png")]

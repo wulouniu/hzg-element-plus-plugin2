@@ -42,6 +42,11 @@ namespace ElementUI
                 description = Resources.StepsCellType_step3_Description,
             });
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(820, 60);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Steps.png")]

@@ -40,6 +40,11 @@ namespace ElementUI
                 });
             }
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Rate.png")]

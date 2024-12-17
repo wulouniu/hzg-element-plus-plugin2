@@ -41,6 +41,11 @@ namespace ElementUI
             this.CellType.noMatchText = Resources.SelectCellType_noMatchText_DefaultValue;
             this.CellType.filterInServerOptions.loadingText = Resources.SelectCellType_loadingText_DefaultValue;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(240, 40);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Select.png")]

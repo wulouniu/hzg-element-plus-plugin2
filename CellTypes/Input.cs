@@ -18,6 +18,13 @@ namespace ElementUI
             var control = new InputBoxDrawingControl(cellInfo, drawingHelper, StyleHelper.CreateStyleViewModel(cellInfo, drawingHelper), this.CellType);
             return control;
         }
+
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(420, 40);
+        }
+
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Input.png")]

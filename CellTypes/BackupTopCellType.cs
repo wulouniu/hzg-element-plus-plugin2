@@ -19,6 +19,11 @@ namespace ElementUI
             var control = new BackupTopDrawingObject(drawingHelper);
             return control;
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(40, 40);
+        }
     }
 
     [Designer("ElementUI.BackupTopCellTypeDesigner, ElementUI")]

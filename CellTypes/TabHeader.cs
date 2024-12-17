@@ -33,6 +33,11 @@ namespace ElementUI
                     .Select(name => new Tab { Value = (index++).ToString(), Name = name }).ToList();
             }
         }
+
+        public override Size GetDragDropDefaultSize()
+        {
+            return new Size(820, 40);
+        }
     }
 
 
