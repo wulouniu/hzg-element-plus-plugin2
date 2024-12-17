@@ -1,140 +1,138 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<TargetFramework>net6.0-windows</TargetFramework>
-		<OutputType>Library</OutputType>
-		<SccProjectName>SAK</SccProjectName>
-		<SccLocalPath>SAK</SccLocalPath>
-		<SccAuxPath>SAK</SccAuxPath>
-		<SccProvider>SAK</SccProvider>
-		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-		<UseWindowsForms>true</UseWindowsForms>
-		<UseWPF>true</UseWPF>
-		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-		<OutputPath>bin\</OutputPath>
-	</PropertyGroup>
-	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-		<OutputPath>bin\</OutputPath>
-	</PropertyGroup>
-	<PropertyGroup>
-		<SignAssembly>true</SignAssembly>
-	</PropertyGroup>
-	<PropertyGroup>
-		<AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
-	</PropertyGroup>
-	<ItemGroup>
-		<Resource Include="Resources\images\TreeSelect.png" />
-		<Content Include="tsconfig.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<None Remove="Resources\images\VirtualizedTable.png" />
-		<Resource Include="Resources\images\VirtualizedTable.png" />
-	</ItemGroup>
-	<ItemGroup>
-		<None Update="PluginConfig.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-	</ItemGroup>
-	<ItemGroup>
-		<Content Include="Resources\customUI.css" />
-		<Resource Include="Resources\images\TabHeader.png" />
-		<Resource Include="Resources\images\BackupTop.png" />
-		<Resource Include="Resources\images\Tag.png" />
-		<Resource Include="Resources\images\Pagination.png" />
-		<Resource Include="Resources\images\Search.png" />
-		<Resource Include="Resources\images\SetDataSource.png" />
-		<Resource Include="Resources\images\NavMenu.png" />
-		<Resource Include="Resources\images\Table.png" />
-		<Resource Include="Resources\images\Image_512.png" />
-		<TypeScriptCompile Include="Resources\ElementUITheme.ts" />
-		<Resource Include="Resources\images\Breadcrumb.png" />
-		<Resource Include="Resources\images\Avatar.png" />
-		<Resource Include="Resources\images\Calendar.png" />
-		<Resource Include="Resources\images\Carousel.png" />
-		<Resource Include="Resources\images\Cascader.png" />
-		<Resource Include="Resources\images\DatePicker.png" />
-		<Resource Include="Resources\images\DateTimePicker.png" />
-		<Resource Include="Resources\images\ElementUI.png" />
-		<Resource Include="Resources\images\Input.png" />
-		<Resource Include="Resources\images\InputNumber.png" />
-		<Resource Include="Resources\images\Message.png" />
-		<Resource Include="Resources\images\Notification.png" />
-		<Resource Include="Resources\images\Progress.png" />
-		<Resource Include="Resources\images\Rate.png" />
-		<Resource Include="Resources\images\Select.png" />
-		<Resource Include="Resources\images\Slider.png" />
-		<Resource Include="Resources\images\Steps.png" />
-		<Resource Include="Resources\images\Timeline.png" />
-		<Resource Include="Resources\images\TimePicker.png" />
-		<Resource Include="Resources\images\Transfer.png" />
-		<Resource Include="Resources\images\MessageBox.png" />
-		<Resource Include="Resources\images\Tree.png" />
-		<Resource Include="Resources\images\Upload.png" />
-	</ItemGroup>
-	<ItemGroup>
-		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
-		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="4.8.4">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-		<PackageReference Include="Newtonsoft.Json">
-			<Version>13.0.1</Version>
-			<ExcludeAssets>runtime</ExcludeAssets>
-			<IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
-		<PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
-	</ItemGroup>
-	<ItemGroup>
-		<Reference Include="Forguncy.Commands">
-			<HintPath>ReferForguncyDLL\Forguncy.Commands.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="Forguncy.Commands.Design">
-			<HintPath>ReferForguncyDLL\Forguncy.Commands.Design.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="GrapeCity.Forguncy.CellTypes">
-			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.CellTypes.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="GrapeCity.Forguncy.CellTypes.Design">
-			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="GrapeCity.Forguncy.Plugin">
-			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Reference Include="GrapeCity.Forguncy.Plugin.Design">
-			<HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
-			<Private>False</Private>
-		</Reference>
-		<Analyzer Include="PackageTool\PluginAnalyzer.dll" />
-	</ItemGroup>
-	<ItemGroup>
-		<Compile Update="Properties\Resources.Designer.cs">
-			<DesignTime>True</DesignTime>
-			<AutoGen>True</AutoGen>
-			<DependentUpon>Resources.resx</DependentUpon>
-		</Compile>
-	</ItemGroup>
-	<ItemGroup>
-		<EmbeddedResource Update="Properties\Resources.resx">
-			<Generator>PublicResXFileCodeGenerator</Generator>
-			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
-		</EmbeddedResource>
-	</ItemGroup>
-	<ItemGroup>
-		<Page Update="WpfControls\DrawingObject\VirtualizedTableDrawingObject.xaml">
-			<Generator>MSBuild:Compile</Generator>
-			<XamlRuntime>Wpf</XamlRuntime>
-			<SubType>Designer</SubType>
-		</Page>
-	</ItemGroup>
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="&quot;$(ProjectDir)\PackageTool\ForguncyPluginPackageTool.exe&quot; &quot;$(ProjectDir).&quot; &quot;$(ProjectDir)$(OutputPath)$(AssemblyName).dll&quot; $(ConfigurationName)" />
-	</Target>
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\images\TreeSelect.png" />
+    <Content Include="tsconfig.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\images\VirtualizedTable.png" />
+    <Resource Include="Resources\images\VirtualizedTable.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="PluginConfig.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\customUI.css" />
+    <Resource Include="Resources\images\TabHeader.png" />
+    <Resource Include="Resources\images\BackupTop.png" />
+    <Resource Include="Resources\images\Tag.png" />
+    <Resource Include="Resources\images\Pagination.png" />
+    <Resource Include="Resources\images\Search.png" />
+    <Resource Include="Resources\images\SetDataSource.png" />
+    <Resource Include="Resources\images\NavMenu.png" />
+    <Resource Include="Resources\images\Table.png" />
+    <Resource Include="Resources\images\Image_512.png" />
+    <TypeScriptCompile Include="Resources\ElementUITheme.ts" />
+    <Resource Include="Resources\images\Breadcrumb.png" />
+    <Resource Include="Resources\images\Avatar.png" />
+    <Resource Include="Resources\images\Calendar.png" />
+    <Resource Include="Resources\images\Carousel.png" />
+    <Resource Include="Resources\images\Cascader.png" />
+    <Resource Include="Resources\images\DatePicker.png" />
+    <Resource Include="Resources\images\DateTimePicker.png" />
+    <Resource Include="Resources\images\ElementUI.png" />
+    <Resource Include="Resources\images\Input.png" />
+    <Resource Include="Resources\images\InputNumber.png" />
+    <Resource Include="Resources\images\Message.png" />
+    <Resource Include="Resources\images\Notification.png" />
+    <Resource Include="Resources\images\Progress.png" />
+    <Resource Include="Resources\images\Rate.png" />
+    <Resource Include="Resources\images\Select.png" />
+    <Resource Include="Resources\images\Slider.png" />
+    <Resource Include="Resources\images\Steps.png" />
+    <Resource Include="Resources\images\Timeline.png" />
+    <Resource Include="Resources\images\TimePicker.png" />
+    <Resource Include="Resources\images\Transfer.png" />
+    <Resource Include="Resources\images\MessageBox.png" />
+    <Resource Include="Resources\images\Tree.png" />
+    <Resource Include="Resources\images\Upload.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.TypeScript.MSBuild" Version="4.8.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.3</Version>
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Forguncy.Commands">
+      <HintPath>ReferForguncyDLL\Forguncy.Commands.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Forguncy.Commands.Design">
+      <HintPath>ReferForguncyDLL\Forguncy.Commands.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GrapeCity.Forguncy.CellTypes">
+      <HintPath>ReferForguncyDLL\GrapeCity.Forguncy.CellTypes.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GrapeCity.Forguncy.CellTypes.Design">
+      <HintPath>ReferForguncyDLL\GrapeCity.Forguncy.CellTypes.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GrapeCity.Forguncy.Plugin">
+      <HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GrapeCity.Forguncy.Plugin.Design">
+      <HintPath>ReferForguncyDLL\GrapeCity.Forguncy.Plugin.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Analyzer Include="PackageTool\PluginAnalyzer.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="WpfControls\DrawingObject\VirtualizedTableDrawingObject.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <XamlRuntime>Wpf</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="&quot;$(ProjectDir)\PackageTool\ForguncyPluginPackageTool.exe&quot; &quot;$(ProjectDir).&quot; &quot;$(ProjectDir)$(OutputPath)$(AssemblyName).dll&quot; $(ConfigurationName)" />
+  </Target>
 </Project>
