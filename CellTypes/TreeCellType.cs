@@ -54,10 +54,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         });
     }
 
-    public override Size GetDragDropDefaultSize()
-    {
-        return new Size(240, 400);
-    }
+    public override Size DragDropDefaultSize { get; set; } = new Size(240, 400);
 }
 
 public class ElTreeViewItem : TreeViewItem

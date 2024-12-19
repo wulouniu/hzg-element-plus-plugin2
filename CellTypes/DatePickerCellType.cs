@@ -43,10 +43,8 @@ namespace ElementUI
             this.CellType.DefautWeekFormat = Resources.Data_DefautWeekFormat;
         }
 
-        public override System.Windows.Size GetDragDropDefaultSize()
-        {
-            return new System.Windows.Size(240, 40);
-        }
+        public override System.Windows.Size DragDropDefaultSize { get; set; } = new System.Windows.Size(240, 40);
+
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/DatePicker.png")]

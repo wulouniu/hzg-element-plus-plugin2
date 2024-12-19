@@ -24,10 +24,7 @@ namespace ElementUI
             return control;
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 600);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 600);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Calendar.png")]

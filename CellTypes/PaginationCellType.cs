@@ -172,10 +172,7 @@ namespace ElementUI.CellTypes
             return result;
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 40);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 40);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Pagination.png")]

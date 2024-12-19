@@ -32,10 +32,7 @@ namespace ElementUI
             this.CellType.separator = "/";
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(240, 40);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(240, 40);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Cascader.png")]

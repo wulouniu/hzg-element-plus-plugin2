@@ -32,10 +32,7 @@ namespace ElementUI
             this.CellType.separator = ",";
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 40);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 40);
     }
 
 

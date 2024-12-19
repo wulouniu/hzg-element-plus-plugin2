@@ -44,10 +44,7 @@ namespace ElementUI
             this.CellType.accept = ".jpg, .jpeg, .png";
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 180);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 180);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Upload.png")]

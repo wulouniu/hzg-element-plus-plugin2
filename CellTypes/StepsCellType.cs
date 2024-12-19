@@ -43,10 +43,7 @@ namespace ElementUI
             });
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 60);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 60);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Steps.png")]

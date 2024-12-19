@@ -43,10 +43,7 @@ namespace ElementUI
             this.CellType.step = new TimeSpan(0, 15, 0);
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(240, 40);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(240, 40);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TimePicker.png")]

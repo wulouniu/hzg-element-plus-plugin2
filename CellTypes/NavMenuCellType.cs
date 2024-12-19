@@ -35,11 +35,7 @@ namespace ElementUI
             this.CellType.HideBorder = true;
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(240, 400);
-        }
-
+        public override Size DragDropDefaultSize { get; set; } = new Size(240, 400);
     }
 
     public class MenuNodeDesigner : ObjectDesigner

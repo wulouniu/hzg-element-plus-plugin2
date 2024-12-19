@@ -48,10 +48,7 @@ namespace ElementUI
             return base.GetDrawingControl(cellInfo, drawingHelper);
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(350, 20);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(350, 20);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Progress.png")]

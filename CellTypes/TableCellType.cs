@@ -261,10 +261,7 @@ namespace ElementUI
             CellType.ElTableName = GetUniqueDefaultTableName(context);
         }
 
-        public override Size GetDragDropDefaultSize()
-        {
-            return new Size(820, 300);
-        }
+        public override Size DragDropDefaultSize { get; set; } = new Size(820, 300);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]
