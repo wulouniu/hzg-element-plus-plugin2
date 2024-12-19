@@ -218,89 +218,92 @@ namespace ElementCellTypes {
                         return Array.from(this.value).join(",");
                     },
                     setValue(value) {
-                        if (this.getValue() === value) {
-                            return;
-                        }
-                        if (!this.isMultiSelection) {
-                            // 优先处理单选模式
-                            if (!value) {
-                                this.cleanSelection();
-                            } else {
-                                const splitArr = value.toString().split(',');
-                                let certainValue = "0";
-                                if (splitArr.length > 1) {
-                                    // 说明传入了一个逗号分割的字符串，那么应该获取第一项
-                                    certainValue = splitArr[0];
+                        try {
+                            if (!this.isMultiSelection) {
+                                // 优先处理单选模式
+                                if (!value) {
+                                    this.cleanSelection();
                                 } else {
-                                    certainValue = value.toString();
-                                }
-
-                                self.SetCurrentNode(certainValue);
-                                const node = this.$refs.treeRef.getCurrentNode();
-                                if (node) {
-                                    const parentNode = this.findParentNodeRecursively(this.options, node.value);
-                                    this.executeSelectCommand(node, parentNode);
-                                }
-                            }
-                            this.isFromClick = false;
-                            return;
-                        }
-
-                        // 多选模式
-                        if (!value) {
-                            // 值不存在
-                            this.cleanSelection();
-                            if (this.isFromClick) {
-                                this.executeMultiSelectCommand([]);
-                            }
-                            this.isFromClick = false;
-                            return;
-                        }
-
-                        // 多选模式且值存在
-                        const treeNodeInfos = [];
-                        if (!this.isFromClick) {
-                            // 设置的值有可能和当前的值不一致，需要进行判断
-                            const newValueSet = new Set();
-                            const oldValueSet = new Set();
-                            const compareSet = new Set(Array.from(this.value).map(toString));
-                            const splitArr = value.toString().split(',');
-                            splitArr.forEach((v) => {
-                                if (!compareSet.has(v)) {
-                                    newValueSet.add(v);
-                                } else {
-                                    oldValueSet.add(v);
-                                }
-                            });
-                            if (newValueSet.size) {
-                                // 查找合法值
-                                const newValueArr = Array.from(newValueSet);
-                                const checkedSet = new Set(newValueArr);
-                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
-                                if (treeNodeInfos.length) {
-                                    self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
-                                    treeNodeInfos.forEach(v => this.value.add(v.cur.value.toString()));
-                                } else {
-                                    // 说明 新值 全部都不合法
-                                    if (oldValueSet.size) {
-                                        this.value = oldValueSet;
+                                    const splitArr = value.toString().split(',');
+                                    let certainValue = "0";
+                                    if (splitArr.length > 1) {
+                                        // 说明传入了一个逗号分割的字符串，那么应该获取第一项
+                                        certainValue = splitArr[0];
                                     } else {
-                                        this.cleanSelection();
+                                        certainValue = value.toString();
+                                    }
+
+                                    self.SetCurrentNode(certainValue);
+                                    const node = this.$refs.treeRef.getCurrentNode();
+                                    if (node) {
+                                        const parentNode = this.findParentNodeRecursively(this.options, node.value);
+                                        this.executeSelectCommand(node, parentNode);
+                                    }
+                                }
+                                this.isFromClick = false;
+                                return;
+                            }
+
+                            // 多选模式
+                            if (!value) {
+                                // 值不存在
+                                this.cleanSelection();
+                                if (this.isFromClick) {
+                                    this.executeMultiSelectCommand([]);
+                                }
+                                this.isFromClick = false;
+                                return;
+                            }
+
+                            // 多选模式且值存在
+                            const treeNodeInfos = [];
+                            if (!this.isFromClick) {
+                                // 设置的值有可能和当前的值不一致，需要进行判断
+                                const newValueSet = new Set();
+                                const oldValueSet = new Set();
+                                const compareSet = new Set(Array.from(this.value).map(toString));
+                                const splitArr = value.toString().split(',');
+                                splitArr.forEach((v) => {
+                                    if (!compareSet.has(v)) {
+                                        newValueSet.add(v);
+                                    } else {
+                                        oldValueSet.add(v);
+                                    }
+                                });
+                                if (newValueSet.size) {
+                                    // 查找合法值
+                                    const newValueArr = Array.from(newValueSet);
+                                    const checkedSet = new Set(newValueArr);
+                                    this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
+                                    if (treeNodeInfos.length) {
+                                        if (!self.ignoreOperateUI) {
+                                            self.SetSelectedNodes(false, treeNodeInfos.map(p => p.cur.value).join(','));
+                                        }
+                                        treeNodeInfos.forEach(v => this.value.add(v.cur.value.toString()));
+                                    } else {
+                                        // 说明 新值 全部都不合法
+                                        if (oldValueSet.size) {
+                                            this.value = oldValueSet;
+                                        } else {
+                                            this.cleanSelection();
+                                        }
                                     }
                                 }
                             }
-                        }
 
-                        if (!treeNodeInfos.length) {
-                            // 没有新值输入，则使用现有记录的值构建
-                            const newValueArr = Array.from(this.value);
-                            const checkedSet = new Set(newValueArr);
-                            this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
-                        }
+                            if (!treeNodeInfos.length) {
+                                // 没有新值输入，则使用现有记录的值构建
+                                const newValueArr = Array.from(this.value);
+                                const checkedSet = new Set(newValueArr);
+                                this.buildValidSelectedNodesRecursively(this.options, treeNodeInfos, newValueArr, checkedSet);
+                            }
 
-                        this.isFromClick = false;
-                        // 触发多选值变更命令
-                        this.executeMultiSelectCommand(treeNodeInfos);
+                            this.isFromClick = false;
+                            // 触发多选值变更命令
+                            this.executeMultiSelectCommand(treeNodeInfos);
+                        } finally {
+                            self.ignoreOperateUI = false;
+                        }
                     },
                     buildValidSelectedNodesRecursively(
                         treeNodes: ITreeCellTypeNode[],
@@ -597,6 +600,7 @@ namespace ElementCellTypes {
             return result;
         }
 
+        private ignoreOperateUI: boolean = false;
         public SetNodeSelectedStatus(nodeValue: string, isSelected: boolean, isRecurseSubNodes: boolean): void {
             if (this.vue.isDisabled) {
                 return;
@@ -607,6 +611,7 @@ namespace ElementCellTypes {
             this.vue.$refs.treeRef.setChecked(nodeValue, isSelected, isRecurseSubNodes);
             const values: string[] = this.vue.$refs.treeRef.getCheckedNodes(false, false).map(p => p.value);
             this.vue.value = new Set(values);
+            this.ignoreOperateUI = true;
             this.commitValue();
         }
 
