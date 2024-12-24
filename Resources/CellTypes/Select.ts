@@ -181,9 +181,9 @@ namespace ElementCellTypes {
                         return this.value;
                     },
                     setValue(value) {
-                        this.setValueInternal(value);
+                        this.setValueInternal(value, true);
                     },
-                    setValueInternal(value) {
+                    setValueInternal(value, loadNotMathItems = false) {
                         if (!self.isEmpty(value)) {
                             let arrayValue;
                             if (cellType.multiple) {
@@ -198,16 +198,100 @@ namespace ElementCellTypes {
                                 arrayValue = [value];
                             }
 
+                            const notMatchItems = this.updateValueByItems(arrayValue);
+
                             if (cellType.multiple) {
                                 this.value = arrayValue;
                             }
                             else {
                                 this.value = arrayValue[0];
                             }
+                            if (loadNotMathItems) {
+                                this.queryNotMatchItemsFromServer(notMatchItems);
+                            }
                         }
                         else {
                             this.value = "";
                         }
+                    },
+                    queryNotMatchItemsFromServer(notMatchItems: Array<any>) {
+                        if (!notMatchItems || notMatchItems.length === 0) {
+                            return;
+                        }
+                        if (cellType.filterInServer) {
+                            const queryDataOption = <Forguncy.Plugin.queryDataOption>{
+                                queryConditions: [],
+                                relationType: Forguncy.Plugin.relationType.Or
+                            };
+                            for (const notMatchItem of notMatchItems) {
+                                queryDataOption.queryConditions.push({
+                                    columnName: "value",
+                                    compareType: Forguncy.Plugin.compareType.EqualsTo,
+                                    compareValue: notMatchItem
+                                });
+                            }
+                            self.getBindingDataSourceValue(cellType.bindingOptions, queryDataOption, newOptions => {
+                                if (newOptions && newOptions.length > 0) {
+                                    for (const newOption of newOptions) {
+                                        const originalOptions = [...this.options]
+                                        // 在这里需要将newOption push到options里面去是为了正常显示label
+                                        this.options.push(newOption);
+                                        // 等label渲染成功后，在还原options
+                                        this.$nextTick(_ => {
+                                            this.options = originalOptions;
+                                        });
+                                    }
+                                }
+                                this.setValueInternal(this.value);
+                            });
+                        }
+                    },
+                    updateValueByItems(arrayValue) {
+                        const notMatchItems = [];
+                        if (this.options) {
+                            for (let i = 0; i < arrayValue.length; i++) {
+                                const value = arrayValue[i];
+                                if (!value && value !== 0) {
+                                    continue;
+                                }
+                                let match = false;
+
+                                const setValue = (value) => {
+                                    arrayValue[i] = value;
+                                    match = true;
+                                }
+
+                                for (const option of this.options) {
+                                    if (option.value === value) {
+                                        setValue(option.value);
+                                        break;
+                                    }
+                                }
+
+                                if (!match) {
+                                    for (const option of this.options) {
+                                        if (option.value?.toString() === value?.toString()) {
+                                            setValue(option.value);
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                if (!match) {
+                                    for (const option of this.options) {
+                                        if (option.value == value) {
+                                            setValue(option.value);
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                if (!match) {
+                                    notMatchItems.push(value);
+                                }
+                            }
+                        }
+                        return notMatchItems;
                     },
                     remoteMethod(query: any) {
                         let queryDataOption = self.defaultQueryDataOption;
