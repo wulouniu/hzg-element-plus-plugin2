@@ -559,6 +559,7 @@ namespace ElementCellTypes {
             this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
             const values: string[] = this.vue.$refs.treeRef.getCheckedNodes(false, false).map(p => p.value);
             this.vue.value = new Set(values);
+            this.ignoreOperateUI = true;
             this.commitValue();
         }
 
