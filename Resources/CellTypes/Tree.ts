@@ -346,7 +346,7 @@ namespace ElementCellTypes {
                         this.options = dataSource;
                         self.resolveIconRecursively(this.options, self);
                         self.configTreeNodeOptions(this.options);
-                        self.SetSelectedNodes(false, Array.from(this.value).join(","));
+                        self.setCheckedKeys(false, Array.from(this.value).join(","));
                     },
                     findNodeByValueRecursively(treeNodes, value) {
                         if (!treeNodes) {
@@ -488,6 +488,21 @@ namespace ElementCellTypes {
             }
         }
 
+        public setCheckedKeys(isLeafOnly: boolean, selectedIndexes: string) {
+            if (this.vue.isDisabled) {
+                return;
+            }
+            if (!selectedIndexes) {
+                this.vue.$refs.treeRef.setCheckedKeys([], isLeafOnly);
+                return;
+            }
+            const selectedIndexArr = selectedIndexes.split(',');
+            if (!selectedIndexArr) {
+                return;
+            }
+            this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
+        }
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty: string, labelProperty: string, iconProperty: string, childrenProperty: string): void {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
@@ -545,18 +560,7 @@ namespace ElementCellTypes {
         }
 
         public SetSelectedNodes(isLeafOnly: boolean, selectedIndexes: string): void {
-            if (this.vue.isDisabled) {
-                return;
-            }
-            if (!selectedIndexes) {
-                this.vue.$refs.treeRef.setCheckedKeys([], isLeafOnly);
-                return;
-            }
-            const selectedIndexArr = selectedIndexes.split(',');
-            if (!selectedIndexArr) {
-                return;
-            }
-            this.vue.$refs.treeRef.setCheckedKeys(selectedIndexArr, isLeafOnly);
+            this.setCheckedKeys(isLeafOnly, selectedIndexes);
             const values: string[] = this.vue.$refs.treeRef.getCheckedNodes(false, false).map(p => p.value);
             this.vue.value = new Set(values);
             this.ignoreOperateUI = true;
