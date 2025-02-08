@@ -49,7 +49,7 @@ namespace ElementUI
             var control = new TimelineDrawingControl(drawingHelper, this.CellType, cellStyle, GetDefaultOptions());
             return control;
         }
-        public override Size DragDropDefaultSize { get; set; } = new Size(240, 400);
+        public override Size DragDropDefaultSize { get; set; } = new Size(224, 384);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Timeline.png")]
