@@ -42,7 +42,7 @@ namespace ElementUI
             this.CellType.filterInServerOptions.loadingText = Resources.SelectCellType_loadingText_DefaultValue;
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(240, 40);
+        public override Size DragDropDefaultSize { get; set; } = new Size(320, 32);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Select.png")]

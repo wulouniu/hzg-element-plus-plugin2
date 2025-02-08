@@ -20,7 +20,7 @@ namespace ElementUI
             return control;
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(40, 40);
+        public override Size DragDropDefaultSize { get; set; } = new Size(50, 50);
     }
 
     [Designer("ElementUI.BackupTopCellTypeDesigner, ElementUI")]

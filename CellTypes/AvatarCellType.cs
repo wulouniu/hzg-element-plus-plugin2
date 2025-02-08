@@ -19,7 +19,7 @@ namespace ElementUI
             return control;
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(40, 40);
+        public override Size DragDropDefaultSize { get; set; } = new Size(32, 32);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Avatar.png")]

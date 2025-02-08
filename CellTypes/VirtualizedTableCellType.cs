@@ -924,7 +924,7 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         CellType.TableName = GetUniqueDefaultTableName(context);
     }
 
-    public override Size DragDropDefaultSize { get; set; } = new Size(820, 300);
+    public override Size DragDropDefaultSize { get; set; } = new Size(800, 416);
 }
 
 public class VirtualizedTableActionButtonDesigner : ObjectDesigner
