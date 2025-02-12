@@ -36,7 +36,7 @@ namespace ElementUI
             this.CellType.filterPlaceholder = Resources.TransferCellType_filterPlaceholder_DefaultValue;
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(608, 384);
+        public override Size DragDropDefaultSize { get; set; } = new Size(512, 320);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Transfer.png")]

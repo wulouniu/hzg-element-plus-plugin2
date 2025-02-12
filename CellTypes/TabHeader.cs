@@ -34,7 +34,7 @@ namespace ElementUI
             }
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(608, 60);
+        public override Size DragDropDefaultSize { get; set; } = new Size(512, 60);
     }
 
 

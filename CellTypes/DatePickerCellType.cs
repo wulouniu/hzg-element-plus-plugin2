@@ -43,7 +43,7 @@ namespace ElementUI
             this.CellType.DefautWeekFormat = Resources.Data_DefautWeekFormat;
         }
 
-        public override System.Windows.Size DragDropDefaultSize { get; set; } = new System.Windows.Size(320, 32);
+        public override System.Windows.Size DragDropDefaultSize { get; set; } = new System.Windows.Size(256, 32);
 
     }
 

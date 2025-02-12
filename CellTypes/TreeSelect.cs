@@ -29,7 +29,7 @@ namespace ElementUI
             CellType.placeholder = Resources.CascaderCellType_placeholder_DefaultValue;
         }
 
-        public override Size DragDropDefaultSize { get; set; } = new Size(320, 32);
+        public override Size DragDropDefaultSize { get; set; } = new Size(256, 32);
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]
