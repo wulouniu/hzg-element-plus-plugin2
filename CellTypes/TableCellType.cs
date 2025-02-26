@@ -198,6 +198,10 @@ namespace ElementUI
                 var initParams = new Dictionary<string, string>();
                 var pointer = Resources.TableCellType_RowData + ".";
                 initParams.Add("dataRow", Resources.TableCellType_RowData);
+
+                var paramDescriptions = new Dictionary<string, string>();
+                paramDescriptions.Add("dataRow", GetDataRowParameterDescription(property.Name));
+
                 if (CellType.bindingOptions != null)
                 {
                     var columnNames = CellType.bindingOptions.Columns.Select(x => x.ColumnName);
@@ -208,9 +212,23 @@ namespace ElementUI
                         index++;
                     }
                 }
-                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams, paramDescriptions));
             }
             return base.GetEditorSetting(property, builderContext);
+        }
+
+        private string GetDataRowParameterDescription(string propertyName)
+        {
+            switch (propertyName)
+            {
+                case nameof(CellType.RowClickCommand):
+                    return Resources.TableCellType_ClickCommand_RowData_Description;
+                case nameof(CellType.RowDoubleClickCommand):
+                    return Resources.TableCellType_DbClickCommand_RowData_Description;
+                case nameof(CellType.CurrentRowChangedCommand):
+                    return Resources.TableCellType_CurrentRowChangedCommand_RowData_Description;
+                default: return null;
+            }
         }
 
         public void PostGenerate(IBuilderContextBase builderContext)
@@ -287,7 +305,11 @@ namespace ElementUI
         public object CurrentRowChangedCommand { get; set; }
 
         [SRDisplayName(nameof(Resources.TableCellType_SelectionChangedCommand))]
-        [SRCustomCommandObject(InitParamProperties = "selection", InitParamValues = nameof(Resources.TableCellType_Selection))]
+        [SRCustomCommandObject(
+            InitParamProperties = "selection",
+            InitParamValues = nameof(Resources.TableCellType_Selection),
+            ParameterDescriptions = nameof(Resources.TableCellType_SelectionParamDescription)
+        )]
         public object SelectionChangedCommand { get; set; }
 
         [BindingDataSourceProperty]

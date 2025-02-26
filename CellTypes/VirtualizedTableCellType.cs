@@ -86,7 +86,8 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
 
     [SRDisplayName(nameof(Resources.TableCellType_SelectionChangedCommand))]
     [SRCustomCommandObject(InitParamProperties = "selection",
-        InitParamValues = nameof(Resources.TableCellType_Selection))]
+        InitParamValues = nameof(Resources.TableCellType_Selection),
+        ParameterDescriptions = nameof(Resources.TableCellType_SelectionParamDescription))]
     public object SelectionChangedCommand { get; set; }
 
     [SRDisplayName(nameof(Resources.VirtualizedTableDataTypeTitle))]
@@ -793,6 +794,9 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
             var pointer = Resources.TableCellType_RowData + ".";
             initParams.Add("dataRow", Resources.TableCellType_RowData);
 
+            var paramDescriptions = new Dictionary<string, string>();
+            paramDescriptions.Add("dataRow", GetDataRowParameterDescription(property.Name));
+
             var dataSource = CellType.IsTreeTable ? CellType.BindingTreeTableOptions : CellType.BindingTableOptions;
 
             if(dataSource != null)
@@ -810,11 +814,23 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
                     }
                 }
 
-                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams));
+                return new HyperlinkEditorSetting(builderContext.CreateCustomCommand(initParams, paramDescriptions));
             }
         }
 
         return base.GetEditorSetting(property, builderContext);
+    }
+
+    private string GetDataRowParameterDescription(string propertyName)
+    {
+        switch (propertyName)
+        {
+            case nameof(CellType.RowClickCommand):
+                return Resources.TableCellType_ClickCommand_RowData_Description;
+            case nameof(CellType.RowDoubleClickCommand):
+                return Resources.TableCellType_DbClickCommand_RowData_Description;
+            default: return null;
+        }
     }
 
     public void PostGenerate(IBuilderContextBase builderContext)

@@ -2345,8 +2345,20 @@ rgb或rgba格式,如 rgb(0,10,100) 或 rgba(0,10,100,0.5)</value>
 	<data name="TableCellType_RowData" xml:space="preserve">
     <value>行数据</value>
   </data>
+	<data name="TableCellType_ClickCommand_RowData_Description" xml:space="preserve">
+    <value>返回点击行的整行数据</value>
+  </data>
+	<data name="TableCellType_DbClickCommand_RowData_Description" xml:space="preserve">
+    <value>返回双击行的整行数据</value>
+  </data>
+	<data name="TableCellType_CurrentRowChangedCommand_RowData_Description" xml:space="preserve">
+    <value>返回当前行的整行数据</value>
+  </data>
 	<data name="TableCellType_Selection" xml:space="preserve">
     <value>选择项</value>
+  </data>
+	<data name="TableCellType_SelectionParamDescription" xml:space="preserve">
+    <value>selection:返回选择行的整行数据</value>
   </data>
 	<data name="TableCellType_tableSize" xml:space="preserve">
     <value>表格的尺寸</value>

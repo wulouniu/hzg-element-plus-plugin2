@@ -2259,8 +2259,20 @@ Typically, a JSON data source can be obtained from a web service via an HTTP req
 	<data name="TableCellType_RowData" xml:space="preserve">
     <value>Row Data</value>
   </data>
+	<data name="TableCellType_ClickCommand_RowData_Description" xml:space="preserve">
+    <value>The clicked row's data</value>
+  </data>
+	<data name="TableCellType_DbClickCommand_RowData_Description" xml:space="preserve">
+    <value>The double-clicked row's data</value>
+  </data>
+	<data name="TableCellType_CurrentRowChangedCommand_RowData_Description" xml:space="preserve">
+    <value>The current row's data</value>
+  </data>
 	<data name="TableCellType_Selection" xml:space="preserve">
     <value>Selection</value>
+  </data>
+	<data name="TableCellType_SelectionParamDescription" xml:space="preserve">
+    <value>selection:The selected row's data</value>
   </data>
 	<data name="TableCellType_tableSize" xml:space="preserve">
     <value>Table Size</value>

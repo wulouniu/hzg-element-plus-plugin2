@@ -4594,6 +4594,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The clicked row&apos;s data.
+        /// </summary>
+        public static string TableCellType_ClickCommand_RowData_Description {
+            get {
+                return ResourceManager.GetString("TableCellType_ClickCommand_RowData_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Column Align.
         /// </summary>
         public static string TableCellType_ColumnAlign {
@@ -4738,6 +4747,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The current row&apos;s data.
+        /// </summary>
+        public static string TableCellType_CurrentRowChangedCommand_RowData_Description {
+            get {
+                return ResourceManager.GetString("TableCellType_CurrentRowChangedCommand_RowData_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set Data Source.
         /// </summary>
         public static string TableCellType_DataSource {
@@ -4752,6 +4770,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_DateTimeFormat {
             get {
                 return ResourceManager.GetString("TableCellType_DateTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The double-clicked row&apos;s data.
+        /// </summary>
+        public static string TableCellType_DbClickCommand_RowData_Description {
+            get {
+                return ResourceManager.GetString("TableCellType_DbClickCommand_RowData_Description", resourceCulture);
             }
         }
         
@@ -5049,6 +5076,15 @@ namespace ElementUI.Properties {
         public static string TableCellType_SelectionChangedCommand {
             get {
                 return ResourceManager.GetString("TableCellType_SelectionChangedCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to selection:The selected row&apos;s data.
+        /// </summary>
+        public static string TableCellType_SelectionParamDescription {
+            get {
+                return ResourceManager.GetString("TableCellType_SelectionParamDescription", resourceCulture);
             }
         }
         
