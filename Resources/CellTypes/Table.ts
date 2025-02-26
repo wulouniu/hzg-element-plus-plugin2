@@ -72,9 +72,13 @@ namespace ElementCellTypes {
     }
 
     export enum DebugTokenType {
-        Normal,
-        Widget,
-        ListViewValue
+        Normal = 1,
+        NormalWidget = 2,
+        ListViewValue = 4,
+        LayoutContainerItem = 8,
+        ListViewWidget = 16,
+        NormalWidgetSite = 32,
+        LayoutItemSite = 64
     }
 
     export class TableCellType extends ElementCellTypeBase {
