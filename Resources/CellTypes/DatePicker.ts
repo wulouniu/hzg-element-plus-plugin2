@@ -178,7 +178,7 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
                             format = cellType?.format;
                         }
 
-                        return format?.replace("yyyy", "YYYY").replace("dd", "DD");
+                        return format?.replace("yyyy", "gggg").replace("dd", "DD");
                     },
                     isInvalidDate(value: unknown) {
                         if (!(value instanceof Date)) {
