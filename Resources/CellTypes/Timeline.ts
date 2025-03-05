@@ -163,6 +163,8 @@ namespace ElementCellTypes {
                 this.vue.setOptions(cellType.options);
             }
             self.recalcIcon();
+
+            super.onPageLoaded(info);
         }
         recalcIcon() {
             for (let i = 0; i < this.vue.activities.length; i++) {

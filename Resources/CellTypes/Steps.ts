@@ -133,6 +133,7 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, dataSource => this.setDataSource(dataSource));
             }
+            super.onPageLoaded(info);
         }
         recalcIcon() {
             for (let i = 0; i < this.vue.options.length; i++) {
