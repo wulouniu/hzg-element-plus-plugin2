@@ -98,7 +98,7 @@ namespace ElementCellTypes {
                 flatOptions = TreeHelper.flat(options);
 
                 if (isVertical) {
-                    defaultOpeneds = this.getDefaultOpeneds(cellType.options);
+                    defaultOpeneds = this.getDefaultOpeneds(options);
                     defaultOpeneds.forEach((index) => openeds.add(index));
                 }
             }
