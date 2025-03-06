@@ -25,9 +25,8 @@ namespace ElementUI.WpfControls
         {
             var viewModel = new InputNumberDrawingControlViewModel(drawingHelper);
 
-            var text = cellInfo.Text;
             viewModel.CellStyle = cellStyle;
-            viewModel.Text = drawingHelper.GetHelpTextForPage() ?? text;
+            viewModel.Text = cellInfo.Value?.ToString();
             viewModel.PlaceHolder = cellType.GetApplicationResource(cellType.placeholder?.ToString());
             viewModel.PlaceholderCellStyle = (CellTypeViewModelStyle)cellStyle.Clone();
             viewModel.PlaceholderCellStyle.Foreground = ColorHelper.BorderColorLightest;
