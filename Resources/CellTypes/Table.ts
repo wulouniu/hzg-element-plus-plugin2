@@ -476,7 +476,7 @@ height="100%"
                 this.queryElTable();
             });
 
-            if (!this.IsElTablePaging()) {
+            if (this.isDesignerPreview || !this.IsElTablePaging()) {
                 this.queryElTable();
             }
             this.watchOnFormulaResultChanged(cellType.sumText, value => {

@@ -645,7 +645,7 @@ namespace ElementCellTypes {
                 this.queryElTable();
             });
 
-            if (!this.IsElTablePaging()) {
+            if (this.isDesignerPreview || !this.IsElTablePaging()) {
                 this.queryElTable();
             }
 
