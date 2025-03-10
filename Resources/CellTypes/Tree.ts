@@ -92,6 +92,7 @@ namespace ElementCellTypes {
                             this.value = new Set();
                             this.value.add(nodeData.value.toString());
                         }
+                        this.isFromClick = true;
                         self.commitValue();
                     },
                     handleCurrentChange(nodeData: ITreeCellTypeNode, treeStatus: any): void {
@@ -233,7 +234,9 @@ namespace ElementCellTypes {
                                         certainValue = value.toString();
                                     }
 
-                                    self.SetCurrentNode(certainValue);
+                                    if (!this.isFromClick) {
+                                        self.SetCurrentNode(certainValue);
+                                    }
                                     const node = this.$refs.treeRef.getCurrentNode();
                                     if (node) {
                                         const parentNode = this.findParentNodeRecursively(this.options, node.value);
