@@ -170,15 +170,19 @@ ${cellType.type.indexOf("range") !== -1 ? rangeTemplate : ""}
 
                         if (!cellType?.format?.trim()?.length && cellType.type === "week") {
                             format = cellType.DefautWeekFormat;
-                            // 如果不是周一做为周起始日，那么就用非ISO来计算
-                            if (cellType.firstDayOfWeek !== 1) {
+                            
+                            if (cellType.firstDayOfWeek === 1) {
+                                format = format?.replace("yyyy", "GGGG");
+                            }
+                            else {// 如果不是周一做为周起始日，那么就用非ISO来计算
+                                format = format?.replace("yyyy", "gggg");
                                 format = format?.replace("WW", "ww");
                             }
                         } else {
                             format = cellType?.format;
                         }
 
-                        return format?.replace("yyyy", "gggg").replace("dd", "DD");
+                        return format?.replace("yyyy", "YYYY").replace("dd", "DD");
                     },
                     isInvalidDate(value: unknown) {
                         if (!(value instanceof Date)) {
