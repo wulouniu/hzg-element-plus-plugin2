@@ -592,7 +592,7 @@ height="100%"
             }
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
             const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
-            return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === tableCellType.ElTableName);
+            return allElPagerCells.some(({ cellType }) => cellType.cellType.AttachElementTable && cellType.cellType.ElementTableName === tableCellType.ElTableName);
         }
 
         private queryElTableTotalRecords(): Promise<any> {

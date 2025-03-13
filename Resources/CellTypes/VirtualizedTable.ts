@@ -685,7 +685,7 @@ namespace ElementCellTypes {
             }
             const allCells = Forguncy.ForguncyData.pageInfo.pageElementManager.cells.getAllCells([this.runTimePageName]);
             const allElPagerCells = allCells?.filter(cell => cell.cellType instanceof PaginationCellType);
-            return allElPagerCells.some(({ cellType }) => cellType.cellType.ElementTableName === this.cellType.TableName);
+            return allElPagerCells.some(({ cellType }) => cellType.cellType.AttachElementTable && cellType.cellType.ElementTableName === this.cellType.TableName);
         }
 
         ClearSelection() {
