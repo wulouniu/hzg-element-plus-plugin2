@@ -350,7 +350,10 @@ namespace ElementCellTypes {
 
             if (cellType.useBinding) {
                 if (cellType.filterable && cellType.filterInServer) {
-                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), this.defaultQueryDataOption);
+                    SupportDataSourceCellType.refreshDataWithOption(this, cellType.bindingOptions, (dataSource, userAction) => {
+                        this.setDataSource(dataSource, userAction);
+                        this.vue.setValue(this.vue.getValue());
+                    }, this.defaultQueryDataOption);
                 } else {
                     self.ReloadBindingItems();
                 }
@@ -389,7 +392,10 @@ namespace ElementCellTypes {
 
         public ReloadBindingItems() {
             const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
-            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), <Forguncy.Plugin.queryDataOption>{
+            SupportDataSourceCellType.refreshData(this, cellType.bindingOptions, (dataSource, userAction) => {
+                this.setDataSource(dataSource, userAction);
+                this.vue.setValue(this.vue.getValue());
+            }, <Forguncy.Plugin.queryDataOption>{
                 distinct: true
             });
         }
