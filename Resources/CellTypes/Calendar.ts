@@ -73,7 +73,7 @@ namespace ElementCellTypes {
 
                     $(".el-calendar-table > tbody", $(self.getContainer())).on("dblclick", (e) => {
                         if (e.target.classList.contains("el-calendar-day")) {
-                            const date = new Date(Number($(".calendar-container", $(e.target))[0].getAttribute("data-date")));
+                            const date = new Date($(".calendar-container", $(e.target))[0].getAttribute("data-date"));
                             this.handleDoubleClick(<IDateCell>{ date });
                         }
                     });
@@ -216,7 +216,7 @@ namespace ElementCellTypes {
         }
         private getDefaultDateCellSlot() {
             return `
-            <div class="calendar-container" :style="calendarContainerStyle" v-if="calendarContainerStyle" @dblclick="handleDoubleClick(data)">
+            <div class="calendar-container" :data-date="data.date" :style="calendarContainerStyle" v-if="calendarContainerStyle" @dblclick="handleDoubleClick(data)">
                 <div class="calendar-date-container">
                     <div>{{ formatDay(data.day)}}</div>
                     <div>
