@@ -316,7 +316,7 @@ namespace ElementCellTypes {
                         this.execClickCommand(node, pNode)
                     },
                     getClickCommandAndSelectCommandInitParams(command: Forguncy.Plugin.ICustomCommandObject, node, pNode) {
-                        const { value, label, parentId, ...others } = command.ParamProperties;
+                        const { value, label, parentId } = command.ParamProperties;
 
                         const initParam = {
                             [value]: node?.value,
@@ -324,8 +324,10 @@ namespace ElementCellTypes {
                             [parentId]: pNode?.value,
                         };
 
-                        for (const othersKey in others) {
-                            initParam[othersKey] = node[othersKey];
+                        if (cellType.useBinding) {
+                            for (const othersKey of cellType.bindingOptions.CustomColumns) {
+                                initParam[othersKey] = node[othersKey];
+                            }
                         }
 
                         return initParam;
