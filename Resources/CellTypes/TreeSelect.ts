@@ -87,7 +87,7 @@ namespace ElementCellTypes {
                         collapse-tags-tooltip
                         popper-class="${popperClass}"
                         default-first-option
-                        ref="elTreeSelect"
+                        ref="elInput"
                         @change="handleChange"
                         @blur="handleBlur"
                     />`,
