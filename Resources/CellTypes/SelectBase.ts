@@ -19,6 +19,7 @@ namespace ElementCellTypes {
     const ValueColumnName = "value";
     const LabelColumnName = "label";
     const separator = ',';
+    const dropDownButton = "dropDownButton";
 
     export class SelectCellTypeBase<T extends ISelectCellTypeBaseParam> extends InputCellTypeBase<T> {
 
@@ -161,8 +162,13 @@ namespace ElementCellTypes {
         }
 
         public onEditEndInListview(): void {
+            //关闭动画，不然有时候在退出编辑状态时，dropdown会在屏幕左上角闪一下
+            document.documentElement.style.setProperty('--el-transition-duration', "0s");
             this.closeDropDown();
             this._isDropDownOpened = false;
+            setTimeout(() => {
+                document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
+            });
             super.onEditEndInListview();
         }
 
@@ -197,17 +203,11 @@ namespace ElementCellTypes {
         }
 
         public closeDropDown() {
-            if (this._isDropDownOpened) {
-                //toggleMenu可能有动画，比较慢，两列select，一列打开dropdown，点击另一列，dropdown会在屏幕左上角闪一下
-                //this.vue.$refs.elInput.toggleMenu();
-                this.getDropDownElement().css('display', 'none');
-            }
+            throw "Need implementation";
         }
 
         public openDropDown() {
-            if (!this._isDropDownOpened) {
-                this.vue.$refs.elInput.toggleMenu();
-            }
+            throw "Need implementation";
         }
 
         public isReservedKeyInListview(event: KeyboardEvent): boolean {
@@ -220,7 +220,6 @@ namespace ElementCellTypes {
                 event.code === 'ArrowLeft' ||
                 event.code === 'ArrowRight' ||
                 (this._isDropDownOpened && event.code === 'Enter');
-
         }
 
         private _iconWidth = 14;
@@ -270,14 +269,22 @@ namespace ElementCellTypes {
                 10;
         }
 
-        public isReservedLocationInListview(x: number, y: number, cellRect: Forguncy.Plugin.Rect): boolean {
-            return true;
+        public getHitTestType(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): string {
+            if (context.cellState.isInvisible ||
+                context.cellState.isReadOnly ||
+                context.cellState.isDisabled) {
+                return null;
+            }
+
+            if (this.showDropDownIcon(context) && x > cellRect.x + cellRect.width - this.getIconWidth()) {
+                return dropDownButton;
+            }
+
+            return null;
         }
 
         public onMouseMoveInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
-            if (!context.cellState.isInvisible &&
-                !context.cellState.isReadOnly &&
-                !context.cellState.isDisabled) {
+            if (hitInfo?.type === dropDownButton) {
                 context.cursor = 'pointer';
             }
             super.onMouseMoveInListview(hitInfo, context);
@@ -285,9 +292,7 @@ namespace ElementCellTypes {
 
         public onClickInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
             super.onClickInListview(hitInfo, context);
-            if (!context.cellState.isInvisible &&
-                !context.cellState.isReadOnly &&
-                !context.cellState.isDisabled) {
+            if (hitInfo?.type === dropDownButton) {
                 this.listview.startEdit();
             }
         }

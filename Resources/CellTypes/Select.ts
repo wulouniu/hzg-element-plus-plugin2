@@ -436,6 +436,18 @@ namespace ElementCellTypes {
             super.reload();
         }
 
+        public closeDropDown() {
+            if (this._isDropDownOpened) {
+                this.vue.$refs.elInput.toggleMenu();
+            }
+        }
+
+        public openDropDown() {
+            if (!this._isDropDownOpened) {
+                this.vue.$refs.elInput.toggleMenu();
+            }
+        }
+
         //RunTimeMethod
         public SetDataSourceByStringArray(dataSource: string[]) {
             if (!dataSource) {

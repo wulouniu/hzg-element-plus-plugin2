@@ -526,6 +526,7 @@ declare namespace Forguncy.Plugin {
         onEditStartInListview(): void;
         onDestroyInListview(): void;
         isReservedKeyInListview(event: KeyboardEvent): boolean;
+        getHitTestType(x: number, y: number, cellRect: Rect, context: ListviewContext): string;
         onMouseEnterInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
         onMouseLeaveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
         onMouseDownInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
@@ -583,7 +584,7 @@ declare namespace Forguncy.Plugin {
         row?: number;
         col?: number;
         cellRect?: Rect;
-        isReservedLocation?: boolean;
+        type?: string;
     }
 
     /**
