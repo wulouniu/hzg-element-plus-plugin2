@@ -351,12 +351,21 @@
             return number;
         }
 
-        public destroy() {
+        private _destroy() {
             this._vueApp?.unmount();
             this._fontDom = null;
             this.fontSelector = null;
             this._styleContainerIdSet.forEach(eid => document.getElementById(eid)?.remove());
+        }
+
+        public destroy() {
+            this._destroy();
             super.destroy();
+        }
+
+        public onDestroyInListview() {
+            this._destroy();
+            super.onDestroyInListview();
         }
 
         public getIconComponent(icon: Icon, callback: Function) {
@@ -576,7 +585,7 @@
         public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true, userAction = false) {
             cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource, userAction) => {
                 callBack(dataSource, userAction);
-            }, true);
+            }, !cellType.isInListview);
         }
     }
 }

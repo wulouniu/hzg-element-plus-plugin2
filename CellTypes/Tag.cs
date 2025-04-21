@@ -38,6 +38,7 @@ namespace ElementUI
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Tag.png")]
     [OrderWeight((int)Utils.OrderWeight.Tag)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.TagCellTypeDesigner, ElementUI")]
     public class Tag : InputCellTypeBase, ISupportReadOnly
     {

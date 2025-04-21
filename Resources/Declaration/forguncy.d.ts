@@ -2631,6 +2631,10 @@ declare namespace Forguncy {
          * ```
          */
         showColumns(columns: (string | number)[]): void;
+
+        refresh(): void;
+        startEdit(): void;
+        endEdit(): void;
     }
 
     /**

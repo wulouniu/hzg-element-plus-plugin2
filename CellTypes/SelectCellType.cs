@@ -47,6 +47,7 @@ namespace ElementUI
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Select.png")]
     [OrderWeight((int)Utils.OrderWeight.Select)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.SelectCellTypeDesigner, ElementUI")]
     public class SelectCellType : InputCellTypeBase
     {

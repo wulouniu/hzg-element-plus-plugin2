@@ -34,6 +34,7 @@ namespace ElementUI
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TreeSelect.png")]
     [OrderWeight((int)Utils.OrderWeight.TreeSelect)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.TreeSelectCellTypeDesigner, ElementUI")]
     public class TreeSelectCellType : InputCellTypeBase
     {

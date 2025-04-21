@@ -37,6 +37,7 @@ namespace ElementUI
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Cascader.png")]
     [OrderWeight((int)Utils.OrderWeight.Cascader)]
+    [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.CascaderCellTypeDesigner, ElementUI")]
     public class CascaderCellType : InputCellTypeBase
     {

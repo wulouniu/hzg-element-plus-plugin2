@@ -1,10 +1,5 @@
-﻿/// <reference path = "Base.ts" />
+﻿/// <reference path = "SelectBase.ts" />
 namespace ElementCellTypes {
-
-    interface INormalItem {
-        value: any;
-        label: any;
-    }
 
     interface IfilterInServerOptions {
         defaultMaxOptionsCount: number;
@@ -13,28 +8,20 @@ namespace ElementCellTypes {
         loadingText: string;
     }
 
-    interface ISelectCellTypeParam extends IInputCellTypeBaseParam {
-        useBinding: boolean;
-        options: INormalItem[];
-        bindingOptions: any;
+    interface ISelectCellTypeParam extends ISelectCellTypeBaseParam {
         placeholder: string;
         IsDisabled: boolean;
         clearable: boolean;
         collapseTags: boolean;
         filterable: boolean;
-        multiple: boolean;
-        allowCreate: boolean;
         reserveKeyword: boolean;
-        multipleLimit: number;
         noMatchText: string;
         noDataText: string;
         filterInServer: boolean;
         filterInServerOptions: IfilterInServerOptions;
-        AllowAddEmptyItem: boolean;
-        EmptyItemLabel: string;
     }
 
-    export class SelectCellType extends InputCellTypeBase<ISelectCellTypeParam> {
+    export class SelectCellType extends SelectCellTypeBase<ISelectCellTypeParam> {
 
         private _labelWithValueDict: Map<string, any> = new Map<string, any>();
 
@@ -95,7 +82,10 @@ namespace ElementCellTypes {
                 remoteFilterBinding = ':remote-method="remoteMethod"';
             }
             const { CssClassName } = this.CellElement;
-            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+            let popperClass = CssClassName ? `${CssClassName}-popper` : "";
+            if (self.isInListview) {
+                popperClass += " " + this.uId;
+            }
             const option = {
                 template: `
 <el-select
@@ -122,6 +112,7 @@ namespace ElementCellTypes {
     ref="elInput"
     @change="handleChange"
     @blur="handleBlur"
+    @visible-change="handleDropdownOpen"
      style="height:100%;width:100%">
         <el-option
               style="font-size:${fontSize}px;"
@@ -158,20 +149,31 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     handleChange() {
-                        self.commitValue();
-                        self.validate();
+                        if (!self.isInListview) {
+                            self.commitValue();
+                            self.validate();
+                        }
                     },
                     handleBlur() {
-                        // Fix FORGUNCY-20241 Selector's dropdown pops up quickly and then closes when data validation failed
-                        const hasErrorTooltip = $(".tooltip", self.getContainer().parent()).length;
-                        if (!hasErrorTooltip) {
-                            if (this.filterable) {
-                                this.filterable = false;
-                                self.validate();
-                                this.$nextTick(() => (this.filterable = true));
-                            } else {
-                                self.validate();
+                        if (!self.isInListview) {
+                            // Fix FORGUNCY-20241 Selector's dropdown pops up quickly and then closes when data validation failed
+                            const hasErrorTooltip = $(".tooltip", self.getContainer().parent()).length;
+                            if (!hasErrorTooltip) {
+                                if (this.filterable) {
+                                    this.filterable = false;
+                                    self.validate();
+                                    this.$nextTick(() => (this.filterable = true));
+                                } else {
+                                    self.validate();
+                                }
                             }
+                        }
+                    },
+                    handleDropdownOpen(visible: boolean) {
+                        if (visible) {
+                            self.onDropDownOpen();
+                        } else {
+                            self.onDropDownClose();
                         }
                     },
                     getValue() {
@@ -359,18 +361,30 @@ namespace ElementCellTypes {
                 }
             }
 
-            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
+            const setPlaceholder = value => {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
-            });
-            this.watchOnFormulaResultChanged(cellType.noDataText, value => {
-                this.vue.noDataText = this.isEmpty(value)  ? " " : value.toString();
-            });
-            this.watchOnFormulaResultChanged(cellType.noMatchText, value => {
+            };
+            const setNoDataText = value => {
+                this.vue.noDataText = this.isEmpty(value) ? " " : value.toString();
+            };
+            const setNoMatchText = value => {
                 this.vue.noMatchText = this.isEmpty(value) ? " " : value.toString();
-            });
-            this.watchOnFormulaResultChanged(cellType.filterInServerOptions.loadingText, value => {
+            };
+            const setLoadingText = value => {
                 this.vue.loadingText = this.isEmpty(value) ? " " : value.toString();
-            });
+            };
+            if (this.isInListview) {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
+                this.watchOnFormulaResultChanged(cellType.noDataText, setNoDataText);
+                this.watchOnFormulaResultChanged(cellType.noMatchText, setNoMatchText);
+                this.watchOnFormulaResultChanged(cellType.filterInServerOptions.loadingText, setLoadingText);
+            } else {
+                setPlaceholder(this.evaluateFormula(cellType.placeholder));
+                setNoDataText(this.evaluateFormula(cellType.noDataText));
+                setNoMatchText(this.evaluateFormula(cellType.noMatchText));
+                setLoadingText(this.evaluateFormula(cellType.filterInServerOptions.loadingText));
+            }
+
             super.onPageLoaded(info);
         }
 
@@ -382,7 +396,7 @@ namespace ElementCellTypes {
             };
         }
         private getSelectedText() {
-            const {value} = this.vue;
+            const { value } = this.vue;
             if (Array.isArray(value)) {
                 return value.map(v => this._labelWithValueDict.has(v) ? this._labelWithValueDict.get(v) : v).join(",");
             } else {
@@ -401,23 +415,28 @@ namespace ElementCellTypes {
         }
 
         public preReload() {
-            const cellType = <ISelectCellTypeParam>this.CellElement.CellType;
-
-            this.clearBindingDataSourceValueCache(cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
+            this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
                 distinct: true
             });
+
+            super.preReload();
         }
 
         public reload() {
-            if (this.cellType.filterable && this.cellType.filterInServer) {
-                SupportDataSourceCellType.refreshDataWithOption(this, this.cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), this.defaultQueryDataOption, false, false);
-                return;
+            if (this.vue) {
+                if (this.cellType.filterable && this.cellType.filterInServer) {
+                    SupportDataSourceCellType.refreshDataWithOption(this, this.cellType.bindingOptions, (dataSource, userAction) => this.setDataSource(dataSource, userAction), this.defaultQueryDataOption, false, false);
+                    return;
+                }
+                if (this.cellType.useBinding) {
+                    this.ReloadBindingItems();
+                }
             }
-            if (this.cellType.useBinding) {
-                this.ReloadBindingItems();
-            }
+
+            super.reload();
         }
 
+        //RunTimeMethod
         public SetDataSourceByStringArray(dataSource: string[]) {
             if (!dataSource) {
                 dataSource = [];
@@ -432,6 +451,7 @@ namespace ElementCellTypes {
             this.setDataSource(objSource, false);
         }
 
+        //RunTimeMethod
         public SetDataSourceByObjArray(dataSource: any[], valueProperty: string, labelProperty: string) {
             if (!dataSource) {
                 dataSource = [];
@@ -450,8 +470,8 @@ namespace ElementCellTypes {
             this.setDataSource(objSource, false);
         }
 
+        //RunTimeMethod
         public Focus() {
-            console.log("setFocus")
             this.vue.$refs.elInput.focus();
         }
 
@@ -460,11 +480,11 @@ namespace ElementCellTypes {
         }
 
         public hasFocus() {
-            console.log(123, "hasFocus");
             const dom = $(".el-input__inner", this.vueContainer);
             return dom.length && document.activeElement === dom[0];
         }
 
+        //RunTimeMethod
         public GetSelectedText() {
             return {
                 SelectedText: this.getSelectedText()

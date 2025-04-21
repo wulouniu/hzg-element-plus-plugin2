@@ -508,6 +508,82 @@ declare namespace Forguncy.Plugin {
          * <cn>是否是附件单元格</cn>
          */
         isAttachmentCell(): boolean;
+
+        get isInListview(): boolean;
+        get listview(): ListView;
+        getListviewOptions(): ListviewOptions;
+        getTextByValue(value: any, context?: ListviewContext): string;
+        getValueByText(text: any, context?: ListviewContext): any;
+        validateValueInListview(value: any, context: ListviewContext): string;
+        paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: any, context: ListviewContext);
+        getAutoFitHeight(value: any, text: string, cellStyle: any, zoomFactor: number, context: ListviewContext): number;
+        getAutoFitWidth(value: any, text: string, cellStyle: any, zoomFactor: number, context: ListviewContext): number;
+        onListviewLoaded(): void;
+        selectAll(): void;
+        moveCursorToEnd(): void;
+        setDropDownAttribute(elements: HTMLElement[]): void;
+        onEditEndInListview(): void;
+        onEditStartInListview(): void;
+        onDestroyInListview(): void;
+        isReservedKeyInListview(event: KeyboardEvent): boolean;
+        onMouseEnterInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        onMouseLeaveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        onMouseDownInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        onMouseUpInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        onMouseMoveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        onClickInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+    }
+
+    export class ListviewImageHelper {
+        paintSvg(url: string, color: string, ctx: CanvasRenderingContext2D, rect: Rect, context: ListviewContext);
+    } 
+
+    export interface ListviewOptions {
+        /**
+         * 在表格中使用时，是否支持编辑值
+         */
+        allowEdit?: boolean;
+        /**
+         * 在表格中使用时，是否支持进入编辑状态
+         */
+        allowEnterEditModeInListview?: boolean;
+        /**
+         * 在表格中使用时，是否支持键盘输入字符
+         */
+        acceptsTextInput?: boolean;
+        /**
+         * 值与显示文本是否不同。比如，选择器的值字段和显示字段是不同的字段。
+         */
+        isValueAndTextDifferent?: boolean;
+    }
+
+    export interface ListviewContext {
+        rowIndex?: number;
+        imageHelper?: ListviewImageHelper;
+        cursor?: string;
+        cellState?: ListviewCellState;
+    }
+
+    export interface ListviewCellState {
+        isDisabled?: boolean;
+        isInvisible?: boolean;
+        isReadOnly?: boolean;
+    }
+
+    export interface Rect {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+    }
+
+    export interface IHitTestCellTypeHitInfo {
+        x?: number;
+        y?: number;
+        row?: number;
+        col?: number;
+        cellRect?: Rect;
+        isReservedLocation?: boolean;
     }
 
     /**
@@ -564,7 +640,8 @@ declare namespace Forguncy.Plugin {
         /**
          * <cn>排序参数</cn>
          */
-        orderBySqlParams?: IOrderBySqlParam[]
+        orderBySqlParams?: IOrderBySqlParam[],
+        ignoreParamInListview?: boolean;
     }
     /**
     * <cn>排序参数</cn>
@@ -775,6 +852,11 @@ declare namespace Forguncy.Plugin {
          * ```
          */
         static registerCellType(identifier: string, celltype: Function): void;
+    }
+
+    class WrongParseResult {
+        constructor(text: string);
+        toString(): string;
     }
 
     /**

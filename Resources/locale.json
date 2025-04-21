@@ -413,6 +413,12 @@
     "ja": "The upload of the folder contains '|', and the file will be uploaded to the root path.",
     "kr": "The upload of the folder contains '|', and the file will be uploaded to the root path."
   },
+  "Select_ValueNotInList": {
+    "en": "That value is not found in the list of items.",
+    "cn": "没有包含在项目列表里。",
+    "ja": "その値は項目リストに含まれていません。",
+    "kr": "값이 항목 목록에 포함되어 있지 않습니다."
+  },
   //preview
   "CalendarCellType_DefaultFormatString": {
     "en": "yyyy MM",
