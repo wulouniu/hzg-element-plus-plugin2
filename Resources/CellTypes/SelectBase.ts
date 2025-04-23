@@ -276,7 +276,7 @@ namespace ElementCellTypes {
                 10;
         }
 
-        public getHitTestType(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): string {
+        public getHitTestTypeInListview(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): string {
             if (context.cellState.isInvisible ||
                 context.cellState.isReadOnly ||
                 context.cellState.isDisabled) {
