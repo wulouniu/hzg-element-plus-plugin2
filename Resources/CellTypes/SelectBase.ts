@@ -174,11 +174,14 @@ namespace ElementCellTypes {
         public onEditEndInListview(): void {
             //关闭动画，不然有时候在退出编辑状态时，dropdown会在屏幕左上角闪一下
             document.documentElement.style.setProperty('--el-transition-duration', "0s");
-            this.closeDropDown();
-            this._isDropDownOpened = false;
-            setTimeout(() => {
-                document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
-            });
+            try {
+                this.closeDropDown();
+                this._isDropDownOpened = false;
+            } finally {
+                setTimeout(() => {
+                    document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
+                });
+            }
             super.onEditEndInListview();
         }
 
