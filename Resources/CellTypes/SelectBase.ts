@@ -3,6 +3,7 @@ namespace ElementCellTypes {
     export interface INormalItem {
         value: any;
         label: any;
+        parentValue: any;
     }
 
     export interface ISelectCellTypeBaseParam extends IInputCellTypeBaseParam {
@@ -12,19 +13,16 @@ namespace ElementCellTypes {
         multiple: boolean;
         multipleLimit: number;
         allowCreate: boolean;
-        AllowAddEmptyItem: boolean;
-        EmptyItemLabel: string;
     }
 
-    const ValueColumnName = "value";
-    const LabelColumnName = "label";
-    const separator = ',';
     const dropDownButton = "dropDownButton";
 
     export class SelectCellTypeBase<T extends ISelectCellTypeBaseParam> extends InputCellTypeBase<T> {
 
         protected _isDropDownOpened: boolean;
         protected _cachedValueAndText: INormalItem[];
+        protected _settedValueAndText: INormalItem[];
+        protected _separator = ',';
 
         public getListviewOptions(): Forguncy.Plugin.ListviewOptions {
             return {
@@ -71,71 +69,83 @@ namespace ElementCellTypes {
             this.cacheValueAndTextForListview();
         }
 
-        private get cachedValueAndText(): INormalItem[] {
-            return this.cellType.useBinding ? this._cachedValueAndText : this.cellType.options;
+        protected get cachedValueAndText(): INormalItem[] {
+            if (this.cellType.useBinding) {
+                return this._cachedValueAndText;
+            } else {
+                if (!this._settedValueAndText) {
+                    this._settedValueAndText = this.getSettedValueAndText();
+                }
+                return this._settedValueAndText;
+            }
+        }
+
+        protected getSettedValueAndText(): INormalItem[] {
+            throw "Need implementation";
         }
 
         public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
-            if (value instanceof Forguncy.Plugin.WrongParseResult) {
+            if (this.isEmpty(value) || value instanceof Forguncy.Plugin.WrongParseResult) {
                 return '';
-            }
-
-            if (this.isEmpty(value) && this.cellType.AllowAddEmptyItem) {
-                return this.cellType.EmptyItemLabel ?? '';
             }
 
             let values = [value];
             if (this.cellType.multiple && typeof value === 'string') {
-                values = value.split(separator);
+                values = value.split(this._separator);
             }
 
             const texts = values.map(v => {
-                const item = this.cachedValueAndText?.find(pair => pair[ValueColumnName] == v);
-                let text = '';
-                if (item) {
-                    text = item[LabelColumnName] ?? '';
-                } else if (this.cellType.allowCreate) {
-                    text = v;
-                }
+                const text = this.getOneTextByValue(v, context);
                 return super.getTextByValue(text, context);
             });
-            return texts.join(separator);
+            return texts.join(this._separator);
+        }
+
+        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            const item = this.cachedValueAndText?.find(pair => pair.value == value);
+            let text = '';
+            if (item) {
+                text = item.label ?? '';
+            } else if (this.cellType.allowCreate) {
+                text = value;
+            }
+            return text;
         }
 
         public getValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): any {
-            if (this.isEmpty(text) ||
-                (this.cellType.AllowAddEmptyItem && text === this.cellType.EmptyItemLabel)) {
+            if (this.isEmpty(text)) {
                 return null;
             }
 
             let texts = [text];
             if (this.cellType.multiple && typeof text === 'string') {
-                texts = text.split(separator);
+                texts = text.split(this._separator);
             }
 
-            let cantParse = false;
-            const values = texts.map(t => {
-                const pair = this.cachedValueAndText?.find(pair => pair[LabelColumnName] == t);
-                if (!pair) {
-                    if (this.cellType.allowCreate) {
-                        return t;
-                    } else {
-                        cantParse = true;
-                        return null;
-                    }
-                }
-                return pair[ValueColumnName];
-            });
-
-            if (cantParse) {
+            let values: any[];
+            try {
+                values = texts.map(t => this.getOneValueByText(t, context));
+            } catch {
                 return new Forguncy.Plugin.WrongParseResult(text);
             }
 
             if (this.cellType.multiple) {
-                return values.join(separator);
+                return values.join(this._separator);
             } else {
                 return values[0];
             }
+        }
+
+        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): string {
+            const pair = this.cachedValueAndText?.find(pair => pair.label == text);
+            if (!pair) {
+                if (this.cellType.allowCreate) {
+                    return text;
+                } else {
+                    throw 'cant Parse';
+                }
+            }
+            return pair.value;
         }
 
         public validateValueInListview(value: any, context?: Forguncy.Plugin.ListviewContext): string {
@@ -150,10 +160,10 @@ namespace ElementCellTypes {
 
             let values = [value];
             if (this.cellType.multiple && typeof value === 'string') {
-                values = value.split(separator);
+                values = value.split(this._separator);
             }
             const isInvalid = values.some(v => {
-                const item = this.cachedValueAndText?.find(pair => pair[ValueColumnName] == v);
+                const item = this.cachedValueAndText?.find(pair => pair.value == v);
                 return !item;
             });
             if (isInvalid) {
@@ -174,27 +184,21 @@ namespace ElementCellTypes {
 
         public onEditStartInListview(): void {
             this.openDropDown();
-            this._isDropDownOpened = true;
             super.onEditStartInListview();
         }
 
-        private _cachedValue: any;
         public onDropDownOpen() {
             this._isDropDownOpened = true;
-
-            if (this.isInListview) {
-                this._cachedValue = this.getValueFromElement();
-            }
         }
 
         public onDropDownClose() {
             this._isDropDownOpened = false;
 
             if (this.isInListview) {
-                const value = this.getValueFromElement();
-                if (value != this._cachedValue) {
+                //不加setTimeout的话，Cascader在输入搜索+Enter选中时，不能选中值
+                setTimeout(() => {
                     this.listview.endEdit();
-                }
+                });
             }
         }
 

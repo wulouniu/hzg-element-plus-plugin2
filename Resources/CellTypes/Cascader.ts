@@ -1,15 +1,14 @@
-﻿/// <reference path = "Base.ts" />
+﻿/// <reference path = "SelectBase.ts" />
 namespace ElementCellTypes {
     enum ExpendTrigger {
         Click,
         Hover
     }
-    interface ITreeNode {
-        value: any;
-        label: any;
+    interface ITreeNode extends INormalItem {
         children: ITreeNode[];
     }
-    interface ICascaderCellTypeParam extends IInputCellTypeBaseParam {
+
+    interface ICascaderCellTypeParam extends ISelectCellTypeBaseParam {
         useBinding: boolean;
         options: ITreeNode[];
         bindingOptions: any;
@@ -27,13 +26,35 @@ namespace ElementCellTypes {
         tagType: "success" | "info" | "warning" | "danger";
     }
 
-    export class CascaderCellType extends InputCellTypeBase<ICascaderCellTypeParam> {
+    export class CascaderCellType extends SelectCellTypeBase<ICascaderCellTypeParam> {
+
+        constructor(...params: any[]) {
+            super(...params);
+
+            if (this.cellType.multiple) {
+                this.cellType.emitPath = false;
+            }
+        }
+
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
 
-        private configTreeNodes(nodes: ITreeNode[]): void {
+        private _options: ITreeNode[];
+        private get staticOptions(): ITreeNode[] {
+            if (!this._options) {
+                if (!this.cellType.useBinding && this.cellType.options) {
+                    this._options = this.cellType.options;
+                    this.configTreeNodes(this._options);
+                } else {
+                    this._options = [];
+                }
+            }
+            
+            return this._options;
+        }
 
+        private configTreeNodes(nodes: ITreeNode[]): void {
             for (let node of nodes) {
                 node.label = this.getApplicationResource(node.label);
                 if (node.children) {
@@ -46,19 +67,15 @@ namespace ElementCellTypes {
             const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
             const cellType = this.cellType;
-            let options = [];
-            if (!cellType.useBinding && cellType.options) {
-                this.configTreeNodes(cellType.options);
-                options = cellType.options;
-            }
             this.addCustomClass("el-cascader-custom");
 
-            const emitPath = cellType.emitPath && !cellType.multiple;
-
-            const valueIsArrayStructure = emitPath || cellType.multiple;
+            const valueIsArrayStructure = cellType.emitPath || cellType.multiple;
 
             const { CssClassName } = this.CellElement;
-            const popperClass = CssClassName ? `${CssClassName}-popper` : "";
+            let popperClass = CssClassName ? `${CssClassName}-popper` : "";
+            if (self.isInListview) {
+                popperClass += " " + this.uId;
+            }
 
             const option = {
                 template: `
@@ -78,6 +95,7 @@ popper-class="${popperClass}"
 ref="elInput"
 @change="handleChange"
 @blur="handleBlur"
+@visible-change="handleDropdownOpen"
 >
     ${nodeStr ? "<template #default='{ node, data }'>" + nodeStr + "</template>" : ""}
 </el-cascader>
@@ -89,14 +107,14 @@ ref="elInput"
                         props: {
                             expandTrigger: cellType.expandTrigger === ExpendTrigger.Click ? "click" : "hover",
                             multiple: cellType.multiple,
-                            emitPath: !!emitPath,
+                            emitPath: !!cellType.emitPath,
                             checkStrictly: cellType.checkStrictly
                         },
-                        options: options,
+                        options: self.staticOptions,
                         tagType: cellType.tagType,
                         placeholder: undefined,
                         clearable: cellType.clearable,
-                        showAllLevels: cellType.showAllLevels ? true : false,
+                        showAllLevels: !!cellType.showAllLevels,
                         collapseTags: cellType.collapseTags,
                         separator: undefined,
                         filterable: cellType.filterable
@@ -104,11 +122,22 @@ ref="elInput"
                 },
                 methods: {
                     handleChange() {
-                        self.commitValue();
-                        self.validate();
+                        if (!self.isInListview) {
+                            self.commitValue();
+                            self.validate();
+                        }
                     },
                     handleBlur() {
-                        self.validate();
+                        if (!self.isInListview) {
+                            self.validate();
+                        }
+                    },
+                    handleDropdownOpen(visible: boolean) {
+                        if (visible) {
+                            self.onDropDownOpen();
+                        } else {
+                            self.onDropDownClose();
+                        }
                     },
                     getValue() {
                         const value = this.value;
@@ -206,25 +235,171 @@ ref="elInput"
 
             self.ReloadBindingItems();
 
-            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
+            const setPlaceholder = value => {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
-            });
-            this.watchOnFormulaResultChanged(cellType.separator, value => {
-                this.vue.separator = value?.toString();
-            });
+            };
+            const setSeparator = value => {
+                this.vue.separator = this.isEmpty(value) ? " " : value.toString();
+            };
+            if (this.isInListview) {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
+                this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
+            } else {
+                setPlaceholder(this.evaluateFormula(cellType.placeholder));
+                setSeparator(this.evaluateFormula(cellType.separator));
+            }
+
             super.onPageLoaded(info);
         }
 
         public ReloadBindingItems() {
             const cellType = this.cellType;
-            if (cellType.useBinding) {
+            if (this.vue && cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
                     data => this.setDataSource(TreeHelper.build(data)));
             }
         }
 
+        public preReload() {
+            this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, null);
+
+            this._listviewOptionsCache = null;
+            super.preReload();
+        }
+
         public reload() {
             this.ReloadBindingItems();
+
+            super.reload();
+        }
+
+        protected getSettedValueAndText(): INormalItem[] {
+            const options = this.staticOptions;
+            TreeHelper.fillParentValue(<INode[]><any>options);
+            return <INormalItem[]><any>TreeHelper.flat(options);
+        }
+
+        private _listviewOptionsCache: ITreeNode[];
+        private get listviewOptionsCache(): ITreeNode[] {
+            if (this.cellType.useBinding) {
+                if (!this._listviewOptionsCache) {
+                    this._listviewOptionsCache = TreeHelper.build(this._cachedValueAndText);
+                }
+                return this._listviewOptionsCache;
+            } else {
+                return this.staticOptions;
+            }
+        }
+
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.isEmpty(value)) {
+                return '';
+            }
+
+            if (this.cellType.emitPath) {
+                const nodes = this.getFullPathNodes(value);
+                if (!nodes) {
+                    return '';
+                }
+                if (this.cellType.showAllLevels) {
+                    return nodes.map(n => n.label).join(this.cellType.separator);
+                } else {
+                    return nodes[nodes.length - 1].label;
+                }
+            }
+
+            return super.getTextByValue(value, context);
+        }
+
+        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.cellType.showAllLevels) {
+                return this.getFullPathNodes(value)
+                    ?.map(n => n.label)
+                    ?.join(this.cellType.separator) ?? '';
+            } else {
+                return super.getOneTextByValue(value, context);
+            }
+        }
+
+        private getFullPathNodes(value: any, isText: boolean = false): INormalItem[] {
+            const nodes: INormalItem[] = [];
+            if ((!isText && this.cellType.emitPath) || (isText && this.cellType.showAllLevels)) {
+                const values = (value + '').split(isText ? this.cellType.separator : this._separator);
+                let options = this.listviewOptionsCache;
+                for (let i = 0; i < values.length; i++) {
+                    if (!options) {
+                        return null;
+                    }
+                    const item = isText ?
+                        options.find(o => o.label == values[i]) :
+                        options.find(o => o.value == values[i]);
+                    if (!item) {
+                        return null;
+                    }
+                    nodes.push(item);
+                    options = item.children;
+                }
+            } else {
+                let child = value;
+                while (!this.isEmpty(child)) {
+                    const item = isText ?
+                        this.cachedValueAndText?.find(pair => pair.label == child) :
+                        this.cachedValueAndText?.find(pair => pair.value == child);
+                    if (!item) {
+                        return null;
+                    }
+                    nodes.unshift(item);
+                    isText = false;
+                    child = item.parentValue;
+                }
+            }
+            return nodes;
+        }
+
+        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.cellType.showAllLevels || this.cellType.emitPath) {
+                const nodes = this.getFullPathNodes(text, true);
+                if (!nodes) {
+                    throw 'cant Parse';
+                }
+                if (this.cellType.emitPath) {
+                    return nodes.map(n => n.value).join(this._separator);
+                } else {
+                    return nodes[nodes.length - 1].value;
+                }
+            }
+
+            return super.getOneValueByText(text, context);
+        }
+
+        public validateValueInListview(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.cellType.emitPath &&
+                !this.isEmpty(value) &&
+                !(value instanceof Forguncy.Plugin.WrongParseResult)) {
+                const nodes = this.getFullPathNodes(value);
+                if (!nodes) {
+                    return this.getPluginResource("Select_ValueNotInList");
+                }
+            }
+
+            return super.validateValueInListview(value, context);
+        }
+
+        public closeDropDown() {
+            if (this._isDropDownOpened) {
+                this.vue.$refs.elInput.togglePopperVisible(false);
+            }
+        }
+
+        public openDropDown() {
+            if (!this._isDropDownOpened) {
+                this.vue.$refs.elInput.togglePopperVisible(true);
+            }
+        }
+
+        public setFocus() {
+            const dom = $(".el-input__inner", this.vueContainer);
+            return dom.length && dom.focus();
         }
 
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {

@@ -19,11 +19,26 @@ namespace ElementCellTypes {
         noDataText: string;
         filterInServer: boolean;
         filterInServerOptions: IfilterInServerOptions;
+        AllowAddEmptyItem: boolean;
+        EmptyItemLabel: string;
     }
 
     export class SelectCellType extends SelectCellTypeBase<ISelectCellTypeParam> {
 
         private _labelWithValueDict: Map<string, any> = new Map<string, any>();
+
+        private _options: INormalItem[];
+        private get staticOptions(): INormalItem[] {
+            if (!this._options) {
+                if (!this.cellType.useBinding && this.cellType.options) {
+                    this._options = this.cellType.options.map(o => this.convertOption(o));
+                } else {
+                    this._options = [];
+                }
+            }
+
+            return this._options;
+        }
 
         public setDataSource(dataSource: any[], userAction: boolean) {
             if (userAction) {
@@ -66,12 +81,12 @@ namespace ElementCellTypes {
 
             const cellType = this.cellType;
             this.addCustomClass("el-select-custom");
-            let options = [];
+            const options = this.staticOptions;
             let emptyValues = undefined;
-            if (cellType.options && !cellType.useBinding) {
-                options = cellType.options.map(o => {
-                    this._labelWithValueDict.set(o.value ?? "", o.label);
-                    return self.convertOption(o);
+            self._labelWithValueDict.clear();
+            if (options.length > 0) {
+                options.forEach(o => {
+                    self._labelWithValueDict.set(o.value ?? "", o.label);
                 });
                 if (options.some(op => this.isEmpty(op.value))) {
                     emptyValues = [null, undefined];
@@ -324,8 +339,9 @@ namespace ElementCellTypes {
                     setOptions(options) {
                         if (options) {
                             this.options = options.map(o => {
-                                self._labelWithValueDict.set(o.value ?? "", o.label);
-                                return self.convertOption(o);
+                                const newOption = self.convertOption(o);
+                                self._labelWithValueDict.set(o.value ?? "", newOption.label);
+                                return newOption;
                             });
                         } else {
                             this.options = [];
@@ -434,6 +450,27 @@ namespace ElementCellTypes {
             }
 
             super.reload();
+        }
+
+        protected getSettedValueAndText(): INormalItem[] {
+            return this.staticOptions;
+        }
+
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.isEmpty(value) && this.cellType.AllowAddEmptyItem) {
+                return this.cellType.EmptyItemLabel ?? '';
+            }
+
+            return super.getTextByValue(value, context);
+        }
+
+        public getValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): any {
+            if (this.isEmpty(text) ||
+                (this.cellType.AllowAddEmptyItem && text === this.cellType.EmptyItemLabel)) {
+                return null;
+            }
+
+            return super.getValueByText(text, context);
         }
 
         public closeDropDown() {

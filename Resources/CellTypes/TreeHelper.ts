@@ -11,7 +11,7 @@
         children: ITreeNodeBase[];
     }
 
-    interface INode extends ITreeNodeBase {
+    export interface INode extends ITreeNodeBase {
         value: any;
         label: any;
         parentValue: any;
@@ -105,6 +105,13 @@
                 }
             }
             return result;
+        }
+
+        public static fillParentValue(nodes: INode[], parentValue: any = null) {
+            nodes?.forEach(n => {
+                n.parentValue = parentValue;
+                TreeHelper.fillParentValue(n.children, n.value);
+            });
         }
     }
 }

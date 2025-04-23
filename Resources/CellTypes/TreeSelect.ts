@@ -1,8 +1,6 @@
-/// <reference path = "Base.ts" />
+/// <reference path = "SelectBase.ts" />
 namespace ElementCellTypes {
-    interface ITreeNode {
-        value: any;
-        label: any;
+    interface ITreeNode extends INormalItem {
         children: ITreeNode[];
     }
 
@@ -15,7 +13,7 @@ namespace ElementCellTypes {
         showCheckBox: number;
     }
 
-    interface ITreeSelectCellTypeParam extends IInputCellTypeBaseParam {
+    interface ITreeSelectCellTypeParam extends ISelectCellTypeBaseParam {
         useBinding: boolean;
         options: ITreeNode[];
         bindingOptions: any;
@@ -30,7 +28,21 @@ namespace ElementCellTypes {
         TreeSettings: TreeSettings
     }
 
-    export class TreeSelectCellType extends InputCellTypeBase<ITreeSelectCellTypeParam> {
+    export class TreeSelectCellType extends SelectCellTypeBase<ITreeSelectCellTypeParam> {
+        private _options: ITreeNode[];
+        private get staticOptions(): ITreeNode[] {
+            if (!this._options) {
+                if (!this.cellType.useBinding && this.cellType.options) {
+                    this._options = this.cellType.options;
+                    this.configTreeNodes(this._options);
+                } else {
+                    this._options = [];
+                }
+            }
+
+            return this._options;
+        }
+
         public setDataSource(dataSource) {
             return this.vue.setOptions(dataSource);
         }
@@ -48,19 +60,15 @@ namespace ElementCellTypes {
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
 
-            let options = [];
-
-            if (!cellType.useBinding && cellType.options) {
-                this.configTreeNodes(cellType.options);
-                options = cellType.options;
-            }
-
             this.addCustomClass("el-select-custom");
 
             const self = this;
 
             const { CssClassName } = this.CellElement;
-            const popperClass = CssClassName ? `${CssClassName}-popper` : `${this.ID}-popper`;
+            let popperClass = CssClassName ? `${CssClassName}-popper` : `${this.ID}-popper`;
+            if (self.isInListview) {
+                popperClass += " " + this.uId;
+            }
 
             this.fontSelector = [".el-select__wrapper"];
 
@@ -90,6 +98,7 @@ namespace ElementCellTypes {
                         ref="elTreeSelect"
                         @change="handleChange"
                         @blur="handleBlur"
+                        @visible-change="handleDropdownOpen"
                     />`,
                 data() {
                     // element's bug: multipleLimit cannot work properly while show checkbox.
@@ -97,7 +106,7 @@ namespace ElementCellTypes {
                     const multipleLimit = cellType.TreeSettings.showCheckBox ? 0 : cellType.multipleLimit;
                     return {
                         defaultExpandedKeys: [],
-                        options,
+                        options: self.staticOptions,
                         value: null,
                         disabled: cellType.IsDisabled,
                         placeholder: undefined,
@@ -117,11 +126,22 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     handleChange() {
-                        self.commitValue();
-                        self.validate();
+                        if (!self.isInListview) {
+                            self.commitValue();
+                            self.validate();
+                        }
                     },
                     handleBlur() {
-                        self.validate();
+                        if (!self.isInListview) {
+                            self.validate();
+                        }
+                    },
+                    handleDropdownOpen(visible: boolean) {
+                        if (visible) {
+                            self.onDropDownOpen();
+                        } else {
+                            self.onDropDownClose();
+                        }
                     },
                     getValue() {
                         if (cellType.multiple && Array.isArray(this.value)) {
@@ -177,32 +197,41 @@ namespace ElementCellTypes {
             if (cellType.useBinding) {
                 self.ReloadBindingItems();
             }
-            this.watchOnFormulaResultChanged(cellType.placeholder, value => {
+
+            const setPlaceholder = value => {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
-            });
+            };
+            if (this.isInListview) {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
+            } else {
+                setPlaceholder(this.evaluateFormula(cellType.placeholder));
+            }
+
             super.onPageLoaded(info);
         }
 
         public ReloadBindingItems() {
             const cellType = this.cellType;
-            if (cellType.useBinding) {
+            if (this.vue && cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
                     data => this.setDataSource(TreeHelper.build(data)));
             }
         }
 
         public preReload() {
-            const cellType = <ITreeSelectCellTypeParam>this.CellElement.CellType;
-
-            this.clearBindingDataSourceValueCache(cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
+            this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
                 distinct: true
             });
+
+            super.preReload();
         }
 
         public reload() {
-            if (this.cellType.useBinding) {
+            if (this.vue && this.cellType.useBinding) {
                 this.ReloadBindingItems();
             }
+
+            super.reload();
         }
 
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
@@ -252,6 +281,26 @@ namespace ElementCellTypes {
                 parentValue: i[parentValue],
             }));
             this.setDataSource(treeObj);
+        }
+
+        protected getSettedValueAndText(): INormalItem[] {
+            return <INormalItem[]><any>TreeHelper.flat(this.staticOptions);
+        }
+
+        public closeDropDown() {
+            if (this._isDropDownOpened) {
+                this.vue.$refs.elTreeSelect.blur();
+            }
+        }
+
+        public openDropDown() {
+            if (!this._isDropDownOpened) {
+                $(".el-select__input", this.vueContainer).click(); // 模拟点击
+            }
+        }
+
+        public setFocus() {
+            this.vue.$refs.elTreeSelect.focus();
         }
     }
 }
