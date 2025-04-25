@@ -8,10 +8,11 @@ using System.Windows;
 using ElementUI.Properties;
 using System.ComponentModel.DataAnnotations;
 using GrapeCity.Forguncy.Plugin.Attributes;
+using System.Linq;
 
 namespace ElementUI
 {
-    public class TimelineCellTypeDesigner : CellTypeDesigner<TimelineCellType>, ISupportPropertyInitialize
+    public class TimelineCellTypeDesigner : CellTypeDesigner<TimelineCellType>, ISupportPropertyInitialize, IStyleTemplate
     {
         private List<TimelineOptionItem> GetDefaultOptions()
         {
@@ -49,7 +50,28 @@ namespace ElementUI
             var control = new TimelineDrawingControl(drawingHelper, this.CellType, cellStyle, GetDefaultOptions());
             return control;
         }
+
         public override Size DragDropDefaultSize { get; set; } = new Size(224, 384);
+
+        public List<ImageValue> GetImageValues()
+        {
+            var imageValues = new List<ImageValue>();
+
+            if (CellType.options?.Any() != true)
+            {
+                return imageValues;
+            }
+
+            foreach (var option in CellType.options)
+            {
+                if (option.icon is ImageValue imageValue)
+                {
+                    imageValues.Add(imageValue);
+                }
+            }
+
+            return imageValues;
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Timeline.png")]

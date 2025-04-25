@@ -17,7 +17,7 @@ using System.Drawing;
 
 namespace ElementUI
 {
-    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>, ISupportPropertyInitialize
+    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>, ISupportPropertyInitialize, IStyleTemplate
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -45,6 +45,10 @@ namespace ElementUI
 
         public override System.Windows.Size DragDropDefaultSize { get; set; } = new System.Windows.Size(256, 32);
 
+        public List<ImageValue> GetImageValues()
+        {
+            return new List<ImageValue>() { this.CellType.prefixIcon as ImageValue };
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/DatePicker.png")]

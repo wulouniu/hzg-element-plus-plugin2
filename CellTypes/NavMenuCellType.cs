@@ -14,7 +14,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class NavMenuCellTypeDesigner : CellTypeDesigner<NavMenuCellType>, ISupportPropertyInitialize
+    public class NavMenuCellTypeDesigner : CellTypeDesigner<NavMenuCellType>, ISupportPropertyInitialize, IStyleTemplate
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -36,6 +36,34 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(224, 384);
+
+        private List<ImageValue> GetImageValues(IEnumerable<MenuNode> menuNodes)
+        {
+            var list = new List<ImageValue>();
+
+            if (menuNodes?.Any() != true)
+            {
+                return list;
+            }
+
+            foreach (var item in menuNodes)
+            {
+                if (item.icon is ImageValue image)
+                {
+                    list.Add(image);
+                }
+
+                list.AddRange(GetImageValues(item.children?.OfType<MenuNode>()));
+            }
+
+            return list;
+        }
+
+
+        public List<ImageValue> GetImageValues()
+        {
+            return GetImageValues(CellType.options?.OfType<MenuNode>());
+        }
     }
 
     public class MenuNodeDesigner : ObjectDesigner

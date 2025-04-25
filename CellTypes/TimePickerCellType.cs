@@ -15,7 +15,7 @@ using ElementUI.Properties;
 namespace ElementUI
 {
 
-    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>, ISupportPropertyInitialize
+    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>, ISupportPropertyInitialize, IStyleTemplate
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -44,6 +44,10 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(256, 32);
+        public List<ImageValue> GetImageValues()
+        {
+            return new List<ImageValue> { CellType.prefixIcon };
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/TimePicker.png")]

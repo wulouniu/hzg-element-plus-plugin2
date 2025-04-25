@@ -663,8 +663,8 @@ public class VirtualizedTableColumnSettingDesigner : ObjectDesigner
     }
 }
 
-public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTableCellType>, ISupportPropertyInitialize,
-    ICellTypeChecker, IPostGenerate, ICellTypePasted
+public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTableCellType>, ISupportPropertyInitialize, 
+    ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
@@ -941,6 +941,30 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
     }
 
     public override Size DragDropDefaultSize { get; set; } = new Size(800, 416);
+
+
+    public List<ImageValue> GetImageValues()
+    {
+        var result = new List<ImageValue>();
+
+        var actionButtons = CellType.OperationColumnSettings.ActionButtons?.OfType<VirtualizedTableActionButton>();
+
+        if (actionButtons?.Any() != true)
+        {
+            return result;
+        }
+
+        foreach (var item in actionButtons)
+        {
+            if (item.Icon is ImageValue imageValue)
+            {
+                result.Add(imageValue);
+            }
+        }
+
+        return result;
+    }
+
 }
 
 public class VirtualizedTableActionButtonDesigner : ObjectDesigner

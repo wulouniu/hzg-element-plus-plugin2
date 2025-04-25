@@ -10,7 +10,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class StepsCellTypeDesigner : CellTypeDesigner<StepsCellType>, ISupportPropertyInitialize
+    public class StepsCellTypeDesigner : CellTypeDesigner<StepsCellType>, ISupportPropertyInitialize, IStyleTemplate
     {
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -44,6 +44,19 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 96);
+
+        public List<ImageValue> GetImageValues()
+        {
+            var imageValues = new List<ImageValue>();
+            foreach (var item in this.CellType.options)
+            {
+                if (item.icon is ImageValue imageValue)
+                {
+                    imageValues.Add(imageValue);
+                }
+            }
+            return imageValues;
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Steps.png")]
