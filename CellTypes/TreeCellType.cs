@@ -69,10 +69,7 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
 
         foreach (var item in nodes)
         {
-            if (item.Icon is ImageValue image)
-            {
-                result.Add(image);
-            }
+            result.Add(item.Icon);
         }
 
         return result;

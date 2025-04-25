@@ -48,11 +48,7 @@ namespace ElementUI
 
             foreach (var item in menuNodes)
             {
-                if (item.icon is ImageValue image)
-                {
-                    list.Add(image);
-                }
-
+                list.Add(item.icon);
                 list.AddRange(GetImageValues(item.children?.OfType<MenuNode>()));
             }
 
