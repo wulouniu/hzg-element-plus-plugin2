@@ -410,7 +410,7 @@ declare namespace Forguncy.Plugin {
          * <cn>公式。</cn>
          * <cn>计算结果。</cn>
          */
-        evaluateFormula(formula: any): any;
+        evaluateFormula(formula: any, context?: ListviewContext): any;
 
         /**
          * 在公式引用的单元格值发生变更时，重新计算公式的值。

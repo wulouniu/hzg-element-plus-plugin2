@@ -135,6 +135,48 @@ namespace ElementCellTypes {
             return false;
         }
 
+        //#region Support In Listview
+
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+            if (this.cellType.textFormula) {
+                const text = this.evaluateFormula(this.cellType.textFormula, context);
+                return this.isEmpty(text) ? '' : text + '';
+            } else {
+                return value + "%";
+            }
+        }
+
+        public getTextWidth(value: any, cellStyle: any, context: Forguncy.Plugin.ListviewContext) {
+            if (this.cellType.showText) {
+                return super.getAutoFitWidth(value, this.getTextByValue(value, context), cellStyle, 1, context);
+            } else {
+                return 0;
+            }
+        }
+
+        getAutoFitWidth(value: any, text: string, cellStyle: any, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
+            const width = super.getAutoFitWidth(value, text, cellStyle, zoomFactor, context);
+            if (this.cellType.type !== ProgressType.line || this.cellType.textInside) {
+                return Math.max(100, width);
+            } else {
+                return width + 100;
+            }
+        }
+
+        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: any, context: Forguncy.Plugin.ListviewContext) {
+            const painter = ProgressBasePainter.getPainter(this.cellType, this, ctx, value, cellRect, cellStyle, context);
+            painter.paint();
+
+            if (painter.shouldDisplayText()) {
+                painter.updateStyle();
+                super.paintInListview(ctx, value, painter.getTextRect(), cellStyle, context);
+            }
+        }
+
+        //#endregion
+
+        //#region RunTimeMethod
+
         public SetBackgroundColor(color: string) {
             this.vue.status = null;
             this.vue.color = Forguncy.ConvertToCssColor(color);
@@ -148,6 +190,308 @@ namespace ElementCellTypes {
             }
 
             this.vue.status = newStatus;
+        }
+        //#endregion
+    }
+
+    class ProgressBasePainter {
+
+        public value: number;
+        constructor(public metaData: IProgressCellTypeParam,
+            public cellType: ProgressCellType,
+            public ctx: CanvasRenderingContext2D,
+            value: number,
+            public cellRect: Forguncy.Plugin.Rect,
+            public cellStyle: any,
+            public context: Forguncy.Plugin.ListviewContext) {
+
+            this.value = this.getValidValue(value);
+        }
+
+        public static getPainter(metaData: IProgressCellTypeParam,
+            cellType: ProgressCellType,
+            ctx: CanvasRenderingContext2D,
+            value: number,
+            cellRect: Forguncy.Plugin.Rect,
+            cellStyle: any,
+            context: Forguncy.Plugin.ListviewContext) {
+            switch (metaData.type) {
+                case ProgressType.line:
+                    return new LineProgressPainter(metaData, cellType, ctx, value, cellRect, cellStyle, context);
+                case ProgressType.circle:
+                    return new CircleProgressPainter(metaData, cellType, ctx, value, cellRect, cellStyle, context);
+                case ProgressType.dashboard:
+                    return new DashboardProgressPainter(metaData, cellType, ctx, value, cellRect, cellStyle, context);
+            }
+        }
+
+        private _textWidth: number;
+        protected get textWidth(): number {
+            if (this._textWidth === undefined) {
+                this._textWidth = this.cellType.getTextWidth(this.value, this.cellStyle, this.context) + 10;
+            }
+            return this._textWidth;
+        }
+
+        private getValidValue(value: any): number {
+            const numberValue = Number(value);
+            if (isNaN(numberValue)) {
+                return 0;
+            }
+
+            return Math.max(0, Math.min(100, numberValue));
+        }
+
+        protected getIconSvgName(): string {
+            switch (this.metaData.status) {
+                case ProgressStatus.success:
+                    return "circleCheck";
+                case ProgressStatus.exception:
+                    return "close";
+                case ProgressStatus.warning:
+                    return "warning";
+                default:
+                    return null;
+            }
+        }
+
+        protected getBackColor(): string {
+            return '#ebeef5';
+        }
+
+        protected getFillColor(): string {
+            switch (this.metaData.status) {
+                case ProgressStatus.success:
+                    return "#67C23A";
+                case ProgressStatus.exception:
+                    return "#F56C6C";
+                case ProgressStatus.warning:
+                    return "#E6A23C";
+                default:
+                    return Forguncy.ConvertToCssColor(this.metaData.color);
+            }
+        }
+
+        public shouldDisplayText(): boolean {
+            return this.metaData.showText &&
+                (this.metaData.status === ProgressStatus.none || this.metaData.textInside);
+        }
+
+        public getTextRect(): Forguncy.Plugin.Rect {
+            return null;
+        }
+
+        public updateStyle(): void {
+            if (this.metaData.textInside) {
+                this.cellStyle.foreColor = '#ffffff';
+            } else {
+                this.cellStyle.foreColor = '#606266';
+            }
+        }
+
+        public paint(): void {
+            try {
+                this.ctx.save();
+
+                this.paintProgress();
+
+                if (this.metaData.status !== ProgressStatus.none &&
+                    this.metaData.showText) {
+                    this.paintIcon();
+                }
+            } catch (e) {
+                console.log(e);
+            }
+            finally {
+                this.ctx.restore();
+            }
+            
+        }
+
+        protected paintProgress(): void {
+            throw "Need implementation";
+        }
+
+        protected paintIcon(): void {
+            const iconRect = this.getIconRect();
+            if (!iconRect) {
+                return;
+            }
+
+            const url = Forguncy.Helper.SpecialPath.getPluginRootPath("2CCB2F02-D923-491E-94E4-72C9BD8C5ABE") +
+                "Resources/images/" + this.getIconSvgName() + ".svg";
+            this.context.imageHelper.paintSvg(url, this.getFillColor(), this.ctx, iconRect, this.context);
+        }
+
+        protected getIconRect(): Forguncy.Plugin.Rect {
+            return null;
+        }
+    }
+
+    class LineProgressPainter extends ProgressBasePainter {
+        private _padding = 2;
+        private _textMinWidth = 50;
+
+        private _lineWidth: number;
+        private get lineWidth(): number {
+            if (this._lineWidth === undefined) {
+                this._lineWidth = this.cellRect.width - this._padding * 2;
+                if (this.metaData.showText && !this.metaData.textInside) {
+                    this._lineWidth -= Math.max(this._textMinWidth, this.textWidth);
+                    this._lineWidth = Math.max(0, this._lineWidth);
+                }
+            }
+            return this._lineWidth;
+        }
+
+        private _fillWidth: number;
+        private get fillWidth(): number {
+            if (this._fillWidth === undefined) {
+                this._fillWidth = this.lineWidth * this.value / 100;
+            }
+            return this._fillWidth;
+        }
+
+        protected paintProgress(): void {
+            if (this.lineWidth <= 0) {
+                return;
+            }
+
+            const x = this.cellRect.x + this._padding;
+            const h = this.metaData.strokeWidth;
+            const y = this.cellRect.y + (this.cellRect.height - h) / 2;
+
+            if (this.value < 100) {
+                // 绘制背景
+                this.ctx.beginPath();
+                (<any>this.ctx).roundRect(x, y, this.lineWidth, h, [100, 100, 100, 100]);
+                this.ctx.fillStyle = this.getBackColor();
+                this.ctx.fill();
+            }
+
+            if (this.value > 0) {
+                this.ctx.beginPath();
+                (<any>this.ctx).roundRect(x, y, this.fillWidth, h, [100, 100, 100, 100]);
+                this.ctx.fillStyle = this.getFillColor();
+                this.ctx.fill();
+            }
+        }
+
+        protected getIconRect(): Forguncy.Plugin.Rect {
+            if (this.metaData.textInside) {
+                return null;
+            }
+
+            const iconWidth = 12 + this.metaData.strokeWidth * 0.4;
+            return <Forguncy.Plugin.Rect>{
+                x: this.cellRect.x + this.lineWidth + this._padding * 2,
+                y: this.cellRect.y + (this.cellRect.height - iconWidth) / 2,
+                width: iconWidth,
+                height: iconWidth
+            };
+        }
+
+        public getTextRect(): Forguncy.Plugin.Rect {
+            if (this.metaData.textInside) {
+                const rect = { ...this.cellRect };
+                rect.height = this.metaData.strokeWidth;
+                rect.y = this.cellRect.y + (this.cellRect.height - this.metaData.strokeWidth) / 2;
+                if (this.textWidth < this.fillWidth) {
+                    rect.width = this.fillWidth;
+                }
+                return rect;
+            } else {
+                return <Forguncy.Plugin.Rect>{
+                    x: this.cellRect.x + this.lineWidth + this._padding * 2,
+                    y: this.cellRect.y,
+                    width: this.cellRect.width - (this.lineWidth + this._padding),
+                    height: this.cellRect.height
+                };
+            }
+        }
+
+        public updateStyle(): void {
+            if (this.metaData.textInside && this.textWidth < this.lineWidth) {
+                this.cellStyle.hAlign = 2;
+            } else {
+                this.cellStyle.hAlign = 0;
+            }
+            super.updateStyle();
+        }
+    }
+
+    class CircleProgressPainter extends ProgressBasePainter {
+
+        private _radius: number;
+        private get radius(): number {
+            if (this._radius === undefined) {
+                this._radius = Math.min(this.cellRect.width, this.cellRect.height) / 2 - 5;
+            }
+            return this._radius;
+        }
+
+        protected getStartAngle() {
+            return -Math.PI / 2;
+        }
+
+        protected getEndAngle() {
+            return -Math.PI / 2 + 2 * Math.PI;
+        }
+
+        protected paintProgress(): void {
+            const centerX = this.cellRect.x + (this.cellRect.width / 2);
+            const centerY = this.cellRect.y + (this.cellRect.height / 2);
+            const startAngle = this.getStartAngle();
+            const endAngle = this.getEndAngle();
+
+            this.ctx.lineWidth = this.metaData.strokeWidth;
+            this.ctx.lineCap = 'round';
+
+            if (this.value < 100) {
+                this.ctx.beginPath();
+                this.ctx.arc(centerX, centerY, this.radius, startAngle, endAngle);
+                this.ctx.strokeStyle = this.getBackColor();
+                this.ctx.stroke();
+            }
+
+            if (this.value > 0) {
+                const fillEndAngle = startAngle + ((endAngle - startAngle) * this.value / 100);
+                this.ctx.beginPath();
+                this.ctx.arc(centerX, centerY, this.radius, startAngle, fillEndAngle);
+                this.ctx.strokeStyle = this.getFillColor();
+                this.ctx.stroke();
+            }
+        }
+
+        protected getIconRect(): Forguncy.Plugin.Rect {
+            const iconWidth = 2 + (this.radius * 2) / 100 * 11.111111;
+            return <Forguncy.Plugin.Rect>{
+                x: this.cellRect.x + (this.cellRect.width - iconWidth) / 2,
+                y: this.cellRect.y + (this.cellRect.height - iconWidth) / 2,
+                width: iconWidth,
+                height: iconWidth
+            };
+        }
+
+        public getTextRect(): Forguncy.Plugin.Rect {
+            return this.cellRect;
+        }
+
+        public updateStyle(): void {
+            this.cellStyle.hAlign = 1;
+            this.cellStyle.vAlign = 1;
+            super.updateStyle();
+        }
+    }
+
+    class DashboardProgressPainter extends CircleProgressPainter {
+
+        protected getStartAngle() {
+            return -Math.PI * 0.75 - Math.PI / 2;
+        }
+
+        protected getEndAngle() {
+            return Math.PI * 0.75 - Math.PI / 2;
         }
     }
 }
