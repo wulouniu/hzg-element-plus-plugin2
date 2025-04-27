@@ -545,7 +545,7 @@ declare namespace Forguncy.Plugin {
         /**
          * 在表格中使用时，是否支持进入编辑状态
          */
-        allowEnterEditModeInListview?: boolean;
+        allowEnterEditMode?: boolean;
         /**
          * 在表格中使用时，是否支持键盘输入字符
          */

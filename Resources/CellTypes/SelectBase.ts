@@ -27,7 +27,7 @@ namespace ElementCellTypes {
         public getListviewOptions(): Forguncy.Plugin.ListviewOptions {
             return {
                 allowEdit: true,
-                allowEnterEditModeInListview: true,
+                allowEnterEditMode: true,
                 acceptsTextInput: true,
                 isValueAndTextDifferent: true,
             };
