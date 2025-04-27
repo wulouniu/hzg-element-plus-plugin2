@@ -42,6 +42,7 @@ namespace ElementUI
     [Designer("ElementUI.TagCellTypeDesigner, ElementUI")]
     public class Tag : InputCellTypeBase, ISupportReadOnly
     {
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         [SRDisplayName(nameof(Resources.Common_ValueChangeCommand))]
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
 
@@ -63,7 +64,9 @@ namespace ElementUI
         [SRDescription(nameof(Resources.TagCellType_ColorList_Description))]
         public List<ColorItem> ColorList { get; set; } = new List<ColorItem>();
 
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
+
         [SRDisplayName(nameof(Resources.Tag_separator))]
         [ComboProperty(ValueList = ",|/|>", IsSelectOnly = false)]
         public string separator { get; set; }
@@ -100,10 +103,12 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.Tag_allowAdd))]
         [BoolProperty]
         [DefaultValue(true)]
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public bool allowAdd { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.Tag_addButtonSettings))]
         [ObjectProperty(ObjType = typeof(AddButtonSettings), IndentLevel = 1)]
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public AddButtonSettings addButtonSettings { get; set; } = new AddButtonSettings();
 
         [SRCategoryHeader(nameof(Resources.Category_Options))]
@@ -113,12 +118,14 @@ namespace ElementUI
         public bool distinct { get; set; } = true;
 
         [SRDisplayName(nameof(Resources.Tag_disableTransitions))]
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public bool disableTransitions { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_hit))]
         public bool hit { get; set; }
 
         [SRDisplayName(nameof(Resources.Tag_ReadOnly))]
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public bool ReadOnly { get; set; }
 
         public override bool GetDesignerPropertyVisible(string propertyName)

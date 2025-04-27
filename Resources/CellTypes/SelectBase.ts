@@ -84,7 +84,7 @@ namespace ElementCellTypes {
             throw "Need implementation";
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value) || value instanceof Forguncy.Plugin.WrongParseResult) {
                 return '';
             }
@@ -96,7 +96,7 @@ namespace ElementCellTypes {
 
             const texts = values.map(v => {
                 const text = this.getOneTextByValue(v, context);
-                return super.getTextByValue(text, context);
+                return super.getTextByValue(text, context, format, formatForeColor);
             });
             return texts.join(this._separator);
         }
@@ -231,7 +231,7 @@ namespace ElementCellTypes {
 
         private _iconWidth = 14;
         private _iconPadding = 12;
-        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: any, context: Forguncy.Plugin.ListviewContext) {
+        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
             if (!this.showDropDownIcon(context)) {
                 super.paintInListview(ctx, value, cellRect, cellStyle, context);
                 return;
@@ -267,10 +267,10 @@ namespace ElementCellTypes {
                 width: this._iconWidth,
                 height: cellRect.height
             };
-            context.imageHelper.paintSvg(url, "#a8abb2", ctx, iconRect, context);
+            context.drawingHelper.paintSvg(url, "#a8abb2", ctx, iconRect, context);
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: any, zoomFactor: number, context?: any): number {
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context?: any): number {
             return super.getAutoFitWidth(value, text, cellStyle, zoomFactor, context) +
                 (this.showDropDownIcon(context) ? this.getIconWidth() : 0) +
                 10;

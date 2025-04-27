@@ -456,12 +456,12 @@ namespace ElementCellTypes {
             return this.staticOptions;
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value) && this.cellType.AllowAddEmptyItem) {
                 return this.cellType.EmptyItemLabel ?? '';
             }
 
-            return super.getTextByValue(value, context);
+            return super.getTextByValue(value, context, format, formatForeColor);
         }
 
         public getValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): any {

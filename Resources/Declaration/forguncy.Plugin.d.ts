@@ -512,12 +512,12 @@ declare namespace Forguncy.Plugin {
         get isInListview(): boolean;
         get listview(): ListView;
         getListviewOptions(): ListviewOptions;
-        getTextByValue(value: any, context?: ListviewContext): string;
+        getTextByValue(value: any, context?: ListviewContext, format?: string, formatForeColor?: { value: any }): string;
         getValueByText(text: any, context?: ListviewContext): any;
         validateValueInListview(value: any, context: ListviewContext): string;
-        paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: any, context: ListviewContext);
-        getAutoFitHeight(value: any, text: string, cellStyle: any, zoomFactor: number, context: ListviewContext): number;
-        getAutoFitWidth(value: any, text: string, cellStyle: any, zoomFactor: number, context: ListviewContext): number;
+        paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: ListviewStyle, context: ListviewContext);
+        getAutoFitHeight(value: any, text: string, cellStyle: ListviewStyle, zoomFactor: number, context: ListviewContext): number;
+        getAutoFitWidth(value: any, text: string, cellStyle: ListviewStyle, zoomFactor: number, context: ListviewContext): number;
         onListviewLoaded(): void;
         selectAll(): void;
         moveCursorToEnd(): void;
@@ -526,16 +526,14 @@ declare namespace Forguncy.Plugin {
         onEditStartInListview(): void;
         onDestroyInListview(): void;
         isReservedKeyInListview(event: KeyboardEvent): boolean;
-        getHitTestTypeInListview(x: number, y: number, cellRect: Rect, context: ListviewContext): string;
-        onMouseEnterInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
-        onMouseLeaveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        getHitTestTypeInListview(x: number, y: number, cellRect: Rect, context: ListviewContext): any;
         onMouseDownInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
         onMouseUpInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
         onMouseMoveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
         onClickInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
     }
 
-    export class ListviewImageHelper {
+    export class ListviewDrawingHelper {
         paintSvg(url: string, color: string, ctx: CanvasRenderingContext2D, rect: Rect, context: ListviewContext);
     } 
 
@@ -560,7 +558,7 @@ declare namespace Forguncy.Plugin {
 
     export interface ListviewContext {
         rowIndex?: number;
-        imageHelper?: ListviewImageHelper;
+        drawingHelper?: ListviewDrawingHelper;
         cursor?: string;
         cellState?: ListviewCellState;
     }
@@ -585,6 +583,74 @@ declare namespace Forguncy.Plugin {
         col?: number;
         cellRect?: Rect;
         type?: string;
+    }
+
+    export interface ListviewStyle {
+        font: string;
+        foreColor: string;
+        formatter: any;
+        hAlign: ListviewHorizontalAlign;
+        vAlign: ListviewVerticalAlign;
+        shrinkToFit: boolean;
+        textDecoration: TextDecorationType;
+        textIndent: number;
+        wordWrap: boolean;
+        showEllipsis: boolean;
+    }
+
+    export enum TextDecorationType {
+        /** Specifies to display a line below the text.
+         */
+        underline = 1,
+        /** Specifies to display a line through the text.
+         */
+        lineThrough = 2,
+        /** Specifies to display a line above the text.
+         */
+        overline = 4,
+        /** Specifies to display double line below the text.
+         */
+        doubleUnderline = 8,
+        /** Specifies normal text.
+         */
+        none = 0
+    }
+
+    export enum ListviewVerticalAlign {
+        /**
+         *  Indicates that the cell content is top-aligned.
+         */
+        top = 0,
+        /**
+         *  Indicates that the cell content is centered.
+         */
+        center = 1,
+        /**
+         *  Indicates that the cell content is bottom-aligned.
+         */
+        bottom = 2
+    }
+
+    export enum ListviewHorizontalAlign {
+        /**
+         *  Indicates that the cell content is left-aligned.
+         */
+        left = 0,
+        /**
+         *  Indicates that the cell content is centered.
+         */
+        center = 1,
+        /**
+         *  Indicates that the cell content is right-aligned.
+         */
+        right = 2,
+        /**
+         *  Indicates that the horizontal alignment is based on the value type.
+         */
+        general = 3,
+        centerContinuous = 4,
+        distributed = 5
+
     }
 
     /**

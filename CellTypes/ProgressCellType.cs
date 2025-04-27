@@ -59,6 +59,7 @@ namespace ElementUI
     public class ProgressCellType : ElementCellTypeBase, ICommandCellType
     {
         [SRDisplayName(nameof(Resources.Common_ValueChangeCommand))]
+        [SupportUsingScope(PageScope.AllPCPage, ListViewScope.None)]
         public List<Command> CommandList { get; set; } = new List<Command>();
 
         public CommandExcuteKind CommandExcuteKind => CommandExcuteKind.OnValueChanged;

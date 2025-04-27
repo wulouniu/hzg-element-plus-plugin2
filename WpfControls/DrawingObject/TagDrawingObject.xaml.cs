@@ -26,7 +26,7 @@ namespace ElementUI.WpfControls.DrawingObject
         {
             var viewModel = new TagDrawingObjectViewModel(drawingHelper, cellType, cellInfo);
             viewModel.SeperateStr = cellType.separator?.ToString();
-            viewModel.SetItems(cellType.GetApplicationResource(cellInfo.Text), cellType, drawingHelper);
+            viewModel.SetItems(cellType.GetApplicationResource(cellInfo.Text), cellType, drawingHelper, cellInfo.ListViewInfo != null);
 
             switch (cellInfo.HorizontalAlignment)
             {
@@ -58,7 +58,7 @@ namespace ElementUI.WpfControls.DrawingObject
             _cellInfo = cellInfo;
         }
 
-        public void SetItems(string text, Tag cellType, IDrawingHelper drawingHelper)
+        public void SetItems(string text, Tag cellType, IDrawingHelper drawingHelper, bool isInListview)
         {
             if (string.IsNullOrEmpty(text))
             {
@@ -96,7 +96,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 item.Height = GetHeight(cellType);
                 item.IconWidth = GetIconWidth(cellType);
                 item.closeIcon = IconHelper.GetBuiltInIcon("close2", drawingHelper, (item.Foreground as SolidColorBrush).Color.ToString());
-                if (!_cellType.ReadOnly && !_cellType.IsDisabled)
+                if (!_cellType.ReadOnly && !_cellType.IsDisabled && !isInListview)
                 {
                     item.CloseButtonVisibility = Visibility.Visible;
                 }

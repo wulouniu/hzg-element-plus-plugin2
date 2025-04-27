@@ -291,7 +291,7 @@ ref="elInput"
             }
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value)) {
                 return '';
             }
@@ -308,7 +308,7 @@ ref="elInput"
                 }
             }
 
-            return super.getTextByValue(value, context);
+            return super.getTextByValue(value, context, format, formatForeColor);
         }
 
         protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {

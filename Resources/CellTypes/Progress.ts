@@ -137,7 +137,7 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.cellType.textFormula) {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
                 return this.isEmpty(text) ? '' : text + '';
@@ -146,7 +146,7 @@ namespace ElementCellTypes {
             }
         }
 
-        public getTextWidth(value: any, cellStyle: any, context: Forguncy.Plugin.ListviewContext) {
+        public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
             if (this.cellType.showText) {
                 return super.getAutoFitWidth(value, this.getTextByValue(value, context), cellStyle, 1, context);
             } else {
@@ -154,7 +154,7 @@ namespace ElementCellTypes {
             }
         }
 
-        getAutoFitWidth(value: any, text: string, cellStyle: any, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
             const width = super.getAutoFitWidth(value, text, cellStyle, zoomFactor, context);
             if (this.cellType.type !== ProgressType.line || this.cellType.textInside) {
                 return Math.max(100, width);
@@ -163,7 +163,7 @@ namespace ElementCellTypes {
             }
         }
 
-        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: any, context: Forguncy.Plugin.ListviewContext) {
+        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
             const painter = ProgressBasePainter.getPainter(this.cellType, this, ctx, value, cellRect, cellStyle, context);
             painter.paint();
 
@@ -202,7 +202,7 @@ namespace ElementCellTypes {
             public ctx: CanvasRenderingContext2D,
             value: number,
             public cellRect: Forguncy.Plugin.Rect,
-            public cellStyle: any,
+            public cellStyle: Forguncy.Plugin.ListviewStyle,
             public context: Forguncy.Plugin.ListviewContext) {
 
             this.value = this.getValidValue(value);
@@ -213,7 +213,7 @@ namespace ElementCellTypes {
             ctx: CanvasRenderingContext2D,
             value: number,
             cellRect: Forguncy.Plugin.Rect,
-            cellStyle: any,
+            cellStyle: Forguncy.Plugin.ListviewStyle,
             context: Forguncy.Plugin.ListviewContext) {
             switch (metaData.type) {
                 case ProgressType.line:
@@ -290,22 +290,12 @@ namespace ElementCellTypes {
         }
 
         public paint(): void {
-            try {
-                this.ctx.save();
+            this.paintProgress();
 
-                this.paintProgress();
-
-                if (this.metaData.status !== ProgressStatus.none &&
-                    this.metaData.showText) {
-                    this.paintIcon();
-                }
-            } catch (e) {
-                console.log(e);
+            if (this.metaData.status !== ProgressStatus.none &&
+                this.metaData.showText) {
+                this.paintIcon();
             }
-            finally {
-                this.ctx.restore();
-            }
-            
         }
 
         protected paintProgress(): void {
@@ -320,7 +310,7 @@ namespace ElementCellTypes {
 
             const url = Forguncy.Helper.SpecialPath.getPluginRootPath("2CCB2F02-D923-491E-94E4-72C9BD8C5ABE") +
                 "Resources/images/" + this.getIconSvgName() + ".svg";
-            this.context.imageHelper.paintSvg(url, this.getFillColor(), this.ctx, iconRect, this.context);
+            this.context.drawingHelper.paintSvg(url, this.getFillColor(), this.ctx, iconRect, this.context);
         }
 
         protected getIconRect(): Forguncy.Plugin.Rect {
@@ -337,7 +327,8 @@ namespace ElementCellTypes {
             if (this._lineWidth === undefined) {
                 this._lineWidth = this.cellRect.width - this._padding * 2;
                 if (this.metaData.showText && !this.metaData.textInside) {
-                    this._lineWidth -= Math.max(this._textMinWidth, this.textWidth);
+                    const rightWidth = this.metaData.status !== ProgressStatus.none ? this.getIconWidth() : this.textWidth;
+                    this._lineWidth -= Math.max(this._textMinWidth, rightWidth);
                     this._lineWidth = Math.max(0, this._lineWidth);
                 }
             }
@@ -357,23 +348,38 @@ namespace ElementCellTypes {
                 return;
             }
 
-            const x = this.cellRect.x + this._padding;
-            const h = this.metaData.strokeWidth;
-            const y = this.cellRect.y + (this.cellRect.height - h) / 2;
+            try {
+                this.ctx.save();
 
-            if (this.value < 100) {
-                // 绘制背景
-                this.ctx.beginPath();
-                (<any>this.ctx).roundRect(x, y, this.lineWidth, h, [100, 100, 100, 100]);
-                this.ctx.fillStyle = this.getBackColor();
-                this.ctx.fill();
+                this.ctx.rect(this.cellRect.x, this.cellRect.y, this.cellRect.width, this.cellRect.height);
+                this.ctx.clip();
+
+                const x = this.cellRect.x + this._padding;
+                const h = this.metaData.strokeWidth;
+                const y = this.cellRect.y + (this.cellRect.height - h) / 2;
+
+                if (this.value < 100) {
+                    // 绘制背景
+                    this.ctx.beginPath();
+                    (<any>this.ctx).roundRect(x, y, this.lineWidth, h, 100);
+                    this.ctx.clip();
+                    this.ctx.fillStyle = this.getBackColor();
+                    this.ctx.fill();
+                    this.ctx.closePath();
+                }
+
+                if (this.value > 0) {
+                    this.ctx.beginPath();
+                    (<any>this.ctx).roundRect(x, y, this.fillWidth, h, 100);
+                    this.ctx.fillStyle = this.getFillColor();
+                    this.ctx.fill();
+                    this.ctx.closePath();
+                }
+            } catch (e) {
+                console.error(e);
             }
-
-            if (this.value > 0) {
-                this.ctx.beginPath();
-                (<any>this.ctx).roundRect(x, y, this.fillWidth, h, [100, 100, 100, 100]);
-                this.ctx.fillStyle = this.getFillColor();
-                this.ctx.fill();
+            finally {
+                this.ctx.restore();
             }
         }
 
@@ -382,13 +388,17 @@ namespace ElementCellTypes {
                 return null;
             }
 
-            const iconWidth = 12 + this.metaData.strokeWidth * 0.4;
+            const iconWidth = this.getIconWidth();
             return <Forguncy.Plugin.Rect>{
                 x: this.cellRect.x + this.lineWidth + this._padding * 2,
                 y: this.cellRect.y + (this.cellRect.height - iconWidth) / 2,
                 width: iconWidth,
                 height: iconWidth
             };
+        }
+
+        private getIconWidth() {
+            return 12 + this.metaData.strokeWidth * 0.4;
         }
 
         public getTextRect(): Forguncy.Plugin.Rect {
@@ -425,7 +435,7 @@ namespace ElementCellTypes {
         private _radius: number;
         private get radius(): number {
             if (this._radius === undefined) {
-                this._radius = Math.min(this.cellRect.width, this.cellRect.height) / 2 - 5;
+                this._radius = (Math.min(this.cellRect.width, this.cellRect.height) - this.metaData.strokeWidth) / 2 - 2;
             }
             return this._radius;
         }
@@ -439,27 +449,41 @@ namespace ElementCellTypes {
         }
 
         protected paintProgress(): void {
-            const centerX = this.cellRect.x + (this.cellRect.width / 2);
-            const centerY = this.cellRect.y + (this.cellRect.height / 2);
-            const startAngle = this.getStartAngle();
-            const endAngle = this.getEndAngle();
+            try {
+                this.ctx.save();
 
-            this.ctx.lineWidth = this.metaData.strokeWidth;
-            this.ctx.lineCap = 'round';
+                this.ctx.rect(this.cellRect.x, this.cellRect.y, this.cellRect.width, this.cellRect.height);
+                this.ctx.clip();
 
-            if (this.value < 100) {
-                this.ctx.beginPath();
-                this.ctx.arc(centerX, centerY, this.radius, startAngle, endAngle);
-                this.ctx.strokeStyle = this.getBackColor();
-                this.ctx.stroke();
+                const centerX = this.cellRect.x + (this.cellRect.width / 2);
+                const centerY = this.cellRect.y + (this.cellRect.height / 2);
+                const startAngle = this.getStartAngle();
+                const endAngle = this.getEndAngle();
+
+                this.ctx.lineWidth = this.metaData.strokeWidth;
+                this.ctx.lineCap = 'round';
+
+                if (this.value < 100) {
+                    this.ctx.beginPath();
+                    this.ctx.arc(centerX, centerY, this.radius, startAngle, endAngle);
+                    this.ctx.strokeStyle = this.getBackColor();
+                    this.ctx.stroke();
+                    this.ctx.closePath();
+                }
+
+                if (this.value > 0) {
+                    const fillEndAngle = startAngle + ((endAngle - startAngle) * this.value / 100);
+                    this.ctx.beginPath();
+                    this.ctx.arc(centerX, centerY, this.radius, startAngle, fillEndAngle);
+                    this.ctx.strokeStyle = this.getFillColor();
+                    this.ctx.stroke();
+                    this.ctx.closePath();
+                }
+            } catch (e) {
+                console.error(e);
             }
-
-            if (this.value > 0) {
-                const fillEndAngle = startAngle + ((endAngle - startAngle) * this.value / 100);
-                this.ctx.beginPath();
-                this.ctx.arc(centerX, centerY, this.radius, startAngle, fillEndAngle);
-                this.ctx.strokeStyle = this.getFillColor();
-                this.ctx.stroke();
+            finally {
+                this.ctx.restore();
             }
         }
 

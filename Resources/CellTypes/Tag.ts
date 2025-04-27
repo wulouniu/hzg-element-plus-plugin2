@@ -13,8 +13,8 @@ namespace ElementCellTypes {
         separator: string;
         allowAdd: boolean;
         addButtonSettings: AddButtonSettings;
-
     }
+
     interface item {
         label: string;
         color: string;
@@ -31,20 +31,29 @@ namespace ElementCellTypes {
         InputPlaceHolder: string;
     }
 
-    export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
+    const enum TagEffect {
+        dark = "dark",
+        light = "light",
+        plain = "plain"
+    }
 
-        getColor(color) {
-            color = Forguncy.ConvertToCssColor(color);
-            switch (this.cellType.effect) {
-                case "dark":
-                    return "#fff";
-                case "light":
-                    return color;
-                case "plain":
-                    return color;
-                default:
-            }
-        };
+    const enum TagSize {
+        large = "large",
+        default = "default",
+        small = "small"
+    }
+
+    interface TagColorInfo {
+        foreColor: string;
+        backColor: string;
+        borderColor: string;
+    }
+
+    const textWidthCache: {
+        [key: string]: number;
+    } = {};
+
+    export class TagCellType extends InputCellTypeBase<ITagCellTypeParam> {
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
@@ -149,34 +158,26 @@ namespace ElementCellTypes {
                     },
                     setValue(value) {
                         const hasAddButton = !this.readonly && !this.disabled && cellType.allowAdd;
-                        if (value || value === 0) {
-                            let strItems = (value + "").split(cellType.separator).filter(i => i !== "");
-                            if (cellType.distinct) {
-                                strItems = this.distinct(strItems);
-                            }
-                            this.items = strItems.map((value, index, array) => <item>{
+                        const strItems = self.getItems(value);
+                        this.items = strItems.map((value, index, array) => {
+                            const colorIndex = index % colorList.length;
+                            const colorTagInfo: TagColorInfo = self.tagColorInfo[colorIndex];
+                            return <item>{
                                 key: cellType.distinct ? value : index,
                                 label: value,
-                                class: `fgc-tag-container-tag-${index % colorList.length}`,
-                                background: this.getBackground(colorList[index % colorList.length].color),
-                                color: this.getColor(colorList[index % colorList.length].color),
-                                border: this.getBorder(colorList[index % colorList.length].color),
+                                class: `fgc-tag-container-tag-${colorIndex}`,
+                                background: colorTagInfo.backColor,
+                                color: colorTagInfo.foreColor,
+                                border: colorTagInfo.borderColor,
                                 itemSpace: index !== array.length - 1 ? cellType.itemSpace : (hasAddButton ? cellType.addButtonSettings.space : 0),
                                 cursor: cellType.ClickCommand?.Commands?.length ? "pointer" : ""
-                            });
-                        }
-                        else {
-                            this.items = [];
-                        }
+                            };
+                        });
                     },
                     onClick(event: PointerEvent) {
-                        if (cellType.ClickCommand?.Commands?.length) {
-                            const index = this.getEventIndex(event);
-                            if (index >= 0) {
-                                const initValue = {};
-                                initValue[cellType.ClickCommand.ParamProperties["itemName"]] = this.items[index].label;
-                                self.executeCustomCommandObject(cellType.ClickCommand, initValue);
-                            }
+                        const index = this.getEventIndex(event);
+                        if (index >= 0) {
+                            self.onClick(this.items[index].label);
                         }
                     },
                     onClose(event: PointerEvent) {
@@ -187,7 +188,6 @@ namespace ElementCellTypes {
                         }
                     },
                     getAddButtonSize(size) {
-
                         switch (size) {
                             case "large":
                                 return "default";
@@ -206,57 +206,6 @@ namespace ElementCellTypes {
                             if (item === clickItem) {
                                 return i;
                             }
-                        }
-                    },
-                    distinct(arr): any[] {
-                        const result = [];
-                        const obj = {};
-                        for (const i of arr) {
-                            if (obj[i]) {
-                                continue;
-                            }
-                            obj[i] = true;
-                            result.push(i);
-                        }
-                        return result;
-                    },
-                    getBorder(color) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        if (this.hit) {
-                            return color;
-                        }
-                        switch (this.effect) {
-                            case "dark":
-                                return color;
-                            case "light":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.8, 255);
-                            case "plain":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.6, 255);
-                            default:
-                        }
-                    },
-                    getColor(color) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        switch (this.effect) {
-                            case "dark":
-                                return "#fff";
-                            case "light":
-                                return color;
-                            case "plain":
-                                return color;
-                            default:
-                        }
-                    },
-                    getBackground(color) {
-                        color = Forguncy.ConvertToCssColor(color);
-                        switch (this.effect) {
-                            case "dark":
-                                return color;
-                            case "light":
-                                return Forguncy.ColorHelper.UpdateTint(color, 0.9, 255);
-                            case "plain":
-                                return "#fff";
-                            default:
                         }
                     },
                     showInput() {
@@ -325,7 +274,292 @@ namespace ElementCellTypes {
             const cellType = this.cellType;
             return (!this.isReadOnly() && !this.isDisabled()) || (cellType?.ClickCommand?.Commands && cellType.ClickCommand.Commands.length > 0);
         }
+
+        private _tagColorInfo: TagColorInfo[];
+        private get tagColorInfo(): TagColorInfo[] {
+            if (!this._tagColorInfo) {
+                this._tagColorInfo = this.cellType.ColorList
+                    .map(i => i.color)
+                    .map(color => <TagColorInfo>{
+                        backColor: this.getBackground(color),
+                        foreColor: this.getColor(color),
+                        borderColor: this.getBorder(color)
+                    });
+            }
+            return this._tagColorInfo;
+        }
+
+        private getBorder(color) {
+            color = Forguncy.ConvertToCssColor(color);
+            if (this.cellType.hit) {
+                return color;
+            }
+            switch (this.cellType.effect) {
+                case TagEffect.dark:
+                    return color;
+                case TagEffect.light:
+                    return Forguncy.ColorHelper.UpdateTint(color, 0.8, 255);
+                case TagEffect.plain:
+                    return Forguncy.ColorHelper.UpdateTint(color, 0.6, 255);
+                default:
+                    return null;
+            }
+        }
+
+        private getColor(color) {
+            color = Forguncy.ConvertToCssColor(color);
+            switch (this.cellType.effect) {
+                case TagEffect.dark:
+                    return "#fff";
+                case TagEffect.light:
+                    return color;
+                case TagEffect.plain:
+                    return color;
+                default:
+                    return null;
+            }
+        }
+
+        private getBackground(color) {
+            color = Forguncy.ConvertToCssColor(color);
+            switch (this.cellType.effect) {
+                case TagEffect.dark:
+                    return color;
+                case TagEffect.light:
+                    return Forguncy.ColorHelper.UpdateTint(color, 0.9, 255);
+                case TagEffect.plain:
+                    return "#fff";
+                default:
+                    return null;
+            }
+        }
+
+        private getItems(value: any): any[] {
+            if (value || value === 0) {
+                let strItems = (value + "").split(this.cellType.separator).filter(i => i !== "");
+                if (this.cellType.distinct) {
+                    strItems = this.distinct(strItems);
+                }
+                return strItems;
+            }
+            else {
+                return [];
+            }
+        }
+
+        private distinct(arr): any[] {
+            const result = [];
+            const obj = {};
+            for (const i of arr) {
+                if (obj[i]) {
+                    continue;
+                }
+                obj[i] = true;
+                result.push(i);
+            }
+            return result;
+        }
+
+        private onClick(item: any) {
+            const command = this.cellType.ClickCommand;
+            if (command?.Commands?.length) {
+                const initValue = {};
+                initValue[command.ParamProperties["itemName"]] = item;
+                this.executeCustomCommandObject(command, initValue);
+            }
+        }
+
+        //#region Support In Listview
+
+        private getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+            const key = value + "," + cellStyle.font;
+            if (!textWidthCache[key]) {
+                textWidthCache[key] = this.getAutoFitWidth(value, value, cellStyle, -100, context);
+            }
+            return textWidthCache[key];
+        }
+
+        private getItemWidth(item: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+            return this.getTextWidth(item, cellStyle, context) + this.getItemPadding() * 2;
+        }
+
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
+            if (zoomFactor === -100) {
+                return super.getAutoFitWidth(value, text, cellStyle, 1, context);
+            } else {
+                const items = this.getItems(value);
+                if (items.length === 0) {
+                    return 0;
+                }
+                let width = 0;
+                items.forEach(item => {
+                    width += this.getItemWidth(item, cellStyle, context)
+                });
+                width += this.cellType.itemSpace * (items.length - 1);
+                return width;
+            }
+        }
+
+        public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
+            return this.getItemHeight();
+        }
+
+        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+            try {
+                ctx.save();
+
+                ctx.rect(cellRect.x, cellRect.y, cellRect.width, cellRect.height);
+                ctx.clip();
+
+                const paintInfo = this.getTagPaintInfo(value, cellRect, cellStyle, context);
+                cellStyle.hAlign = 1;
+                cellStyle.vAlign = 1;
+                paintInfo.items.forEach((item, index) => {
+                    this.paintTagItem(ctx, item.color, item.rect);
+                    cellStyle.foreColor = item.color.foreColor;
+                    super.paintInListview(ctx, item.value, item.rect, cellStyle, context);
+                });
+                
+            } catch (e) {
+                console.error(e);
+            }
+            finally {
+                ctx.restore();
+            }
+        }
+
+        private paintTagItem(ctx: CanvasRenderingContext2D, colorInfo: TagColorInfo, rect: Forguncy.Plugin.Rect) {
+            ctx.beginPath();
+            (<any>ctx).roundRect(rect.x, rect.y, rect.width, rect.height, 4);
+            ctx.strokeStyle = colorInfo.borderColor;
+            ctx.stroke();
+
+            ctx.fillStyle = colorInfo.backColor;
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        private _tagPaintInfoCache: {
+            [row: string]: TagPaintInfo;
+        } = {};
+        private getTagPaintInfo(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext): TagPaintInfo {
+            let info = this._tagPaintInfoCache[context.rowIndex];
+            const key = [value, cellStyle?.font, JSON.stringify(cellRect)].join(',');
+            if (!info || info.key !== key) {
+                info = this._tagPaintInfoCache[context.rowIndex] = <TagPaintInfo>{
+                    value: value,
+                    key: key,
+                    items: this.createTagItemPaintInfos(value, cellRect, cellStyle, context)
+                };
+            }
+            return info;
+        }
+
+        private createTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+            const items = this.getItems(value);
+            const tagColorInfos = this.tagColorInfo;
+            const padding = 2;//不画的太贴近cell边框
+            const itemPadding = this.getItemPadding();
+            const h = this.getItemHeight();
+            const startX = cellRect.x + padding;
+            const endX = cellRect.x + cellRect.width - padding;
+            let x = startX;
+            let y = cellStyle.wordWrap ?
+                (cellRect.y + padding) :
+                (cellRect.y + (cellRect.height - h) / 2);
+            return items.map((item, index) => {
+                const colorInfo = tagColorInfos[index % tagColorInfos.length];
+                const itemWidth = this.getItemWidth(item, cellStyle, context);
+                if (cellStyle.wordWrap && x > startX && x + itemWidth > endX) {
+                    x = cellRect.x + padding;
+                    y += h + itemPadding;
+                }
+                const rect = <Forguncy.Plugin.Rect>{
+                    x: x,
+                    y: y,
+                    width: itemWidth,
+                    height: h
+                };
+                x += itemWidth + itemPadding;
+                return <TagItemPaintInfo>{
+                    value: item,
+                    color: colorInfo,
+                    rect: rect
+                };
+            });
+        }
+
+        public getHitTestTypeInListview(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): any {
+            if (context.cellState.isInvisible ||
+                context.cellState.isDisabled ||
+                (this.cellType.ClickCommand?.Commands?.length ?? 0) === 0) {
+                return null;
+            }
+
+            let info = this._tagPaintInfoCache[context.rowIndex];
+            if (!info) {
+                return null;
+            }
+
+            return info?.items?.find(i =>
+                i.rect.x <= x &&
+                i.rect.x + i.rect.width > x &&
+                i.rect.y <= y &&
+                i.rect.y + i.rect.height > y)?.value;
+        }
+
+        public onMouseMoveInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
+            if (!this.isEmpty(hitInfo?.type)) {
+                context.cursor = 'pointer';
+            }
+            super.onMouseMoveInListview(hitInfo, context);
+        }
+
+        public onClickInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
+            super.onClickInListview(hitInfo, context);
+            if (!this.isEmpty(hitInfo?.type)) {
+                this.onClick(hitInfo.type);
+            }
+        }
+
+
+        private getItemPadding() {
+            switch (this.cellType.size) {
+                case TagSize.large:
+                    return 10;
+                case TagSize.default:
+                    return 8;
+                case TagSize.small:
+                    return 6;
+            }
+        }
+
+        public getItemHeight() {
+            switch (this.cellType.size) {
+                case TagSize.large:
+                    return 32;
+                case TagSize.default:
+                    return 24;
+                case TagSize.small:
+                    return 20;
+            }
+        }
+
+        //#endregion
     }
+
+    interface TagPaintInfo {
+        value: any;
+        key: any;
+        items: TagItemPaintInfo[];
+    }
+
+    interface TagItemPaintInfo {
+        value: string;
+        color: TagColorInfo;
+        rect: Forguncy.Plugin.Rect;
+    }
+
 }
 
 Forguncy.Plugin.CellTypeHelper.registerCellType("ElementUI.Tag, ElementUI", ElementCellTypes.TagCellType);
