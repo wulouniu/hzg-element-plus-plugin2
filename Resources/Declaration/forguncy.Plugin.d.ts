@@ -410,7 +410,7 @@ declare namespace Forguncy.Plugin {
          * <cn>公式。</cn>
          * <cn>计算结果。</cn>
          */
-        evaluateFormula(formula: any, context?: ListviewContext): any;
+        evaluateFormula(formula: any, listViewContext?: ListViewContext): any;
 
         /**
          * 在公式引用的单元格值发生变更时，重新计算公式的值。
@@ -509,35 +509,35 @@ declare namespace Forguncy.Plugin {
          */
         isAttachmentCell(): boolean;
 
-        get isInListview(): boolean;
-        get listview(): ListView;
-        getListviewOptions(): ListviewOptions;
-        getTextByValue(value: any, context?: ListviewContext, format?: string, formatForeColor?: { value: any }): string;
-        getValueByText(text: any, context?: ListviewContext): any;
-        validateValueInListview(value: any, context: ListviewContext): string;
-        paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: ListviewStyle, context: ListviewContext);
-        getAutoFitHeight(value: any, text: string, cellStyle: ListviewStyle, zoomFactor: number, context: ListviewContext): number;
-        getAutoFitWidth(value: any, text: string, cellStyle: ListviewStyle, zoomFactor: number, context: ListviewContext): number;
-        onListviewLoaded(): void;
+        get isInListView(): boolean;
+        get listView(): ListView;
+        getListViewOptions(): ListViewOptions;
+        getTextByValue(value: any, context?: ListViewContext, format?: string, formattedData?: { value: any }): string;
+        getValueByText(text: any, context?: ListViewContext): any;
+        getValidationErrorInListView(value: any, context: ListViewContext): string;
+        paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: ListViewCellStyle, context: ListViewContext);
+        getAutoFitHeight(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
+        getAutoFitWidth(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
+        onListViewLoaded(): void;
         selectAll(): void;
         moveCursorToEnd(): void;
-        setDropDownAttribute(elements: HTMLElement[]): void;
-        onEditEndInListview(): void;
-        onEditStartInListview(): void;
-        onDestroyInListview(): void;
-        isReservedKeyInListview(event: KeyboardEvent): boolean;
-        getHitTestTypeInListview(x: number, y: number, cellRect: Rect, context: ListviewContext): any;
-        onMouseDownInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
-        onMouseUpInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
-        onMouseMoveInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
-        onClickInListview(hitInfo: IHitTestCellTypeHitInfo, context: ListviewContext): void;
+        setDropDownAttributeInListView(elements: HTMLElement[]): void;
+        onEditEndInListView(): void;
+        onEditStartInListView(): void;
+        onDestroyInListView(): void;
+        isReservedKeyInListView(event: KeyboardEvent): boolean;
+        getHitTestTypeInListView(x: number, y: number, cellRect: Rect, context: ListViewContext): any;
+        onMouseDownInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
+        onMouseUpInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
+        onMouseMoveInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
+        onClickInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
     }
 
-    export class ListviewDrawingHelper {
-        paintSvg(url: string, color: string, ctx: CanvasRenderingContext2D, rect: Rect, context: ListviewContext);
+    export class ListViewDrawingHelper {
+        paintSvg(url: string, color: string, ctx: CanvasRenderingContext2D, rect: Rect, context: ListViewContext);
     } 
 
-    export interface ListviewOptions {
+    export interface ListViewOptions {
         /**
          * 在表格中使用时，是否支持编辑值
          */
@@ -556,14 +556,14 @@ declare namespace Forguncy.Plugin {
         isValueAndTextDifferent?: boolean;
     }
 
-    export interface ListviewContext {
+    export interface ListViewContext {
         rowIndex?: number;
-        drawingHelper?: ListviewDrawingHelper;
+        drawingHelper?: ListViewDrawingHelper;
         cursor?: string;
-        cellState?: ListviewCellState;
+        cellState?: ListViewCellState;
     }
 
-    export interface ListviewCellState {
+    export interface ListViewCellState {
         isDisabled?: boolean;
         isInvisible?: boolean;
         isReadOnly?: boolean;
@@ -576,7 +576,7 @@ declare namespace Forguncy.Plugin {
         height: number;
     }
 
-    export interface IHitTestCellTypeHitInfo {
+    export interface ListViewHitTestInfo {
         x?: number;
         y?: number;
         row?: number;
@@ -585,7 +585,7 @@ declare namespace Forguncy.Plugin {
         type?: string;
     }
 
-    export interface ListviewStyle {
+    export interface ListViewCellStyle {
         font: string;
         foreColor: string;
         formatter: any;

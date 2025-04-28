@@ -98,7 +98,7 @@ namespace ElementCellTypes {
             }
             const { CssClassName } = this.CellElement;
             let popperClass = CssClassName ? `${CssClassName}-popper` : "";
-            if (self.isInListview) {
+            if (self.isInListView) {
                 popperClass += " " + this.uId;
             }
             const option = {
@@ -164,13 +164,13 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     handleChange() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             self.commitValue();
                             self.validate();
                         }
                     },
                     handleBlur() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             // Fix FORGUNCY-20241 Selector's dropdown pops up quickly and then closes when data validation failed
                             const hasErrorTooltip = $(".tooltip", self.getContainer().parent()).length;
                             if (!hasErrorTooltip) {
@@ -389,7 +389,7 @@ namespace ElementCellTypes {
             const setLoadingText = value => {
                 this.vue.loadingText = this.isEmpty(value) ? " " : value.toString();
             };
-            if (this.isInListview) {
+            if (this.isInListView) {
                 this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
                 this.watchOnFormulaResultChanged(cellType.noDataText, setNoDataText);
                 this.watchOnFormulaResultChanged(cellType.noMatchText, setNoMatchText);
@@ -456,7 +456,7 @@ namespace ElementCellTypes {
             return this.staticOptions;
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value) && this.cellType.AllowAddEmptyItem) {
                 return this.cellType.EmptyItemLabel ?? '';
             }
@@ -464,7 +464,7 @@ namespace ElementCellTypes {
             return super.getTextByValue(value, context, format, formatForeColor);
         }
 
-        public getValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): any {
+        public getValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): any {
             if (this.isEmpty(text) ||
                 (this.cellType.AllowAddEmptyItem && text === this.cellType.EmptyItemLabel)) {
                 return null;

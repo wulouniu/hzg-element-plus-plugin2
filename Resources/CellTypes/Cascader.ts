@@ -73,7 +73,7 @@ namespace ElementCellTypes {
 
             const { CssClassName } = this.CellElement;
             let popperClass = CssClassName ? `${CssClassName}-popper` : "";
-            if (self.isInListview) {
+            if (self.isInListView) {
                 popperClass += " " + this.uId;
             }
 
@@ -122,13 +122,13 @@ ref="elInput"
                 },
                 methods: {
                     handleChange() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             self.commitValue();
                             self.validate();
                         }
                     },
                     handleBlur() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             self.validate();
                         }
                     },
@@ -241,7 +241,7 @@ ref="elInput"
             const setSeparator = value => {
                 this.vue.separator = this.isEmpty(value) ? " " : value.toString();
             };
-            if (this.isInListview) {
+            if (this.isInListView) {
                 this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
                 this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
             } else {
@@ -291,7 +291,7 @@ ref="elInput"
             }
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value)) {
                 return '';
             }
@@ -311,7 +311,7 @@ ref="elInput"
             return super.getTextByValue(value, context, format, formatForeColor);
         }
 
-        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext): string {
             if (this.cellType.showAllLevels) {
                 return this.getFullPathNodes(value)
                     ?.map(n => n.label)
@@ -356,7 +356,7 @@ ref="elInput"
             return nodes;
         }
 
-        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): string {
+        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): string {
             if (this.cellType.showAllLevels || this.cellType.emitPath) {
                 const nodes = this.getFullPathNodes(text, true);
                 if (!nodes) {
@@ -372,7 +372,7 @@ ref="elInput"
             return super.getOneValueByText(text, context);
         }
 
-        public validateValueInListview(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getValidationErrorInListView(value: any, context?: Forguncy.Plugin.ListViewContext): string {
             if (this.cellType.emitPath &&
                 !this.isEmpty(value) &&
                 !(value instanceof Forguncy.Plugin.WrongParseResult)) {
@@ -382,7 +382,7 @@ ref="elInput"
                 }
             }
 
-            return super.validateValueInListview(value, context);
+            return super.getValidationErrorInListView(value, context);
         }
 
         public closeDropDown() {

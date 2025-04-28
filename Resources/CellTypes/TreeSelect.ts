@@ -66,7 +66,7 @@ namespace ElementCellTypes {
 
             const { CssClassName } = this.CellElement;
             let popperClass = CssClassName ? `${CssClassName}-popper` : `${this.ID}-popper`;
-            if (self.isInListview) {
+            if (self.isInListView) {
                 popperClass += " " + this.uId;
             }
 
@@ -126,13 +126,13 @@ namespace ElementCellTypes {
                 },
                 methods: {
                     handleChange() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             self.commitValue();
                             self.validate();
                         }
                     },
                     handleBlur() {
-                        if (!self.isInListview) {
+                        if (!self.isInListView) {
                             self.validate();
                         }
                     },
@@ -201,7 +201,7 @@ namespace ElementCellTypes {
             const setPlaceholder = value => {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
             };
-            if (this.isInListview) {
+            if (this.isInListView) {
                 this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
             } else {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));

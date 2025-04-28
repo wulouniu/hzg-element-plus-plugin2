@@ -24,7 +24,7 @@ namespace ElementCellTypes {
         protected _settedValueAndText: INormalItem[];
         protected _separator = ',';
 
-        public getListviewOptions(): Forguncy.Plugin.ListviewOptions {
+        public getListViewOptions(): Forguncy.Plugin.ListViewOptions {
             return {
                 allowEdit: true,
                 allowEnterEditMode: true,
@@ -33,31 +33,31 @@ namespace ElementCellTypes {
             };
         }
 
-        public onListviewLoaded() {
+        public onListViewLoaded() {
             this.cacheValueAndTextForListview();
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
-            this.setDropDownAttribute(this.getDropDownElement().get());
+            this.setDropDownAttributeInListView(this.getDropDownElement().get());
 
             super.onPageLoaded(info);
         }
 
         private cacheValueAndTextForListview() {
-            if (this.isInListview && this.cellType.useBinding) {
+            if (this.isInListView && this.cellType.useBinding) {
                 this.getBindingDataSourceValue(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
                     distinct: true,
                     ignoreParamInListview: true
                 }, (data: any[]) => {
                     this._cachedValueAndText = <any>(data ?? []);
-                    this.listview.refresh();
+                    this.listView.refresh();
                 }, true);
             }
         }
 
         public preReload() {
-            if (this.isInListview) {
+            if (this.isInListView) {
                 this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
                     distinct: true,
                     ignoreParamInListview: true
@@ -84,7 +84,7 @@ namespace ElementCellTypes {
             throw "Need implementation";
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.isEmpty(value) || value instanceof Forguncy.Plugin.WrongParseResult) {
                 return '';
             }
@@ -101,7 +101,7 @@ namespace ElementCellTypes {
             return texts.join(this._separator);
         }
 
-        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext): string {
             const item = this.cachedValueAndText?.find(pair => pair.value == value);
             let text = '';
             if (item) {
@@ -112,7 +112,7 @@ namespace ElementCellTypes {
             return text;
         }
 
-        public getValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): any {
+        public getValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): any {
             if (this.isEmpty(text)) {
                 return null;
             }
@@ -136,7 +136,7 @@ namespace ElementCellTypes {
             }
         }
 
-        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListviewContext): string {
+        protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): string {
             const pair = this.cachedValueAndText?.find(pair => pair.label == text);
             if (!pair) {
                 if (this.cellType.allowCreate) {
@@ -148,7 +148,7 @@ namespace ElementCellTypes {
             return pair.value;
         }
 
-        public validateValueInListview(value: any, context?: Forguncy.Plugin.ListviewContext): string {
+        public getValidationErrorInListView(value: any, context?: Forguncy.Plugin.ListViewContext): string {
             const error = this.getPluginResource("Select_ValueNotInList");
             if (value instanceof Forguncy.Plugin.WrongParseResult) {
                 return error;
@@ -171,7 +171,7 @@ namespace ElementCellTypes {
             }
         }
 
-        public onEditEndInListview(): void {
+        public onEditEndInListView(): void {
             //关闭动画，不然有时候在退出编辑状态时，dropdown会在屏幕左上角闪一下
             document.documentElement.style.setProperty('--el-transition-duration', "0s");
             try {
@@ -182,12 +182,12 @@ namespace ElementCellTypes {
                     document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
                 });
             }
-            super.onEditEndInListview();
+            super.onEditEndInListView();
         }
 
-        public onEditStartInListview(): void {
+        public onEditStartInListView(): void {
             this.openDropDown();
-            super.onEditStartInListview();
+            super.onEditStartInListView();
         }
 
         public onDropDownOpen() {
@@ -197,10 +197,10 @@ namespace ElementCellTypes {
         public onDropDownClose() {
             this._isDropDownOpened = false;
 
-            if (this.isInListview) {
+            if (this.isInListView) {
                 //不加setTimeout的话，Cascader在输入搜索+Enter选中时，不能选中值
                 setTimeout(() => {
-                    this.listview.endEdit();
+                    this.listView.endEdit();
                 });
             }
         }
@@ -217,8 +217,8 @@ namespace ElementCellTypes {
             throw "Need implementation";
         }
 
-        public isReservedKeyInListview(event: KeyboardEvent): boolean {
-            if (super.isReservedKeyInListview(event)) {
+        public isReservedKeyInListView(event: KeyboardEvent): boolean {
+            if (super.isReservedKeyInListView(event)) {
                 return true;
             }
 
@@ -231,9 +231,9 @@ namespace ElementCellTypes {
 
         private _iconWidth = 14;
         private _iconPadding = 12;
-        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             if (!this.showDropDownIcon(context)) {
-                super.paintInListview(ctx, value, cellRect, cellStyle, context);
+                super.paintInListView(ctx, value, cellRect, cellStyle, context);
                 return;
             }
 
@@ -245,12 +245,12 @@ namespace ElementCellTypes {
                     width: textWidth,
                     height: cellRect.height
                 };
-                super.paintInListview(ctx, value, textRect, cellStyle, context);
+                super.paintInListView(ctx, value, textRect, cellStyle, context);
             }
             this.paintDropDownIcon(ctx, cellRect, context);
         }
 
-        private showDropDownIcon(context: Forguncy.Plugin.ListviewContext) {
+        private showDropDownIcon(context: Forguncy.Plugin.ListViewContext) {
             return !context.cellState.isReadOnly;
         }
 
@@ -258,7 +258,7 @@ namespace ElementCellTypes {
             return this._iconWidth + this._iconPadding * 2;
         }
 
-        private paintDropDownIcon(ctx: CanvasRenderingContext2D, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext) {
+        private paintDropDownIcon(ctx: CanvasRenderingContext2D, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext) {
             const url = Forguncy.Helper.SpecialPath.getPluginRootPath("2CCB2F02-D923-491E-94E4-72C9BD8C5ABE") +
                 "Resources/images/arrow-down.svg";
             const iconRect = <Forguncy.Plugin.Rect>{
@@ -270,13 +270,13 @@ namespace ElementCellTypes {
             context.drawingHelper.paintSvg(url, "#a8abb2", ctx, iconRect, context);
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context?: any): number {
-            return super.getAutoFitWidth(value, text, cellStyle, zoomFactor, context) +
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any): number {
+            return super.getAutoFitWidth(value, text, cellStyle, context) +
                 (this.showDropDownIcon(context) ? this.getIconWidth() : 0) +
                 10;
         }
 
-        public getHitTestTypeInListview(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): string {
+        public getHitTestTypeInListView(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext): string {
             if (context.cellState.isInvisible ||
                 context.cellState.isReadOnly ||
                 context.cellState.isDisabled) {
@@ -290,17 +290,17 @@ namespace ElementCellTypes {
             return null;
         }
 
-        public onMouseMoveInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
+        public onMouseMoveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
             if (hitInfo?.type === dropDownButton) {
                 context.cursor = 'pointer';
             }
-            super.onMouseMoveInListview(hitInfo, context);
+            super.onMouseMoveInListView(hitInfo, context);
         }
 
-        public onClickInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
-            super.onClickInListview(hitInfo, context);
+        public onClickInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
+            super.onClickInListView(hitInfo, context);
             if (hitInfo?.type === dropDownButton) {
-                this.listview.startEdit();
+                this.listView.startEdit();
             }
         }
     }

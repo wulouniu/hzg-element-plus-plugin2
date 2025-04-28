@@ -363,9 +363,9 @@
             super.destroy();
         }
 
-        public onDestroyInListview() {
+        public onDestroyInListView() {
             this._destroy();
-            super.onDestroyInListview();
+            super.onDestroyInListView();
         }
 
         public getIconComponent(icon: Icon, callback: Function) {
@@ -585,7 +585,7 @@
         public static refreshDataWithOption(cellType: ElementCellTypeBase, bindingDataSourceModel, callBack, options: Forguncy.Plugin.queryDataOption, watchOnDependenceChange: boolean = true, userAction = false) {
             cellType.getBindingDataSourceValue(bindingDataSourceModel, options, (dataSource, userAction) => {
                 callBack(dataSource, userAction);
-            }, !cellType.isInListview);
+            }, !cellType.isInListView);
         }
     }
 }

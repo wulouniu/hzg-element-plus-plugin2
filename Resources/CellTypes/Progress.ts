@@ -137,7 +137,7 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListviewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
             if (this.cellType.textFormula) {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
                 return this.isEmpty(text) ? '' : text + '';
@@ -146,16 +146,16 @@ namespace ElementCellTypes {
             }
         }
 
-        public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             if (this.cellType.showText) {
-                return super.getAutoFitWidth(value, this.getTextByValue(value, context), cellStyle, 1, context);
+                return super.getAutoFitWidth(value, this.getTextByValue(value, context), cellStyle, context);
             } else {
                 return 0;
             }
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
-            const width = super.getAutoFitWidth(value, text, cellStyle, zoomFactor, context);
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+            const width = super.getAutoFitWidth(value, text, cellStyle, context);
             if (this.cellType.type !== ProgressType.line || this.cellType.textInside) {
                 return Math.max(100, width);
             } else {
@@ -163,13 +163,13 @@ namespace ElementCellTypes {
             }
         }
 
-        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const painter = ProgressBasePainter.getPainter(this.cellType, this, ctx, value, cellRect, cellStyle, context);
             painter.paint();
 
             if (painter.shouldDisplayText()) {
                 painter.updateStyle();
-                super.paintInListview(ctx, value, painter.getTextRect(), cellStyle, context);
+                super.paintInListView(ctx, value, painter.getTextRect(), cellStyle, context);
             }
         }
 
@@ -202,8 +202,8 @@ namespace ElementCellTypes {
             public ctx: CanvasRenderingContext2D,
             value: number,
             public cellRect: Forguncy.Plugin.Rect,
-            public cellStyle: Forguncy.Plugin.ListviewStyle,
-            public context: Forguncy.Plugin.ListviewContext) {
+            public cellStyle: Forguncy.Plugin.ListViewCellStyle,
+            public context: Forguncy.Plugin.ListViewContext) {
 
             this.value = this.getValidValue(value);
         }
@@ -213,8 +213,8 @@ namespace ElementCellTypes {
             ctx: CanvasRenderingContext2D,
             value: number,
             cellRect: Forguncy.Plugin.Rect,
-            cellStyle: Forguncy.Plugin.ListviewStyle,
-            context: Forguncy.Plugin.ListviewContext) {
+            cellStyle: Forguncy.Plugin.ListViewCellStyle,
+            context: Forguncy.Plugin.ListViewContext) {
             switch (metaData.type) {
                 case ProgressType.line:
                     return new LineProgressPainter(metaData, cellType, ctx, value, cellRect, cellStyle, context);

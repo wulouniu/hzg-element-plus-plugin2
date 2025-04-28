@@ -371,21 +371,21 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
-        private getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        private getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const key = value + "," + cellStyle.font;
             if (!textWidthCache[key]) {
-                textWidthCache[key] = this.getAutoFitWidth(value, value, cellStyle, -100, context);
+                textWidthCache[key] = this.getAutoFitWidth(value, value, cellStyle, context, true);
             }
             return textWidthCache[key];
         }
 
-        private getItemWidth(item: any, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        private getItemWidth(item: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             return this.getTextWidth(item, cellStyle, context) + this.getItemPadding() * 2;
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
-            if (zoomFactor === -100) {
-                return super.getAutoFitWidth(value, text, cellStyle, 1, context);
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, isItem?: boolean): number {
+            if (isItem) {
+                return super.getAutoFitWidth(value, text, cellStyle, context);
             } else {
                 const items = this.getItems(value);
                 if (items.length === 0) {
@@ -400,11 +400,11 @@ namespace ElementCellTypes {
             }
         }
 
-        public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListviewStyle, zoomFactor: number, context: Forguncy.Plugin.ListviewContext): number {
+        public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
             return this.getItemHeight();
         }
 
-        public paintInListview(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             try {
                 ctx.save();
 
@@ -417,7 +417,7 @@ namespace ElementCellTypes {
                 paintInfo.items.forEach((item, index) => {
                     this.paintTagItem(ctx, item.color, item.rect);
                     cellStyle.foreColor = item.color.foreColor;
-                    super.paintInListview(ctx, item.value, item.rect, cellStyle, context);
+                    super.paintInListView(ctx, item.value, item.rect, cellStyle, context);
                 });
                 
             } catch (e) {
@@ -442,7 +442,7 @@ namespace ElementCellTypes {
         private _tagPaintInfoCache: {
             [row: string]: TagPaintInfo;
         } = {};
-        private getTagPaintInfo(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext): TagPaintInfo {
+        private getTagPaintInfo(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): TagPaintInfo {
             let info = this._tagPaintInfoCache[context.rowIndex];
             const key = [value, cellStyle?.font, JSON.stringify(cellRect)].join(',');
             if (!info || info.key !== key) {
@@ -455,7 +455,7 @@ namespace ElementCellTypes {
             return info;
         }
 
-        private createTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListviewStyle, context: Forguncy.Plugin.ListviewContext) {
+        private createTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const items = this.getItems(value);
             const tagColorInfos = this.tagColorInfo;
             const padding = 2;//不画的太贴近cell边框
@@ -489,7 +489,7 @@ namespace ElementCellTypes {
             });
         }
 
-        public getHitTestTypeInListview(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListviewContext): any {
+        public getHitTestTypeInListView(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext): any {
             if (context.cellState.isInvisible ||
                 context.cellState.isDisabled ||
                 (this.cellType.ClickCommand?.Commands?.length ?? 0) === 0) {
@@ -508,15 +508,15 @@ namespace ElementCellTypes {
                 i.rect.y + i.rect.height > y)?.value;
         }
 
-        public onMouseMoveInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
+        public onMouseMoveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
             if (!this.isEmpty(hitInfo?.type)) {
                 context.cursor = 'pointer';
             }
-            super.onMouseMoveInListview(hitInfo, context);
+            super.onMouseMoveInListView(hitInfo, context);
         }
 
-        public onClickInListview(hitInfo: Forguncy.Plugin.IHitTestCellTypeHitInfo, context: Forguncy.Plugin.ListviewContext) {
-            super.onClickInListview(hitInfo, context);
+        public onClickInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
+            super.onClickInListView(hitInfo, context);
             if (!this.isEmpty(hitInfo?.type)) {
                 this.onClick(hitInfo.type);
             }
