@@ -103,7 +103,7 @@ namespace ElementUI.WpfControls.DrawingObject
                 itemList.Add(item);
             }
 
-            if (_cellType.allowAdd && !_cellType.ReadOnly && !_cellType.IsDisabled)
+            if (_cellType.allowAdd && !_cellType.ReadOnly && !_cellType.IsDisabled && !isInListview)
             {
                 itemList.Add(new AddButtonItem(_cellType, _cellInfo));
             }
