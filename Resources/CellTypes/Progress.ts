@@ -137,7 +137,7 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: { value: any }): string {
             if (this.cellType.textFormula) {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
                 return this.isEmpty(text) ? '' : text + '';

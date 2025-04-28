@@ -84,7 +84,7 @@ namespace ElementCellTypes {
             throw "Need implementation";
         }
 
-        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formatForeColor?: { value: any }): string {
+        public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: { value: any }): string {
             if (this.isEmpty(value) || value instanceof Forguncy.Plugin.WrongParseResult) {
                 return '';
             }
@@ -96,7 +96,7 @@ namespace ElementCellTypes {
 
             const texts = values.map(v => {
                 const text = this.getOneTextByValue(v, context);
-                return super.getTextByValue(text, context, format, formatForeColor);
+                return super.getTextByValue(text, context, format, this.cellType.multiple ? null : formattedData);
             });
             return texts.join(this._separator);
         }
