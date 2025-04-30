@@ -20,9 +20,10 @@ namespace ElementCellTypes {
     export class SelectCellTypeBase<T extends ISelectCellTypeBaseParam> extends InputCellTypeBase<T> {
 
         protected _isDropDownOpened: boolean;
-        protected _cachedValueAndText: INormalItem[];
-        protected _settedValueAndText: INormalItem[];
         protected _separator = ',';
+        protected _cachedValueAndText: INormalItem[];
+        protected _listviewLabelMap: Map<string, any> = new Map<string, any>();
+        protected _listviewValueMap: Map<string, any> = new Map<string, any>();
 
         public getListViewOptions(): Forguncy.Plugin.ListViewOptions {
             return {
@@ -34,7 +35,14 @@ namespace ElementCellTypes {
         }
 
         public onListViewLoaded() {
-            this.cacheValueAndTextForListview();
+            if (this.isInListView) {
+                if (this.cellType.useBinding) {
+                    this.cacheValueAndTextForListview();
+                }
+                else {
+                    this.updateListviewValueTextCache(this.getSettedValueAndText());
+                }
+            }
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
@@ -50,7 +58,7 @@ namespace ElementCellTypes {
                     distinct: true,
                     ignoreParamInListview: true
                 }, (data: any[]) => {
-                    this._cachedValueAndText = <any>(data ?? []);
+                    this.updateListviewValueTextCache(data);
                     this.listView.refresh();
                 }, true);
             }
@@ -69,15 +77,14 @@ namespace ElementCellTypes {
             this.cacheValueAndTextForListview();
         }
 
-        protected get cachedValueAndText(): INormalItem[] {
-            if (this.cellType.useBinding) {
-                return this._cachedValueAndText;
-            } else {
-                if (!this._settedValueAndText) {
-                    this._settedValueAndText = this.getSettedValueAndText();
-                }
-                return this._settedValueAndText;
-            }
+        private updateListviewValueTextCache(data: any) {
+            this._cachedValueAndText = (data ?? []);
+            this._listviewLabelMap.clear();
+            this._listviewValueMap.clear();
+            this._cachedValueAndText.forEach(i => {
+                this._listviewLabelMap.set(i.label ?? '', i.value);
+                this._listviewValueMap.set(i.value ?? '', i.label);
+            });
         }
 
         protected getSettedValueAndText(): INormalItem[] {
@@ -102,14 +109,15 @@ namespace ElementCellTypes {
         }
 
         protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext): string {
-            const item = this.cachedValueAndText?.find(pair => pair.value == value);
-            let text = '';
-            if (item) {
-                text = item.label ?? '';
+            const key = value ?? '';
+
+            if (this._listviewValueMap.has(key)) {
+                return this._listviewValueMap.get(key);
             } else if (this.cellType.allowCreate) {
-                text = value;
+                return value;
+            } else {
+                return '';
             }
-            return text;
         }
 
         public getValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): any {
@@ -137,15 +145,15 @@ namespace ElementCellTypes {
         }
 
         protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): string {
-            const pair = this.cachedValueAndText?.find(pair => pair.label == text);
-            if (!pair) {
-                if (this.cellType.allowCreate) {
-                    return text;
-                } else {
-                    throw 'cant Parse';
-                }
+            const key = text ?? '';
+
+            if (this._listviewLabelMap.has(key)) {
+                return this._listviewLabelMap.get(key);
+            } else if (this.cellType.allowCreate) {
+                return text;
+            } else {
+                throw 'cant Parse';
             }
-            return pair.value;
         }
 
         public getValidationErrorInListView(value: any, context?: Forguncy.Plugin.ListViewContext): string {
@@ -162,10 +170,7 @@ namespace ElementCellTypes {
             if (this.cellType.multiple && typeof value === 'string') {
                 values = value.split(this._separator);
             }
-            const isInvalid = values.some(v => {
-                const item = this.cachedValueAndText?.find(pair => pair.value == v);
-                return !item;
-            });
+            const isInvalid = values.some(v => !this._listviewValueMap.has(value ?? ''));
             if (isInvalid) {
                 return error;
             }

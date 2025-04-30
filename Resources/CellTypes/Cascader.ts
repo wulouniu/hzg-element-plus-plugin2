@@ -343,8 +343,8 @@ ref="elInput"
                 let child = value;
                 while (!this.isEmpty(child)) {
                     const item = isText ?
-                        this.cachedValueAndText?.find(pair => pair.label == child) :
-                        this.cachedValueAndText?.find(pair => pair.value == child);
+                        this._cachedValueAndText?.find(pair => pair.label == child) :
+                        this._cachedValueAndText?.find(pair => pair.value == child);
                     if (!item) {
                         return null;
                     }
