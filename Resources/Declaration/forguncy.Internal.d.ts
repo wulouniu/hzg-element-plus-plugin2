@@ -113,6 +113,8 @@ declare namespace Forguncy.Plugin {
         shouldEnableTabIndex(): boolean;
 
         isAttachmentCell(): boolean;
+
+        preReload(): void;
     }
     interface CellTypeInfo {
         value: any;

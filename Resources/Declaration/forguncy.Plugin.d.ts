@@ -554,6 +554,14 @@ declare namespace Forguncy.Plugin {
          * 值与显示文本是否不同。比如，选择器的值字段和显示字段是不同的字段。
          */
         isValueAndTextDifferent?: boolean;
+        textCacheInfo?: ListViewTextCacheInfo;
+    }
+
+    export interface ListViewTextCacheInfo {
+        bindingDataSourceModel?: any;
+        valueFieldName?: string;
+        textFieldName?: string;
+        valueSeparator?: string;
     }
 
     export interface ListViewContext {

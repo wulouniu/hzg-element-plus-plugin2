@@ -28,6 +28,8 @@ namespace ElementCellTypes {
 
     export class CascaderCellType extends SelectCellTypeBase<ICascaderCellTypeParam> {
 
+        private _cachedValueAndText: INormalItem[];
+
         constructor(...params: any[]) {
             super(...params);
 
@@ -263,14 +265,49 @@ ref="elInput"
         public preReload() {
             this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, null);
 
+            if (this.isInListView) {
+                this.clearBindingDataSourceValueCache(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
+                    distinct: true,
+                    ignoreParamInListview: true
+                });
+            }
+
             this._listviewOptionsCache = null;
+
             super.preReload();
         }
 
         public reload() {
+            this.cacheValueAndTextForListview();
+
             this.ReloadBindingItems();
 
             super.reload();
+        }
+
+        protected useTextCacheInListview() {
+            return false;
+        }
+
+        public onListViewLoaded() {
+            this.cacheValueAndTextForListview();
+            if (this.isInListView && !this.cellType.useBinding) {
+                this._cachedValueAndText = (this.getSettedValueAndText() ?? []);
+            }
+            super.onListViewLoaded();
+        }
+
+        private cacheValueAndTextForListview() {
+            if (this.isInListView && this.cellType.useBinding) {
+                this.getBindingDataSourceValue(this.cellType.bindingOptions, <Forguncy.Plugin.queryDataOption>{
+                    distinct: true,
+                    ignoreParamInListview: true
+                }, (data: any[]) => {
+                    this._cachedValueAndText = (data ?? []);
+                    this.updateListviewValueTextCache(data);
+                    this.listView.refresh();
+                }, true);
+            }
         }
 
         protected getSettedValueAndText(): INormalItem[] {
@@ -311,13 +348,13 @@ ref="elInput"
             return super.getTextByValue(value, context, format, formattedData);
         }
 
-        protected getOneTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext): string {
+        protected getOneTextByValue(value: any, context: Forguncy.Plugin.ListViewContext, format: string, formattedData: any): string {
             if (this.cellType.showAllLevels) {
                 return this.getFullPathNodes(value)
                     ?.map(n => n.label)
                     ?.join(this.cellType.separator) ?? '';
             } else {
-                return super.getOneTextByValue(value, context);
+                return super.getOneTextByValue(value, context, format, formattedData);
             }
         }
 

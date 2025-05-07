@@ -40,6 +40,12 @@ namespace ElementCellTypes {
             return this._options;
         }
 
+        constructor(...params: any[]) {
+            super(...params);
+
+            this.cellType.allowCreate = this.cellType.filterable && this.cellType.allowCreate;
+        }
+
         public setDataSource(dataSource: any[], userAction: boolean) {
             if (userAction) {
                 this.vue.value = null;
