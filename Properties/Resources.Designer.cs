@@ -784,7 +784,7 @@ namespace ElementUI.Properties {
         ///    {&quot;value&quot;: 5, &quot;label&quot;: &quot;Department2&quot;, &quot;parentValue&quot;: null},
         ///    {&quot;value&quot;: 6, &quot;label&quot;: &quot;Department3&quot;, &quot;parentValue&quot;: null}
         ///]
-        ///The above data assumes tha [rest of string was truncated]&quot;;.
+        ///The above data assumes that the &apos;va [rest of string was truncated]&quot;;.
         /// </summary>
         public static string CascaderCellType_SetDataSourceByIdPidTable_Description {
             get {
@@ -827,7 +827,8 @@ namespace ElementUI.Properties {
         ///                &quot;children&quot;: [
         ///                    {
         ///                       &quot;value&quot;: 4,
-        ///                       &quot;label&quot;: &quot;Sub-depa [rest of string was truncated]&quot;;.
+        ///                       &quot;label&quot;: &quot;Sub-department2-1&quot;
+        ///      [rest of string was truncated]&quot;;.
         /// </summary>
         public static string CascaderCellType_SetDataSourceByObjTree_Description {
             get {
@@ -1186,7 +1187,7 @@ namespace ElementUI.Properties {
         ///              label: &apos;Consistency&apos;
         ///            }, {
         ///              value: &apos;feedback&apos;,
-        /// [rest of string was truncated]&quot;;.
+        ///              lab [rest of string was truncated]&quot;;.
         /// </summary>
         public static string DefaultTreeSource {
             get {
@@ -5392,6 +5393,15 @@ namespace ElementUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cell Padding.
+        /// </summary>
+        public static string Tag_padding {
+            get {
+                return ResourceManager.GetString("Tag_padding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Read Only.
         /// </summary>
         public static string Tag_ReadOnly {
@@ -5628,7 +5638,7 @@ namespace ElementUI.Properties {
         ///    {&quot;content&quot;: &quot;Create Success&quot;, &quot;timestamp&quot;: &quot;2018-04-11&quot;}
         ///]
         ///The above data assumes that the &apos;content attribute&apos; is content and the &apos;timestamp attribute name&apos; is timestamp
-        ///Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side [rest of string was truncated]&quot;;.
+        ///Typically, a JSON data source can be obtained from a web service via an HTTP request command, or from a server-side comman [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Timeline_SetDataSource_Description {
             get {
@@ -6204,7 +6214,8 @@ namespace ElementUI.Properties {
         ///                    {
         ///                        &quot;value&quot;: &quot;3&quot;,
         ///                        &quot;label&quot;: &quot;Node1_1_1&quot;
-        ///             [rest of string was truncated]&quot;;.
+        ///                    },
+        ///        [rest of string was truncated]&quot;;.
         /// </summary>
         public static string TreeCellType_DefaultDataSource {
             get {
@@ -6880,7 +6891,8 @@ namespace ElementUI.Properties {
         ///                    }
         ///                ]
         ///            },
-        ///            [rest of string was truncated]&quot;;.
+        ///            {
+        ///               [rest of string was truncated]&quot;;.
         /// </summary>
         public static string VirtualizedTableCellType_SetDataSourceByObjTree_Description {
             get {

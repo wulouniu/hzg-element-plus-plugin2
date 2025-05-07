@@ -13,6 +13,14 @@ namespace ElementCellTypes {
         separator: string;
         allowAdd: boolean;
         addButtonSettings: AddButtonSettings;
+        padding: ILayoutThickness;
+    }
+
+    interface ILayoutThickness {
+        Left: number;
+        Right: number;
+        Top: number;
+        Bottom: number;
     }
 
     interface item {
@@ -371,6 +379,11 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
+        private paddingLeft = (this.cellType.padding?.Left ?? 0) + 0;
+        private paddingRight = Math.max(0, (this.cellType.padding?.Right ?? 0) - 0);
+        private paddingTop = (this.cellType.padding?.Top ?? 0) + 0;
+        private paddingBottom = Math.max(0, (this.cellType.padding?.Bottom ?? 0) - 0);
+
         private getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const key = value + "," + cellStyle.font;
             if (!textWidthCache[key]) {
@@ -395,23 +408,29 @@ namespace ElementCellTypes {
                 items.forEach(item => {
                     width += this.getItemWidth(item, cellStyle, context)
                 });
-                width += this.cellType.itemSpace * (items.length - 1);
+                width += this.cellType.itemSpace * (items.length - 1) + this.paddingLeft + this.paddingRight;
                 return width;
             }
         }
 
         public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            return this.getItemHeight();
+            return this.getItemHeight() + this.paddingTop + this.paddingBottom;
         }
 
         public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             try {
                 ctx.save();
 
+                const rect = <Forguncy.Plugin.Rect>{
+                    x: cellRect.x + this.paddingLeft,
+                    y: cellRect.y + this.paddingTop,
+                    width: cellRect.width - this.paddingLeft - this.paddingRight,
+                    height: cellRect.height - this.paddingTop - this.paddingBottom
+                }
                 ctx.rect(cellRect.x, cellRect.y, cellRect.width, cellRect.height);
                 ctx.clip();
 
-                const paintInfo = this.getTagPaintInfo(value, cellRect, cellStyle, context);
+                const paintInfo = this.getTagPaintInfo(value, rect, cellStyle, context);
                 cellStyle.hAlign = 1;
                 cellStyle.vAlign = 1;
                 paintInfo.items.forEach((item, index) => {

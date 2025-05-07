@@ -805,6 +805,9 @@
 	<data name="Tag_allowAdd" xml:space="preserve">
     <value>允许添加标签</value>
   </data>
+	<data name="Tag_padding" xml:space="preserve">
+    <value>单元格内边距</value>
+  </data>
 	<data name="Tag_addButtonSettings" xml:space="preserve">
     <value>添加标签设置</value>
   </data>

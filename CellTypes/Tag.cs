@@ -100,6 +100,11 @@ namespace ElementUI
         [DefaultValue(10)]
         public int itemSpace { get; set; } = 10;
 
+        [SRDisplayName(nameof(Resources.Tag_padding))]
+        [PaddingProperty]
+        [SupportUsingScope(PageScope.None, ListViewScope.ListViewInPCPage)]
+        public ILayoutThickness padding { get; set; }
+
         [SRDisplayName(nameof(Resources.Tag_allowAdd))]
         [BoolProperty]
         [DefaultValue(true)]

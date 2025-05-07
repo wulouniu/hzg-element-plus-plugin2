@@ -14,6 +14,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ElementUI.Properties;
+using System.Text.RegularExpressions;
 
 namespace ElementUI.WpfControls.DrawingObject
 {
@@ -56,6 +57,7 @@ namespace ElementUI.WpfControls.DrawingObject
             _drawingHelper = drawingHelper;
             _cellType = cellType;
             _cellInfo = cellInfo;
+            Margin = this.GetMargin(cellType);
         }
 
         public void SetItems(string text, Tag cellType, IDrawingHelper drawingHelper, bool isInListview)
@@ -127,6 +129,24 @@ namespace ElementUI.WpfControls.DrawingObject
                 return !_cellInfo.WordWrap ? Visibility.Collapsed : Visibility.Visible;
             }
         }
+
+        public Thickness Margin
+        {
+            get;
+            private set;
+        }
+
+        private Thickness GetMargin(Tag cellType)
+        {
+            return cellType.padding == null ?
+                new Thickness() :
+                new Thickness(
+                cellType.padding.Left,
+                cellType.padding.Top,
+                cellType.padding.Right,
+                cellType.padding.Bottom);
+        }
+
         public List<object> Items { get; set; }
 
         public Brush GetBorder(Tag cellType, string color)
@@ -304,4 +324,6 @@ namespace ElementUI.WpfControls.DrawingObject
 
         public object closeIcon { get; set; }
     }
+
+
 }

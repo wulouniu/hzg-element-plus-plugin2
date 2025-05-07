@@ -799,6 +799,9 @@
 	<data name="Tag_allowAdd" xml:space="preserve">
     <value>Allow Add</value>
   </data>
+	<data name="Tag_padding" xml:space="preserve">
+    <value>Cell Padding</value>
+  </data>
 	<data name="Tag_addButtonSettings" xml:space="preserve">
     <value>Config Add Tag Settings</value>
   </data>

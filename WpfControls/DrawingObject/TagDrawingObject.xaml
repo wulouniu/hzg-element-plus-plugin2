@@ -30,14 +30,14 @@
                 </Border>
             </DataTemplate>
         </Grid.Resources>
-        <ItemsControl ItemsSource="{Binding Items}" VerticalAlignment="Center" Visibility="{Binding NoWrapVisibiliy}" HorizontalAlignment="{Binding HorizontalAlignment}">
+        <ItemsControl Margin="{Binding Margin}" ItemsSource="{Binding Items}" VerticalAlignment="Center" Visibility="{Binding NoWrapVisibiliy}" HorizontalAlignment="{Binding HorizontalAlignment}">
             <ItemsControl.ItemsPanel >
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Horizontal"></StackPanel>
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <ItemsControl ItemsSource="{Binding Items}" VerticalAlignment="Top" Visibility="{Binding WrapVisibiliy}" HorizontalAlignment="{Binding HorizontalAlignment}">
+        <ItemsControl Margin="{Binding Margin}" ItemsSource="{Binding Items}" VerticalAlignment="Top" Visibility="{Binding WrapVisibiliy}" HorizontalAlignment="{Binding HorizontalAlignment}">
             <ItemsControl.ItemsPanel >
                 <ItemsPanelTemplate>
                     <WrapPanel Orientation="Horizontal"></WrapPanel>
