@@ -50,6 +50,10 @@
     --el-input-number-controls-height: 50% !important;
 }
 
+.el-listview .el-input__wrapper {
+    box-shadow: 0 0 0 0 !important;
+}
+
 /* -------------------------Input Number End-------------------------*/
 
 /* -------------------------Select Start-------------------------*/
@@ -72,8 +76,10 @@
     background-color: transparent;
 }
 
+.el-listview .el-select__wrapper {
+    box-shadow: 0 0 0 0 !important;
+}
 /* -------------------------Selec End-------------------------*/
-
 /* -------------------------Cascader Start-------------------------*/
 .el-cascader-custom > div,
 .el-cascader-custom .el-input,

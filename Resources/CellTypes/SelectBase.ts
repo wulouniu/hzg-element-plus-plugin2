@@ -51,6 +51,10 @@ namespace ElementCellTypes {
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
 
+            if (this.isInListView) {
+                this.addCustomClass('el-listview');
+            }
+
             this.setDropDownAttributeInListView(this.getDropDownElement().get());
 
             super.onPageLoaded(info);
