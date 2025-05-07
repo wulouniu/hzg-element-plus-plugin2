@@ -261,7 +261,7 @@ namespace ElementCellTypes {
             this.paintDropDownIcon(ctx, cellRect, context);
         }
 
-        private showDropDownIcon(context: Forguncy.Plugin.ListViewContext) {
+        protected showDropDownIcon(context: Forguncy.Plugin.ListViewContext) {
             return !context.cellState.isReadOnly;
         }
 

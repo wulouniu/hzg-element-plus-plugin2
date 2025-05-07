@@ -479,6 +479,10 @@ namespace ElementCellTypes {
             return super.getValueByText(text, context);
         }
 
+        protected showDropDownIcon(context: Forguncy.Plugin.ListViewContext) {
+            return super.showDropDownIcon(context) && !(this.cellType.filterable && this.cellType.filterInServer);
+        }
+
         public closeDropDown() {
             if (this._isDropDownOpened) {
                 this.vue.$refs.elInput.toggleMenu();
