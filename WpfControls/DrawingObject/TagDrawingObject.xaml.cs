@@ -14,7 +14,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ElementUI.Properties;
-using System.Text.RegularExpressions;
 
 namespace ElementUI.WpfControls.DrawingObject
 {

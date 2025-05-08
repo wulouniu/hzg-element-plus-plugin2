@@ -379,10 +379,10 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
-        private paddingLeft = (this.cellType.padding?.Left ?? 0) + 0;
-        private paddingRight = Math.max(0, (this.cellType.padding?.Right ?? 0) - 0);
-        private paddingTop = (this.cellType.padding?.Top ?? 0) + 0;
-        private paddingBottom = Math.max(0, (this.cellType.padding?.Bottom ?? 0) - 0);
+        private paddingLeft = this.cellType.padding?.Left ?? 0;
+        private paddingRight = this.cellType.padding?.Right ?? 0;
+        private paddingTop = this.cellType.padding?.Top ?? 0;
+        private paddingBottom = this.cellType.padding?.Bottom ?? 0;
 
         private getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const key = value + "," + cellStyle.font;
@@ -421,15 +421,15 @@ namespace ElementCellTypes {
             try {
                 ctx.save();
 
+                ctx.rect(cellRect.x, cellRect.y, cellRect.width, cellRect.height);
+                ctx.clip();
+
                 const rect = <Forguncy.Plugin.Rect>{
                     x: cellRect.x + this.paddingLeft,
                     y: cellRect.y + this.paddingTop,
                     width: cellRect.width - this.paddingLeft - this.paddingRight,
                     height: cellRect.height - this.paddingTop - this.paddingBottom
                 }
-                ctx.rect(cellRect.x, cellRect.y, cellRect.width, cellRect.height);
-                ctx.clip();
-
                 const paintInfo = this.getTagPaintInfo(value, rect, cellStyle, context);
                 cellStyle.hAlign = 1;
                 cellStyle.vAlign = 1;
