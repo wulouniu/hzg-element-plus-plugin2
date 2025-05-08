@@ -569,6 +569,7 @@ declare namespace Forguncy.Plugin {
         drawingHelper?: ListViewDrawingHelper;
         cursor?: string;
         cellState?: ListViewCellState;
+        value?: any;
     }
 
     export interface ListViewCellState {

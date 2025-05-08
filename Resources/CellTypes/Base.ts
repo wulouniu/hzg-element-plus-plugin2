@@ -22,6 +22,10 @@
         return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgStr)));
     };
 
+    const textWidthCache: {
+        [key: string]: number;
+    } = {};
+
     export class ElementCellTypeBase<T = object> extends Forguncy.Plugin.CellTypeBase {
         protected uId;
         public vue;
@@ -532,6 +536,14 @@
             }
             return value?.toString();
         }
+
+        public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
+            const key = value + "," + cellStyle.font;
+            if (!textWidthCache[key]) {
+                textWidthCache[key] = super.getAutoFitWidth(value, value, cellStyle, context);
+            }
+            return textWidthCache[key];
+        }
     }
 
     export enum SlotPath {
@@ -587,5 +599,219 @@
                 callBack(dataSource, userAction);
             }, !cellType.isInListView);
         }
+    }
+
+    export class TagPaintHelper {
+        private iconSize: number = 12;
+        private iconMargin: number = 5;
+
+        constructor(
+            public cellType: InputCellTypeBase,
+            public itemPadding: number,
+            public itemHeight: number,
+            public itemSpace: number,
+            public tagColorInfos: TagColorInfo[],
+            public separator: string,
+            public distinctItems: boolean,
+            public wrapItems: boolean,
+            public allowDelete: boolean,
+            public verticalCenter: boolean,
+        ) {
+        }
+
+        public static getItems(value: any, separator: string, distinct: boolean): any[] {
+            if (value || value === 0) {
+                let strItems = (value + "").split(separator).filter(i => i !== "");
+                if (distinct) {
+                    strItems = TagPaintHelper.distinct(strItems);
+                }
+                return strItems;
+            }
+            else {
+                return [];
+            }
+        }
+
+        private static distinct(arr): any[] {
+            const result = [];
+            const obj = {};
+            for (const i of arr) {
+                if (obj[i]) {
+                    continue;
+                }
+                obj[i] = true;
+                result.push(i);
+            }
+            return result;
+        }
+
+        public getItemWidth(item: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, showIcon: boolean) {
+            return this.getItemWidthInfo(item, cellStyle, context, showIcon).itemWidth;
+        }
+
+        private _tagPaintInfoCache: {
+            [row: string]: TagPaintInfo;
+        } = {};
+        public getTagPaintInfoFromCache(row: number): TagPaintInfo {
+            return this._tagPaintInfoCache[row];
+        }
+
+        public getTagPaintInfo(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): TagPaintInfo {
+            let info = this._tagPaintInfoCache[context.rowIndex];
+            const showIcon = this.showIcon(context);
+            const key = [value, cellStyle?.font, JSON.stringify(cellRect), showIcon].join(',');
+            if (!info || info.key !== key) {
+                info = this._tagPaintInfoCache[context.rowIndex] = <TagPaintInfo>{
+                    value: value,
+                    key: key,
+                    items: this.createTagItemPaintInfos(value, cellRect, cellStyle, context, showIcon)
+                };
+            }
+            return info;
+        }
+
+        public showIcon(context: Forguncy.Plugin.ListViewContext) {
+            return this.allowDelete &&
+                !context.cellState.isDisabled &&
+                !context.cellState.isInvisible &&
+                !context.cellState.isReadOnly;
+        }
+
+        private createTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, showIcon: boolean) {
+            const items = TagPaintHelper.getItems(value, this.separator, this.distinctItems);
+            const tagColorInfos = this.tagColorInfos;
+            const padding = 2;//不画的太贴近cell边框
+            const h = this.itemHeight;
+            const startX = cellRect.x + padding;
+            const endX = cellRect.x + cellRect.width - padding;
+            let x = startX;
+            let y = this.wrapItems ?
+                (cellRect.y + padding) :
+                (cellRect.y + (cellRect.height - h) / 2);
+            let rowCount = 1;
+            const infos = items.map((value, index) => {
+                const colorInfo = tagColorInfos[index % tagColorInfos.length];
+                const text = this.cellType.getTextByValue(value, context);
+
+                const { itemWidth, textWidth } = this.getItemWidthInfo(text, cellStyle, context, showIcon);
+                if (this.wrapItems && x > startX && x + itemWidth > endX) {
+                    x = cellRect.x + padding;
+                    y += h + this.itemSpace;
+                    rowCount++;
+                }
+                const rect = <Forguncy.Plugin.Rect>{
+                    x: x,
+                    y: y,
+                    width: itemWidth,
+                    height: h
+                };
+                x += itemWidth + this.itemSpace;
+                return <TagItemPaintInfo>{
+                    value: value,
+                    color: colorInfo,
+                    rect: rect,
+                    textRect: <Forguncy.Plugin.Rect>{
+                        x: rect.x,
+                        y: rect.y,
+                        width: textWidth,
+                        height: rect.height
+                    },
+                    iconRect: showIcon ? <Forguncy.Plugin.Rect>{
+                        x: rect.x + textWidth,
+                        y: rect.y,
+                        width: this.iconSize,
+                        height: rect.height
+                    } : null,
+                };
+            });
+            this.offsetItems(infos, rowCount, cellRect);
+            return infos;
+        }
+
+        private offsetItems(infos: TagItemPaintInfo[], rowCount: number, cellRect: Forguncy.Plugin.Rect) {
+            if (!this.verticalCenter) {
+                return;
+            }
+
+            const height = this.itemHeight * rowCount + this.itemSpace * (rowCount - 1);
+            const offset = (cellRect.height - height) / 2 - 2;
+            if (offset > 0) {
+                infos.forEach(i => {
+                    i.rect.y += offset;
+                    i.textRect.y += offset;
+                    if (i.iconRect) {
+                        i.iconRect.y += offset;
+                    }
+                });
+            }
+        }
+
+        private getItemWidthInfo(item: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, showIcon: boolean): ItemWidthInfo {
+            const textWidth = this.itemPadding +
+                this.cellType.getTextWidth(item, cellStyle, context) +
+                (showIcon ? this.iconMargin : this.itemPadding);
+            let itemWidth = textWidth;
+            if (showIcon) {
+                itemWidth += this.iconSize + this.iconMargin;
+            }
+            return <ItemWidthInfo>{
+                itemWidth: itemWidth,
+                textWidth: textWidth
+            };
+        }
+
+        public paintTagItem(ctx: CanvasRenderingContext2D, context: Forguncy.Plugin.ListViewContext, item: TagItemPaintInfo, isHover: boolean = false) {
+            ctx.beginPath();
+            (<any>ctx).roundRect(item.rect.x, item.rect.y, item.rect.width, item.rect.height, 4);
+            ctx.strokeStyle = item.color.borderColor;
+            ctx.stroke();
+
+            ctx.fillStyle = item.color.backColor;
+            ctx.fill();
+            ctx.closePath();
+
+            if (item.iconRect) {
+                if (isHover) {
+                    const centerX = item.iconRect.x + item.iconRect.width / 2;
+                    const centerY = item.iconRect.y + item.iconRect.height / 2;
+                    const radius = this.iconSize / 2+2;
+
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = item.color.foreColor;
+                    ctx.fill();   
+                }
+
+                const color = isHover ? "#ffffff" : item.color.foreColor;
+                const url = Forguncy.Helper.SpecialPath.getPluginRootPath("2CCB2F02-D923-491E-94E4-72C9BD8C5ABE") +
+                    "Resources/images/close3.svg";
+                context.drawingHelper.paintSvg(url, color, ctx, item.iconRect, context);
+            }
+        }
+    }
+
+    export interface TagPaintInfo {
+        value: any;
+        key: any;
+        items: TagItemPaintInfo[];
+    }
+
+    export interface TagItemPaintInfo {
+        value: string;
+        color: TagColorInfo;
+        rect: Forguncy.Plugin.Rect;
+        textRect?: Forguncy.Plugin.Rect;
+        iconRect?: Forguncy.Plugin.Rect;
+    }
+
+    interface ItemWidthInfo {
+        itemWidth: number;
+        textWidth: number;
+    }
+
+    export interface TagColorInfo {
+        foreColor: string;
+        backColor: string;
+        borderColor: string;
     }
 }

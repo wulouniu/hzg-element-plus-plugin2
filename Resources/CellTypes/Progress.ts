@@ -146,9 +146,10 @@ namespace ElementCellTypes {
             }
         }
 
-        public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
+        public getContentWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             if (this.cellType.showText) {
-                return super.getAutoFitWidth(value, this.getTextByValue(value, context), cellStyle, context);
+                const text = this.getTextByValue(value, context);
+                return this.getTextWidth(text, cellStyle, context);
             } else {
                 return 0;
             }
@@ -228,7 +229,7 @@ namespace ElementCellTypes {
         private _textWidth: number;
         protected get textWidth(): number {
             if (this._textWidth === undefined) {
-                this._textWidth = this.cellType.getTextWidth(this.value, this.cellStyle, this.context) + 10;
+                this._textWidth = this.cellType.getContentWidth(this.value, this.cellStyle, this.context) + 10;
             }
             return this._textWidth;
         }

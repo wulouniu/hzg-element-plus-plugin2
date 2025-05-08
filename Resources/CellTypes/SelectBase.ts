@@ -29,7 +29,6 @@ namespace ElementCellTypes {
                 allowEdit: true,
                 allowEnterEditMode: true,
                 acceptsTextInput: true,
-                isValueAndTextDifferent: true,
                 textCacheInfo: this.useTextCacheInListview() ? {
                     bindingDataSourceModel: this.cellType.bindingOptions,
                     valueFieldName: 'value',
@@ -240,25 +239,67 @@ namespace ElementCellTypes {
                 (this._isDropDownOpened && event.code === 'Enter');
         }
 
+        private _tagPaintHelper: TagPaintHelper;
+        private get tagPaintHelper() {
+            if (!this._tagPaintHelper) {
+                const backColor = 'rgb(243.9, 244.2, 244.8)';
+                const foreColor = 'rgb(144, 147, 153)';
+                this._tagPaintHelper = new TagPaintHelper(this, 9, 24, 6,
+                    [{ backColor: backColor, borderColor: backColor, foreColor: foreColor }],
+                    this._separator, false, true, true, true);
+            }
+            return this._tagPaintHelper;
+        }
+
         private _iconWidth = 14;
         private _iconPadding = 12;
+        private _hoverItem: TagItemPaintInfo;
         public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
-            if (!this.showDropDownIcon(context)) {
-                super.paintInListView(ctx, value, cellRect, cellStyle, context);
+            const iconWidth = this.showDropDownIcon(context) ? this.getIconWidth() : 0;
+            const textWidth = cellRect.width - iconWidth;
+
+            if (textWidth > 0) {
+                const textRect = { ...cellRect };
+                textRect.width = textWidth;
+                if (this.cellType.multiple) {
+                    this.paintTags(ctx, value, textRect, cellStyle, context);
+                } else {
+                    super.paintInListView(ctx, value, textRect, cellStyle, context);
+                }   
+            }
+
+            if (iconWidth > 0) {
+                this.paintDropDownIcon(ctx, cellRect, context);
+            }
+        }
+
+        private paintTags(ctx: CanvasRenderingContext2D, value: any, rect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
+            const tagPaintHelper = this.tagPaintHelper;
+            const paintInfo = tagPaintHelper.getTagPaintInfo(value, rect, cellStyle, context);
+            if (paintInfo.items.length === 0) {
                 return;
             }
 
-            const textWidth = cellRect.width - this.getIconWidth();
-            if (textWidth > 0) {
-                const textRect = <Forguncy.Plugin.Rect>{
-                    x: cellRect.x,
-                    y: cellRect.y,
-                    width: textWidth,
-                    height: cellRect.height
-                };
-                super.paintInListView(ctx, value, textRect, cellStyle, context);
+            try {
+                ctx.save();
+
+                ctx.rect(rect.x, rect.y, rect.width, rect.height);
+                ctx.clip();
+
+                cellStyle.hAlign = 1;
+                cellStyle.vAlign = 1;
+                paintInfo.items.forEach((item, index) => {
+                    tagPaintHelper.paintTagItem(ctx, context, item, item === this._hoverItem);
+                    cellStyle.foreColor = item.color.foreColor;
+                    super.paintInListView(ctx, item.value, item.textRect, cellStyle, context);
+                });
+
+            } catch (e) {
+                console.error(e);
             }
-            this.paintDropDownIcon(ctx, cellRect, context);
+            finally {
+                ctx.restore();
+            }
         }
 
         protected showDropDownIcon(context: Forguncy.Plugin.ListViewContext) {
@@ -281,13 +322,37 @@ namespace ElementCellTypes {
             context.drawingHelper.paintSvg(url, "#a8abb2", ctx, iconRect, context);
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any): number {
-            return super.getAutoFitWidth(value, text, cellStyle, context) +
+        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+            return this.getTextPartAutoWidth(value, text, cellStyle, context) +
                 (this.showDropDownIcon(context) ? this.getIconWidth() : 0) +
                 10;
         }
 
-        public getHitTestTypeInListView(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext): string {
+        public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+            return Math.max(super.getAutoFitHeight(value, text, cellStyle, context), this.tagPaintHelper.itemHeight) + 10;
+        }
+
+        private getTextPartAutoWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any) {
+            if (this.cellType.multiple) {
+                const items = TagPaintHelper.getItems(text, this._separator, false);
+                if (items.length === 0) {
+                    return 0;
+                }
+
+                const tagPaintHelper = this.tagPaintHelper;
+                const showIcon = tagPaintHelper.showIcon(context);
+                let width = 0;
+                items.forEach(item => {
+                    width += tagPaintHelper.getItemWidth(item, cellStyle, context, showIcon);
+                });
+                width += tagPaintHelper.itemSpace * (items.length - 1);
+                return width;
+            } else {
+                return super.getAutoFitWidth(value, text, cellStyle, context);
+            }
+        }
+
+        public getHitTestTypeInListView(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext): any {
             if (context.cellState.isInvisible ||
                 context.cellState.isReadOnly ||
                 context.cellState.isDisabled) {
@@ -298,13 +363,31 @@ namespace ElementCellTypes {
                 return dropDownButton;
             }
 
-            return null;
+            let info = this.tagPaintHelper.getTagPaintInfoFromCache(context.rowIndex);
+            if (!info) {
+                return null;
+            }
+
+            return info?.items?.find(i =>
+                i.iconRect &&
+                i.iconRect.x <= x &&
+                i.iconRect.x + i.iconRect.width > x &&
+                i.iconRect.y <= y &&
+                i.iconRect.y + i.iconRect.height > y);
         }
 
         public onMouseMoveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
-            if (hitInfo?.type === dropDownButton) {
+            if (hitInfo?.type) {
                 context.cursor = 'pointer';
             }
+
+            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
+            if (itemInfo?.iconRect) {
+                this._hoverItem = itemInfo;
+            } else {
+                delete this._hoverItem;
+            }
+
             super.onMouseMoveInListView(hitInfo, context);
         }
 
@@ -312,7 +395,30 @@ namespace ElementCellTypes {
             super.onClickInListView(hitInfo, context);
             if (hitInfo?.type === dropDownButton) {
                 this.listView.startEdit();
+                return;
             }
+
+            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
+            if (itemInfo?.iconRect) {
+                this.deleteItem(itemInfo, context);
+            }
+        }
+
+        private deleteItem(itemInfo: TagItemPaintInfo, context: Forguncy.Plugin.ListViewContext) {
+            const tagInfo = this.tagPaintHelper.getTagPaintInfoFromCache(context.rowIndex);
+            const index = tagInfo.items.indexOf(itemInfo);
+            if (index === -1) {
+                return;
+            }
+
+            const value = context.value;
+            let newValue = null;
+            const items = TagPaintHelper.getItems(value, this._separator, false);
+            if (items.length > index) {
+                items.splice(index, 1);
+                newValue = items.join(',');
+            }
+            context.value = newValue;
         }
     }
 }
