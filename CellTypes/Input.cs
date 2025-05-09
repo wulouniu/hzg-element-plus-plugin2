@@ -11,7 +11,7 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
-    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>
+    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>, IStyleTemplate
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -19,9 +19,16 @@ namespace ElementUI
             return control;
         }
 
-
         public override Size DragDropDefaultSize { get; set; } = new Size(256, 32);
 
+        public List<ImageValue> GetImageValues()
+        {
+            return new List<ImageValue>
+            {
+                CellType.prefixIcon as ImageValue,
+                CellType.suffixIcon as ImageValue
+            };
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Input.png")]

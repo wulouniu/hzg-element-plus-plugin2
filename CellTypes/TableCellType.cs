@@ -15,7 +15,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate, ICellTypePasted
+    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -280,6 +280,27 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(800, 416);
+
+        public List<ImageValue> GetImageValues()
+        {
+            var imageValues = new List<ImageValue>();
+
+            var actionButtons = CellType.actionButtons?.OfType<ActionButton>();
+
+            if (actionButtons?.Any() != true)
+            {
+                return imageValues;
+            }
+
+            foreach (var item in actionButtons)
+            {
+                if (item.icon is ImageValue imageValue)
+                {
+                    imageValues.Add(imageValue);
+                }
+            }
+            return imageValues;
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Table.png")]

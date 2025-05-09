@@ -16,7 +16,7 @@ using static System.Double;
 
 namespace ElementUI;
 
-public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize
+public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize, IStyleTemplate
 {
     private readonly Brush _styleColor = new SolidColorBrush(Color.FromRgb(96, 98, 102));
 
@@ -33,14 +33,14 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         {
             EffectPreviewPropertyNames = new string[]
             {
-                        nameof(TreeCellType.BindingDataSource),
-                        nameof(TreeCellType.ConfigTreeNodeOptions),
-                        nameof(TreeCellType.EmptyText),
-                        nameof(TreeCellType.IsExpandAllNodes),
-                        nameof(TreeCellType.IsHighlightCurrent),
-                        nameof(TreeCellType.IsMultiSelection),
-                        nameof(TreeCellType.IsOnlyExpandOneLevel),
-                        nameof(TreeCellType.IsTreeNodeGeneratedFromDb)
+                nameof(TreeCellType.BindingDataSource),
+                nameof(TreeCellType.ConfigTreeNodeOptions),
+                nameof(TreeCellType.EmptyText),
+                nameof(TreeCellType.IsExpandAllNodes),
+                nameof(TreeCellType.IsHighlightCurrent),
+                nameof(TreeCellType.IsMultiSelection),
+                nameof(TreeCellType.IsOnlyExpandOneLevel),
+                nameof(TreeCellType.IsTreeNodeGeneratedFromDb)
             },
             GenerateCustomArgsAsync = async () =>
             {
@@ -55,6 +55,25 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
     }
 
     public override Size DragDropDefaultSize { get; set; } = new Size(224, 384);
+
+    public List<ImageValue> GetImageValues()
+    {
+        var result = new List<ImageValue>();
+
+        var nodes = CellType.ConfigTreeNodeOptions?.OfType<TreeCellTypeNode>();
+
+        if (nodes.Any() != true)
+        {
+            return result;
+        }
+
+        foreach (var item in nodes)
+        {
+            result.Add(item.Icon);
+        }
+
+        return result;
+    }
 }
 
 public class ElTreeViewItem : TreeViewItem

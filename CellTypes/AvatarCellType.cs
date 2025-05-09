@@ -11,7 +11,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class AvatarCellTypeDesigner : CellTypeDesigner<AvatarCellType>
+    public class AvatarCellTypeDesigner : CellTypeDesigner<AvatarCellType>, IStyleTemplate
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -20,6 +20,11 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(32, 32);
+
+        public List<ImageValue> GetImageValues()
+        {
+            return new List<ImageValue>() { CellType.icon as ImageValue };
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Avatar.png")]
