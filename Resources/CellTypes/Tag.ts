@@ -366,7 +366,7 @@ namespace ElementCellTypes {
             return this._tagPaintHelper;
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+        public getAutoFitWidthInListview(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
             const items = TagPaintHelper.getItems(value, this.cellType.separator, this.cellType.distinct);
             if (items.length === 0) {
                 return 0;
@@ -381,7 +381,7 @@ namespace ElementCellTypes {
             return width;
         }
 
-        public getAutoFitHeight(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+        public getAutoFitHeightInListview(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
             return this.getItemHeight() + this.paddingTop + this.paddingBottom;
         }
 

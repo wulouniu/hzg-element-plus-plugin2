@@ -155,8 +155,8 @@ namespace ElementCellTypes {
             }
         }
 
-        public getAutoFitWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            const width = super.getAutoFitWidth(value, text, cellStyle, context);
+        public getAutoFitWidthInListview(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+            const width = super.getAutoFitWidthInListview(value, text, cellStyle, context);
             if (this.cellType.type !== ProgressType.line || this.cellType.textInside) {
                 return Math.max(100, width);
             } else {
