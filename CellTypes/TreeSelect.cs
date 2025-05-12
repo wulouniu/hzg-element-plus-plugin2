@@ -68,6 +68,24 @@ namespace ElementUI
         public override bool NeedFormatDefaultValue => false;
 
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
+
+        public override ListViewOptions ListViewOptions
+        {
+            get
+            {
+                return new ListViewOptions()
+                {
+                    AllowEdit = true,
+                    AllowEnterEditMode = true,
+                    AcceptsTextInput = true,
+                    BindingDataSource = this.useBinding ? this.bindingOptions : null,
+                    ValueFieldName = "value",
+                    TextFieldName = "label",
+                    ValueSeparator = this.multiple ? "," : null,
+                    AutoCacheTextOnDemand = true
+                };
+            }
+        }
         #endregion
 
         [SRDisplayName(nameof(Resources.SelectCellType_useBinding))]

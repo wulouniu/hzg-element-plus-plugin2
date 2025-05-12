@@ -285,10 +285,6 @@ ref="elInput"
             super.reload();
         }
 
-        protected useTextCacheInListview() {
-            return false;
-        }
-
         public onListViewLoaded() {
             this.cacheValueAndTextForListview();
             if (this.isInListView && !this.cellType.useBinding) {

@@ -134,6 +134,24 @@ namespace ElementUI
         [SRDisplayName(nameof(Resources.SelectCellType_IsDisabled))]
         public override bool IsDisabled { get; set; }
 
+        public override ListViewOptions ListViewOptions
+        {
+            get
+            {
+                return new ListViewOptions()
+                {
+                    AllowEdit = true,
+                    AllowEnterEditMode = true,
+                    AcceptsTextInput = true,
+                    BindingDataSource = this.useBinding ? this.bindingOptions : null,
+                    ValueFieldName = "value",
+                    TextFieldName = "label",
+                    ValueSeparator = this.multiple ? "," : null,
+                    AutoCacheTextOnDemand = true
+                };
+            }
+        }
+
         public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(options))

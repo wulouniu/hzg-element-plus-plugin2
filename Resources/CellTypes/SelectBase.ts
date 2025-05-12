@@ -24,24 +24,6 @@ namespace ElementCellTypes {
         protected _listviewLabelMap: Map<string, any>;
         protected _listviewValueMap: Map<string, any>;
 
-        public getListViewOptions(): Forguncy.Plugin.ListViewOptions {
-            return {
-                allowEdit: true,
-                allowEnterEditMode: true,
-                acceptsTextInput: true,
-                textCacheInfo: this.useTextCacheInListview() ? {
-                    bindingDataSourceModel: this.cellType.bindingOptions,
-                    valueFieldName: 'value',
-                    textFieldName: 'label',
-                    valueSeparator: this.cellType.multiple ? ',' : null
-                } : null
-            };
-        }
-
-        protected useTextCacheInListview() {
-            return this.isInListView && this.cellType.useBinding;
-        }
-
         public onListViewLoaded() {
             if (this.isInListView && !this.cellType.useBinding) {
                 this.updateListviewValueTextCache(this.getSettedValueAndText());

@@ -49,6 +49,24 @@ namespace ElementUI
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
         public override bool NeedFormatDefaultValue => false;
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
+
+        public override ListViewOptions ListViewOptions
+        {
+            get
+            {
+                return new ListViewOptions()
+                {
+                    AllowEdit = true,
+                    AllowEnterEditMode = true,
+                    AcceptsTextInput = true,
+                    BindingDataSource = this.useBinding ? this.bindingOptions : null,
+                    ValueFieldName = "value",
+                    TextFieldName = "label",
+                    ValueSeparator = this.multiple ? "," : null,
+                    AutoCacheTextOnDemand = false
+                };
+            }
+        }
         #endregion
 
         [SRDisplayName(nameof(Resources.CascaderCellType_useBinding))]
