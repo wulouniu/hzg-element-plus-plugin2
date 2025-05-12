@@ -216,7 +216,7 @@ namespace ElementCellTypes {
                     handleBeforeUpload(file) {
                         if (cellType.accept) {
                             const exts = cellType.accept.split(",").filter(i => i).map(i => i.trim());
-                            if (!exts.some(i => file.name.endsWith(i))) {
+                            if (!exts.some(i => file.name.toLowerCase().endsWith(i.toLowerCase()))) {
                                 this.$message.error(self.getPluginResource("UploadCellType_FileFormatError"));
                                 return false;
                             }
