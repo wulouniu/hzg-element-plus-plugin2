@@ -192,7 +192,7 @@ namespace ElementCellTypes {
             if (this.isInListView) {
                 //不加setTimeout的话，Cascader在输入搜索+Enter选中时，不能选中值
                 setTimeout(() => {
-                    this.listView.endEdit();
+                    this.parentListView.endEdit();
                 });
             }
         }
@@ -376,7 +376,7 @@ namespace ElementCellTypes {
         public onClickInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
             super.onClickInListView(hitInfo, context);
             if (hitInfo?.type === dropDownButton) {
-                this.listView.startEdit();
+                this.parentListView.startEdit();
                 return;
             }
 

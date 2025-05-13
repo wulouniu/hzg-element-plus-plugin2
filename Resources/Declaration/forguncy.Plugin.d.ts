@@ -510,7 +510,7 @@ declare namespace Forguncy.Plugin {
         isAttachmentCell(): boolean;
 
         get isInListView(): boolean;
-        get listView(): ListView;
+        get parentListView(): ListView;
         getListViewOptions(): ListViewOptions;
         getTextByValue(value: any, context?: ListViewContext, format?: string, formattedData?: { value: any }): string;
         getValueByText(text: any, context?: ListViewContext): any;

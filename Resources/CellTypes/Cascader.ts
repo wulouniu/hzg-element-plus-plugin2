@@ -301,7 +301,7 @@ ref="elInput"
                 }, (data: any[]) => {
                     this._cachedValueAndText = (data ?? []);
                     this.updateListviewValueTextCache(data);
-                    this.listView.refresh();
+                    this.parentListView.refresh();
                 }, true);
             }
         }
