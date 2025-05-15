@@ -34,9 +34,8 @@ namespace ElementCellTypes {
 
             if (this.isInListView) {
                 this.addCustomClass('el-listview');
+                this.setDropDownAttributeInListView(this.getDropDownElement().get());
             }
-
-            this.setDropDownAttributeInListView(this.getDropDownElement().get());
 
             super.onPageLoaded(info);
         }
