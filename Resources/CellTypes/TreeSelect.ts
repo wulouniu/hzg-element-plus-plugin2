@@ -202,9 +202,9 @@ namespace ElementCellTypes {
                 this.vue.placeholder = this.isEmpty(value) ? " " : value.toString();
             };
             if (this.isInListView) {
-                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
-            } else {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));
+            } else {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
             }
 
             super.onPageLoaded(info);

@@ -396,15 +396,15 @@ namespace ElementCellTypes {
                 this.vue.loadingText = this.isEmpty(value) ? " " : value.toString();
             };
             if (this.isInListView) {
-                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
-                this.watchOnFormulaResultChanged(cellType.noDataText, setNoDataText);
-                this.watchOnFormulaResultChanged(cellType.noMatchText, setNoMatchText);
-                this.watchOnFormulaResultChanged(cellType.filterInServerOptions.loadingText, setLoadingText);
-            } else {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));
                 setNoDataText(this.evaluateFormula(cellType.noDataText));
                 setNoMatchText(this.evaluateFormula(cellType.noMatchText));
                 setLoadingText(this.evaluateFormula(cellType.filterInServerOptions.loadingText));
+            } else {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
+                this.watchOnFormulaResultChanged(cellType.noDataText, setNoDataText);
+                this.watchOnFormulaResultChanged(cellType.noMatchText, setNoMatchText);
+                this.watchOnFormulaResultChanged(cellType.filterInServerOptions.loadingText, setLoadingText);
             }
 
             super.onPageLoaded(info);

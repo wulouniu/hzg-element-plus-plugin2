@@ -244,11 +244,11 @@ ref="elInput"
                 this.vue.separator = this.isEmpty(value) ? " " : value.toString();
             };
             if (this.isInListView) {
-                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
-                this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
-            } else {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));
                 setSeparator(this.evaluateFormula(cellType.separator));
+            } else {
+                this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
+                this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
             }
 
             super.onPageLoaded(info);
