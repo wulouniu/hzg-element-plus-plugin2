@@ -708,6 +708,7 @@
                 x += itemWidth + this.itemSpace;
                 return <TagItemPaintInfo>{
                     value: value,
+                    text: text,
                     color: colorInfo,
                     rect: rect,
                     textRect: <Forguncy.Plugin.Rect>{
@@ -798,6 +799,7 @@
 
     export interface TagItemPaintInfo {
         value: string;
+        text: string;
         color: TagColorInfo;
         rect: Forguncy.Plugin.Rect;
         textRect?: Forguncy.Plugin.Rect;

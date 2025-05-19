@@ -473,6 +473,11 @@ namespace ElementCellTypes {
             }
         }
 
+        public getCurrentItemInfo(rowIndex: number, itemIndex: number): object {
+            let info = this.tagPaintHelper.getTagPaintInfoFromCache(rowIndex);
+            return info?.items[itemIndex];
+        }
+
         //#endregion
     }
 }
