@@ -36,6 +36,10 @@ namespace ElementCellTypes {
             const self = this;
             const containerId = `${this.uId}`;
 
+            if (cellType.status !== ProgressStatus.none) {
+                cellType.color = undefined;
+            }
+
             const alignItems = cellType.type === ProgressType.line ? "" : "align-items:center";
             const option = {
                 template: `<div class="fgc-el-progress" style="${alignItems};">
@@ -112,9 +116,7 @@ namespace ElementCellTypes {
         public SetStatus(status: ProgressStatus) {
             const newStatus = status === ProgressStatus.none ? null : ProgressStatus[status];
 
-            if (newStatus) {
-                this.vue.color = undefined;
-            }
+            this.vue.color = newStatus ? undefined : Forguncy.ConvertToCssColor(this.cellType.color);
 
             this.vue.status = newStatus;
         }
