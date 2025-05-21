@@ -302,6 +302,10 @@ namespace ElementCellTypes {
         public setFocus() {
             this.vue.$refs.elTreeSelect.focus();
         }
+
+        protected shouldDisplayEmptyIfInvalid() {
+            return this.cellType.multiple;
+        }
     }
 }
 

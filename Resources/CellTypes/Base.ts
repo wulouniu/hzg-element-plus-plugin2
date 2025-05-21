@@ -690,9 +690,11 @@
                 (cellRect.y + (cellRect.height - h) / 2);
             let rowCount = 1;
             const infos = items.map((value, index) => {
-                const colorInfo = tagColorInfos[index % tagColorInfos.length];
                 const text = this.cellType.getTextByValue(value, context);
-
+                if (text === null || text === undefined || text === '') {
+                    return null;
+                }
+                const colorInfo = tagColorInfos[index % tagColorInfos.length];
                 const { itemWidth, textWidth } = this.getItemWidthInfo(text, cellStyle, context, showIcon);
                 if (this.wrapItems && x > startX && x + itemWidth > endX) {
                     x = cellRect.x + padding;
@@ -724,7 +726,7 @@
                         height: rect.height
                     } : null,
                 };
-            });
+            }).filter(n => !!n);
             this.offsetItems(infos, rowCount, cellRect);
             return infos;
         }

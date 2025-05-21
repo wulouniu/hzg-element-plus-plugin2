@@ -435,6 +435,10 @@ ref="elInput"
             return dom.length && dom.focus();
         }
 
+        protected shouldDisplayEmptyIfInvalid() {
+            return true;
+        }
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);

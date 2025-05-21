@@ -84,14 +84,18 @@ namespace ElementCellTypes {
 
             text = super.getTextByValue(value, context, format, formattedData);
             if (this.isEmpty(text) && !this.isEmpty(value) && super.getValidationErrorInListView(value, context)) {
-                if (this.cellType.allowCreate) {
-                    return value;
-                } else {
+                if (this.shouldDisplayEmptyIfInvalid()) {
                     return '';
+                } else {
+                    return value;
                 }
             }
 
             return text;
+        }
+
+        protected shouldDisplayEmptyIfInvalid() {
+            return false;
         }
 
         public getValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): any {
