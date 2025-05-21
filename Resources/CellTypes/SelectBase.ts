@@ -376,6 +376,11 @@ namespace ElementCellTypes {
             super.onMouseMoveInListView(hitInfo, context);
         }
 
+        public onMouseLeaveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
+            delete this._hoverItem;
+            super.onMouseLeaveInListView(hitInfo, context);
+        }
+
         public onClickInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
             super.onClickInListView(hitInfo, context);
             if (hitInfo?.type === dropDownButton) {

@@ -530,6 +530,7 @@ declare namespace Forguncy.Plugin {
         onMouseDownInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
         onMouseUpInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
         onMouseMoveInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
+        onMouseLeaveInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
         onClickInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
     }
 
