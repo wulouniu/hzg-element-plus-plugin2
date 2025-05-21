@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using ElementUI.Properties;
 using System.ComponentModel.DataAnnotations;
-using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
@@ -49,7 +48,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Select)]
     [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.SelectCellTypeDesigner, ElementUI")]
-    public class SelectCellType : InputCellTypeBase
+    public class SelectCellType : InputCellTypeBase, IExportCellTypeAsync, IItemsExportCellType
     {
         #region Override基类属性，仅仅是为了确保属性顺序
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
@@ -203,6 +202,51 @@ namespace ElementUI
             return Resources.Selector;
         }
 
+        #region IExportCellTypeAsync
+        public bool ExportPicture => false;
+
+        private ItemsCellTypeExportHelper _exportHelper;
+        private ItemsCellTypeExportHelper ExportHelper
+        {
+            get
+            {
+                if (_exportHelper == null)
+                {
+                    var emptyItemLabel =
+                        (this.AllowAddEmptyItem && !string.IsNullOrEmpty(this.EmptyItemLabel)) ?
+                        this.EmptyItemLabel : null;
+                    this._exportHelper = new ItemsCellTypeExportHelper(this, emptyItemLabel);
+                }
+                return this._exportHelper;
+            }
+        }
+
+        private Dictionary<string, object> _unBindingOptionsDic;
+        public Dictionary<string, object> GetUnBindingOptionsDic()
+        {
+            if (this._unBindingOptionsDic == null)
+            {
+                this._unBindingOptionsDic = new Dictionary<string, object>();
+                foreach (var item in this.options)
+                {
+                    var key = item.value?.ToString() ?? "";
+                    if (!this._unBindingOptionsDic.ContainsKey(key))
+                    {
+                        this._unBindingOptionsDic.Add(key, item.label);
+                    }
+                }
+            }
+            return this._unBindingOptionsDic;
+        }
+
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var result = await this.ExportHelper.ExportToExcelAsync(targetCell, context);
+            return result;
+        }
+
+        #endregion
+
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.SelectCellType_SetDataSourceByStringArray))]
         [SRDescription(nameof(Resources.SelectCellType_SetDataSourceByStringArray_Description))]
@@ -271,6 +315,162 @@ namespace ElementUI
                 return useBinding;
             }
             return base.GetRunTimeMethodVisible(name);
+        }
+    }
+
+    internal interface IItemsExportCellType
+    {
+        bool useBinding { get; set; }
+        object bindingOptions { get; set; }
+        bool multiple { get; set; }
+        Dictionary<string, object> GetUnBindingOptionsDic();
+    }
+
+    internal class ItemsCellTypeExportHelper
+    {
+        private readonly string _emptyItemLabel;
+        private readonly IItemsExportCellType _cellType;
+
+        public ItemsCellTypeExportHelper(IItemsExportCellType cellType,
+            string emptyItemLabel = null) 
+        {
+            _cellType = cellType;
+            _emptyItemLabel = emptyItemLabel;
+        }
+
+        private Dictionary<string, object> _bindingOptionsDic;
+        private async Task<Dictionary<string, object>> GetBindingOptionsDicAsync(ICellInfo targetCell, IExportContext context)
+        {
+            if (this._bindingOptionsDic != null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            this._bindingOptionsDic = new Dictionary<string, object>();
+
+            var bindingDataSource = this._cellType.bindingOptions as IBindingDataSource;
+            if (bindingDataSource?.Columns == null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            var valueBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "value")?.BindingInfo;
+            var labelBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "label")?.BindingInfo;
+            if (valueBindingColumn == null || labelBindingColumn == null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            var valueList = targetCell.ListViewInfo == null ?
+                new HashSet<object> { targetCell.Value } :
+                context.ValueProvider.GetListViewColumnData(targetCell).ToHashSet();
+
+            if (this._cellType.multiple)
+            {
+                var valueHashSet = new HashSet<object>();
+                foreach (var value in valueList)
+                {
+                    if (value is string text)
+                    {
+                        foreach (var item in text.Split(","))
+                        {
+                            valueHashSet.Add(item);
+                        }
+                    }
+                    else
+                    {
+                        valueHashSet.Add(value);
+                    }
+                }
+                valueList = valueHashSet;
+            }
+
+            var qureyInfo = new Dictionary<object, object>()
+            {
+                { valueBindingColumn, valueList.Count == 1 ? valueList.First() : valueList.ToList() }
+            };
+
+            var result = await context.ValueProvider.GetTableDataAsync(
+                new List<object> { valueBindingColumn, labelBindingColumn },
+                qureyInfo, true);
+
+            foreach (var item in result.Select(r => r.Values))
+            {
+                var key = item.FirstOrDefault()?.ToString() ?? "";
+                if (!this._bindingOptionsDic.ContainsKey(key))
+                {
+                    this._bindingOptionsDic.Add(key, item.LastOrDefault());
+                }
+            }
+
+            if (this._emptyItemLabel != null && !this._bindingOptionsDic.ContainsKey(""))
+            {
+                this._bindingOptionsDic.Add("", this._emptyItemLabel);
+            }
+
+            return this._bindingOptionsDic;
+        }
+
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var newValue = this._cellType.useBinding ?
+                await this.GetExportBindingTextAsync(targetCell, context) :
+                this.GetExportTextByValue(targetCell.Value, this._cellType.GetUnBindingOptionsDic());
+            if (newValue == targetCell.Value)
+            {
+                return null;
+            }
+            else
+            {
+                return new ExportResultInfo()
+                {
+                    ExportValue = newValue
+                };
+            }
+        }
+
+        private async Task<object> GetExportBindingTextAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var value = targetCell.Value;
+            if ((value == null || object.Equals(value, "")))
+            {
+                if (this._cellType.multiple)
+                {
+                    return "";
+                }
+                else if (this._emptyItemLabel != null)
+                {
+                    return this._emptyItemLabel;
+                }
+            }
+
+            var dic = await this.GetBindingOptionsDicAsync(targetCell, context);
+            return this.GetExportTextByValue(targetCell.Value, dic);
+        }
+
+        private object GetExportTextByValue(object value, Dictionary<string, object> keyValues)
+        {
+            if (this._cellType.multiple && value is string text && !object.Equals(text, ""))
+            {
+                var texts = text.Split(",").Select(v => this.GetOneItemTextByValue(v, keyValues));
+                return string.Join(",", texts);
+            }
+            else
+            {
+                return this.GetOneItemTextByValue(value, keyValues);
+            }
+        }
+
+        private object GetOneItemTextByValue(object value, Dictionary<string, object> keyValues)
+        {
+            if (keyValues.TryGetValue(value?.ToString() ?? "", out object text))
+            {
+                return text;
+            }
+            else
+            {
+                return value;
+            }
         }
     }
 

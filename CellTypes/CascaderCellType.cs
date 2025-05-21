@@ -39,7 +39,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.Cascader)]
     [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.CascaderCellTypeDesigner, ElementUI")]
-    public class CascaderCellType : InputCellTypeBase
+    public class CascaderCellType : InputCellTypeBase, IExportCellTypeAsync
     {
         #region Override基类属性，仅仅是为了确保属性顺序
         public override List<Command> CommandList { get => base.CommandList; set => base.CommandList = value; }
@@ -155,6 +155,30 @@ namespace ElementUI
         {
             return Resources.Cascader;
         }
+
+        #region IExportCellTypeAsync
+        public bool ExportPicture => false;
+
+        private CascaderCellTypeExportHelper _exportHelper;
+        private CascaderCellTypeExportHelper ExportHelper
+        {
+            get
+            {
+                if (_exportHelper == null)
+                {
+                    this._exportHelper = new CascaderCellTypeExportHelper(this);
+                }
+                return this._exportHelper;
+            }
+        }
+
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var result = await this.ExportHelper.ExportToExcelAsync(targetCell, context);
+            return result;
+        }
+
+        #endregion
 
         [RunTimeMethod]
         [SRDisplayName(nameof(Resources.CascaderCellType_SetDataSourceByObjTree))]
@@ -320,6 +344,186 @@ namespace ElementUI
         public object Clone()
         {
             return PluginUtilities.CommonClone(this);
+        }
+    }
+
+    internal class ParentAndLabel
+    {
+        public object Parent { get; set; }
+        public object Label { get; set; }
+    }
+
+    internal class CascaderCellTypeExportHelper
+    {
+        private readonly CascaderCellType _cellType;
+
+        public CascaderCellTypeExportHelper(CascaderCellType cellType)
+        {
+            _cellType = cellType;
+        }
+
+        private Dictionary<string, ParentAndLabel> _unbindingOptionsDic;
+        private Dictionary<string, ParentAndLabel> GetUnbindingOptionsDic()
+        {
+            if (this._unbindingOptionsDic == null)
+            {
+                this._unbindingOptionsDic = new Dictionary<string, ParentAndLabel>();
+
+                this._cellType.options?.ForEach(option =>
+                {
+                    this.FillUnbindingOptionsDic(option as TreeNode, this._unbindingOptionsDic, null);
+                });
+            }
+
+            return this._unbindingOptionsDic;
+        }
+
+        private void FillUnbindingOptionsDic(TreeNode treeNode, Dictionary<string, ParentAndLabel> dic, object parentValue)
+        {
+            if (treeNode == null)
+            {
+                return;
+            }
+
+            var key = treeNode.value?.ToString() ?? "";
+            if (!dic.ContainsKey(key))
+            {
+                dic.Add(key, new ParentAndLabel()
+                {
+                    Label = treeNode.label,
+                    Parent = parentValue,
+                });
+            }
+
+            if (treeNode.children != null)
+            {
+                foreach (var child in treeNode.children)
+                {
+                    FillUnbindingOptionsDic(child, dic, treeNode.value);
+                }
+            }
+        }
+
+        private Dictionary<string, ParentAndLabel> _bindingOptionsDic;
+        private async Task<Dictionary<string, ParentAndLabel>> GetBindingOptionsDicAsync(IExportContext context)
+        {
+            if (this._bindingOptionsDic != null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            this._bindingOptionsDic = new Dictionary<string, ParentAndLabel>();
+
+            var bindingDataSource = this._cellType.bindingOptions as IBindingDataSource;
+            if (bindingDataSource?.Columns == null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            var valueBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "value")?.BindingInfo;
+            var labelBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "label")?.BindingInfo;
+            var parentBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "parentValue")?.BindingInfo;
+            if (valueBindingColumn == null || labelBindingColumn == null)
+            {
+                return this._bindingOptionsDic;
+            }
+
+            var result = await context.ValueProvider.GetTableDataAsync(
+                new List<object> { valueBindingColumn, labelBindingColumn, parentBindingColumn },
+                null, true);
+
+            foreach (var item in result.Select(r => r.Values))
+            {
+                var key = item.FirstOrDefault()?.ToString() ?? "";
+                if (!this._bindingOptionsDic.ContainsKey(key))
+                {
+                    this._bindingOptionsDic.Add(key, new ParentAndLabel()
+                    {
+                        Label = item.ElementAt(1),
+                        Parent = parentBindingColumn == null ? null : item.ElementAt(2),
+                    });
+                }
+            }
+
+            return this._bindingOptionsDic;
+        }
+
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var separator = context.EvaluateFormula(this._cellType.separator?.ToString())?.ToString();
+            var newValue = this._cellType.useBinding ?
+                await this.GetExportBindingTextAsync(targetCell, context, separator) :
+                this.GetExportTextByValue(targetCell.Value, this.GetUnbindingOptionsDic(), separator);
+            if (newValue == targetCell.Value)
+            {
+                return null;
+            }
+            else
+            {
+                return new ExportResultInfo()
+                {
+                    ExportValue = newValue
+                };
+            }
+        }
+
+        private async Task<object> GetExportBindingTextAsync(ICellInfo targetCell, IExportContext context, string separator)
+        {
+            var dic = await this.GetBindingOptionsDicAsync(context);
+            return this.GetExportTextByValue(targetCell.Value, dic, separator);
+        }
+
+        private object GetExportTextByValue(object value, Dictionary<string, ParentAndLabel> keyValues, string separator)
+        {
+            if (value is string text && !object.Equals(text, ""))
+            {
+                if (this._cellType.multiple)
+                {
+                    var texts = text.Split(",").Select(v => this.GetOneItemTextByValue(v, keyValues, separator));
+                    return string.Join(",", texts);
+                }
+                else if (this._cellType.emitPath)
+                {
+                    value = text.Split(",").LastOrDefault();
+                }
+            }
+
+            return this.GetOneItemTextByValue(value, keyValues, separator);
+        }
+
+        private object GetOneItemTextByValue(object value, Dictionary<string, ParentAndLabel> keyValues, string separator)
+        {
+            if (keyValues.TryGetValue(value?.ToString() ?? "", out ParentAndLabel node))
+            {
+                if (this._cellType.showAllLevels)
+                {
+                    var labels = new List<object>() { node.Label };
+                    var parentValue = node.Parent;
+                    var nodeValue = value;
+                    while (parentValue != null && !object.Equals(parentValue, "") && !object.Equals(parentValue, nodeValue))
+                    {
+                        if (keyValues.TryGetValue(parentValue?.ToString() ?? "", out ParentAndLabel parentNode))
+                        {
+                            labels.Insert(0, parentNode.Label);
+                            nodeValue = parentValue;
+                            parentValue = parentNode.Parent;
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                    return string.Join(separator, labels);
+                }
+                else
+                {
+                    return node.Label;
+                }
+            }
+            else
+            {
+                return value;
+            }
         }
     }
 }

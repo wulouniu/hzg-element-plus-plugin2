@@ -9,7 +9,7 @@ using ElementUI.WpfControls;
 using GrapeCity.Forguncy.CellTypes;
 using GrapeCity.Forguncy.Commands;
 using Newtonsoft.Json;
-using GrapeCity.Forguncy.Plugin.Attributes;
+using System.Threading.Tasks;
 
 namespace ElementUI
 {
@@ -36,7 +36,7 @@ namespace ElementUI
     [OrderWeight((int)Utils.OrderWeight.TreeSelect)]
     [SupportUsingScope(PageScope.AllPCPage, ListViewScope.ListViewInPCPage)]
     [Designer("ElementUI.TreeSelectCellTypeDesigner, ElementUI")]
-    public class TreeSelectCellType : InputCellTypeBase
+    public class TreeSelectCellType : InputCellTypeBase, IExportCellTypeAsync, IItemsExportCellType
     {
         #region Override基类属性，仅仅是为了确保属性顺序
 
@@ -169,6 +169,66 @@ namespace ElementUI
         {
             return Resources.TreeSelect;
         }
+
+        #region IExportCellTypeAsync
+        public bool ExportPicture => false;
+
+        private ItemsCellTypeExportHelper _exportHelper;
+        private ItemsCellTypeExportHelper ExportHelper
+        {
+            get
+            {
+                if (_exportHelper == null)
+                {
+                    this._exportHelper = new ItemsCellTypeExportHelper(this);
+                }
+                return this._exportHelper;
+            }
+        }
+
+        private Dictionary<string, object> _unBindingOptionsDic;
+        public Dictionary<string, object> GetUnBindingOptionsDic()
+        {
+            if (this._unBindingOptionsDic == null)
+            {
+                this._unBindingOptionsDic = new Dictionary<string, object>();
+                foreach (var item in this.options)
+                {
+                    FillUnBindingOptionsDic(this._unBindingOptionsDic, item as TreeNode);
+                }
+            }
+            return this._unBindingOptionsDic;
+        }
+
+        private void FillUnBindingOptionsDic(Dictionary<string, object> dic, TreeNode treeNode)
+        {
+            if (treeNode == null)
+            {
+                return;
+            }
+
+            var key = treeNode.value?.ToString() ?? "";
+            if (!this._unBindingOptionsDic.ContainsKey(key))
+            {
+                this._unBindingOptionsDic.Add(key, treeNode.label);
+            }
+            
+            if (treeNode.children != null)
+            {
+                foreach (var child in treeNode.children)
+                {
+                    FillUnBindingOptionsDic(dic, child);
+                }
+            }
+        }
+
+        public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
+        {
+            var result = await this.ExportHelper.ExportToExcelAsync(targetCell, context);
+            return result;
+        }
+
+        #endregion
 
         #region Run Time Method
 
