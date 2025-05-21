@@ -379,7 +379,7 @@ ref="elInput"
                         this._cachedValueAndText?.find(pair => pair.label == child) :
                         this._cachedValueAndText?.find(pair => pair.value == child);
                     if (!item) {
-                        return null;
+                        break;
                     }
                     nodes.unshift(item);
                     isText = false;
