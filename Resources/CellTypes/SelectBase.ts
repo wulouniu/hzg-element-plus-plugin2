@@ -228,12 +228,16 @@ namespace ElementCellTypes {
         private get tagPaintHelper() {
             if (!this._tagPaintHelper) {
                 const backColor = 'rgb(243.9, 244.2, 244.8)';
-                const foreColor = 'rgb(144, 147, 153)';
+                const foreColor = this.getTagForeColor();
                 this._tagPaintHelper = new TagPaintHelper(this, 9, 24, 6,
                     [{ backColor: backColor, borderColor: backColor, foreColor: foreColor }],
                     this._separator, false, true, true, true);
             }
             return this._tagPaintHelper;
+        }
+
+        protected getTagForeColor() {
+            return 'rgb(144, 147, 153)';
         }
 
         private _iconWidth = 14;

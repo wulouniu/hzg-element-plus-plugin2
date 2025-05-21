@@ -439,6 +439,19 @@ ref="elInput"
             return true;
         }
 
+        protected getTagForeColor() {
+            switch (this.cellType.tagType) {
+                case "success":
+                    return "rgb(103, 194, 58)";
+                case "warning":
+                    return 'rgb(230, 162, 60)';
+                case "danger":
+                    return 'rgb(245, 108, 108)';
+                default:
+                    return super.getTagForeColor();
+            }
+        }
+
         public SetDataSourceByObjTree(dataSource: any[], valueProperty, labelProperty, childrenProperty) {
             if (typeof dataSource === "string") {
                 dataSource = JSON.parse(dataSource);
