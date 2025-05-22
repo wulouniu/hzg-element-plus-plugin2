@@ -29,6 +29,7 @@ namespace ElementCellTypes {
     export class CascaderCellType extends SelectCellTypeBase<ICascaderCellTypeParam> {
 
         private _cachedValueAndText: INormalItem[];
+        private _textSeparator: string;
 
         constructor(...params: any[]) {
             super(...params);
@@ -245,7 +246,7 @@ ref="elInput"
             };
             if (this.isInListView) {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));
-                setSeparator(this.evaluateFormula(cellType.separator));
+                setSeparator(this._separator);
             } else {
                 this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
                 this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
@@ -290,6 +291,14 @@ ref="elInput"
             if (this.isInListView && !this.cellType.useBinding) {
                 this._cachedValueAndText = (this.getSettedValueAndText() ?? []);
             }
+
+            if (this.isInListView) {
+                this.onFormulaResultChanged(this.cellType.separator, (value) => {
+                    this._textSeparator = this.isEmpty(value) ? ',' :(value + '');
+                    this.parentListView.refresh();
+                });
+            }
+
             super.onListViewLoaded();
         }
 
@@ -339,7 +348,7 @@ ref="elInput"
                     return '';
                 }
                 if (this.cellType.showAllLevels) {
-                    return nodes.map(n => n.label).join(this.cellType.separator);
+                    return nodes.map(n => n.label).join(this._textSeparator);
                 } else {
                     return nodes[nodes.length - 1].label;
                 }
@@ -352,7 +361,7 @@ ref="elInput"
             if (this.cellType.showAllLevels) {
                 return this.getFullPathNodes(value)
                     ?.map(n => n.label)
-                    ?.join(this.cellType.separator) ?? '';
+                    ?.join(this._textSeparator) ?? '';
             } else {
                 return super.getOneTextByValue(value, context, format, formattedData);
             }
@@ -361,7 +370,7 @@ ref="elInput"
         private getFullPathNodes(value: any, isText: boolean = false): INormalItem[] {
             const nodes: INormalItem[] = [];
             if ((!isText && this.cellType.emitPath) || (isText && this.cellType.showAllLevels)) {
-                const values = (value + '').split(isText ? this.cellType.separator : this._separator);
+                const values = (value + '').split(isText ? this._textSeparator : this._separator);
                 let options = this.listviewOptionsCache;
                 for (let i = 0; i < values.length; i++) {
                     if (!options) {
