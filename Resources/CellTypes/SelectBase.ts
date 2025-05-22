@@ -400,19 +400,13 @@ namespace ElementCellTypes {
 
         private deleteItem(itemInfo: TagItemPaintInfo, context: Forguncy.Plugin.ListViewContext) {
             const tagInfo = this.tagPaintHelper.getTagPaintInfoFromCache(context.rowIndex);
-            const index = tagInfo.items.indexOf(itemInfo);
-            if (index === -1) {
+            if (!tagInfo?.items) {
                 return;
             }
-
-            const value = context.value;
-            let newValue = null;
-            const items = TagPaintHelper.getItems(value, this._separator, false);
-            if (items.length > index) {
-                items.splice(index, 1);
-                newValue = items.join(',');
+            const items = tagInfo.items.filter(item => item !== itemInfo);
+            if (items.length < tagInfo.items.length) {
+                context.value = items.length === 0 ? null : items.map(item => item.value).join(',');
             }
-            context.value = newValue;
         }
 
         public getCurrentItemInfo(rowIndex: number, itemIndex: number): object {
