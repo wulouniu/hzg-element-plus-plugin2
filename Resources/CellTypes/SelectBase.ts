@@ -13,6 +13,7 @@ namespace ElementCellTypes {
         multiple: boolean;
         multipleLimit: number;
         allowCreate: boolean;
+        collapseTags: boolean;
     }
 
     const dropDownButton = "dropDownButton";
@@ -23,6 +24,7 @@ namespace ElementCellTypes {
         protected _separator = ',';
         protected _listviewLabelMap: Map<string, any>;
         protected _listviewValueMap: Map<string, any>;
+        protected _valueIsText: boolean;
 
         public onListViewLoaded() {
             if (this.isInListView && !this.cellType.useBinding) {
@@ -54,6 +56,10 @@ namespace ElementCellTypes {
         }
 
         public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: any): string {
+            if (this._valueIsText) {
+                return value;
+            }
+
             if (value instanceof Forguncy.Plugin.WrongParseResult) {
                 return '';
             }
@@ -231,7 +237,7 @@ namespace ElementCellTypes {
                 const foreColor = this.getTagForeColor();
                 this._tagPaintHelper = new TagPaintHelper(this, 9, 24, 6,
                     [{ backColor: backColor, borderColor: backColor, foreColor: foreColor }],
-                    this._separator, false, true, true, true);
+                    this._separator, false, true, true, true, this.cellType.collapseTags);
             }
             return this._tagPaintHelper;
         }
@@ -275,13 +281,20 @@ namespace ElementCellTypes {
                 ctx.rect(rect.x, rect.y, rect.width, rect.height);
                 ctx.clip();
 
-                cellStyle.hAlign = 1;
-                cellStyle.vAlign = 1;
-                paintInfo.items.forEach((item, index) => {
-                    tagPaintHelper.paintTagItem(ctx, context, item, item === this._hoverItem);
-                    cellStyle.foreColor = item.color.foreColor;
-                    super.paintInListView(ctx, item.value, item.textRect, cellStyle, context);
-                });
+                cellStyle.vAlign = Forguncy.Plugin.ListviewVerticalAlign.center;
+                try {
+                    this._valueIsText = true;
+                    paintInfo.items.forEach((item, index) => {
+                        tagPaintHelper.paintTagItem(ctx, context, item, item === this._hoverItem);
+                        if (item.textRect) {
+                            cellStyle.foreColor = item.color.foreColor;
+                            cellStyle.hAlign = item.hAlign ?? Forguncy.Plugin.ListviewHorizontalAlign.center;
+                            super.paintInListView(ctx, item.text, item.textRect, cellStyle, context);
+                        }
+                    });
+                } finally {
+                    this._valueIsText = false;
+                }
 
             } catch (e) {
                 console.error(e);

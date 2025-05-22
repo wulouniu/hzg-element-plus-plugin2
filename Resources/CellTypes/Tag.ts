@@ -360,8 +360,7 @@ namespace ElementCellTypes {
                     this.cellType.separator,
                     this.cellType.distinct,
                     this.CellElement.StyleInfo.WordWrap,
-                    false,
-                    false);
+                    false, false, false);
             }
             return this._tagPaintHelper;
         }

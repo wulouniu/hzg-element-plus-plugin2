@@ -325,6 +325,10 @@ ref="elInput"
         }
 
         public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: { value: any }): string {
+            if (this._valueIsText) {
+                return value;
+            }
+
             if (this.isEmpty(value)) {
                 return '';
             }
