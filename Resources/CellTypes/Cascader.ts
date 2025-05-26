@@ -30,6 +30,8 @@ namespace ElementCellTypes {
 
         private _cachedValueAndText: INormalItem[];
         private _textSeparator: string;
+        private _value: any;
+        private _hasSetOptions: boolean;
 
         constructor(...params: any[]) {
             super(...params);
@@ -67,6 +69,7 @@ namespace ElementCellTypes {
         }
 
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
+            this._hasSetOptions = !this.cellType.useBinding;
             const nodeStr = this.getCustomSlotByPath(SlotPath.cascaderNode);
             const self = this;
             const cellType = this.cellType;
@@ -151,6 +154,12 @@ ref="elInput"
                         return value;
                     },
                     setValue(value) {
+
+                        if (!self._hasSetOptions && self.isInListView) {
+                            self._value = value;
+                            return;
+                        }
+                        delete self._value;
 
                         if (self.isEmpty(value)) {
                             this.value = null;
@@ -259,7 +268,13 @@ ref="elInput"
             const cellType = this.cellType;
             if (this.vue && cellType.useBinding) {
                 SupportDataSourceCellType.refreshData(this, cellType.bindingOptions,
-                    data => this.setDataSource(TreeHelper.build(data)));
+                    data => {
+                        this.setDataSource(TreeHelper.build(data));
+                        this._hasSetOptions = true;
+                        if (this._value !== undefined && this.vue && this.isInListView) {
+                            this.vue.setValue(this._value);
+                        }
+                    });
             }
         }
 
