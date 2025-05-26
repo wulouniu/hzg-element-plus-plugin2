@@ -411,7 +411,7 @@ namespace ElementCellTypes {
             }
 
             const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
-            if (itemInfo?.iconRect) {
+            if (itemInfo?.iconRect && !this._isEditingInListview) {
                 this.deleteItem(itemInfo, context);
             }
         }
