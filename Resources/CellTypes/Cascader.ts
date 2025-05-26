@@ -246,7 +246,7 @@ ref="elInput"
             };
             if (this.isInListView) {
                 setPlaceholder(this.evaluateFormula(cellType.placeholder));
-                setSeparator(this._separator);
+                setSeparator(this._textSeparator);
             } else {
                 this.watchOnFormulaResultChanged(cellType.placeholder, setPlaceholder);
                 this.watchOnFormulaResultChanged(cellType.separator, setSeparator);
@@ -294,7 +294,10 @@ ref="elInput"
 
             if (this.isInListView) {
                 this.onFormulaResultChanged(this.cellType.separator, (value) => {
-                    this._textSeparator = this.isEmpty(value) ? ',' :(value + '');
+                    this._textSeparator = this.isEmpty(value) ? ' ' : (value + '');
+                    if (this.vue) {
+                        this.vue.separator = this._textSeparator;
+                    }
                     this.parentListView.refresh();
                 });
             }
