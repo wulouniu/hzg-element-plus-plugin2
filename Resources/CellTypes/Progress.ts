@@ -35,6 +35,12 @@ namespace ElementCellTypes {
         // 是否正在更改自定义显示文本
         private _textFormulaChanging: boolean = false;
 
+        constructor(...params: any[]) {
+            super(...params);
+
+            this.cellType.textInside = this.cellType.textInside && this.cellType.type === ProgressType.line;
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const cellType = this.cellType;
             const self = this;
