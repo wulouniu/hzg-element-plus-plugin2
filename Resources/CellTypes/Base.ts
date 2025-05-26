@@ -540,7 +540,7 @@
         public getTextWidth(value: any, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {
             const key = value + "," + cellStyle.font;
             if (!textWidthCache[key]) {
-                textWidthCache[key] = super.getAutoFitWidthInListview(value, value, cellStyle, context);
+                textWidthCache[key] = super.getAutoFitWidthInListView(value, value, cellStyle, context);
             }
             return textWidthCache[key];
         }

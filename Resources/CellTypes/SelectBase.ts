@@ -329,14 +329,14 @@ namespace ElementCellTypes {
             context.drawingHelper.paintSvg(url, "#a8abb2", ctx, iconRect, context);
         }
 
-        public getAutoFitWidthInListview(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+        public getAutoFitWidthInListView(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
             return this.getTextPartAutoWidth(value, text, cellStyle, context) +
                 (this.showDropDownIcon(context) ? this.getIconWidth() : 0) +
                 10;
         }
 
-        public getAutoFitHeightInListview(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            return Math.max(super.getAutoFitHeightInListview(value, text, cellStyle, context), this.tagPaintHelper.itemHeight) + 10;
+        public getAutoFitHeightInListView(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
+            return Math.max(super.getAutoFitHeightInListView(value, text, cellStyle, context), this.tagPaintHelper.itemHeight) + 10;
         }
 
         private getTextPartAutoWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any) {
@@ -355,7 +355,7 @@ namespace ElementCellTypes {
                 width += tagPaintHelper.itemSpace * (items.length - 1);
                 return width;
             } else {
-                return super.getAutoFitWidthInListview(value, text, cellStyle, context);
+                return super.getAutoFitWidthInListView(value, text, cellStyle, context);
             }
         }
 

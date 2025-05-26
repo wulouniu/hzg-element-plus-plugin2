@@ -516,8 +516,8 @@ declare namespace Forguncy.Plugin {
         getValueByText(text: any, context?: ListViewContext): any;
         getValidationErrorInListView(value: any, context: ListViewContext): string;
         paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Rect, cellStyle: ListViewCellStyle, context: ListViewContext);
-        getAutoFitHeightInListview(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
-        getAutoFitWidthInListview(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
+        getAutoFitHeightInListView(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
+        getAutoFitWidthInListView(value: any, text: string, cellStyle: ListViewCellStyle, context: ListViewContext): number;
         onListViewLoaded(): void;
         selectAll(): void;
         moveCursorToEnd(): void;
