@@ -367,9 +367,9 @@
             super.destroy();
         }
 
-        public onDestroyInListView() {
+        public onDestroyInListView(context: Forguncy.Plugin.ListViewContext) {
             this._destroy();
-            super.onDestroyInListView();
+            super.onDestroyInListView(context);
         }
 
         public getIconComponent(icon: Icon, callback: Function) {

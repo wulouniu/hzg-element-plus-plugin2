@@ -25,6 +25,7 @@ namespace ElementCellTypes {
         protected _listviewLabelMap: Map<string, any>;
         protected _listviewValueMap: Map<string, any>;
         protected _valueIsText: boolean;
+        protected _isEditingInListview: boolean;
 
         public onListViewLoaded() {
             if (this.isInListView && !this.cellType.useBinding) {
@@ -172,7 +173,8 @@ namespace ElementCellTypes {
             }
         }
 
-        public onEditEndInListView(): void {
+        public onEditEndInListView(context: Forguncy.Plugin.ListViewContext): void {
+            this._isEditingInListview = false;
             //关闭动画，不然有时候在退出编辑状态时，dropdown会在屏幕左上角闪一下
             document.documentElement.style.setProperty('--el-transition-duration', "0s");
             try {
@@ -183,12 +185,13 @@ namespace ElementCellTypes {
                     document.documentElement.style.setProperty('--el-transition-duration', "0.3s");
                 });
             }
-            super.onEditEndInListView();
+            super.onEditEndInListView(context);
         }
 
-        public onEditStartInListView(): void {
+        public onEditStartInListView(context: Forguncy.Plugin.ListViewContext): void {
             this.openDropDown();
-            super.onEditStartInListView();
+            super.onEditStartInListView(context);
+            this._isEditingInListview = true;
         }
 
         public onDropDownOpen() {
@@ -198,10 +201,12 @@ namespace ElementCellTypes {
         public onDropDownClose() {
             this._isDropDownOpened = false;
 
-            if (this.isInListView) {
+            if (this.isInListView && this._isEditingInListview) {
                 //不加setTimeout的话，Cascader在输入搜索+Enter选中时，不能选中值
                 setTimeout(() => {
-                    this.parentListView.endEdit();
+                    if (this._isEditingInListview) {
+                        this.parentListView.endEdit();
+                    }
                 });
             }
         }

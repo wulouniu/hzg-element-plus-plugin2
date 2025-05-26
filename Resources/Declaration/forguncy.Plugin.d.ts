@@ -522,9 +522,9 @@ declare namespace Forguncy.Plugin {
         selectAll(): void;
         moveCursorToEnd(): void;
         setDropDownAttributeInListView(elements: HTMLElement[]): void;
-        onEditEndInListView(): void;
-        onEditStartInListView(): void;
-        onDestroyInListView(): void;
+        onEditEndInListView(context: ListViewContext): void;
+        onEditStartInListView(context: ListViewContext): void;
+        onDestroyInListView(context: ListViewContext): void;
         isReservedKeyInListView(event: KeyboardEvent): boolean;
         getHitTestTypeInListView(x: number, y: number, cellRect: Rect, context: ListViewContext): any;
         onMouseDownInListView(hitInfo: ListViewHitTestInfo, context: ListViewContext): void;
