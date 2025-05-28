@@ -341,48 +341,34 @@ namespace ElementUI
         private Dictionary<string, object> _bindingOptionsDic;
         private async Task<Dictionary<string, object>> GetBindingOptionsDicAsync(ICellInfo targetCell, IExportContext context)
         {
-            if (this._bindingOptionsDic != null)
-            {
-                return this._bindingOptionsDic;
-            }
-
-            this._bindingOptionsDic = new Dictionary<string, object>();
-
             var bindingDataSource = this._cellType.bindingOptions as IBindingDataSource;
-            if (bindingDataSource?.Columns == null)
-            {
-                return this._bindingOptionsDic;
-            }
-
-            var valueBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "value")?.BindingInfo;
-            var labelBindingColumn = bindingDataSource.Columns.FirstOrDefault(c => c.ColumnName == "label")?.BindingInfo;
+            var valueBindingColumn = bindingDataSource?.Columns?.FirstOrDefault(c => c.ColumnName == "value")?.BindingInfo;
+            var labelBindingColumn = bindingDataSource?.Columns?.FirstOrDefault(c => c.ColumnName == "label")?.BindingInfo;
             if (valueBindingColumn == null || labelBindingColumn == null)
             {
+                return new Dictionary<string, object>();
+            }
+
+            if (this._bindingOptionsDic != null && targetCell.ListViewInfo != null)
+            {
                 return this._bindingOptionsDic;
             }
 
-            var valueList = targetCell.ListViewInfo == null ?
-                new HashSet<object> { targetCell.Value } :
-                context.ValueProvider.GetListViewColumnData(targetCell).ToHashSet();
-
-            if (this._cellType.multiple)
+            var valueList = this.GetRequestValues(targetCell, context);
+            if (this._bindingOptionsDic != null)
             {
-                var valueHashSet = new HashSet<object>();
-                foreach (var value in valueList)
+                //非表格，repeater会来多次
+                valueList = valueList
+                    .Where(v => !this._bindingOptionsDic.ContainsKey(v?.ToString() ?? ""))
+                    .ToHashSet<object>();
+                if (valueList.Count == 0)
                 {
-                    if (value is string text)
-                    {
-                        foreach (var item in text.Split(","))
-                        {
-                            valueHashSet.Add(item);
-                        }
-                    }
-                    else
-                    {
-                        valueHashSet.Add(value);
-                    }
+                    return this._bindingOptionsDic;
                 }
-                valueList = valueHashSet;
+            }
+            else
+            {
+                this._bindingOptionsDic = new Dictionary<string, object>();
             }
 
             var qureyInfo = new Dictionary<object, object>()
@@ -409,6 +395,35 @@ namespace ElementUI
             }
 
             return this._bindingOptionsDic;
+        }
+
+        private HashSet<object> GetRequestValues(ICellInfo targetCell, IExportContext context)
+        {
+            var valueList = targetCell.ListViewInfo == null ?
+                new HashSet<object> { targetCell.Value } :
+                context.ValueProvider.GetListViewColumnData(targetCell).ToHashSet();
+
+            if (this._cellType.multiple)
+            {
+                var valueHashSet = new HashSet<object>();
+                foreach (var value in valueList)
+                {
+                    if (value is string text)
+                    {
+                        foreach (var item in text.Split(","))
+                        {
+                            valueHashSet.Add(item);
+                        }
+                    }
+                    else
+                    {
+                        valueHashSet.Add(value);
+                    }
+                }
+                valueList = valueHashSet;
+            }
+
+            return valueList;
         }
 
         public async Task<ExportResultInfo> ExportToExcelAsync(ICellInfo targetCell, IExportContext context)
