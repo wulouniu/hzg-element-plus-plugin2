@@ -28,7 +28,16 @@ namespace ElementUI
                     color = "Accent " + (i + 1),
                 });
             }
-            this.CellType.addButtonSettings.text = Resources.TagCellType_addButtonText_DefaultValue;
+            if (context.Cell.ListViewInfo == null)
+            {
+                this.CellType.addButtonSettings.text = Resources.TagCellType_addButtonText_DefaultValue;
+            }
+            else
+            {
+                this.CellType.allowAdd = false;
+                this.CellType.addButtonSettings = null;
+            }
+            
             this.CellType.separator = ",";
         }
 
