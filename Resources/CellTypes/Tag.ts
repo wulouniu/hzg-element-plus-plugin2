@@ -388,15 +388,15 @@ namespace ElementCellTypes {
             try {
                 ctx.save();
 
-                ctx.rect(cellRect.x, cellRect.y, cellRect.width, cellRect.height);
-                ctx.clip();
-
                 const rect = <Forguncy.Plugin.Rect>{
                     x: cellRect.x + this.paddingLeft,
                     y: cellRect.y + this.paddingTop,
                     width: cellRect.width - this.paddingLeft - this.paddingRight,
                     height: cellRect.height - this.paddingTop - this.paddingBottom
                 }
+
+                ctx.rect(rect.x, rect.y, rect.width, rect.height);
+                ctx.clip();
 
                 const tagPaintHelper = this.tagPaintHelper;
                 const paintInfo = tagPaintHelper.getTagPaintInfo(value, rect, cellStyle, context);
