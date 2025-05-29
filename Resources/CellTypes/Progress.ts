@@ -152,7 +152,9 @@ namespace ElementCellTypes {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
                 return this.isEmpty(text) ? '' : text + '';
             } else {
-                return value + "%";
+                const numberValue = Number(value);
+                const result = isNaN(numberValue) ? value : numberValue;
+                return result + "%";
             }
         }
 
