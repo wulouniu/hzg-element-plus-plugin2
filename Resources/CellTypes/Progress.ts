@@ -293,11 +293,7 @@ namespace ElementCellTypes {
         }
 
         public updateStyle(): void {
-            if (this.metaData.textInside) {
-                this.cellStyle.foreColor = '#ffffff';
-            } else {
-                this.cellStyle.foreColor = '#606266';
-            }
+            //do nothing.
         }
 
         public paint(): void {
