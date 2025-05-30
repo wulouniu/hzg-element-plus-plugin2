@@ -156,7 +156,7 @@ namespace ElementCellTypes {
                     },
                     setValue(value) {
                         const hasAddButton = !this.readonly && !this.disabled && cellType.allowAdd;
-                        const strItems = TagPaintHelper.getItems(value, cellType.separator, cellType.distinct);
+                        const strItems = TagPaintHelperBase.getItems(value, cellType.separator, cellType.distinct);
                         this.items = strItems.map((value, index, array) => {
                             const colorIndex = index % colorList.length;
                             const colorTagInfo: TagColorInfo = self.tagColorInfo[colorIndex];
@@ -359,14 +359,13 @@ namespace ElementCellTypes {
                     this.tagColorInfo,
                     this.cellType.separator,
                     this.cellType.distinct,
-                    this.CellElement.StyleInfo.WordWrap,
-                    false, false, false);
+                    this.CellElement.StyleInfo.WordWrap);
             }
             return this._tagPaintHelper;
         }
 
         public getAutoFitWidthInListView(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            const items = TagPaintHelper.getItems(value, this.cellType.separator, this.cellType.distinct);
+            const items = TagPaintHelperBase.getItems(value, this.cellType.separator, this.cellType.distinct);
             if (items.length === 0) {
                 return 0;
             }
@@ -478,6 +477,63 @@ namespace ElementCellTypes {
         }
 
         //#endregion
+    }
+
+    class TagPaintHelper extends TagPaintHelperBase {
+
+        constructor(
+            cellType: InputCellTypeBase,
+            itemPadding: number,
+            itemHeight: number,
+            itemSpace: number,
+            public tagColorInfos: TagColorInfo[],
+            separator: string,
+            distinctItems: boolean,
+            wrapItems: boolean
+        ) {
+            super(cellType, itemPadding, itemHeight, itemSpace, separator, distinctItems, wrapItems, false);
+        }
+
+        protected getTagColorInfo(index: number): TagColorInfo {
+            return this.tagColorInfos[index % this.tagColorInfos.length];
+        }
+
+        protected offsetItems(infos: TagItemPaintInfo[], rowCount: number, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle) {
+            if (infos.length === 0 ||
+                this.wrapItems ||
+                cellStyle.hAlign === Forguncy.Plugin.ListviewHorizontalAlign.left) {
+                return;
+            }
+
+            const adjustmentDistance = this.getAdjustmentDistance(infos, cellRect, cellStyle);
+            if (adjustmentDistance <= 0) {
+                return;
+            }
+
+            infos.forEach(i => {
+                if (i.rect) {
+                    i.rect.x += adjustmentDistance;
+                }
+                if (i.textRect) {
+                    i.textRect.x += adjustmentDistance;
+                }
+                if (i.iconRect) {
+                    i.iconRect.x += adjustmentDistance;
+                }
+            });
+        }
+
+        private getAdjustmentDistance(infos: TagItemPaintInfo[], cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle) {
+            const lastTag = infos[infos.length - 1];
+            switch (cellStyle.hAlign) {
+                case Forguncy.Plugin.ListviewHorizontalAlign.right:
+                    return (cellRect.x + cellRect.width) - (lastTag.rect.x + lastTag.rect.width + 2);
+                case Forguncy.Plugin.ListviewHorizontalAlign.center:
+                    return ((cellRect.x + cellRect.width) - (lastTag.rect.x + lastTag.rect.width + 2)) / 2;
+                default:
+                    return 0;
+            }
+        }
     }
 }
 

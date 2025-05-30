@@ -235,14 +235,11 @@ namespace ElementCellTypes {
                 (this._isDropDownOpened && event.code === 'Enter');
         }
 
-        private _tagPaintHelper: TagPaintHelper;
+        private _tagPaintHelper: SelectTagPaintHelper;
         private get tagPaintHelper() {
             if (!this._tagPaintHelper) {
-                const backColor = 'rgb(243.9, 244.2, 244.8)';
-                const foreColor = this.getTagForeColor();
-                this._tagPaintHelper = new TagPaintHelper(this, 9, 24, 6,
-                    [{ backColor: backColor, borderColor: backColor, foreColor: foreColor }],
-                    this._separator, false, true, true, true, this.cellType.collapseTags);
+                this._tagPaintHelper = new SelectTagPaintHelper(this,
+                    this._separator, this.getTagForeColor(), this.cellType.collapseTags);
             }
             return this._tagPaintHelper;
         }
@@ -341,7 +338,7 @@ namespace ElementCellTypes {
 
         private getTextPartAutoWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any) {
             if (this.cellType.multiple) {
-                const items = TagPaintHelper.getItems(text, this._separator, false);
+                const items = TagPaintHelperBase.getItems(text, this._separator, false);
                 if (items.length === 0) {
                     return 0;
                 }
@@ -430,6 +427,79 @@ namespace ElementCellTypes {
         public getCurrentItemInfo(rowIndex: number, itemIndex: number): object {
             let info = this.tagPaintHelper.getTagPaintInfoFromCache(rowIndex);
             return info?.items[itemIndex];
+        }
+    }
+
+    class SelectTagPaintHelper extends TagPaintHelperBase {
+
+        constructor(
+            cellType: InputCellTypeBase,
+            separator: string,
+            public foreColor: string,
+            public collapseTags: boolean
+        ) {
+            super(cellType, 9, 24, 6, separator, false, !collapseTags, true);
+        }
+
+        protected getTagColorInfo(index: number): TagColorInfo {
+            const backColor = 'rgb(243.9, 244.2, 244.8)';
+            return <TagColorInfo>{
+                backColor: backColor,
+                borderColor: backColor,
+                foreColor: this.foreColor
+            };
+        }
+
+        protected createTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, showIcon: boolean) {
+            if (this.collapseTags) {
+                return this.createCollapseTagItemPaintInfos(value, cellRect, cellStyle, context, showIcon);
+            } else {
+                return super.createTagItemPaintInfos(value, cellRect, cellStyle, context, showIcon);
+            }
+        }
+
+        private createCollapseTagItemPaintInfos(value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext, showIcon: boolean) {
+            let infos = this.convertValueToTagInfos(value, context);
+            if (infos.length === 0) {
+                return infos;
+            }
+
+            let maxTextWidth = cellRect.width - (showIcon ? (this.iconSize + this.iconMargin) : 0);
+            let countTagWidth = 0;
+            if (infos.length > 1) {
+                const countText = '+ ' + (infos.length - 1);
+                countTagWidth = this.getItemWidthInfo(countText, cellStyle, context, false).itemWidth;
+                maxTextWidth -= (countTagWidth + this.itemSpace);
+                const firstItem = infos.splice(0, 1)[0];
+                infos = [
+                    firstItem,
+                    <TagItemPaintInfo>{
+                        value: infos.map(i => i.value).join(','),
+                        text: countText,
+                        isCountTag: true
+                    }];
+            }
+            infos[0].maxTextWidth = Math.max(0, maxTextWidth);
+            this.updateTagItemPaintInfos(infos, cellRect, cellStyle, context, showIcon);
+            return infos;
+        }
+
+        protected offsetItems(infos: TagItemPaintInfo[], rowCount: number, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle) {
+            if (this.collapseTags) {
+                return;
+            }
+
+            const height = this.itemHeight * rowCount + this.itemSpace * (rowCount - 1);
+            const offset = (cellRect.height - height) / 2 - 2;
+            if (offset > 0) {
+                infos.forEach(i => {
+                    i.rect.y += offset;
+                    i.textRect.y += offset;
+                    if (i.iconRect) {
+                        i.iconRect.y += offset;
+                    }
+                });
+            }
         }
     }
 }
