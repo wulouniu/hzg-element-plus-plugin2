@@ -47,9 +47,13 @@ namespace ElementCellTypes {
             this._listviewLabelMap = new Map<string, any>();
             this._listviewValueMap = new Map<string, any>();
             data?.forEach(i => {
-                this._listviewLabelMap.set(i.label ?? '', i.value);
-                this._listviewValueMap.set(i.value ?? '', i.label);
+                this._listviewLabelMap.set(this.getKey(i.label), i.value);
+                this._listviewValueMap.set(this.getKey(i.value), i.label);
             });
+        }
+
+        protected getKey(value: any) {
+            return this.isEmpty(value) ? '' : value + '';
         }
 
         protected getSettedValueAndText(): INormalItem[] {
@@ -76,7 +80,7 @@ namespace ElementCellTypes {
         }
 
         protected getOneTextByValue(value: any, context: Forguncy.Plugin.ListViewContext, format: string, formattedData: any): string {
-            const key = value ?? '';
+            const key = this.getKey(value);
             let text = '';
             if (this._listviewValueMap) {
                 if (this._listviewValueMap.has(key)) {
@@ -130,7 +134,7 @@ namespace ElementCellTypes {
         }
 
         protected getOneValueByText(text: any, context?: Forguncy.Plugin.ListViewContext): string {
-            const key = text ?? '';
+            const key = this.getKey(text);
             if (this._listviewLabelMap?.has(key)) {
                 return this._listviewLabelMap.get(key);
             }
@@ -163,7 +167,7 @@ namespace ElementCellTypes {
             }
             const isInvalid = values.some(v => {
                 if (this._listviewValueMap) {
-                    return !this._listviewValueMap.has(v ?? '');
+                    return !this._listviewValueMap.has(this.getKey(v));
                 } else {
                     return !!super.getValidationErrorInListView(v, context);
                 }
