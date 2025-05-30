@@ -150,7 +150,11 @@ namespace ElementCellTypes {
         public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: { value: any }): string {
             if (this.cellType.textFormula) {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
-                return this.isEmpty(text) ? '' : text + '';
+                if (typeof text === 'object' || this.isEmpty(text)) {
+                    return '';
+                } else {
+                    return text + '';
+                }
             } else {
                 const numberValue = Number(value);
                 const result = isNaN(numberValue) ? value : numberValue;
