@@ -85,11 +85,15 @@ namespace ElementCellTypes {
             if (this._listviewValueMap) {
                 if (this._listviewValueMap.has(key)) {
                     text = this._listviewValueMap.get(key);
-                }
-                if (this.isEmpty(text)) {
+                    if (this.isEmpty(text)) {
+                        return '';
+                    } else {
+                        value = text;
+                    }
+                } else if (this.shouldDisplayEmptyIfInvalid()) {
                     return '';
                 } else {
-                    value = text;
+                    return value;
                 }
             }
 
