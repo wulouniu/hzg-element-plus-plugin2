@@ -82,6 +82,7 @@ namespace ElementCellTypes {
                         v-model="value"
                         :data="options"
                         :placeholder="placeholder"
+                        :no-match-text = "noMatchText"
                         :disabled = "disabled"
                         :clearable= "clearable"
                         :collapse-tags = "collapseTags"
@@ -126,6 +127,7 @@ namespace ElementCellTypes {
                         showCheckbox: cellType.TreeSettings.showCheckBox,
                         multipleLimit,
                         checkStrictly: cellType.checkStrictly,
+                        noMatchText: self.getPluginResource("noMatch")
                     }
                 },
                 methods: {
