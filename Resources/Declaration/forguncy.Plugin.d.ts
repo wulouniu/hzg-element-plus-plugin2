@@ -571,6 +571,7 @@ declare namespace Forguncy.Plugin {
         cursor?: string;
         cellState?: ListViewCellState;
         value?: any;
+        tooltip?: string;
     }
 
     export interface ListViewCellState {

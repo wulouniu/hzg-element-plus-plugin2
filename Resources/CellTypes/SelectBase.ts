@@ -209,7 +209,7 @@ namespace ElementCellTypes {
         public onDropDownClose() {
             this._isDropDownOpened = false;
 
-            if (this.isInListView && this._isEditingInListview) {
+            if (this.isInListView && this._isEditingInListview && !this.cellType.collapseTags) {
                 //不加setTimeout的话，Cascader在输入搜索+Enter选中时，不能选中值
                 setTimeout(() => {
                     if (this._isEditingInListview) {
@@ -380,24 +380,32 @@ namespace ElementCellTypes {
                 return null;
             }
 
-            return info?.items?.find(i =>
-                i.iconRect &&
-                i.iconRect.x <= x &&
-                i.iconRect.x + i.iconRect.width > x &&
-                i.iconRect.y <= y &&
-                i.iconRect.y + i.iconRect.height > y);
+            return info?.items?.find(i => this.isRectContains(i.isCountTag ? i.rect : i.iconRect, x, y));
+        }
+
+        private isRectContains(rect: Forguncy.Plugin.Rect, x: number, y: number) {
+            return rect &&
+                rect.x <= x &&
+                rect.x + rect.width > x &&
+                rect.y <= y &&
+                rect.y + rect.height > y
         }
 
         public onMouseMoveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
-            if (hitInfo?.type) {
+            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
+
+            if (itemInfo && !itemInfo.isCountTag) {
                 context.cursor = 'pointer';
             }
 
-            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
             if (itemInfo?.iconRect) {
                 this._hoverItem = itemInfo;
             } else {
                 delete this._hoverItem;
+            }
+
+            if (itemInfo?.isCountTag) {
+                context.tooltip = itemInfo.countText;
             }
 
             super.onMouseMoveInListView(hitInfo, context);
@@ -483,6 +491,7 @@ namespace ElementCellTypes {
                     firstItem,
                     <TagItemPaintInfo>{
                         value: infos.map(i => i.value).join(','),
+                        countText: infos.map(i => i.text).join(','),
                         text: countText,
                         isCountTag: true
                     }];

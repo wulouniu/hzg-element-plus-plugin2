@@ -821,6 +821,7 @@
         isCountTag?: boolean;
         maxTextWidth?: number;
         hAlign?: Forguncy.Plugin.ListviewHorizontalAlign;
+        countText: string;
     }
 
     interface ItemWidthInfo {
