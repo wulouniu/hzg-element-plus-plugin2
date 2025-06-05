@@ -593,7 +593,7 @@ declare namespace Forguncy.Plugin {
         row?: number;
         col?: number;
         cellRect?: Rect;
-        type?: string;
+        type?: any;
     }
 
     export interface ListViewCellStyle {

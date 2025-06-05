@@ -401,6 +401,7 @@ namespace ElementCellTypes {
                 const paintInfo = tagPaintHelper.getTagPaintInfo(value, rect, cellStyle, context);
                 cellStyle.hAlign = 1;
                 cellStyle.vAlign = 1;
+                cellStyle.showEllipsis = false;//showEllipsis为true时，如果显示不下，会设置整个cell的tooltip
                 paintInfo.items.forEach((item, index) => {
                     tagPaintHelper.paintTagItem(ctx, context, item);
                     cellStyle.foreColor = item.color.foreColor;

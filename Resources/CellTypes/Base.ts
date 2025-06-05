@@ -719,6 +719,7 @@
                     widthNotEnough = true;
                     itemWidth -= (textWidth - info.maxTextWidth);
                     textWidth = info.maxTextWidth;
+                    info.tooltip = info.text;
                 }
                 if (this.wrapItems && x > startX && x + itemWidth > endX) {
                     x = cellRect.x + padding;
@@ -739,6 +740,11 @@
                         width: textWidth,
                         height: rect.height
                     };
+                    if (!info.tooltip &&
+                        info.textRect.x < endX &&
+                        info.textRect.x + info.textRect.width > endX) {
+                        info.tooltip = info.text;
+                    }
                 }
                 if (showItemIcon) {
                     info.iconRect = <Forguncy.Plugin.Rect>{
@@ -821,7 +827,7 @@
         isCountTag?: boolean;
         maxTextWidth?: number;
         hAlign?: Forguncy.Plugin.ListviewHorizontalAlign;
-        countText: string;
+        tooltip: string;
     }
 
     interface ItemWidthInfo {

@@ -16,8 +16,6 @@ namespace ElementCellTypes {
         collapseTags: boolean;
     }
 
-    const dropDownButton = "dropDownButton";
-
     export class SelectCellTypeBase<T extends ISelectCellTypeBaseParam> extends InputCellTypeBase<T> {
 
         protected _isDropDownOpened: boolean;
@@ -292,6 +290,7 @@ namespace ElementCellTypes {
                 ctx.clip();
 
                 cellStyle.vAlign = Forguncy.Plugin.ListviewVerticalAlign.center;
+                cellStyle.showEllipsis = false;//showEllipsis为true时，如果显示不下，会设置整个cell的tooltip
                 try {
                     this._valueIsText = true;
                     paintInfo.items.forEach((item, index) => {
@@ -365,22 +364,36 @@ namespace ElementCellTypes {
         }
 
         public getHitTestTypeInListView(x: number, y: number, cellRect: Forguncy.Plugin.Rect, context: Forguncy.Plugin.ListViewContext): any {
-            if (context.cellState.isInvisible ||
-                context.cellState.isReadOnly ||
-                context.cellState.isDisabled) {
+            if (context.cellState.isInvisible) {
                 return null;
             }
 
-            if (this.showDropDownIcon(context) && x > cellRect.x + cellRect.width - this.getIconWidth()) {
-                return dropDownButton;
+            if (!context.cellState.isDisabled &&
+                !context.cellState.isReadOnly &&
+                this.showDropDownIcon(context) &&
+                x > cellRect.x + cellRect.width - this.getIconWidth()) {
+                return <HitInfoObject>{
+                    type: HitInfoType.DropDownButton
+                };
             }
 
             let info = this.tagPaintHelper.getTagPaintInfoFromCache(context.rowIndex);
-            if (!info) {
-                return null;
+            if (info?.items) {
+                for (const item of info.items) {
+                    if (item.iconRect && this.isRectContains(item.iconRect, x, y)) {
+                        return <HitInfoObject>{
+                            type: HitInfoType.ItemDeleteButton,
+                            item: item
+                        };
+                    }
+                    if (item.tooltip && item.textRect && this.isRectContains(item.textRect, x, y)) {
+                        return <HitInfoObject>{
+                            type: HitInfoType.ItemText,
+                            item: item
+                        };
+                    }
+                }
             }
-
-            return info?.items?.find(i => this.isRectContains(i.isCountTag ? i.rect : i.iconRect, x, y));
         }
 
         private isRectContains(rect: Forguncy.Plugin.Rect, x: number, y: number) {
@@ -392,20 +405,27 @@ namespace ElementCellTypes {
         }
 
         public onMouseMoveInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
-            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
+            delete this._hoverItem;
 
-            if (itemInfo && !itemInfo.isCountTag) {
-                context.cursor = 'pointer';
-            }
-
-            if (itemInfo?.iconRect) {
-                this._hoverItem = itemInfo;
-            } else {
-                delete this._hoverItem;
-            }
-
-            if (itemInfo?.isCountTag) {
-                context.tooltip = itemInfo.countText;
+            const hitInfoObj = <HitInfoObject>(hitInfo?.type);
+            switch (hitInfoObj?.type) {
+                case HitInfoType.DropDownButton:
+                    context.cursor = 'pointer';
+                    break;
+                case HitInfoType.ItemDeleteButton:
+                    context.cursor = 'pointer';
+                    this._hoverItem = hitInfoObj.item;
+                    if (hitInfoObj.item?.tooltip) {
+                        context.tooltip = hitInfoObj.item.tooltip;
+                    }
+                    break;
+                case HitInfoType.ItemText:
+                    if (hitInfoObj.item?.tooltip) {
+                        context.tooltip = hitInfoObj.item.tooltip;
+                    }
+                    break;
+                default:
+                    break;
             }
 
             super.onMouseMoveInListView(hitInfo, context);
@@ -418,14 +438,19 @@ namespace ElementCellTypes {
 
         public onClickInListView(hitInfo: Forguncy.Plugin.ListViewHitTestInfo, context: Forguncy.Plugin.ListViewContext) {
             super.onClickInListView(hitInfo, context);
-            if (hitInfo?.type === dropDownButton) {
-                this.parentListView.startEdit();
-                return;
-            }
 
-            const itemInfo = <TagItemPaintInfo>(<any>hitInfo?.type);
-            if (itemInfo?.iconRect && !this._isEditingInListview) {
-                this.deleteItem(itemInfo, context);
+            const hitInfoObj = <HitInfoObject>(hitInfo?.type);
+            switch (hitInfoObj?.type) {
+                case HitInfoType.DropDownButton:
+                    this.parentListView.startEdit();
+                    break;
+                case HitInfoType.ItemDeleteButton:
+                    if (!this._isEditingInListview) {
+                        this.deleteItem(hitInfoObj.item, context);
+                    }
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -444,6 +469,17 @@ namespace ElementCellTypes {
             let info = this.tagPaintHelper.getTagPaintInfoFromCache(rowIndex);
             return info?.items[itemIndex];
         }
+    }
+
+    interface HitInfoObject {
+        type: HitInfoType;
+        item?: TagItemPaintInfo;
+    }
+
+    const enum HitInfoType {
+        DropDownButton,
+        ItemDeleteButton,
+        ItemText
     }
 
     class SelectTagPaintHelper extends TagPaintHelperBase {
@@ -491,7 +527,7 @@ namespace ElementCellTypes {
                     firstItem,
                     <TagItemPaintInfo>{
                         value: infos.map(i => i.value).join(','),
-                        countText: infos.map(i => i.text).join(','),
+                        tooltip: infos.map(i => i.text).join(','),
                         text: countText,
                         isCountTag: true
                     }];
