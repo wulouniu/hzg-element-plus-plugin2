@@ -65,7 +65,7 @@ namespace ElementUI
             set => base.DefaultValue = value;
         }
 
-        public override bool NeedFormatDefaultValue => false;
+        public override bool NeedFormatDefaultValue => true;
 
         public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetFormat | SupportFeatures.AllowSetTabOrder;
 
