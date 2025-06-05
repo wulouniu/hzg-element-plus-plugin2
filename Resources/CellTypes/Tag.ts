@@ -380,7 +380,8 @@ namespace ElementCellTypes {
         }
 
         public getAutoFitHeightInListView(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            return this.getItemHeight() + this.paddingTop + this.paddingBottom;
+            return this.tagPaintHelper.getAutoFitHeight(context.rowIndex) +
+                this.paddingTop + this.paddingBottom;
         }
 
         public paintInListView(ctx: CanvasRenderingContext2D, value: any, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext) {

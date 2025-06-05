@@ -809,6 +809,18 @@
                 context.drawingHelper.paintSvg(url, color, ctx, item.iconRect, context);
             }
         }
+
+        public getAutoFitHeight(rowIndex: number): number {
+            const items = this.getTagPaintInfoFromCache(rowIndex)?.items;
+            if (items && items.length > 1) {
+                const firstItem = items[0];
+                const lastItem = items[items.length - 1];
+                if (firstItem.rect.y !== lastItem.rect.y) {
+                    return lastItem.rect.y + lastItem.rect.height - firstItem.rect.y;
+                }
+            }
+            return this.itemHeight;
+        }
     }
 
     export interface TagPaintInfo {

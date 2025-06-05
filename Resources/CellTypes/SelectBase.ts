@@ -340,7 +340,8 @@ namespace ElementCellTypes {
         }
 
         public getAutoFitHeightInListView(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context: Forguncy.Plugin.ListViewContext): number {
-            return Math.max(super.getAutoFitHeightInListView(value, text, cellStyle, context), this.tagPaintHelper.itemHeight) + 10;
+            const height = this.tagPaintHelper.getAutoFitHeight(context.rowIndex);
+            return Math.max(super.getAutoFitHeightInListView(value, text, cellStyle, context), height) + 10;
         }
 
         private getTextPartAutoWidth(value: any, text: string, cellStyle: Forguncy.Plugin.ListViewCellStyle, context?: any) {
@@ -352,11 +353,20 @@ namespace ElementCellTypes {
 
                 const tagPaintHelper = this.tagPaintHelper;
                 const showIcon = tagPaintHelper.showIcon(context);
+                let itemCount = 0;
                 let width = 0;
-                items.forEach(item => {
-                    width += tagPaintHelper.getItemWidth(item, cellStyle, context, showIcon);
-                });
-                width += tagPaintHelper.itemSpace * (items.length - 1);
+                if (items.length > 1 && this.cellType.collapseTags) {
+                    width += tagPaintHelper.getItemWidth(items[0], cellStyle, context, showIcon);
+                    const countText = tagPaintHelper.getCountTagText(items.length);
+                    width += tagPaintHelper.getItemWidth(countText, cellStyle, context, false);
+                    itemCount = 2;
+                } else {
+                    items.forEach(item => {
+                        width += tagPaintHelper.getItemWidth(item, cellStyle, context, showIcon);
+                    });
+                    itemCount = items.length;
+                }
+                width += tagPaintHelper.itemSpace * (itemCount - 1);
                 return width;
             } else {
                 return super.getAutoFitWidthInListView(value, text, cellStyle, context);
@@ -519,7 +529,7 @@ namespace ElementCellTypes {
             let maxTextWidth = cellRect.width - (showIcon ? (this.iconSize + this.iconMargin) : 0);
             let countTagWidth = 0;
             if (infos.length > 1) {
-                const countText = '+ ' + (infos.length - 1);
+                const countText = this.getCountTagText(infos.length);
                 countTagWidth = this.getItemWidthInfo(countText, cellStyle, context, false).itemWidth;
                 maxTextWidth -= (countTagWidth + this.itemSpace);
                 const firstItem = infos.splice(0, 1)[0];
@@ -535,6 +545,10 @@ namespace ElementCellTypes {
             infos[0].maxTextWidth = Math.max(0, maxTextWidth);
             this.updateTagItemPaintInfos(infos, cellRect, cellStyle, context, showIcon);
             return infos;
+        }
+
+        public getCountTagText(count: number) {
+            return '+ ' + (count - 1);
         }
 
         protected offsetItems(infos: TagItemPaintInfo[], rowCount: number, cellRect: Forguncy.Plugin.Rect, cellStyle: Forguncy.Plugin.ListViewCellStyle) {
