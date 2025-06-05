@@ -168,7 +168,9 @@ namespace ElementCellTypes {
                 values = value.split(this._separator);
             }
             const isInvalid = values.some(v => {
-                if (this._listviewValueMap) {
+                if (this.isEmpty(v)) {
+                    return false;
+                } else if (this._listviewValueMap) {
                     return !this._listviewValueMap.has(this.getKey(v));
                 } else {
                     return !!super.getValidationErrorInListView(v, context);
