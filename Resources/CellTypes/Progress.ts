@@ -147,6 +147,16 @@ namespace ElementCellTypes {
 
         //#region Support In Listview
 
+        public onListViewLoaded() {
+            if (this.isInListView) {
+                this.onFormulaResultChanged(this.cellType.textFormula, (value) => {
+                    this.parentListView.refresh();
+                });
+            }
+
+            super.onListViewLoaded();
+        }
+
         public getTextByValue(value: any, context?: Forguncy.Plugin.ListViewContext, format?: string, formattedData?: { value: any }): string {
             if (this.cellType.textFormula) {
                 const text = this.evaluateFormula(this.cellType.textFormula, context);
