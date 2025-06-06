@@ -24,7 +24,7 @@
   "pluginType": "cellType,command",
   "locale": "Resources/locale.json",
   "guid": "2CCB2F02-D923-491E-94E4-72C9BD8C5ABE",
-  "version": "10.0.10.0",
+  "version": "10.0.13.0",
   "dependenceVersion": "10.0.10.0",
   "bundleJavaScript": false,
   "bundleCSS": true
