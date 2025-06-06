@@ -457,9 +457,7 @@ namespace ElementCellTypes {
                     this.parentListView.startEdit();
                     break;
                 case HitInfoType.ItemDeleteButton:
-                    if (!this._isEditingInListview) {
-                        this.deleteItem(hitInfoObj.item, context);
-                    }
+                    this.deleteItem(hitInfoObj.item, context);
                     break;
                 default:
                     break;
@@ -473,6 +471,7 @@ namespace ElementCellTypes {
             }
             const items = tagInfo.items.filter(item => item !== itemInfo);
             if (items.length < tagInfo.items.length) {
+                this.parentListView.startEdit();
                 context.value = items.length === 0 ? null : items.map(item => item.value).join(',');
             }
         }
