@@ -79,6 +79,14 @@
 .el-listview .el-select__wrapper {
     box-shadow: 0 0 0 0 !important;
 }
+
+.el-pagination .el-select__wrapper {
+    min-height: 32px;
+}
+
+.el-pagination--small .el-select__wrapper {
+    min-height: 24px;
+}
 /* -------------------------Selec End-------------------------*/
 /* -------------------------Cascader Start-------------------------*/
 .el-cascader-custom > div,
