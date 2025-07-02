@@ -3,13 +3,13 @@
     "ElementUI.dll"
   ],
   "javascript": [
-    "Resources/element-plus@2.9.5.js",
+    "Resources/element-plus@2.9.9.js",
     "Resources/isoWeek.js",
     "Resources/dist.js",
     "Resources/bignumber.min.js"
   ],
   "css": [
-    "Resources/element-plus@2.9.5.css",
+    "Resources/element-plus@2.9.9.css",
     "Resources/customUI.css"
   ],
   "image": "Resources/images/ElementUI.png",
