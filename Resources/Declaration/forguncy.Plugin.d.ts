@@ -453,6 +453,26 @@ declare namespace Forguncy.Plugin {
         protected checkRoleAuthority(allowRoles: string[]): boolean;
 
         /**
+         * <en>Check whether the current user exists in allow access permission groups.</en>
+         * <cn>检查当前用户是否在有权限的权限组列表中。</cn>
+         * <kr></kr>
+         * @param allowPermissionGroups <en>The permission group list which has ui permission.</en>
+         * <cn>有权限的权限组列表。</cn>
+         * <kr></kr>
+         * @returns <en>Return true means current user has permission, and otherwise means current user has no permission.</en>
+         * <cn>如果当前用户有权限返回True，否则返回False。</cn>
+         * <kr></kr>
+         */
+        protected checkPermissionGroupsAuthority(allowPermissionGroups: string[]): boolean;
+
+        /**
+         * <en>get permission mode</en>
+         * <cn>获取权限认证模式</cn>
+         * @returns PermissionMode
+         */
+        protected getPermissionMode(): PermissionMode;
+
+        /**
          * <cn>执行自定义命令对象列表。</cn>
          * @param command
          * <cn>命令。</cn>
@@ -866,6 +886,13 @@ declare namespace Forguncy.Plugin {
          */
         AllowRoles: string[];
         /**
+         * <en>The permission group list which has celltype ui permission.</en>
+         * <cn>有单元格权限的权限组列表。</cn>
+         * <jp></jp>
+         * <kr></kr>
+         */
+        AllowPermissionGroups: string[];
+        /**
          * <cn>单元格中所有子项的的单元格权限信息。</cn>
          */
         Children?: SubUIPermission[];
@@ -883,6 +910,13 @@ declare namespace Forguncy.Plugin {
          * <cn>有单元格权限的角色列表。</cn>
          */
         AllowRoles: string[];
+        /**
+         * <en>The permission group list which has celltype ui permission.</en>
+         * <cn>有单元格权限的权限组列表。</cn>
+         * <jp></jp>
+         * <kr></kr>
+         */
+        AllowPermissionGroups: string[];
         /**
          * <cn>单元格子项的子项的单元格权限信息。</cn>
          */
@@ -1154,7 +1188,6 @@ declare namespace Forguncy.Plugin {
          */
         MediumDashed = 8,
     }
-
 }
 
 declare namespace Forguncy {
@@ -1163,5 +1196,20 @@ declare namespace Forguncy {
          * <cn>获取单元格上的单元格类型。</cn>
          */
         getCellType(): Forguncy.Plugin.CellTypeBase;
+    }
+
+    /**
+     * 权限认证模式
+     */
+    const enum PermissionMode {
+        /**
+         * 按照角色来认证资源权限
+         */
+        Role,
+
+        /**
+         * 按照权限组来认证资源权限
+         */
+        PermissionGroup
     }
 }

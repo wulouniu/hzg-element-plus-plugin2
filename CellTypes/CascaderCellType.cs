@@ -295,7 +295,7 @@ namespace ElementUI
 
     }
 
-    public class TreeNodeBase<T> : ITreeNode, ICloneable where T : ITreeNode
+    public class TreeNodeBase<T> : ObjectPropertyBase, ITreeNode where T : ITreeNode
     {
         [SRDisplayName(nameof(Resources.CascaderCellType_value))]
         [Required]
@@ -339,11 +339,6 @@ namespace ElementUI
             {
                 children = value.OfType<T>().ToList();
             }
-        }
-
-        public object Clone()
-        {
-            return PluginUtilities.CommonClone(this);
         }
     }
 

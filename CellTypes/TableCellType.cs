@@ -464,6 +464,7 @@ namespace ElementUI
                     Enabled = true,
                     Ignore = true,
                     AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                    AllowPermissionGroups = ["-2"],
                     Children = GetSubUIPermisison()
                 };
 
@@ -496,6 +497,7 @@ namespace ElementUI
                     if (dic.TryGetValue(item.label, out var permission))
                     {
                         item.allowRoles = permission.AllowRoles;
+                        item.allowPermissionGroups = permission.AllowPermissionGroups;
                     }
                 }
             }
@@ -506,7 +508,8 @@ namespace ElementUI
                     if (dic.TryGetValue(item.Name, out var permission))
                     {
                         item.allowRoles = permission.AllowRoles;
-                    }
+						item.allowPermissionGroups = permission.AllowPermissionGroups;
+					}
                 }
             }
         }
@@ -519,15 +522,17 @@ namespace ElementUI
                 subUIPermissions = subUIPermissions.Union(columns.OfType<ColumnSetting>().Select(i => new SubUIPermission()
                 {
                     Name = i.label,
-                    AllowRoles = i.allowRoles
-                })).ToList();
+                    AllowRoles = i.allowRoles,
+					AllowPermissionGroups = i.allowPermissionGroups
+				})).ToList();
             }
             if (this.showActionButtons && this.actionButtons?.Count > 0)
             {
                 subUIPermissions = subUIPermissions.Union(actionButtons.OfType<ActionButton>().Select(i => new SubUIPermission()
                 {
                     Name = i.Name,
-                    AllowRoles = i.allowRoles
+                    AllowRoles = i.allowRoles,
+                    AllowPermissionGroups = i.allowPermissionGroups
                 })).ToList();
             }
             var hashSet = new HashSet<string>();
@@ -729,7 +734,20 @@ namespace ElementUI
                 }
             }
         }
-    }
+
+		public override bool GetDesignerPropertyVisible(string propertyName, IBuilderContextBase contextBase)
+		{
+            if (propertyName == nameof(ColumnSetting.allowRoles))
+            {
+                return contextBase.PermissionMode == PermissionMode.Role;
+            }
+			if (propertyName == nameof(ColumnSetting.allowPermissionGroups))
+			{
+				return contextBase.PermissionMode == PermissionMode.PermissionGroup;
+			}
+			return base.GetDesignerPropertyVisible(propertyName, contextBase);
+		}
+	}
 
     public class ActionButtonDesigner : ObjectDesigner
     {
@@ -759,7 +777,19 @@ namespace ElementUI
             }
             return base.GetEditorSetting(property, contextBase);
         }
-    }
+		public override bool GetDesignerPropertyVisible(string propertyName, IBuilderContextBase contextBase)
+		{
+			if (propertyName == nameof(ActionButton.allowRoles))
+			{
+				return contextBase.PermissionMode == PermissionMode.Role;
+			}
+			if (propertyName == nameof(ActionButton.allowPermissionGroups))
+			{
+				return contextBase.PermissionMode == PermissionMode.PermissionGroup;
+			}
+			return base.GetDesignerPropertyVisible(propertyName, contextBase);
+		}
+	}
 
     sealed public class ColumnSetting : ColumnSettingBase, INamedObject
     {
@@ -782,7 +812,17 @@ namespace ElementUI
             get; set;
         } = new List<string>() { "FGC_Anonymous" };
 
-        string INamedObject.Name
+
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+        [PermissionGroupSelectorProperty]
+        [OrderWeight(30)]
+        [SRDisplayName(nameof(Resources.Permission))]
+        public List<string> allowPermissionGroups
+        {
+            get; set;
+        } = ["-2"];
+
+		string INamedObject.Name
         {
             get
             {
@@ -1124,7 +1164,16 @@ namespace ElementUI
             get; set;
         } = new List<string>() { "FGC_Anonymous" };
 
-        public override bool GetDesignerPropertyVisible(string propertyName)
+		[JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+		[PermissionGroupSelectorProperty]
+		[SRDisplayName(nameof(Resources.Permission))]
+		public List<string> allowPermissionGroups
+		{
+			get; set;
+		} = new List<string>() { "-2" };
+
+		
+		public override bool GetDesignerPropertyVisible(string propertyName)
         {
             if (propertyName == nameof(icon))
             {

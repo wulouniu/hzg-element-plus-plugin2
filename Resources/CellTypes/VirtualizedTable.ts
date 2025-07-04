@@ -425,6 +425,18 @@ namespace ElementCellTypes {
             return newColumns;
         }
 
+        private checkPermission(permission: Forguncy.Plugin.SubUIPermission): boolean {
+            const permissionMode = this.getPermissionMode();
+            switch (permissionMode) {
+                case Forguncy.PermissionMode.Role:
+                    return this.checkRoleAuthority(permission.AllowRoles);
+                case Forguncy.PermissionMode.PermissionGroup:
+                    return this.checkPermissionGroupsAuthority(permission.AllowPermissionGroups);
+                default:
+                    return false;
+            }
+        }
+
         public onPageLoaded(info: Forguncy.Plugin.CellTypeInfo) {
             const self = this;
             let isLoading = false;
@@ -434,7 +446,7 @@ namespace ElementCellTypes {
             if (!this.isDesignerPreview && uiPermission?.Children) {
                 for (var i = 0; i < uiPermission.Children.length; i++) {
                     var permission = uiPermission.Children[i];
-                    permissionDic[permission.Name] = permission.AllowRoles;
+                    permissionDic[permission.Name] = permission;
                 }
             }
 
@@ -454,14 +466,14 @@ namespace ElementCellTypes {
 
             this.cellType.Columns.forEach(c => {
                 if (permissionDic[c.Label]) {
-                    c.hide = !this.checkRoleAuthority(permissionDic[c.Label]);
+                    c.hide = !this.checkPermission(permissionDic[c.Label]);
                 }
             });
             this.cellType.Columns = this.cellType.Columns.filter(i => !i.hide);
 
             this.cellType.OperationColumnSettings.ActionButtons.forEach((button: IActionButton) => {
                 if (permissionDic[button.Name]) {
-                    button.hide = !this.checkRoleAuthority(permissionDic[button.Name]);
+                    button.hide = !this.checkPermission(permissionDic[button.Name]);
                 }
 
                 button.StyleType = Forguncy.ConvertToCssColor(button.StyleType);
