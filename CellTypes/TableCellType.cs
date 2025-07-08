@@ -15,7 +15,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate
+    public class TableCellTypeDesigner : CellTypeDesigner<TableCellType>, ISupportPropertyInitialize, ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate, ISupportAutoSize
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -300,6 +300,13 @@ namespace ElementUI
                 }
             }
             return imageValues;
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 300;
+            height ??= 200;
+            return (width, height);
         }
     }
 

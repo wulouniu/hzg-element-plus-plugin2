@@ -664,7 +664,7 @@ public class VirtualizedTableColumnSettingDesigner : ObjectDesigner
 }
 
 public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTableCellType>, ISupportPropertyInitialize, 
-    ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate
+    ICellTypeChecker, IPostGenerate, ICellTypePasted, IStyleTemplate, ISupportAutoSize
 {
     public void InitDefaultPropertyValues(IBuilderContext context)
     {
@@ -965,6 +965,12 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
         return result;
     }
 
+    public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+    {
+        width ??= 300;
+        height ??= 200;
+        return (width, height);
+    }
 }
 
 public class VirtualizedTableActionButtonDesigner : ObjectDesigner
