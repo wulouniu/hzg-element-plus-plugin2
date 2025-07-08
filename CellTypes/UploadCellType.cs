@@ -16,7 +16,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class UploadCellTypeDesigner : CellTypeDesigner<UploadCellType>, ISupportPropertyInitialize
+    public class UploadCellTypeDesigner : CellTypeDesigner<UploadCellType>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -45,6 +45,13 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(256, 160);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 150;
+            height ??= 150;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Upload.png")]

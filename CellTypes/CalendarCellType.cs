@@ -16,7 +16,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace ElementUI
 {
-    public class CalendarCellTypeDesigner : CellTypeDesigner<CalendarCellType>
+    public class CalendarCellTypeDesigner : CellTypeDesigner<CalendarCellType>, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -25,6 +25,13 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 320);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 550;
+            height ??= 230;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Calendar.png")]

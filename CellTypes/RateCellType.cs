@@ -11,7 +11,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class RateCellTypeDesigner : CellTypeDesigner<RateCellType>, ISupportPropertyInitialize
+    public class RateCellTypeDesigner : CellTypeDesigner<RateCellType>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -42,6 +42,13 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(160, 32);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 120;
+            height ??= 20;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Rate.png")]

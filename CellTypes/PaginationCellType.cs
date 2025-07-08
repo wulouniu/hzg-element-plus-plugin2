@@ -14,7 +14,7 @@ using System.ComponentModel.DataAnnotations;
 namespace ElementUI.CellTypes
 {
     public class PaginationCellTypeDesigner : CellTypeDesigner<PaginationCellType>, ISupportPropertyInitialize,
-        ICellTypeChecker
+        ICellTypeChecker, ISupportAutoSize
     {
         public void InitDefaultPropertyValues(IBuilderContext context)
         {
@@ -173,6 +173,13 @@ namespace ElementUI.CellTypes
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 32);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 300;
+            height ??= 32;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Pagination.png")]

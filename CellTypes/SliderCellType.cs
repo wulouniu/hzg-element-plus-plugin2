@@ -12,7 +12,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI
 {
-    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>, ISupportPropertyInitialize
+    public class SliderCellTypeDesigner : CellTypeDesigner<SliderCellType>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -29,6 +29,13 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(256, 32);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 20;
+            height ??= 20;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Slider.png")]

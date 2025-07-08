@@ -11,7 +11,7 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
-    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>, IStyleTemplate
+    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -28,6 +28,13 @@ namespace ElementUI
                 CellType.prefixIcon as ImageValue,
                 CellType.suffixIcon as ImageValue
             };
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 185;
+            height ??= 22;
+            return (width, height);
         }
     }
 

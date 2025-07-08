@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 
 namespace ElementUI
 {
-    public class TagCellTypeDesigner : CellTypeDesigner<Tag>, ISupportPropertyInitialize
+    public class TagCellTypeDesigner : CellTypeDesigner<Tag>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -42,6 +42,34 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 32);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            var newWidth = 370;
+            var newHeight = 32;
+            switch (this.CellType.size)
+            {
+                case "default":
+                    newWidth = 363;
+                    newHeight = 26;
+                    break;
+                case "small":
+                    newWidth = 337;
+                    newHeight = 25;
+                    break;
+                default:
+                    break;
+            }
+
+            if (!this.CellType.allowAdd)
+            {
+                newWidth -= this.CellType.addButtonSettings.width;
+            }
+
+            width ??= newWidth;
+            height ??= newHeight;
+            return (width, height);
+        }
     }
 
 

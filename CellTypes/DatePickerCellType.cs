@@ -17,7 +17,7 @@ using System.Drawing;
 
 namespace ElementUI
 {
-    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>, ISupportPropertyInitialize, IStyleTemplate
+    public class DatePickerCellTypeDesigner : CellTypeDesigner<DatePickerCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -48,6 +48,12 @@ namespace ElementUI
         public List<ImageValue> GetImageValues()
         {
             return new List<ImageValue>() { this.CellType.prefixIcon as ImageValue };
+        }
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 207;
+            height ??= 22;
+            return (width, height);
         }
     }
 

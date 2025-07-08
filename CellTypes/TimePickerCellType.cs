@@ -15,7 +15,7 @@ using ElementUI.Properties;
 namespace ElementUI
 {
 
-    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>, ISupportPropertyInitialize, IStyleTemplate
+    public class TimePickerCellTypeDesigner : CellTypeDesigner<TimePickerCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -47,6 +47,13 @@ namespace ElementUI
         public List<ImageValue> GetImageValues()
         {
             return new List<ImageValue> { CellType.prefixIcon };
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 207;
+            height ??= 22;
+            return (width, height);
         }
     }
 
