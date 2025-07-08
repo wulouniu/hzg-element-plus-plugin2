@@ -967,7 +967,6 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
 
     public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
     {
-        width ??= 300;
         height ??= 200;
         return (width, height);
     }
