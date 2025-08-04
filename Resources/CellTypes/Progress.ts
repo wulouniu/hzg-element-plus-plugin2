@@ -70,7 +70,7 @@ namespace ElementCellTypes {
                 },
                 mounted() {
                     this.calculateHeight();
-                    self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
+                    this.onStatusChange(this.status);
                 },
                 methods: {
                     calculateHeight() {
@@ -98,7 +98,20 @@ namespace ElementCellTypes {
                             return self.evaluateFormula(cellType.textFormula);
                         }
                         return percentage + "%";
+                    },
+                    onStatusChange(newStatus) {
+                        if (self.isEmpty(newStatus)) {
+                            self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
+                        }
                     }
+                },
+                watch: {
+                    "status": {
+                        handler(newVal, _) {
+                            this.onStatusChange(newVal);
+                        },
+                        flush: 'post',
+                    },
                 }
             };
             this.createVueApp(option);
