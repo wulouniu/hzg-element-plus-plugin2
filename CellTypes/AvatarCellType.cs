@@ -11,7 +11,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class AvatarCellTypeDesigner : CellTypeDesigner<AvatarCellType>, IStyleTemplate
+    public class AvatarCellTypeDesigner : CellTypeDesigner<AvatarCellType>, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -24,6 +24,13 @@ namespace ElementUI
         public List<ImageValue> GetImageValues()
         {
             return new List<ImageValue>() { CellType.icon as ImageValue };
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 40;
+            height ??= 40;
+            return (width, height);
         }
     }
 

@@ -15,7 +15,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class TabHeaderCellTypeDesigner : CellTypeDesigner<TabHeader>, ISupportPropertyInitialize
+    public class TabHeaderCellTypeDesigner : CellTypeDesigner<TabHeader>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -35,6 +35,23 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 60);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            if(this.CellType.position == "top" ||
+                this.CellType.position == "bottom")
+            {
+                width ??= 150;
+                height ??= 40;
+            }
+            else
+            {
+                width ??= 80;
+                height ??= 150;
+            }
+
+            return (width, height);
+        }
     }
 
 

@@ -14,7 +14,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class NavMenuCellTypeDesigner : CellTypeDesigner<NavMenuCellType>, ISupportPropertyInitialize, IStyleTemplate
+    public class NavMenuCellTypeDesigner : CellTypeDesigner<NavMenuCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -59,6 +59,20 @@ namespace ElementUI
         public List<ImageValue> GetImageValues()
         {
             return GetImageValues(CellType.options?.OfType<MenuNode>());
+        }
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            if(this.CellType.mode == "vertical")
+            {
+                width ??= 150;
+                height ??= 300;
+            }
+            else
+            {
+                width ??= 300;
+                height ??= 60;
+            }
+            return (width, height);
         }
     }
 

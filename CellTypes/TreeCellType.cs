@@ -16,7 +16,7 @@ using static System.Double;
 
 namespace ElementUI;
 
-public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize, IStyleTemplate
+public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
 {
     private readonly Brush _styleColor = new SolidColorBrush(Color.FromRgb(96, 98, 102));
 
@@ -73,6 +73,13 @@ public class TreeCellTypeDesigner : CellTypeDesigner<TreeCellType>, ISupportProp
         }
 
         return result;
+    }
+
+    public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+    {
+        width ??= 120;
+        height ??= 80;
+        return (width, height);
     }
 }
 

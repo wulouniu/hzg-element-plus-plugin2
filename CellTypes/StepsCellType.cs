@@ -10,7 +10,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class StepsCellTypeDesigner : CellTypeDesigner<StepsCellType>, ISupportPropertyInitialize, IStyleTemplate
+    public class StepsCellTypeDesigner : CellTypeDesigner<StepsCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
     {
 
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
@@ -56,6 +56,22 @@ namespace ElementUI
                 }
             }
             return imageValues;
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            if(this.CellType.layout == "horizontal")
+            {
+                width ??= 400;
+                height ??= 80;
+            }
+            else
+            {
+                width ??= 170;
+                height ??= 190;
+            }
+
+            return (width, height);
         }
     }
 

@@ -11,7 +11,7 @@ using ElementUI.Properties;
 
 namespace ElementUI
 {
-    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>, IStyleTemplate
+    public class InputCellTypeDesigner : CellTypeDesigner<InputCellType>, IStyleTemplate, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -29,6 +29,13 @@ namespace ElementUI
                 CellType.suffixIcon as ImageValue
             };
         }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 185;
+            height ??= 22;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Input.png")]
@@ -41,7 +48,7 @@ namespace ElementUI
         public override DataValidationLink DataValidationLink { get => base.DataValidationLink; set => base.DataValidationLink = value; }
         public override List<UIPermission> UIPermissions { get => base.UIPermissions; set => base.UIPermissions = value; }
         public override object DefaultValue { get => base.DefaultValue; set => base.DefaultValue = value; }
-        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetTabOrder;
+        public override SupportFeatures SupportFeatures => base.SupportFeatures | SupportFeatures.AllowSetTabOrder | SupportFeatures.AllowSetFormat;
         #endregion
 
         [SRDisplayName(nameof(Resources.Input_type))]

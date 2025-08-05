@@ -991,7 +991,6 @@ public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTabl
 
         return result;
     }
-
 }
 
 public class VirtualizedTableActionButtonDesigner : ObjectDesigner

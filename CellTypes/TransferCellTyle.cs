@@ -11,7 +11,7 @@ using GrapeCity.Forguncy.Plugin.Attributes;
 
 namespace ElementUI
 {
-    public class TransferCellTypeDesigner : CellTypeDesigner<TransferCellType>, ISupportPropertyInitialize
+    public class TransferCellTypeDesigner : CellTypeDesigner<TransferCellType>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -37,6 +37,13 @@ namespace ElementUI
         }
 
         public override Size DragDropDefaultSize { get; set; } = new Size(512, 320);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 380;
+            height ??= 200;
+            return (width, height);
+        }
     }
 
     [Icon("pack://application:,,,/ElementUI;component/Resources/Images/Transfer.png")]

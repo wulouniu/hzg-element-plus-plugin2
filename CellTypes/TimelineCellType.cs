@@ -12,7 +12,7 @@ using System.Linq;
 
 namespace ElementUI
 {
-    public class TimelineCellTypeDesigner : CellTypeDesigner<TimelineCellType>, ISupportPropertyInitialize, IStyleTemplate
+    public class TimelineCellTypeDesigner : CellTypeDesigner<TimelineCellType>, ISupportPropertyInitialize, IStyleTemplate, ISupportAutoSize
     {
         private List<TimelineOptionItem> GetDefaultOptions()
         {
@@ -71,6 +71,13 @@ namespace ElementUI
             }
 
             return imageValues;
+        }
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 160;
+            height ??= 170;
+            return (width, height);
         }
     }
 

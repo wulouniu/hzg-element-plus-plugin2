@@ -188,8 +188,9 @@ namespace ElementCellTypes {
                                 data.onSuccess(responseData);
                             },
                             error: (response) => {
-                                if (response.status === 400 && response.responseText) {
-                                    alert(response.responseText);
+                                const errorMessage = self.isEmpty(response.responseText) ? response.statusText : response.responseText;
+                                if (response.status === 400 && errorMessage) {
+                                    alert(errorMessage);
                                 }
                                 data.onError();
                             },

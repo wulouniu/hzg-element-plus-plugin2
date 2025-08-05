@@ -15,7 +15,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ElementUI
 {
-    public class InputNumberCellTypeDesigner : CellTypeDesigner<InputNumberCellType>, ISupportPropertyInitialize
+    public class InputNumberCellTypeDesigner : CellTypeDesigner<InputNumberCellType>, ISupportPropertyInitialize, ISupportAutoSize
     {
         public override FrameworkElement GetDrawingControl(ICellInfo cellInfo, IDrawingHelper drawingHelper)
         {
@@ -30,6 +30,13 @@ namespace ElementUI
             this.CellType.step = 1;
         }
         public override Size DragDropDefaultSize { get; set; } = new Size(256, 32);
+
+        public (double? width, double? height) GetAutoSize(double? width, double? height, IMeasureContext measureContext)
+        {
+            width ??= 120;
+            height ??= 22;
+            return (width, height);
+        }
     }
 
 
