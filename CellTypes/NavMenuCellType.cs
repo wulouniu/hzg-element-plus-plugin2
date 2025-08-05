@@ -78,13 +78,30 @@ namespace ElementUI
 
     public class MenuNodeDesigner : ObjectDesigner
     {
-        public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
+		public override bool GetDesignerPropertyVisible(string propertyName, IBuilderContextBase contextBase)
+		{
+            if (propertyName == nameof(MenuNode.CanVisitRoleList))
+            {
+                return contextBase.PermissionMode == PermissionMode.Role;
+			}
+			if (propertyName == nameof(MenuNode.CanVisitPermissionGroupList))
+			{
+				return contextBase.PermissionMode == PermissionMode.PermissionGroup;
+			}
+			return base.GetDesignerPropertyVisible(propertyName, contextBase);
+		}
+
+		public override EditorSetting GetEditorSetting(PropertyDescriptor property, IBuilderContextBase contextBase)
         {
             if (property.Name == nameof(MenuNode.CanVisitRoleList))
             {
                 return new RolePermissionEditorSetting();
             }
-            return base.GetEditorSetting(property, contextBase);
+			if (property.Name == nameof(MenuNode.CanVisitPermissionGroupList))
+			{
+				return new PermissionGroupEditorSetting();
+			}
+			return base.GetEditorSetting(property, contextBase);
         }
     }
 
@@ -232,6 +249,7 @@ namespace ElementUI
                     Enabled = true,
                     Ignore = true,
                     AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                    AllowPermissionGroups = ["-2"],
                     Children = GetSubUIPermisison(this.options.OfType<MenuNode>().ToList())
                 };
 
@@ -272,10 +290,16 @@ namespace ElementUI
                 var allowRoles = permission.AllowRoles;
                 if (allowRoles != null)
                 {
-                    item.CanVisitRoleList.AddRange(allowRoles.Select(r => r));
+                    item.CanVisitRoleList.AddRange(allowRoles);
                 }
+				item.CanVisitPermissionGroupList.Clear();
+				var allowPermissionGroup = permission.AllowPermissionGroups;
+				if (allowPermissionGroup != null)
+				{
+					item.CanVisitPermissionGroupList.AddRange(allowPermissionGroup);
+				}
 
-                SetSubUIPermission(item.children, permission.Children);
+				SetSubUIPermission(item.children, permission.Children);
             }
         }
 
@@ -287,7 +311,8 @@ namespace ElementUI
                 var itemPermission = new SubUIPermission()
                 {
                     Name = item.label,
-                    AllowRoles = item.CanVisitRoleList.Select(r => r).ToList()
+                    AllowRoles = item.CanVisitRoleList.Select(r => r).ToList(),
+                    AllowPermissionGroups = item.CanVisitPermissionGroupList.Select(r => r).ToList()
                 };
 
                 if (item.children?.Any() == true)
@@ -489,7 +514,8 @@ namespace ElementUI
             {
                 DefaultRoleManager.FGC_Anonymous
             };
-        }
+            CanVisitPermissionGroupList = ["-2"];
+		}
 
         public override string value { get => base.value; set => base.value = value; }
         [TextProperty(CanSelectResource = true)]
@@ -537,7 +563,38 @@ namespace ElementUI
             }
         }
 
-        [SRDisplayName(nameof(Resources.NavMenuCellType_expend))]
+
+		private List<string> _canVisitPermissionGroupList;
+
+		[PageMetadataJsonIgnore]
+		[SRDisplayName(nameof(Resources.Permission))]
+		[JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+		[DiffRoleList]
+		public List<string> CanVisitPermissionGroupList
+		{
+			get
+			{
+				if (_canVisitPermissionGroupList == null)
+				{
+					_canVisitPermissionGroupList = new List<string>();
+				}
+
+				return _canVisitPermissionGroupList;
+			}
+			set
+			{
+				if (value == null)
+				{
+                    _canVisitPermissionGroupList = ["-2"];
+				}
+				else
+				{
+					_canVisitPermissionGroupList = value;
+				}
+			}
+		}
+
+		[SRDisplayName(nameof(Resources.NavMenuCellType_expend))]
         public bool expend { get; set; }
     }
 

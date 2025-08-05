@@ -101,7 +101,7 @@ namespace ElementCellTypes {
             if (!this.isDesignerPreview && uiPermission?.Children) {
                 for (var i = 0; i < uiPermission.Children.length; i++) {
                     var permission = uiPermission.Children[i];
-                    permissionDic[permission.Name] = permission.AllowRoles;
+                    permissionDic[permission.Name] = permission
                 }
             }
 
@@ -115,13 +115,13 @@ namespace ElementCellTypes {
             }
             cellType.columns.forEach(c => {
                 if (permissionDic[c.label]) {
-                    c.hide = !this.checkRoleAuthority(permissionDic[c.label]);
+                    c.hide = !this.checkPermission(permissionDic[c.label]);
                 }
                 c.label = this.getApplicationResource(c.label);
             });
             cellType.actionButtons.forEach(b => {
                 if (permissionDic[b.Name]) {
-                    b.hide = !this.checkRoleAuthority(permissionDic[b.Name]);
+                    b.hide = !this.checkPermission(permissionDic[b.Name]);
                 }
                 b.Name = this.getApplicationResource(b.Name);
             });
@@ -501,6 +501,18 @@ height="100%"
                 return true;
             }
             return true;
+        }
+
+        private checkPermission(permission: Forguncy.Plugin.SubUIPermission): boolean {
+            const permissionMode = this.getPermissionMode();
+            switch (permissionMode) {
+                case Forguncy.PermissionMode.Role:
+                    return this.checkRoleAuthority(permission.AllowRoles);
+                case Forguncy.PermissionMode.PermissionGroup:
+                    return this.checkPermissionGroupsAuthority(permission.AllowPermissionGroups);
+                default:
+                    return false;
+            }
         }
 
         public getCustomSlotByPath(slotPath: SlotPath): string {

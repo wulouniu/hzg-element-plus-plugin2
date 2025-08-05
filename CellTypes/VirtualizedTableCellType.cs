@@ -393,6 +393,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
                 Enabled = true,
                 Ignore = true,
                 AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
+                AllowPermissionGroups = ["-2"],
                 Children = GetSubUIPermisison()
             };
 
@@ -425,6 +426,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
                 if (dic.TryGetValue(item.Label, out var permission))
                 {
                     item.allowRoles = permission.AllowRoles;
+                    item.allowPermissionGroups = permission.AllowPermissionGroups;
                 }
             }
         }
@@ -435,6 +437,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
                 if (dic.TryGetValue(item.Name, out var permission))
                 {
                     item.allowRoles = permission.AllowRoles;
+                    item.allowPermissionGroups = permission.AllowPermissionGroups;
                 }
             }
         }
@@ -448,16 +451,18 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
             subUIPermissions = subUIPermissions.Union(Columns.OfType<VirtualizedTableColumnSetting>().Select(i => new SubUIPermission()
             {
                 Name = i.Label,
-                AllowRoles = i.allowRoles
-            })).ToList();
+                AllowRoles = i.allowRoles,
+                AllowPermissionGroups = i.allowPermissionGroups
+			})).ToList();
         }
         if (this.ShowOperationColumn && this.OperationColumnSettings?.ActionButtons?.Count > 0)
         {
             subUIPermissions = subUIPermissions.Union(this.OperationColumnSettings.ActionButtons.OfType<VirtualizedTableActionButton>().Select(i => new SubUIPermission()
             {
                 Name = i.Name,
-                AllowRoles = i.allowRoles
-            })).ToList();
+                AllowRoles = i.allowRoles,
+				AllowPermissionGroups = i.allowPermissionGroups
+			})).ToList();
         }
         var hashSet = new HashSet<string>();
         return subUIPermissions.Where(i =>
@@ -622,7 +627,16 @@ public class VirtualizedTableColumnSetting : VirtualizedTableColumnSettingBase, 
         get; set;
     } = new List<string>() { "FGC_Anonymous" };
 
-    string INamedObject.Name
+	[JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+	[PermissionGroupSelectorProperty]
+	[OrderWeight(30)]
+	[SRDisplayName(nameof(Resources.Permission))]
+	public List<string> allowPermissionGroups
+	{
+		get; set;
+	} = [ "-2" ];
+	
+	string INamedObject.Name
     {
         get => Label;
         set => Label = value;
@@ -661,6 +675,19 @@ public class VirtualizedTableColumnSettingDesigner : ObjectDesigner
         ColumnSettingDesigner.InitCellTypeSettings(propertyName, propertyValue, properties);
         base.OnPropertyEditorChanged(propertyName, propertyValue, properties);
     }
+
+	public override bool GetDesignerPropertyVisible(string propertyName, IBuilderContextBase contextBase)
+	{
+		if (propertyName == nameof(VirtualizedTableColumnSetting.allowRoles))
+		{
+			return contextBase.PermissionMode == PermissionMode.Role;
+		}
+		if (propertyName == nameof(VirtualizedTableColumnSetting.allowPermissionGroups))
+		{
+			return contextBase.PermissionMode == PermissionMode.PermissionGroup;
+		}
+		return base.GetDesignerPropertyVisible(propertyName, contextBase);
+	}
 }
 
 public class VirtualizedTableCellTypeDesigner : CellTypeDesigner<VirtualizedTableCellType>, ISupportPropertyInitialize, 
@@ -1002,6 +1029,19 @@ public class VirtualizedTableActionButtonDesigner : ObjectDesigner
         }
         return base.GetEditorSetting(property, contextBase);
     }
+
+	public override bool GetDesignerPropertyVisible(string propertyName, IBuilderContextBase contextBase)
+	{
+		if (propertyName == nameof(VirtualizedTableActionButton.allowRoles))
+		{
+			return contextBase.PermissionMode == PermissionMode.Role;
+		}
+		if (propertyName == nameof(VirtualizedTableActionButton.allowPermissionGroups))
+		{
+			return contextBase.PermissionMode == PermissionMode.PermissionGroup;
+		}
+		return base.GetDesignerPropertyVisible(propertyName, contextBase);
+	}
 }
 
 [Designer("ElementUI.VirtualizedTableActionButtonDesigner, ElementUI")]
@@ -1064,7 +1104,17 @@ public class VirtualizedTableActionButton : ObjectPropertyBase, INamedObject
         get; set;
     } = new List<string>() { "FGC_Anonymous" };
 
-    public override bool GetDesignerPropertyVisible(string propertyName)
+	[JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
+	[PermissionGroupSelectorProperty]
+	[OrderWeight(30)]
+	[SRDisplayName(nameof(Resources.Permission))]
+	public List<string> allowPermissionGroups
+	{
+		get; set;
+	} = ["-2"];
+
+
+	public override bool GetDesignerPropertyVisible(string propertyName)
     {
         if (propertyName == nameof(Icon))
         {

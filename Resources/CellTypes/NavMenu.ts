@@ -487,7 +487,7 @@ namespace ElementCellTypes {
             }
             return options.filter((option, index) => {
                 if (permissions[index]) {
-                    const hasPermission = this.checkRoleAuthority(permissions[index].AllowRoles);
+                    const hasPermission = this.checkPermission(permissions[index]);
                     if (hasPermission) {
                         option.children = this.filterOptionsByPermission(option.children, permissions[index].Children);
                     }
@@ -495,6 +495,18 @@ namespace ElementCellTypes {
                 }
                 return true;
             });
+        }
+
+        private checkPermission(permission: Forguncy.Plugin.SubUIPermission): boolean { 
+            const permissionMode = this.getPermissionMode();
+            switch (permissionMode) {
+                case Forguncy.PermissionMode.Role:
+                    return this.checkRoleAuthority(permission.AllowRoles);
+                case Forguncy.PermissionMode.PermissionGroup:
+                    return this.checkPermissionGroupsAuthority(permission.AllowPermissionGroups);
+                default:
+                    return false;
+            }
         }
 
         private getDefaultMenuItemSlot() {
