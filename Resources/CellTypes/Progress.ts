@@ -100,9 +100,7 @@ namespace ElementCellTypes {
                         return percentage + "%";
                     },
                     onStatusChange(newStatus) {
-                        if (self.isEmpty(newStatus)) {
-                            self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
-                        }
+                        self.fontDom = $(".el-progress__text,.el-progress-bar__innerText", self.getContainer()).find("span");
                     }
                 },
                 watch: {
