@@ -393,7 +393,7 @@ public class VirtualizedTableCellType : ElementCellTypeBase, ISupportUIPermissio
                 Enabled = true,
                 Ignore = true,
                 AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
-                AllowPermissionGroups = ["-2"],
+                AllowPermissionGroups = [],
                 Children = GetSubUIPermisison()
             };
 
@@ -634,7 +634,7 @@ public class VirtualizedTableColumnSetting : VirtualizedTableColumnSettingBase, 
 	public List<string> allowPermissionGroups
 	{
 		get; set;
-	} = [ "-2" ];
+	} = [];
 	
 	string INamedObject.Name
     {
@@ -1111,7 +1111,7 @@ public class VirtualizedTableActionButton : ObjectPropertyBase, INamedObject
 	public List<string> allowPermissionGroups
 	{
 		get; set;
-	} = ["-2"];
+	} = [];
 
 
 	public override bool GetDesignerPropertyVisible(string propertyName)

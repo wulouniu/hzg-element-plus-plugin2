@@ -471,8 +471,8 @@ namespace ElementUI
                     Enabled = true,
                     Ignore = true,
                     AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
-                    AllowPermissionGroups = ["-2"],
-                    Children = GetSubUIPermisison()
+					AllowPermissionGroups = [],
+					Children = GetSubUIPermisison()
                 };
 
                 return new List<UIPermission>() { permission };
@@ -824,10 +824,7 @@ namespace ElementUI
         [PermissionGroupSelectorProperty]
         [OrderWeight(30)]
         [SRDisplayName(nameof(Resources.Permission))]
-        public List<string> allowPermissionGroups
-        {
-            get; set;
-        } = ["-2"];
+        public List<string> allowPermissionGroups { get; set; } = [];
 
 		string INamedObject.Name
         {
@@ -1177,7 +1174,7 @@ namespace ElementUI
 		public List<string> allowPermissionGroups
 		{
 			get; set;
-		} = new List<string>() { "-2" };
+		} = [];
 
 		
 		public override bool GetDesignerPropertyVisible(string propertyName)

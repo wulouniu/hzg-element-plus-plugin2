@@ -249,7 +249,7 @@ namespace ElementUI
                     Enabled = true,
                     Ignore = true,
                     AllowRoles = new List<string>() { DefaultRoleManager.FGC_Anonymous },
-                    AllowPermissionGroups = ["-2"],
+                    AllowPermissionGroups = [],
                     Children = GetSubUIPermisison(this.options.OfType<MenuNode>().ToList())
                 };
 
@@ -514,7 +514,6 @@ namespace ElementUI
             {
                 DefaultRoleManager.FGC_Anonymous
             };
-            CanVisitPermissionGroupList = ["-2"];
 		}
 
         public override string value { get => base.value; set => base.value = value; }
@@ -583,14 +582,7 @@ namespace ElementUI
 			}
 			set
 			{
-				if (value == null)
-				{
-                    _canVisitPermissionGroupList = ["-2"];
-				}
-				else
-				{
-					_canVisitPermissionGroupList = value;
-				}
+				_canVisitPermissionGroupList = value;
 			}
 		}
 
