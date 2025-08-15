@@ -172,8 +172,17 @@ namespace ElementCellTypes {
                             const stringValues: string[] = value.toString().split(",");
 
                             const flatOptions = TreeHelper.flat(this.options);
-                            const options = flatOptions.filter(o => stringValues.includes(o.value?.toString()));
-                            this.value = options.map(o => o.value);
+                            const orderedValues: any[] = [];
+                            
+                            // 按照stringValues的顺序来构建结果数组，保持原始顺序
+                            stringValues.forEach(stringValue => {
+                                const option = flatOptions.find(o => o.value?.toString() === stringValue);
+                                if (option) {
+                                    orderedValues.push(option.value);
+                                }
+                            });
+                            
+                            this.value = orderedValues;
                         } else {
                             const flatOptions = TreeHelper.flat(this.options);
 
