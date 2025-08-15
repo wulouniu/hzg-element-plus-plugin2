@@ -31,6 +31,7 @@ namespace ElementCellTypes {
     export class TreeSelectCellType extends SelectCellTypeBase<ITreeSelectCellTypeParam> {
         private _value: any;
         private _hasSetOptions: boolean;
+        private _mutationObserver: MutationObserver;
 
         private _options: ITreeNode[];
         private get staticOptions(): ITreeNode[] {
@@ -220,6 +221,49 @@ namespace ElementCellTypes {
             }
 
             super.onPageLoaded(info);
+
+            if (this.isInListView) {
+                this.setupMutationObserver();
+            }
+        }
+
+        private setupMutationObserver(): void {
+            if (this._mutationObserver) {
+                this._mutationObserver.disconnect();
+            }
+
+            //fix bug FORGUNCY-29051 [ELTreeSelectorInListview] Collapsed items cannot be deleted
+            //在表格里，popup都需要调一下setDropDownAttributeInListView方法加一个属性，不然点击时会让单元格退出编辑状态
+            //没有找到拿到collapse Tag 的tooltip的相关方法，因此监听popup的父窗口，给每一个新加popup设置属性
+            setTimeout(() => {
+                const dropDownElement = this.getDropDownElement().get(0);
+                if (dropDownElement?.parentElement) {
+                    this._mutationObserver = new MutationObserver((mutations) => {
+                        const addedElements: HTMLElement[] = [];
+                        for (const mutation of mutations) {
+                            if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                                for (let i = 0; i < mutation.addedNodes.length; i++) {
+                                    const node = mutation.addedNodes[i];
+                                    if (node.nodeType === Node.ELEMENT_NODE && 
+                                        node instanceof Element &&
+                                        node.classList.contains('el-popper')) {
+                                        addedElements.push(node as HTMLElement);
+                                    }
+                                }
+                            }
+                        }
+                        
+                        if (addedElements.length > 0) {
+                            this.setDropDownAttributeInListView(addedElements);
+                        }
+                    });
+                    
+                    this._mutationObserver.observe(dropDownElement.parentElement, {
+                        childList: true,
+                        subtree: false
+                    });
+                }
+            }, 0);
         }
 
         public ReloadBindingItems() {
@@ -323,6 +367,22 @@ namespace ElementCellTypes {
 
         protected shouldDisplayEmptyIfInvalid() {
             return this.cellType.multiple;
+        }
+
+        public onDestroyInListView(context: Forguncy.Plugin.ListViewContext): void {
+            if (this._mutationObserver) {
+                this._mutationObserver.disconnect();
+                this._mutationObserver = null;
+            }
+            super.onDestroyInListView(context);
+        }
+
+        public destroy(): void {
+            if (this._mutationObserver) {
+                this._mutationObserver.disconnect();
+                this._mutationObserver = null;
+            }
+            super.destroy();
         }
     }
 }
