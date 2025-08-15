@@ -407,8 +407,9 @@ namespace ElementUI
         private HashSet<object> GetRequestValues(ICellInfo targetCell, IExportContext context)
         {
             var valueList = targetCell.ListViewInfo == null ?
-                new HashSet<object> { targetCell.Value } :
-                context.ValueProvider.GetListViewColumnData(targetCell).ToHashSet();
+                null :
+                context.ValueProvider.GetListViewColumnData(targetCell)?.ToHashSet();
+            valueList ??= new HashSet<object> { targetCell.Value };
 
             if (this._cellType.multiple)
             {
@@ -454,8 +455,14 @@ namespace ElementUI
         private async Task<object> GetExportBindingTextAsync(ICellInfo targetCell, IExportContext context)
         {
             var value = targetCell.Value;
+            Dictionary<string, object> dic = null;
             if ((value == null || object.Equals(value, "")))
             {
+                if (targetCell.ListViewInfo != null)
+                {
+                    dic = await this.GetBindingOptionsDicAsync(targetCell, context);
+                }
+
                 if (this._cellType.multiple)
                 {
                     return "";
@@ -466,7 +473,10 @@ namespace ElementUI
                 }
             }
 
-            var dic = await this.GetBindingOptionsDicAsync(targetCell, context);
+            if (dic == null)
+            {
+                dic = await this.GetBindingOptionsDicAsync(targetCell, context);
+            }
             return this.GetExportTextByValue(targetCell.Value, dic);
         }
 
