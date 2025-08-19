@@ -72,8 +72,11 @@ namespace ElementCellTypes {
                 values = value.split(this._separator);
             }
 
-            const texts = values.map(v =>
+            let texts = values.map(v =>
                 this.getOneTextByValue(v, context, format, this.cellType.multiple ? null : formattedData));
+            if (this.shouldDisplayEmptyIfInvalid()) {
+                texts = texts.filter(t => !this.isEmpty(t));
+            }
             return texts.join(this._separator);
         }
 
